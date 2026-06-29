@@ -1,0 +1,16 @@
+# Claude Code local / credential artifacts (keep .claude/skills tracked)
+.claude/settings.local.json
+.claude/.credentials.json
+.claude/credentials.json
+
+# OS / editor cruft
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Python (Spec Kit scripts)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
