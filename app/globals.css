@@ -120,7 +120,8 @@ a {
   font-weight: 600;
 }
 
-select {
+select,
+.gear-search {
   background: var(--panel-2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -128,6 +129,13 @@ select {
   padding: 0.4rem 0.5rem;
   font: inherit;
   min-width: 0;
+}
+
+.gear-search {
+  margin-bottom: 0.3rem;
+}
+.gear-search::placeholder {
+  color: var(--muted);
 }
 
 .armor-row {

@@ -26,6 +26,10 @@ export default function BuildPage() {
 
   const decorations = idx.data.decorations;
 
+  // Extra searchable text so gear can be filtered by the skills it grants (FR-010).
+  const skillWords = (grants: { skillId: string }[]): string =>
+    grants.map((g) => idx.skill.get(g.skillId)?.name ?? '').join(' ');
+
   // --- Weapon ---
   function selectWeapon(id: string | null) {
     if (!id) return setSelection((s) => ({ ...s, weapon: null }));
@@ -79,9 +83,15 @@ export default function BuildPage() {
           <legend>Weapon</legend>
           <GearPicker
             label="Weapon"
+            searchable
             value={weaponSel?.id ?? null}
             onChange={selectWeapon}
-            options={idx.data.weapons.map((w) => ({ id: w.id, name: w.name, hint: w.type }))}
+            options={idx.data.weapons.map((w) => ({
+              id: w.id,
+              name: w.name,
+              hint: w.type,
+              keywords: skillWords(w.skills),
+            }))}
           />
           {weapon && weaponSel && (
             <DecorationSlots
@@ -103,11 +113,17 @@ export default function BuildPage() {
               <div key={slot} className="armor-row">
                 <GearPicker
                   label={SLOT_LABEL[slot]}
+                  searchable
                   value={sel?.id ?? null}
                   onChange={(id) => selectArmor(slot, id)}
                   options={idx.data.armor
                     .filter((a) => a.slot === slot)
-                    .map((a) => ({ id: a.id, name: a.name, hint: a.setId }))}
+                    .map((a) => ({
+                      id: a.id,
+                      name: a.name,
+                      hint: a.setId ?? a.groupId,
+                      keywords: skillWords(a.skills),
+                    }))}
                 />
                 {piece && sel && (
                   <DecorationSlots
@@ -127,9 +143,14 @@ export default function BuildPage() {
           <legend>Charm</legend>
           <GearPicker
             label="Charm"
+            searchable
             value={selection.charm?.id ?? null}
             onChange={selectCharm}
-            options={idx.data.charms.map((c) => ({ id: c.id, name: c.name }))}
+            options={idx.data.charms.map((c) => ({
+              id: c.id,
+              name: c.name,
+              keywords: skillWords(c.skills),
+            }))}
           />
         </fieldset>
       </section>
