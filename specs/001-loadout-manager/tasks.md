@@ -32,7 +32,7 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 - [X] T003 [P] Configure Vitest (unit + integration projects) in `vitest.config.ts`
 - [ ] T004 [P] Configure Playwright + axe-core in `playwright.config.ts` and `tests/e2e/axe.ts`
 - [X] T005 [P] Add `.env.example` and confirm `.env*` is git-ignored (Supabase URL/anon/service-role keys)
-- [ ] T006 Initialize Supabase local dev config in `supabase/config.toml` (CLI stack)
+- [X] T006 Initialize Supabase local dev config in `supabase/config.toml` (CLI stack)
 - [X] T007 [P] Add npm scripts (`dev`, `test:unit`, `test:integration`, `test:e2e`, `test`, `import:mh-world`) to `package.json`
 
 ---
@@ -49,10 +49,10 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 - [ ] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` and `lib/data/loader.ts`
 - [ ] T012 [P] Test (write first — must FAIL): import pipeline output is schema-valid and records title, data version, and source/provenance in `tests/integration/import.test.ts` (FR-008; Principle III)
 - [ ] T013 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts` (FR-007, FR-008)
-- [ ] T014 Create Supabase migration for `profile`, `loadout`, `share_link` tables + indexes in `supabase/migrations/0001_core.sql`
-- [ ] T015 Add RLS policies (owner-scoped) + `get_shared_loadout(token)` SECURITY DEFINER function + profile auto-insert trigger in `supabase/migrations/0002_rls.sql`
-- [ ] T016 Generate typed DB types to `lib/db/types.ts` and add Supabase server/browser client helpers in `lib/db/client.ts`
-- [ ] T017 [P] Add API v1 error helper + JSON response conventions (matches `contracts/openapi.yaml` Error schema) in `lib/api/respond.ts`
+- [X] T014 Create Supabase migration for `profile`, `loadout`, `share_link` tables + indexes in `supabase/migrations/0001_core.sql`
+- [X] T015 Add RLS policies (owner-scoped) + `get_shared_loadout(token)` SECURITY DEFINER function + profile auto-insert trigger in `supabase/migrations/0002_rls.sql`
+- [X] T016 Generate typed DB types to `lib/db/types.ts` and add Supabase server/browser client helpers in `lib/db/client.ts`
+- [X] T017 [P] Add API v1 error helper + JSON response conventions (matches `contracts/openapi.yaml` Error schema) in `lib/api/respond.ts`
 - [ ] T018 [P] Build accessible app shell: root layout, nav, and active-title context provider in `app/layout.tsx` and `components/app-shell/`
 
 **Checkpoint**: Foundation ready — user stories can now proceed.
