@@ -1,0 +1,262 @@
+# Tasks: Monster Hunter Loadout Manager
+
+**Input**: Design documents from `/specs/001-loadout-manager/`
+
+**Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/openapi.yaml, quickstart.md
+
+**Tests**: INCLUDED and required — the constitution mandates Test-First (Principle II,
+NON-NEGOTIABLE). Within each story, tests are written and must FAIL before implementation.
+
+**Organization**: Tasks are grouped by user story (priority order) so each is an
+independently testable, deployable increment.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: Can run in parallel (different files, no dependencies on incomplete tasks)
+- **[Story]**: US1–US5 (user-story phases only; Setup/Foundational/Polish have no label)
+- Exact file paths are included in each task.
+
+## Path Conventions
+
+Single full-stack Next.js project at repo root (per plan.md): `app/`, `components/`,
+`lib/` (`domain/`, `data/`, `db/`, `auth/`), `data/`, `scripts/`, `supabase/`, `tests/`.
+
+---
+
+## Phase 1: Setup (Shared Infrastructure)
+
+**Purpose**: Project initialization and tooling.
+
+- [ ] T001 Initialize Next.js (App Router) + TypeScript project at repo root (`package.json`, `tsconfig.json`, `next.config.mjs`, base `app/layout.tsx` and `app/page.tsx`)
+- [ ] T002 [P] Configure ESLint + Prettier in `.eslintrc.cjs` and `.prettierrc`
+- [ ] T003 [P] Configure Vitest (unit + integration projects) in `vitest.config.ts`
+- [ ] T004 [P] Configure Playwright + axe-core in `playwright.config.ts` and `tests/e2e/axe.ts`
+- [ ] T005 [P] Add `.env.example` and confirm `.env*` is git-ignored (Supabase URL/anon/service-role keys)
+- [ ] T006 Initialize Supabase local dev config in `supabase/config.toml` (CLI stack)
+- [ ] T007 [P] Add npm scripts (`dev`, `test:unit`, `test:integration`, `test:e2e`, `test`, `import:mh-world`) to `package.json`
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Core infrastructure every user story depends on.
+
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete.
+
+- [ ] T008 Define shared domain + game-model TypeScript types (SkillGrant, Selection, normalized GameData, entities) in `lib/domain/types.ts`
+- [ ] T009 [P] Author game-data JSON Schema (weapons, armor, decorations, charms, skills, set/group bonuses, provenance) in `data/schema/gamedata.schema.json`
+- [ ] T010 [P] Add a small hand-written MH World fixture dataset for tests in `tests/fixtures/mh-world/` (schema-valid, known-correct builds)
+- [ ] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` and `lib/data/loader.ts`
+- [ ] T012 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts`
+- [ ] T013 Create Supabase migration for `profile`, `loadout`, `share_link` tables + indexes in `supabase/migrations/0001_core.sql`
+- [ ] T014 Add RLS policies (owner-scoped) + `get_shared_loadout(token)` SECURITY DEFINER function + profile auto-insert trigger in `supabase/migrations/0002_rls.sql`
+- [ ] T015 Generate typed DB types to `lib/db/types.ts` and add Supabase server/browser client helpers in `lib/db/client.ts`
+- [ ] T016 [P] Add API v1 error helper + JSON response conventions (matches `contracts/openapi.yaml` Error schema) in `lib/api/respond.ts`
+- [ ] T017 [P] Build accessible app shell: root layout, nav, and active-title context provider in `app/layout.tsx` and `components/app-shell/`
+
+**Checkpoint**: Foundation ready — user stories can now proceed.
+
+---
+
+## Phase 3: User Story 1 - Build & validate a loadout (Priority: P1) 🎯 MVP
+
+**Goal**: Assemble a weapon + 5 armor + decorations + charm from MH World data and see
+correct aggregated skills, set/group bonuses, wasted-point flags, and slot-fit validity
+with instant recalculation.
+
+**Independent Test**: Open `/build`, assemble a full loadout, confirm skills/bonuses match
+known-correct values and invalid decoration placement is rejected (no account needed).
+
+### Tests for User Story 1 (write first — must FAIL before implementation) ⚠️
+
+- [ ] T018 [P] [US1] Unit tests for skill aggregation + max-level capping/wasted points (fixtures) in `tests/unit/skills.test.ts`
+- [ ] T019 [P] [US1] Unit tests for set/group bonus threshold activation in `tests/unit/bonuses.test.ts`
+- [ ] T020 [P] [US1] Unit tests for decoration slot-fit + build validation (incl. partial builds) in `tests/unit/validate.test.ts`
+- [ ] T021 [P] [US1] E2E + axe test for the build flow in `tests/e2e/build.spec.ts`
+
+### Implementation for User Story 1
+
+- [ ] T022 [P] [US1] Implement skill aggregation + capping in `lib/domain/skills.ts` (FR-002, FR-003)
+- [ ] T023 [P] [US1] Implement set/group bonus evaluation in `lib/domain/bonuses.ts` (FR-004)
+- [ ] T024 [P] [US1] Implement slot-fit + build validation in `lib/domain/validate.ts` (FR-005)
+- [ ] T025 [US1] Implement the compose/recompute entry point in `lib/domain/build.ts` (depends on T022–T024; FR-006)
+- [ ] T026 [US1] Load game data on the client via TanStack Query in `lib/data/useGameData.ts`
+- [ ] T027 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearPicker.tsx` (FR-001, FR-010)
+- [ ] T028 [P] [US1] Build decoration slot editor in `components/build/DecorationSlots.tsx` (FR-005)
+- [ ] T029 [P] [US1] Build skills + set-bonus results panel in `components/build/SkillsPanel.tsx` (FR-002–004)
+- [ ] T030 [US1] Assemble the builder page wiring instant recompute + validity display in `app/build/page.tsx` (depends on T025–T029; FR-006, SC-005)
+
+**Checkpoint**: US1 is a fully functional, demoable MVP (the build calculator).
+
+---
+
+## Phase 4: User Story 4 - Accounts & authentication (Priority: P1)
+
+**Goal**: Register, sign in/out via managed auth (email/password + social); account gates
+private collections. Includes account export/delete (FR-014).
+
+**Independent Test**: Register, sign out, sign back in, reach the private area; wrong
+credentials rejected with a non-revealing error.
+
+### Tests for User Story 4 (write first — must FAIL) ⚠️
+
+- [ ] T031 [P] [US4] E2E test for register / sign-in / sign-out + bad-credential rejection in `tests/e2e/auth.spec.ts`
+- [ ] T032 [P] [US4] Integration test for account export + delete cascade in `tests/integration/account.test.ts`
+
+### Implementation for User Story 4
+
+- [ ] T033 [US4] Configure Supabase Auth providers (email/password + Google/Discord) in `supabase/config.toml` and document env keys (FR-011)
+- [ ] T034 [P] [US4] Session/route-guard helpers + middleware in `lib/auth/session.ts` and `middleware.ts` (FR-013)
+- [ ] T035 [P] [US4] Auth UI: sign-in, sign-up, and OAuth callback pages in `app/auth/` (FR-011, FR-012)
+- [ ] T036 [US4] Account API: `GET /api/v1/account/export` and `DELETE /api/v1/account` in `app/api/v1/account/route.ts` (FR-014)
+
+**Checkpoint**: Auth works; private areas are gated; users can export/delete their data.
+
+---
+
+## Phase 5: User Story 2 - Save & manage loadouts (Priority: P2)
+
+**Goal**: Signed-in users save named loadouts (+notes) privately and can list, open, edit,
+rename, duplicate, and delete them, persisting across sessions.
+
+**Independent Test**: Save a named loadout, sign out/in, confirm it persists; a second
+account cannot see it.
+
+### Tests for User Story 2 (write first — must FAIL) ⚠️
+
+- [ ] T037 [P] [US2] Integration tests for loadouts CRUD + RLS owner-scoping in `tests/integration/loadouts.test.ts` (FR-013, FR-015–017)
+- [ ] T038 [P] [US2] E2E test for save/edit/rename/duplicate/delete/persist in `tests/e2e/loadouts.spec.ts`
+
+### Implementation for User Story 2
+
+- [ ] T039 [US2] Loadouts API (list/create/get/put/delete) in `app/api/v1/loadouts/route.ts` and `app/api/v1/loadouts/[id]/route.ts` with server-side `lib/domain` validation before persist (FR-015, FR-005)
+- [ ] T040 [P] [US2] Duplicate endpoint in `app/api/v1/loadouts/[id]/duplicate/route.ts` (FR-016)
+- [ ] T041 [P] [US2] Loadouts collection UI (list/open/rename/delete) in `app/loadouts/page.tsx` and `components/loadouts/`
+- [ ] T042 [US2] Add "Save"/"Save as" from the builder wired to the loadouts API in `app/build/page.tsx` (FR-015)
+
+**Checkpoint**: US1 + US2 + US4 work independently; loadouts persist privately.
+
+---
+
+## Phase 6: User Story 3 - Share a loadout (Priority: P2)
+
+**Goal**: Enable a revocable, read-only share link viewable without an account; signed-in
+viewers can copy a shared build into their own collection.
+
+**Independent Test**: Share a loadout, open the link logged-out (read-only), revoke it
+(link stops resolving), and copy it from a second account.
+
+### Tests for User Story 3 (write first — must FAIL) ⚠️
+
+- [ ] T043 [P] [US3] Integration tests for share create/resolve/revoke + copy in `tests/integration/shares.test.ts` (FR-018–021)
+- [ ] T044 [P] [US3] E2E test for read-only shared view + revoke + copy-to-own in `tests/e2e/share.spec.ts`
+
+### Implementation for User Story 3
+
+- [ ] T045 [US3] Share API: `POST`/`DELETE /api/v1/loadouts/[id]/share` in `app/api/v1/loadouts/[id]/share/route.ts` (FR-018, FR-020)
+- [ ] T046 [US3] Public resolver `GET /api/v1/shares/[token]` via `get_shared_loadout` in `app/api/v1/shares/[token]/route.ts` (FR-019)
+- [ ] T047 [P] [US3] Copy endpoint `POST /api/v1/shares/[token]/copy` in `app/api/v1/shares/[token]/copy/route.ts` (FR-021)
+- [ ] T048 [P] [US3] Public read-only shared build page in `app/share/[token]/page.tsx` (FR-019)
+- [ ] T049 [US3] Share/revoke controls + copy action in `components/loadouts/ShareControls.tsx` (FR-018, FR-020, FR-021)
+
+**Checkpoint**: Sharing works end-to-end and is revocable; manager remains usable without it.
+
+---
+
+## Phase 7: User Story 5 - Browse & switch game titles (Priority: P3)
+
+**Goal**: Select the active title; selectable gear/skills reflect only that title; builds
+cannot mix titles. Launches with MH World; registry-driven so adding a title is data-only.
+
+**Independent Test**: Switch the active title; confirm gear/skill lists change and no
+cross-title mixing is possible.
+
+### Tests for User Story 5 (write first — must FAIL) ⚠️
+
+- [ ] T050 [P] [US5] E2E test for title switching + cross-title isolation in `tests/e2e/titles.spec.ts` (FR-009)
+- [ ] T051 [P] [US5] Unit test asserting registry/loader isolation (adding a title = data only) in `tests/unit/registry.test.ts` (SC-007)
+
+### Implementation for User Story 5
+
+- [ ] T052 [US5] Title selector UI wired to the active-title context in `components/app-shell/TitleSelector.tsx` (FR-009)
+- [ ] T053 [US5] Enforce title consistency in builder + on persist (reject cross-title selections) in `lib/domain/validate.ts` and `app/api/v1/loadouts/route.ts`
+
+**Checkpoint**: All five user stories independently functional.
+
+---
+
+## Phase 8: Polish & Cross-Cutting Concerns
+
+**Purpose**: Quality, correctness, and release-readiness across stories.
+
+- [ ] T054 [P] Handle stale/removed gear when opening a loadout after a data-version change (graceful notice) in `lib/data/loader.ts` and `components/loadouts/`
+- [ ] T055 [P] Performance check: verify instant (<100 ms) recompute on typical edits (SC-005) in `tests/unit/perf.test.ts`
+- [ ] T056 [P] Accessibility sweep (keyboard + axe) across build/save/share flows (SC-006)
+- [ ] T057 Security/RLS review: confirm no cross-account access and shares are read-only + revocable (Principle IV)
+- [ ] T058 [P] Documentation: update `README.md` with setup + `import:mh-world` usage
+- [ ] T059 Run `quickstart.md` validation scenarios end-to-end and confirm all suites green
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+- **Setup (P1)** → no dependencies.
+- **Foundational (P2)** → depends on Setup; **blocks all user stories**.
+- **User Stories (P3–P7)** → all depend on Foundational.
+  - US1 (P1) has no dependency on other stories (pure calculator).
+  - US4 (P1, auth) blocks the *persistence* parts of US2 and US3.
+  - US2 (P2) depends on US4 (needs an account); builds on US1's builder.
+  - US3 (P2) depends on US2 (shares a saved loadout) + US4.
+  - US5 (P3) depends only on Foundational (registry/loader).
+- **Polish (P8)** → after the desired stories are complete.
+
+### Recommended completion order
+Setup → Foundational → **US1 (MVP)** → US4 → US2 → US3 → US5 → Polish.
+
+### Within Each User Story
+- Tests written and FAILING before implementation (constitution Principle II).
+- Domain/model → services/endpoints → UI/integration.
+
+### Parallel Opportunities
+- Setup: T002–T005, T007 in parallel.
+- Foundational: T009/T010 in parallel; T016/T017 in parallel (distinct files).
+- US1: T018–T021 (tests) in parallel; then T022–T024 (domain files) in parallel; T027–T029 (components) in parallel.
+- Each story's `[P]` tests can run together; distinct component/endpoint files marked `[P]` can be built in parallel.
+
+---
+
+## Parallel Example: User Story 1
+
+```bash
+# 1) Write failing tests together:
+Task: "Unit tests for skill aggregation in tests/unit/skills.test.ts"
+Task: "Unit tests for set/group bonuses in tests/unit/bonuses.test.ts"
+Task: "Unit tests for slot-fit/validation in tests/unit/validate.test.ts"
+Task: "E2E+axe build flow in tests/e2e/build.spec.ts"
+
+# 2) Then implement the pure domain files in parallel:
+Task: "Implement lib/domain/skills.ts"
+Task: "Implement lib/domain/bonuses.ts"
+Task: "Implement lib/domain/validate.ts"
+```
+
+---
+
+## Implementation Strategy
+
+### MVP First (User Story 1 only)
+1. Setup → 2. Foundational → 3. US1 → **STOP & validate** the build calculator → demo.
+
+### Incremental Delivery
+Foundation → US1 (MVP demo) → US4 (accounts) → US2 (save) → US3 (share) → US5 (titles) →
+Polish. Each story is an independently testable increment that doesn't break prior ones.
+
+---
+
+## Notes
+- `[P]` = different files, no incomplete dependencies.
+- Every functional requirement maps to at least one test (Principle II); verify tests fail first.
+- Commit after each task or logical group.
+- Stop at any checkpoint to validate a story independently.
+- Total: 59 tasks (Setup 7, Foundational 10, US1 13, US4 6, US2 6, US3 7, US5 4, Polish 6).
