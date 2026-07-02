@@ -4,13 +4,14 @@
 
 export type Json = string | number | boolean | null | { [key: string]: Json } | Json[];
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       profile: {
         Row: { id: string; display_name: string | null; created_at: string };
         Insert: { id: string; display_name?: string | null; created_at?: string };
         Update: { id?: string; display_name?: string | null; created_at?: string };
+        Relationships: [];
       };
       loadout: {
         Row: {
@@ -42,6 +43,7 @@ export interface Database {
           notes?: string | null;
           selection?: Json;
         };
+        Relationships: [];
       };
       share_link: {
         Row: {
@@ -61,8 +63,10 @@ export interface Database {
           created_at?: string;
         };
         Update: { is_active?: boolean };
+        Relationships: [];
       };
     };
+    Views: { [_ in never]: never };
     Functions: {
       get_shared_loadout: {
         Args: { share_token: string };
@@ -74,5 +78,7 @@ export interface Database {
         }[];
       };
     };
+    Enums: { [_ in never]: never };
+    CompositeTypes: { [_ in never]: never };
   };
 }

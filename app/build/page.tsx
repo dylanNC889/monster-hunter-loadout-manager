@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ARMOR_SLOTS, type ArmorSlot, type PieceSelection, type Selection } from '../../lib/domain/types';
 import { computeBuild } from '../../lib/domain/build';
 import { useGameData } from '../../lib/data/useGameData';
@@ -21,16 +21,35 @@ const SLOT_LABEL: Record<ArmorSlot, string> = {
 export default function BuildPage() {
   const idx = useGameData();
   const [selection, setSelection] = useState<Selection>(EMPTY);
+  const [name, setName] = useState('');
+  const [loadedId, setLoadedId] = useState<string | null>(null);
+  const [saveMsg, setSaveMsg] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const build = useMemo(() => computeBuild(selection, idx), [selection, idx]);
-
   const decorations = idx.data.decorations;
+
+  // Load an existing loadout when arriving via /build?load=<id> (FR-016 open/edit).
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('load');
+    if (!id) return;
+    (async () => {
+      const res = await fetch(`/api/v1/loadouts/${id}`);
+      if (!res.ok) {
+        setSaveMsg(res.status === 401 ? 'Sign in to open your saved loadouts.' : 'Could not load that loadout.');
+        return;
+      }
+      const row = (await res.json()) as { id: string; name: string; selection: Selection };
+      setSelection(row.selection);
+      setName(row.name);
+      setLoadedId(row.id);
+    })();
+  }, []);
 
   // Extra searchable text so gear can be filtered by the skills it grants (FR-010).
   const skillWords = (grants: { skillId: string }[]): string =>
     grants.map((g) => idx.skill.get(g.skillId)?.name ?? '').join(' ');
 
-  // --- Weapon ---
   function selectWeapon(id: string | null) {
     if (!id) return setSelection((s) => ({ ...s, weapon: null }));
     const w = idx.weapon.get(id);
@@ -41,7 +60,6 @@ export default function BuildPage() {
     setSelection((s) => (s.weapon ? { ...s, weapon: replaceDeco(s.weapon, i, decoId) } : s));
   }
 
-  // --- Armor ---
   function selectArmor(slot: ArmorSlot, id: string | null) {
     if (!id) return setSelection((s) => ({ ...s, armor: { ...s.armor, [slot]: null } }));
     const piece = idx.armor.get(id);
@@ -59,9 +77,38 @@ export default function BuildPage() {
     });
   }
 
-  // --- Charm ---
   function selectCharm(id: string | null) {
     setSelection((s) => ({ ...s, charm: id ? { id } : null }));
+  }
+
+  async function saveLoadout() {
+    setSaving(true);
+    setSaveMsg(null);
+    try {
+      const body = {
+        name: name.trim() || 'Untitled loadout',
+        titleId: idx.data.title.id,
+        dataVersion: idx.data.title.dataVersion,
+        selection,
+      };
+      const url = loadedId ? `/api/v1/loadouts/${loadedId}` : '/api/v1/loadouts';
+      const res = await fetch(url, {
+        method: loadedId ? 'PUT' : 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (res.status === 401) return setSaveMsg('Please sign in to save (see the Sign in link above).');
+      if (res.status === 503) return setSaveMsg('Saving needs the Supabase backend (not configured yet).');
+      if (!res.ok) {
+        const err = (await res.json().catch(() => null)) as { error?: string } | null;
+        return setSaveMsg(err?.error ?? 'Save failed.');
+      }
+      const row = (await res.json()) as { id: string };
+      setLoadedId(row.id);
+      setSaveMsg('Saved.');
+    } finally {
+      setSaving(false);
+    }
   }
 
   const weaponSel = selection.weapon;
@@ -72,13 +119,37 @@ export default function BuildPage() {
       <section className="builder-controls">
         <div className="builder-topline">
           <h1>Loadout Builder</h1>
-          <button type="button" className="reset" onClick={() => setSelection(EMPTY)}>
+          <button
+            type="button"
+            className="reset"
+            onClick={() => {
+              setSelection(EMPTY);
+              setLoadedId(null);
+              setName('');
+              setSaveMsg(null);
+            }}
+          >
             Reset
           </button>
         </div>
         <p className="muted small">Title: {idx.data.title.name}</p>
 
-        {/* Weapon */}
+        {/* Save bar */}
+        <div className="save-bar">
+          <input
+            type="text"
+            className="gear-search"
+            placeholder="Loadout name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            aria-label="Loadout name"
+          />
+          <button type="button" className="cta" onClick={saveLoadout} disabled={saving}>
+            {saving ? '…' : loadedId ? 'Update' : 'Save'}
+          </button>
+          {saveMsg && <span className="muted small">{saveMsg}</span>}
+        </div>
+
         <fieldset className="group">
           <legend>Weapon</legend>
           <GearPicker
@@ -103,7 +174,6 @@ export default function BuildPage() {
           )}
         </fieldset>
 
-        {/* Armor */}
         <fieldset className="group">
           <legend>Armor</legend>
           {ARMOR_SLOTS.map((slot) => {
@@ -138,7 +208,6 @@ export default function BuildPage() {
           })}
         </fieldset>
 
-        {/* Charm */}
         <fieldset className="group">
           <legend>Charm</legend>
           <GearPicker

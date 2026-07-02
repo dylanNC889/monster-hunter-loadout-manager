@@ -21,3 +21,5 @@ export function fail(status: number, error: string, details?: string[]): NextRes
 export const unauthorized = (): NextResponse => fail(401, 'Not signed in');
 export const notFound = (): NextResponse => fail(404, 'Not found');
 export const badRequest = (details?: string[]): NextResponse => fail(400, 'Invalid request', details);
+export const serviceUnavailable = (): NextResponse =>
+  fail(503, 'Backend not configured. Set Supabase env vars in .env.local (see .env.example).');

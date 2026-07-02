@@ -107,10 +107,10 @@ credentials rejected with a non-revealing error.
 
 ### Implementation for User Story 4
 
-- [ ] T035 [US4] Configure Supabase Auth providers (email/password + Google/Discord) in `supabase/config.toml` and document env keys (FR-011)
-- [ ] T036 [P] [US4] Session/route-guard helpers + middleware in `lib/auth/session.ts` and `middleware.ts` (FR-013)
-- [ ] T037 [P] [US4] Auth UI: sign-in, sign-up, and OAuth callback pages in `app/auth/` (FR-011, FR-012)
-- [ ] T038 [US4] Account API: `GET /api/v1/account/export` and `DELETE /api/v1/account` in `app/api/v1/account/route.ts` (FR-014)
+- [X] T035 [US4] Configure Supabase Auth providers (email/password + Google/Discord) in `supabase/config.toml` and document env keys (FR-011)
+- [X] T036 [P] [US4] Session/route-guard helpers + middleware in `lib/auth/session.ts` and `middleware.ts` (FR-013)
+- [X] T037 [P] [US4] Auth UI: sign-in, sign-up, and OAuth callback pages in `app/auth/` (FR-011, FR-012)
+- [X] T038 [US4] Account API: `GET /api/v1/account/export` and `DELETE /api/v1/account` in `app/api/v1/account/route.ts` (FR-014)
 
 **Checkpoint**: Auth works; private areas are gated; users can export/delete their data.
 
@@ -131,10 +131,10 @@ account cannot see it.
 
 ### Implementation for User Story 2
 
-- [ ] T041 [US2] Loadouts API (list/create/get/put/delete) in `app/api/v1/loadouts/route.ts` and `app/api/v1/loadouts/[id]/route.ts` with server-side `lib/domain` validation before persist (FR-015, FR-005)
-- [ ] T042 [P] [US2] Duplicate endpoint in `app/api/v1/loadouts/[id]/duplicate/route.ts` (FR-016)
-- [ ] T043 [P] [US2] Loadouts collection UI (list/open/rename/delete) in `app/loadouts/page.tsx` and `components/loadouts/`
-- [ ] T044 [US2] Add "Save"/"Save as" from the builder wired to the loadouts API in `app/build/page.tsx` (FR-015)
+- [X] T041 [US2] Loadouts API (list/create/get/put/delete) in `app/api/v1/loadouts/route.ts` and `app/api/v1/loadouts/[id]/route.ts` with server-side `lib/domain` validation before persist (FR-015, FR-005)
+- [X] T042 [P] [US2] Duplicate endpoint in `app/api/v1/loadouts/[id]/duplicate/route.ts` (FR-016)
+- [X] T043 [P] [US2] Loadouts collection UI (list/open/rename/delete) in `app/loadouts/page.tsx` and `components/loadouts/`
+- [X] T044 [US2] Add "Save"/"Save as" from the builder wired to the loadouts API in `app/build/page.tsx` (FR-015)
 
 **Checkpoint**: US1 + US2 + US4 work independently; loadouts persist privately.
 
@@ -155,11 +155,11 @@ viewers can copy a shared build into their own collection.
 
 ### Implementation for User Story 3
 
-- [ ] T047 [US3] Share API: `POST`/`DELETE /api/v1/loadouts/[id]/share` in `app/api/v1/loadouts/[id]/share/route.ts` (FR-018, FR-020)
-- [ ] T048 [US3] Public resolver `GET /api/v1/shares/[token]` via `get_shared_loadout` in `app/api/v1/shares/[token]/route.ts` (FR-019)
-- [ ] T049 [P] [US3] Copy endpoint `POST /api/v1/shares/[token]/copy` in `app/api/v1/shares/[token]/copy/route.ts` (FR-021)
-- [ ] T050 [P] [US3] Public read-only shared build page in `app/share/[token]/page.tsx` (FR-019)
-- [ ] T051 [US3] Share/revoke controls + copy action in `components/loadouts/ShareControls.tsx` (FR-018, FR-020, FR-021)
+- [X] T047 [US3] Share API: `POST`/`DELETE /api/v1/loadouts/[id]/share` in `app/api/v1/loadouts/[id]/share/route.ts` (FR-018, FR-020)
+- [X] T048 [US3] Public resolver `GET /api/v1/shares/[token]` via `get_shared_loadout` in `app/api/v1/shares/[token]/route.ts` (FR-019)
+- [X] T049 [P] [US3] Copy endpoint `POST /api/v1/shares/[token]/copy` in `app/api/v1/shares/[token]/copy/route.ts` (FR-021)
+- [X] T050 [P] [US3] Public read-only shared build page in `app/share/[token]/page.tsx` (FR-019)
+- [X] T051 [US3] Share/revoke controls + copy action in `components/loadouts/ShareControls.tsx` (FR-018, FR-020, FR-021)
 
 **Checkpoint**: Sharing works end-to-end and is revocable; manager remains usable without it.
 
