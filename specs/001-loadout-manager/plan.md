@@ -108,6 +108,7 @@ app/                          # Next.js App Router
     ├── shares/
     └── account/              # export / delete (FR-014)
 
+middleware.ts                 # Next.js route guard for protected pages (US4)
 components/                   # accessible UI (Radix-based) — builder, gear pickers, skill panel
 lib/
 ├── domain/                   # PURE, title-agnostic core (test-first): skills, set-bonus,

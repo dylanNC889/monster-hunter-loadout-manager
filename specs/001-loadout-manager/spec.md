@@ -268,7 +268,8 @@ across titles.
 - **SC-004**: Opening a shared link displays the correct build to a logged-out
   viewer at least 99% of the time the link is valid.
 - **SC-005**: Editing a loadout updates the displayed skills and set bonuses within
-  a time that feels instant to users (no perceptible delay on a typical change).
+  a time that feels instant to users — target under 100 ms perceived for a typical
+  single change (no perceptible delay).
 - **SC-006**: Primary flows (build, save, share) are operable by keyboard and meet
   the project's stated accessibility contrast and labeling standards.
 - **SC-007**: Adding a new supported title requires supplying its data set only,
