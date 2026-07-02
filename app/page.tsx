@@ -9,8 +9,8 @@ export default function HomePage() {
         skills, set bonuses, and build validity update instantly.
       </p>
       <p className="muted">
-        This is an early build running on a small <strong>sample</strong> Monster Hunter World
-        dataset. Accounts, saving, and sharing are coming next.
+        Runs on a <strong>sample</strong> Monster Hunter World dataset. Save builds to your browser
+        and share them with a link — no account needed.
       </p>
       <p>
         <Link className="cta" href="/build">

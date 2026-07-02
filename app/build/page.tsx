@@ -1,12 +1,20 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { ARMOR_SLOTS, type ArmorSlot, type PieceSelection, type Selection } from '../../lib/domain/types';
+import {
+  ARMOR_SLOTS,
+  type ArmorSlot,
+  type PieceSelection,
+  type Selection,
+  type SkillGrant,
+} from '../../lib/domain/types';
 import { computeBuild } from '../../lib/domain/build';
 import { useGameData } from '../../lib/data/useGameData';
 import { GearPicker } from '../../components/build/GearPicker';
 import { DecorationSlots } from '../../components/build/DecorationSlots';
 import { SkillsPanel } from '../../components/build/SkillsPanel';
+import { getOne, saveNew, updateOne } from '../../lib/local/store';
+import { decodeBuild, encodeBuild } from '../../lib/share/encode';
 
 const EMPTY: Selection = { weapon: null, armor: {}, charm: null };
 
@@ -23,32 +31,40 @@ export default function BuildPage() {
   const [selection, setSelection] = useState<Selection>(EMPTY);
   const [name, setName] = useState('');
   const [loadedId, setLoadedId] = useState<string | null>(null);
-  const [saveMsg, setSaveMsg] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
 
   const build = useMemo(() => computeBuild(selection, idx), [selection, idx]);
   const decorations = idx.data.decorations;
 
-  // Load an existing loadout when arriving via /build?load=<id> (FR-016 open/edit).
+  // On arrival: ?b=<encoded> loads a shared build; ?load=<id> loads a saved one.
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('load');
-    if (!id) return;
-    (async () => {
-      const res = await fetch(`/api/v1/loadouts/${id}`);
-      if (!res.ok) {
-        setSaveMsg(res.status === 401 ? 'Sign in to open your saved loadouts.' : 'Could not load that loadout.');
-        return;
+    const params = new URLSearchParams(window.location.search);
+    const b = params.get('b');
+    if (b) {
+      const decoded = decodeBuild(b);
+      if (decoded) {
+        setSelection(decoded);
+        setMsg('Loaded a shared build. Save it to keep your own copy.');
+      } else {
+        setMsg('That shared build link looks invalid.');
       }
-      const row = (await res.json()) as { id: string; name: string; selection: Selection };
-      setSelection(row.selection);
-      setName(row.name);
-      setLoadedId(row.id);
-    })();
+      return;
+    }
+    const id = params.get('load');
+    if (id) {
+      const found = getOne(window.localStorage, id);
+      if (found) {
+        setSelection(found.selection);
+        setName(found.name);
+        setLoadedId(found.id);
+      } else {
+        setMsg('Could not find that saved loadout in this browser.');
+      }
+    }
   }, []);
 
-  // Extra searchable text so gear can be filtered by the skills it grants (FR-010).
-  const skillWords = (grants: { skillId: string }[]): string =>
-    grants.map((g) => idx.skill.get(g.skillId)?.name ?? '').join(' ');
+  const skillNames = (grants: SkillGrant[]): string =>
+    grants.map((g) => `${idx.skill.get(g.skillId)?.name ?? g.skillId} +${g.level}`).join(', ');
 
   function selectWeapon(id: string | null) {
     if (!id) return setSelection((s) => ({ ...s, weapon: null }));
@@ -81,34 +97,38 @@ export default function BuildPage() {
     setSelection((s) => ({ ...s, charm: id ? { id } : null }));
   }
 
-  async function saveLoadout() {
-    setSaving(true);
-    setSaveMsg(null);
-    try {
-      const body = {
-        name: name.trim() || 'Untitled loadout',
-        titleId: idx.data.title.id,
-        dataVersion: idx.data.title.dataVersion,
-        selection,
-      };
-      const url = loadedId ? `/api/v1/loadouts/${loadedId}` : '/api/v1/loadouts';
-      const res = await fetch(url, {
-        method: loadedId ? 'PUT' : 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      if (res.status === 401) return setSaveMsg('Please sign in to save (see the Sign in link above).');
-      if (res.status === 503) return setSaveMsg('Saving needs the Supabase backend (not configured yet).');
-      if (!res.ok) {
-        const err = (await res.json().catch(() => null)) as { error?: string } | null;
-        return setSaveMsg(err?.error ?? 'Save failed.');
-      }
-      const row = (await res.json()) as { id: string };
-      setLoadedId(row.id);
-      setSaveMsg('Saved.');
-    } finally {
-      setSaving(false);
+  function save() {
+    const draft = {
+      name: name.trim() || 'Untitled loadout',
+      titleId: idx.data.title.id,
+      dataVersion: idx.data.title.dataVersion,
+      selection,
+    };
+    if (loadedId) {
+      updateOne(window.localStorage, loadedId, draft);
+      setMsg('Updated (saved in this browser).');
+    } else {
+      const saved = saveNew(window.localStorage, draft);
+      setLoadedId(saved.id);
+      setMsg('Saved in this browser.');
     }
+  }
+
+  async function copyLink() {
+    const url = `${window.location.origin}/build?b=${encodeBuild(selection)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setMsg('Build link copied to clipboard.');
+    } catch {
+      setMsg(url);
+    }
+  }
+
+  function reset() {
+    setSelection(EMPTY);
+    setLoadedId(null);
+    setName('');
+    setMsg(null);
   }
 
   const weaponSel = selection.weapon;
@@ -119,22 +139,12 @@ export default function BuildPage() {
       <section className="builder-controls">
         <div className="builder-topline">
           <h1>Loadout Builder</h1>
-          <button
-            type="button"
-            className="reset"
-            onClick={() => {
-              setSelection(EMPTY);
-              setLoadedId(null);
-              setName('');
-              setSaveMsg(null);
-            }}
-          >
+          <button type="button" className="reset" onClick={reset}>
             Reset
           </button>
         </div>
         <p className="muted small">Title: {idx.data.title.name}</p>
 
-        {/* Save bar */}
         <div className="save-bar">
           <input
             type="text"
@@ -144,11 +154,14 @@ export default function BuildPage() {
             onChange={(e) => setName(e.target.value)}
             aria-label="Loadout name"
           />
-          <button type="button" className="cta" onClick={saveLoadout} disabled={saving}>
-            {saving ? '…' : loadedId ? 'Update' : 'Save'}
+          <button type="button" className="cta" onClick={save}>
+            {loadedId ? 'Update' : 'Save'}
           </button>
-          {saveMsg && <span className="muted small">{saveMsg}</span>}
+          <button type="button" onClick={copyLink}>
+            Copy link
+          </button>
         </div>
+        {msg && <p className="badge ok save-msg">{msg}</p>}
 
         <fieldset className="group">
           <legend>Weapon</legend>
@@ -161,16 +174,19 @@ export default function BuildPage() {
               id: w.id,
               name: w.name,
               hint: w.type,
-              keywords: skillWords(w.skills),
+              keywords: skillNames(w.skills),
             }))}
           />
           {weapon && weaponSel && (
-            <DecorationSlots
-              slots={weapon.slots}
-              value={weaponSel.decorations}
-              decorations={decorations}
-              onChange={setWeaponDeco}
-            />
+            <>
+              {weapon.skills.length > 0 && <p className="piece-skills">{skillNames(weapon.skills)}</p>}
+              <DecorationSlots
+                slots={weapon.slots}
+                value={weaponSel.decorations}
+                decorations={decorations}
+                onChange={setWeaponDeco}
+              />
+            </>
           )}
         </fieldset>
 
@@ -192,16 +208,19 @@ export default function BuildPage() {
                       id: a.id,
                       name: a.name,
                       hint: a.setId ?? a.groupId,
-                      keywords: skillWords(a.skills),
+                      keywords: skillNames(a.skills),
                     }))}
                 />
                 {piece && sel && (
-                  <DecorationSlots
-                    slots={piece.decorationSlots}
-                    value={sel.decorations}
-                    decorations={decorations}
-                    onChange={(i, decoId) => setArmorDeco(slot, i, decoId)}
-                  />
+                  <>
+                    {piece.skills.length > 0 && <p className="piece-skills">{skillNames(piece.skills)}</p>}
+                    <DecorationSlots
+                      slots={piece.decorationSlots}
+                      value={sel.decorations}
+                      decorations={decorations}
+                      onChange={(i, decoId) => setArmorDeco(slot, i, decoId)}
+                    />
+                  </>
                 )}
               </div>
             );
@@ -218,9 +237,14 @@ export default function BuildPage() {
             options={idx.data.charms.map((c) => ({
               id: c.id,
               name: c.name,
-              keywords: skillWords(c.skills),
+              keywords: skillNames(c.skills),
             }))}
           />
+          {selection.charm &&
+            (() => {
+              const c = idx.charm.get(selection.charm.id);
+              return c ? <p className="piece-skills">{skillNames(c.skills)}</p> : null;
+            })()}
         </fieldset>
       </section>
 

@@ -198,7 +198,30 @@ input[type='search'] {
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
-  margin: 0.5rem 0 1rem;
+  margin: 0.5rem 0 0.5rem;
+}
+.save-bar button {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+}
+.save-bar .cta {
+  background: var(--accent);
+  color: #1a1205;
+  border: none;
+}
+.save-msg {
+  margin: 0 0 1rem;
+}
+
+/* Inline skills granted by an equipped piece */
+.piece-skills {
+  margin: 0.15rem 0 0.35rem 0.25rem;
+  font-size: 0.8rem;
+  color: var(--ok);
 }
 
 /* Loadout list */
@@ -219,12 +242,16 @@ input[type='search'] {
   display: flex;
   gap: 0.4rem;
 }
-.loadout-actions button {
+.loadout-actions button,
+.loadout-actions .btn {
   background: var(--panel-2);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
 }
 
 .armor-row {
