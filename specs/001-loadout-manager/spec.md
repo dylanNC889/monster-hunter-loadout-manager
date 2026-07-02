@@ -8,6 +8,15 @@
 
 **Input**: User description: "Monster Hunter Loadout Manager — a web app where players build, save, and share equipment loadouts (weapon, armor, decorations, charm) across multiple Monster Hunter titles, selecting from bundled per-game reference data, with user accounts and shareable builds."
 
+## Clarifications
+
+### Session 2026-07-02
+
+- Q: Which Monster Hunter title(s) should v1 launch with (given the multi-game architecture)? → A: Launch with a single title — Monster Hunter World — on a multi-game-ready schema; add more titles later as data only.
+- Q: How is the bundled reference data produced? → A: Import and transform an established open community dataset/API into our own versioned, provenance-stamped bundled asset (no runtime dependency on that source).
+- Q: How is authentication implemented? → A: Use a managed auth provider supporting email/password and social sign-in (e.g., Google/Discord); credential security is delegated to the provider.
+- Q: What is the target scale/audience? → A: Personal/private use — the owner and a small group of invited friends (order of tens of users); not a large public service.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Build and validate a loadout (Priority: P1)
@@ -185,8 +194,9 @@ across titles.
 - **FR-007**: System MUST provide bundled, read-only reference data for each
   supported title, covering weapons, armor, decorations, charms, skills, and set
   bonuses.
-- **FR-008**: System MUST record, for each bundled data set, the game title and the
-  game/data version it represents.
+- **FR-008**: System MUST record, for each bundled data set, the game title, the
+  game/data version it represents, and its source/provenance (the origin dataset it
+  was imported/transformed from).
 - **FR-009**: System MUST keep each title's data isolated so a build references gear
   from exactly one title and titles can be added without affecting others.
 - **FR-010**: Users MUST be able to search and filter selectable gear within the
@@ -195,9 +205,11 @@ across titles.
 **Accounts & authentication**
 
 - **FR-011**: System MUST allow a visitor to create an account and MUST allow
-  registered users to sign in and sign out.
-- **FR-012**: System MUST store credentials securely and MUST reject invalid
-  sign-in attempts with a non-revealing error.
+  registered users to sign in and sign out, supporting both email/password and
+  social sign-in (e.g., Google/Discord) via a managed auth provider.
+- **FR-012**: System MUST delegate credential storage and verification to the
+  managed auth provider (the system MUST NOT store raw passwords) and MUST reject
+  invalid sign-in attempts with a non-revealing error.
 - **FR-013**: System MUST scope private collections to the owning account so users
   cannot access another user's private loadouts.
 - **FR-014**: Users MUST be able to export and delete their own account data.
@@ -261,20 +273,32 @@ across titles.
   the project's stated accessibility contrast and labeling standards.
 - **SC-007**: Adding a new supported title requires supplying its data set only,
   with no changes to existing titles' data or to core build logic.
+- **SC-008**: The system serves its intended audience — the owner plus invited
+  friends, on the order of tens of users and low-tens of concurrent sessions —
+  with no perceptible degradation and without requiring horizontal scaling.
 
 ## Assumptions
 
 - The latest game data is sourced and bundled by the project; the app does not
   fetch live data from the games or third-party services at runtime.
-- Reference data accuracy depends on the quality of the sourced data set;
-  provenance is recorded but the project is responsible for curating it.
-- "Multi-game" means a defined, finite list of supported titles chosen during
-  planning; the MVP may launch with one title and add more without rework.
-- Authentication is standard email/password (or equivalent) account sign-in; no
-  enterprise SSO is required for v1.
+- The bundled data set is produced by importing and transforming an established
+  open community dataset/API into the project's own versioned schema, with
+  source/provenance recorded; the app has no runtime dependency on that source, and
+  the project remains responsible for validating accuracy.
+- "Multi-game" means a defined, finite list of supported titles; v1 launches with a
+  single title — Monster Hunter World — on a multi-game-ready schema, with
+  additional titles added later as data only (no core rework).
+- Authentication uses a managed auth provider supporting email/password and social
+  sign-in (e.g., Google/Discord); credential security is delegated to the provider.
+  No enterprise SSO is required for v1.
 - A loadout targets exactly one game title; cross-title builds are out of scope.
 - Inventory tracking of how many of each decoration a player actually owns is out
   of scope for v1 (builds assume decorations are available unless planning decides
   otherwise).
 - Real-time collaborative editing of a single loadout is out of scope; sharing is
   read-only with an optional copy-to-own-collection action.
+- Target audience is personal/private — the owner and a small group of invited
+  friends (order of tens of users). The app is not designed as a large public
+  service; high-availability and large-scale/horizontally-scaled infrastructure are
+  out of scope for v1. Sharing remains link-based among friends (no public build
+  discovery/gallery).
