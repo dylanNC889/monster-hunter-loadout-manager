@@ -14,3 +14,21 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Node / Next.js / TypeScript
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+
+# Test tooling
+/test-results/
+/playwright-report/
+/.playwright/

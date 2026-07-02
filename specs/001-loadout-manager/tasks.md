@@ -29,9 +29,9 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 
 - [ ] T001 Initialize Next.js (App Router) + TypeScript project at repo root (`package.json`, `tsconfig.json`, `next.config.mjs`, base `app/layout.tsx` and `app/page.tsx`)
 - [ ] T002 [P] Configure ESLint + Prettier in `.eslintrc.cjs` and `.prettierrc`
-- [ ] T003 [P] Configure Vitest (unit + integration projects) in `vitest.config.ts`
+- [X] T003 [P] Configure Vitest (unit + integration projects) in `vitest.config.ts`
 - [ ] T004 [P] Configure Playwright + axe-core in `playwright.config.ts` and `tests/e2e/axe.ts`
-- [ ] T005 [P] Add `.env.example` and confirm `.env*` is git-ignored (Supabase URL/anon/service-role keys)
+- [X] T005 [P] Add `.env.example` and confirm `.env*` is git-ignored (Supabase URL/anon/service-role keys)
 - [ ] T006 Initialize Supabase local dev config in `supabase/config.toml` (CLI stack)
 - [ ] T007 [P] Add npm scripts (`dev`, `test:unit`, `test:integration`, `test:e2e`, `test`, `import:mh-world`) to `package.json`
 
@@ -43,9 +43,9 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T008 Define shared domain + game-model TypeScript types (SkillGrant, Selection, normalized GameData, entities) in `lib/domain/types.ts`
+- [X] T008 Define shared domain + game-model TypeScript types (SkillGrant, Selection, normalized GameData, entities) in `lib/domain/types.ts`
 - [ ] T009 [P] Author game-data JSON Schema (weapons, armor, decorations, charms, skills, set/group bonuses, provenance) in `data/schema/gamedata.schema.json`
-- [ ] T010 [P] Add a small hand-written MH World fixture dataset for tests in `tests/fixtures/mh-world/` (schema-valid, known-correct builds)
+- [X] T010 [P] Add a small hand-written MH World fixture dataset for tests in `tests/fixtures/mh-world/` (schema-valid, known-correct builds)
 - [ ] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` and `lib/data/loader.ts`
 - [ ] T012 [P] Test (write first — must FAIL): import pipeline output is schema-valid and records title, data version, and source/provenance in `tests/integration/import.test.ts` (FR-008; Principle III)
 - [ ] T013 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts` (FR-007, FR-008)
@@ -70,18 +70,18 @@ known-correct values and invalid decoration placement is rejected (no account ne
 
 ### Tests for User Story 1 (write first — must FAIL before implementation) ⚠️
 
-- [ ] T019 [P] [US1] Unit tests for skill aggregation + max-level capping/wasted points (fixtures) in `tests/unit/skills.test.ts` (FR-002, FR-003)
-- [ ] T020 [P] [US1] Unit tests for set/group bonus threshold activation in `tests/unit/bonuses.test.ts` (FR-004)
-- [ ] T021 [P] [US1] Unit tests for decoration slot-fit + build validation (incl. partial builds) in `tests/unit/validate.test.ts` (FR-005)
+- [X] T019 [P] [US1] Unit tests for skill aggregation + max-level capping/wasted points (fixtures) in `tests/unit/skills.test.ts` (FR-002, FR-003)
+- [X] T020 [P] [US1] Unit tests for set/group bonus threshold activation in `tests/unit/bonuses.test.ts` (FR-004)
+- [X] T021 [P] [US1] Unit tests for decoration slot-fit + build validation (incl. partial builds) in `tests/unit/validate.test.ts` (FR-005)
 - [ ] T022 [P] [US1] E2E + axe test for the build flow in `tests/e2e/build.spec.ts` (FR-001, FR-006, SC-006)
 - [ ] T023 [P] [US1] E2E test for gear search/filter by name/skill/slot in `tests/e2e/search.spec.ts` (FR-010)
 
 ### Implementation for User Story 1
 
-- [ ] T024 [P] [US1] Implement skill aggregation + capping in `lib/domain/skills.ts` (FR-002, FR-003)
-- [ ] T025 [P] [US1] Implement set/group bonus evaluation in `lib/domain/bonuses.ts` (FR-004)
-- [ ] T026 [P] [US1] Implement slot-fit + build validation in `lib/domain/validate.ts` (FR-005)
-- [ ] T027 [US1] Implement the compose/recompute entry point in `lib/domain/build.ts` (depends on T024–T026; FR-006)
+- [X] T024 [P] [US1] Implement skill aggregation + capping in `lib/domain/skills.ts` (FR-002, FR-003)
+- [X] T025 [P] [US1] Implement set/group bonus evaluation in `lib/domain/bonuses.ts` (FR-004)
+- [X] T026 [P] [US1] Implement slot-fit + build validation in `lib/domain/validate.ts` (FR-005)
+- [X] T027 [US1] Implement the compose/recompute entry point in `lib/domain/build.ts` (depends on T024–T026; FR-006)
 - [ ] T028 [US1] Load game data on the client via TanStack Query in `lib/data/useGameData.ts`
 - [ ] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearPicker.tsx` (FR-001, FR-010)
 - [ ] T030 [P] [US1] Build decoration slot editor in `components/build/DecorationSlots.tsx` (FR-005)
