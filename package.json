@@ -2,14 +2,25 @@
   "name": "monster-hunter-loadout-manager",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "description": "Build, validate, save, and share Monster Hunter loadouts (multi-game).",
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:watch": "vitest"
   },
+  "dependencies": {
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
   "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }

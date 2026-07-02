@@ -27,13 +27,13 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 
 **Purpose**: Project initialization and tooling.
 
-- [ ] T001 Initialize Next.js (App Router) + TypeScript project at repo root (`package.json`, `tsconfig.json`, `next.config.mjs`, base `app/layout.tsx` and `app/page.tsx`)
+- [X] T001 Initialize Next.js (App Router) + TypeScript project at repo root (`package.json`, `tsconfig.json`, `next.config.mjs`, base `app/layout.tsx` and `app/page.tsx`)
 - [ ] T002 [P] Configure ESLint + Prettier in `.eslintrc.cjs` and `.prettierrc`
 - [X] T003 [P] Configure Vitest (unit + integration projects) in `vitest.config.ts`
 - [ ] T004 [P] Configure Playwright + axe-core in `playwright.config.ts` and `tests/e2e/axe.ts`
 - [X] T005 [P] Add `.env.example` and confirm `.env*` is git-ignored (Supabase URL/anon/service-role keys)
 - [ ] T006 Initialize Supabase local dev config in `supabase/config.toml` (CLI stack)
-- [ ] T007 [P] Add npm scripts (`dev`, `test:unit`, `test:integration`, `test:e2e`, `test`, `import:mh-world`) to `package.json`
+- [X] T007 [P] Add npm scripts (`dev`, `test:unit`, `test:integration`, `test:e2e`, `test`, `import:mh-world`) to `package.json`
 
 ---
 
@@ -82,11 +82,11 @@ known-correct values and invalid decoration placement is rejected (no account ne
 - [X] T025 [P] [US1] Implement set/group bonus evaluation in `lib/domain/bonuses.ts` (FR-004)
 - [X] T026 [P] [US1] Implement slot-fit + build validation in `lib/domain/validate.ts` (FR-005)
 - [X] T027 [US1] Implement the compose/recompute entry point in `lib/domain/build.ts` (depends on T024–T026; FR-006)
-- [ ] T028 [US1] Load game data on the client via TanStack Query in `lib/data/useGameData.ts`
-- [ ] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearPicker.tsx` (FR-001, FR-010)
-- [ ] T030 [P] [US1] Build decoration slot editor in `components/build/DecorationSlots.tsx` (FR-005)
-- [ ] T031 [P] [US1] Build skills + set-bonus results panel in `components/build/SkillsPanel.tsx` (FR-002–004)
-- [ ] T032 [US1] Assemble the builder page wiring instant recompute + validity display in `app/build/page.tsx` (depends on T027–T031; FR-006, SC-005)
+- [X] T028 [US1] Load game data on the client via TanStack Query in `lib/data/useGameData.ts`
+- [X] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearPicker.tsx` (FR-001, FR-010)
+- [X] T030 [P] [US1] Build decoration slot editor in `components/build/DecorationSlots.tsx` (FR-005)
+- [X] T031 [P] [US1] Build skills + set-bonus results panel in `components/build/SkillsPanel.tsx` (FR-002–004)
+- [X] T032 [US1] Assemble the builder page wiring instant recompute + validity display in `app/build/page.tsx` (depends on T027–T031; FR-006, SC-005)
 
 **Checkpoint**: US1 is a fully functional, demoable MVP (the build calculator).
 
