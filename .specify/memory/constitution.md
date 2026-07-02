@@ -1,50 +1,128 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: (template) → 1.0.0
+- Bump rationale: Initial ratification of the project constitution (MAJOR baseline).
+- Modified principles: N/A (initial adoption)
+- Added principles:
+  - I. Spec-Driven Development
+  - II. Test-First Quality (NON-NEGOTIABLE)
+  - III. Game-Data Integrity
+  - IV. User Data Ownership & Privacy
+  - V. Simplicity & Multi-Game Extensibility
+- Added sections: Technology & Data Standards; Development Workflow & Quality Gates; Governance
+- Removed sections: None
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md — generic "Constitution Check" gate; no edits needed
+  - ✅ .specify/templates/spec-template.md — aligned; no mandatory sections added/removed
+  - ✅ .specify/templates/tasks-template.md — aligned; principle-driven task types already representable
+- Follow-up TODOs: None
+-->
+
+# Monster Hunter Loadout Manager Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every feature begins as a written specification and an approved plan before any
+implementation. Specs describe WHAT and WHY (user value, requirements, success
+criteria); plans and tasks describe HOW. Code that has no traceable path back to a
+spec requirement MUST NOT be merged. Scope changes are made by amending the spec,
+not by editing code first.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Rationale: The project is built with Spec Kit; keeping intent in versioned specs
+makes the system reviewable, testable, and safe to evolve across multiple game
+titles and contributors.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Test-First Quality (NON-NEGOTIABLE)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Core domain logic — skill aggregation, set-bonus thresholds, decoration/slot
+fitting, and build validation — MUST be developed test-first: write a failing
+test, confirm it fails, then implement until green. Every functional requirement
+MUST have at least one automated test asserting it. Bug fixes MUST start with a
+regression test that reproduces the bug.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: A loadout manager is only useful if its calculations are correct; a
+wrong set-bonus or skill total silently misleads players. Tests are the contract
+that protects correctness as data and features grow.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Game-Data Integrity
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Bundled reference data (weapons, armor, decorations, charms, skills, set bonuses)
+is READ-ONLY at runtime and treated as a separate, versioned asset per game title.
+Data MUST validate against a published schema before release, MUST record its
+source/provenance and the game version it represents, and MUST never be silently
+mutated by user actions. User loadouts reference game-data entities by stable
+identifiers, not by copying mutable data.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: Correct, attributable, version-pinned data is the foundation of every
+calculation and the main thing that differs between supported titles.
+
+### IV. User Data Ownership & Privacy
+
+User accounts and saved loadouts are PRIVATE by default. Sharing is explicit and
+opt-in (e.g., a user-generated share link or published build); nothing a user
+creates becomes public without an affirmative action. Authentication MUST follow
+current best practices (hashed credentials, secure session/token handling), and
+the system MUST collect the minimum personal data needed to operate. Users MUST be
+able to export and delete their own data.
+
+Rationale: Accounts and sharing introduce real responsibility for people's data;
+privacy-by-default and data portability are non-negotiable trust requirements.
+
+### V. Simplicity & Multi-Game Extensibility
+
+Prefer the simplest design that satisfies the current spec (YAGNI). Game-specific
+differences MUST sit behind a common loadout/data abstraction so a new title can
+be added by supplying data and adapters, not by rewriting core logic. Avoid
+speculative features, premature optimization, and abstractions not demanded by an
+active requirement.
+
+Rationale: Supporting multiple titles is the headline capability; it stays
+sustainable only if the core stays small and game variance is isolated at the
+edges.
+
+## Technology & Data Standards
+
+- The product is a web application accessible from modern evergreen browsers and
+  usable on common desktop and mobile screen sizes (responsive layout).
+- The interface MUST meet WCAG 2.1 AA for color contrast, keyboard navigation, and
+  screen-reader labeling on primary flows (browse gear, build a loadout, save,
+  share).
+- Client and server communicate over a documented, versioned API contract; breaking
+  contract changes follow the versioning policy in Governance.
+- Each supported game title is an isolated data set with its own version stamp;
+  adding or updating a title MUST NOT require schema changes for unrelated titles.
+- Secrets and credentials are never committed to the repository; local-only and
+  credential files stay git-ignored.
+
+## Development Workflow & Quality Gates
+
+- Work flows through Spec Kit: `/speckit-specify` → `/speckit-plan` →
+  `/speckit-tasks` → `/speckit-implement`, with optional `clarify`, `analyze`, and
+  `checklist` steps as needed.
+- Every change is reviewed before merge; the reviewer verifies the change traces to
+  a spec requirement and complies with this constitution.
+- Merge gates (all MUST pass): automated tests green, linter/formatter clean, and
+  the plan's Constitution Check section completed with any complexity justified.
+- Game-data updates additionally require schema validation to pass and a recorded
+  source and game-version stamp.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes other process conventions in the project. Amendments
+are made by editing this file in a reviewed change that states the rationale and
+the version bump.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning policy (semantic):
+- MAJOR: backward-incompatible removal or redefinition of a principle or governance
+  rule.
+- MINOR: a new principle or section, or materially expanded guidance.
+- PATCH: clarifications and wording fixes that do not change meaning.
+
+Compliance: pull requests and reviews MUST verify adherence to these principles.
+Complexity that appears to violate Principle V MUST be justified in the plan's
+Complexity Tracking section or be removed. Runtime, structure, and command guidance
+for agents lives in `CLAUDE.md` and the active plan.
+
+**Version**: 1.0.0 | **Ratified**: 2026-06-29 | **Last Amended**: 2026-06-29
