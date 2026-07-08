@@ -9,6 +9,7 @@ import {
   type SkillGrant,
 } from '../../lib/domain/types';
 import { computeBuild } from '../../lib/domain/build';
+import { explainSkills } from '../../lib/domain/explain';
 import { useGameData } from '../../lib/data/useGameData';
 import { GearPicker } from '../../components/build/GearPicker';
 import { DecorationSlots } from '../../components/build/DecorationSlots';
@@ -34,6 +35,7 @@ export default function BuildPage() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const build = useMemo(() => computeBuild(selection, idx), [selection, idx]);
+  const sources = useMemo(() => explainSkills(selection, idx), [selection, idx]);
   const decorations = idx.data.decorations;
 
   // On arrival: ?b=<encoded> loads a shared build; ?load=<id> loads a saved one.
@@ -248,7 +250,7 @@ export default function BuildPage() {
         </fieldset>
       </section>
 
-      <SkillsPanel build={build} />
+      <SkillsPanel build={build} sources={sources} />
     </div>
   );
 }

@@ -80,3 +80,30 @@ export function removeOne(storage: Storage, id: string): void {
     readAll(storage).filter((l) => l.id !== id),
   );
 }
+
+/**
+ * Import loadouts from a parsed JSON value (e.g. an exported file). Skips entries
+ * missing a name or selection, assigns fresh ids to avoid collisions, and prepends
+ * them. Returns the number imported.
+ */
+export function importLoadouts(storage: Storage, raw: unknown): number {
+  if (!Array.isArray(raw)) return 0;
+  const now = new Date().toISOString();
+  const imported: StoredLoadout[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const o = item as Record<string, unknown>;
+    if (typeof o.name !== 'string' || !o.selection || typeof o.selection !== 'object') continue;
+    imported.push({
+      id: crypto.randomUUID(),
+      name: o.name,
+      titleId: typeof o.titleId === 'string' ? o.titleId : 'mh-world',
+      dataVersion: typeof o.dataVersion === 'string' ? o.dataVersion : null,
+      selection: o.selection as Selection,
+      createdAt: typeof o.createdAt === 'string' ? o.createdAt : now,
+      updatedAt: now,
+    });
+  }
+  if (imported.length) writeAll(storage, [...imported, ...readAll(storage)]);
+  return imported.length;
+}

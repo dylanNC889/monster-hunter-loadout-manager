@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readAll, getOne, saveNew, updateOne, removeOne } from '../../lib/local/store';
+import { readAll, getOne, saveNew, updateOne, removeOne, importLoadouts } from '../../lib/local/store';
 import { knownGoodSelection } from '../fixtures/mh-world';
 
 /** Minimal in-memory Storage for testing (Node has no localStorage). */
@@ -54,5 +54,23 @@ describe('local loadout store', () => {
     const s = fakeStorage();
     s.setItem('mhlm.loadouts.v1', 'not json');
     expect(readAll(s)).toEqual([]);
+  });
+
+  it('imports valid entries and skips invalid ones', () => {
+    const s = fakeStorage();
+    const n = importLoadouts(s, [
+      { name: 'A', selection: knownGoodSelection },
+      { name: 'B', titleId: 'mh-world', selection: knownGoodSelection },
+      { notName: true },
+      'garbage',
+    ]);
+    expect(n).toBe(2);
+    expect(readAll(s)).toHaveLength(2);
+    expect(readAll(s).every((l) => l.id)).toBe(true); // fresh ids assigned
+  });
+
+  it('ignores non-array import payloads', () => {
+    const s = fakeStorage();
+    expect(importLoadouts(s, { nope: 1 })).toBe(0);
   });
 });

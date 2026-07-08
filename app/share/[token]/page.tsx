@@ -2,6 +2,7 @@ import { getServerClient, isSupabaseConfigured } from '../../../lib/db/server';
 import { indexGameData, type Selection } from '../../../lib/domain/types';
 import { sampleMHWorld } from '../../../lib/data/sample';
 import { computeBuild } from '../../../lib/domain/build';
+import { explainSkills } from '../../../lib/domain/explain';
 import { SkillsPanel } from '../../../components/build/SkillsPanel';
 
 /** Public, read-only view of a shared build (FR-019). No account needed. */
@@ -31,13 +32,15 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
   }
 
   const idx = indexGameData(sampleMHWorld);
-  const build = computeBuild(row.selection as unknown as Selection, idx);
+  const selection = row.selection as unknown as Selection;
+  const build = computeBuild(selection, idx);
+  const sources = explainSkills(selection, idx);
 
   return (
     <section>
       <h1>{row.name}</h1>
       <p className="muted small">Shared build · read-only · {row.title_id}</p>
-      <SkillsPanel build={build} />
+      <SkillsPanel build={build} sources={sources} />
     </section>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { readAll, removeOne, updateOne, type StoredLoadout } from '../../lib/local/store';
+import { readAll, removeOne, updateOne, importLoadouts, type StoredLoadout } from '../../lib/local/store';
 import { encodeBuild } from '../../lib/share/encode';
 
 export default function LoadoutsPage() {
@@ -40,6 +40,29 @@ export default function LoadoutsPage() {
     }
   }
 
+  function exportFile() {
+    const data = JSON.stringify(readAll(window.localStorage), null, 2);
+    const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'mh-loadouts.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function onImport(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const n = importLoadouts(window.localStorage, JSON.parse(await file.text()));
+      refresh();
+      setMsg(`Imported ${n} loadout${n === 1 ? '' : 's'}.`);
+    } catch {
+      setMsg('Import failed: not a valid loadouts file.');
+    }
+  }
+
   if (!ready) return <p className="muted">Loading…</p>;
 
   return (
@@ -48,6 +71,15 @@ export default function LoadoutsPage() {
       <p className="muted small">
         Saved in this browser. <Link href="/build">Build a new one →</Link>
       </p>
+      <div className="loadout-toolbar">
+        <button type="button" onClick={exportFile} disabled={rows.length === 0}>
+          Export all (JSON)
+        </button>
+        <label className="btn import-label">
+          Import…
+          <input type="file" accept="application/json" onChange={onImport} hidden />
+        </label>
+      </div>
       {msg && <p className="badge ok">{msg}</p>}
       {rows.length === 0 ? (
         <p className="muted">No saved loadouts yet — build one and hit Save.</p>

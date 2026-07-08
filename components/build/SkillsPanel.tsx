@@ -1,11 +1,19 @@
 'use client';
 
 import type { BuildResult } from '../../lib/domain/types';
+import type { SkillSource } from '../../lib/domain/explain';
 
-/** Live results panel: computed skills (with cap/wasted), active set bonuses,
- *  and any validation issues. Updates on every selection change. */
-export function SkillsPanel({ build }: { build: BuildResult }) {
+interface SkillsPanelProps {
+  build: BuildResult;
+  /** Optional per-skill source breakdown (from explainSkills); makes rows expandable. */
+  sources?: Record<string, SkillSource[]>;
+}
+
+/** Live results panel: computed skills (with cap/wasted + optional source
+ *  breakdown), active set bonuses, and any validation issues. */
+export function SkillsPanel({ build, sources }: SkillsPanelProps) {
   const { skills, bonuses, validation } = build;
+
   return (
     <aside className="panel" aria-live="polite">
       <h2>Skills</h2>
@@ -13,15 +21,37 @@ export function SkillsPanel({ build }: { build: BuildResult }) {
         <p className="muted">No skills yet — add some gear.</p>
       ) : (
         <ul className="skills">
-          {skills.map((s) => (
-            <li key={s.skillId}>
-              <span className="skill-name">{s.name}</span>
-              <span className="skill-level">
-                Lv {s.level}/{s.maxLevel}
-              </span>
-              {s.wasted > 0 && <span className="badge warn">+{s.wasted} wasted</span>}
-            </li>
-          ))}
+          {skills.map((s) => {
+            const src = sources?.[s.skillId];
+            const level = (
+              <>
+                <span className="skill-name">{s.name}</span>
+                <span className="skill-level">
+                  Lv {s.level}/{s.maxLevel}
+                </span>
+                {s.wasted > 0 && <span className="badge warn">+{s.wasted} wasted</span>}
+              </>
+            );
+            return (
+              <li key={s.skillId}>
+                {src && src.length > 0 ? (
+                  <details className="skill-detail">
+                    <summary>{level}</summary>
+                    <ul className="sources">
+                      {src.map((c, i) => (
+                        <li key={i}>
+                          <span>{c.source}</span>
+                          <span className="muted">+{c.level}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : (
+                  level
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
 
