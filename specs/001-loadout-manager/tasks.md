@@ -48,8 +48,11 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 - [X] T010 [P] Add a small hand-written MH World fixture dataset for tests in `tests/fixtures/mh-world/` (schema-valid, known-correct builds)
 - [X] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` (loader folded into the registry rather than a separate `loader.ts`)
 - [X] T012 [P] Test (write first — must FAIL): import pipeline output is schema-valid and records title, data version, and source/provenance in `tests/integration/import.test.ts` (FR-008; Principle III)
-- [ ] T013 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts` (FR-007, FR-008)
-      - Partial: Ajv-validate, write, and provenance stamping are implemented and covered by T012. **Still pending**: `readSource()` returns the bundled sample dataset instead of fetching/transforming a real upstream source, the license is unverified (`TBD`), and no `data/mh-world/<version>/` bundle has been generated yet.
+- [X] T013 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts` (FR-007, FR-008)
+      - Imports the real dataset from mhw-db.com: 181 skills, 1299 weapons, 1677 armor, 405 decorations, 314 charms, 171 set bonuses. Validated by Ajv **and** a referential-integrity pass (no dangling skill refs, no duplicate ids, every bonus points at a set with armor).
+      - Licensing verified: mhw-db.com's code is AGPL-3.0, but the game data is Capcom's and is not covered by it. Recorded in `NOTICE` and stamped into `provenance.json`.
+      - `lib/data/registry.ts` now serves this bundle (via the generated `data/mh-world/current.ts` pointer), so FR-007 holds for the running app. The old hand-authored `lib/data/sample.ts` is deleted; `lib/data/rise.ts` remains as the second title.
+      - Known data gap: mhw-db carries **no innate weapon skills** (0 of 1299), only decoration slots. Skill-based gear search (FR-010) therefore applies to armor/decorations/charms, not weapons.
 - [X] T014 Create Supabase migration for `profile`, `loadout`, `share_link` tables + indexes in `supabase/migrations/0001_core.sql`
 - [X] T015 Add RLS policies (owner-scoped) + `get_shared_loadout(token)` SECURITY DEFINER function + profile auto-insert trigger in `supabase/migrations/0002_rls.sql`
 - [X] T016 Generate typed DB types to `lib/db/types.ts` and add Supabase server/browser client helpers in `lib/db/client.ts`
@@ -84,6 +87,7 @@ known-correct values and invalid decoration placement is rejected (no account ne
 - [X] T026 [P] [US1] Implement slot-fit + build validation in `lib/domain/validate.ts` (FR-005)
 - [X] T027 [US1] Implement the compose/recompute entry point in `lib/domain/build.ts` (depends on T024–T026; FR-006)
 - [X] T028 [US1] Load game data on the client via TanStack Query in `lib/data/useGameData.ts`
+      - Built without TanStack Query: the bundle is statically imported and indexed in a `useMemo`, so there is nothing async to cache. Adds ~51 kB gzipped to the `/build` chunk. Revisit if data ever moves behind a fetch.
 - [X] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearPicker.tsx` (FR-001, FR-010)
 - [X] T030 [P] [US1] Build decoration slot editor in `components/build/DecorationSlots.tsx` (FR-005)
 - [X] T031 [P] [US1] Build skills + set-bonus results panel in `components/build/SkillsPanel.tsx` (FR-002–004)

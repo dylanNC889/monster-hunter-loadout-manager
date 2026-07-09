@@ -1,0 +1,30 @@
+NOTICE
+======
+
+Game data
+---------
+The Monster Hunter: World game data bundled under `data/mh-world/` is imported
+from the mhw-db.com community dataset:
+
+    Source:  https://mhw-db.com
+    Project: https://github.com/LartTyler/MHWDB-API
+    Import:  `npm run import:mh-world` (see scripts/import-data/mh-world.ts)
+
+The mhw-db.com project's own source code is licensed AGPL-3.0. That license
+covers their code, not the game data it serves.
+
+The underlying game data -- item names, skills, armor sets, decorations, set
+bonuses and so on -- originates from Monster Hunter: World, which is
+© CAPCOM CO., LTD. Capcom has not licensed this data for redistribution. It is
+included here only to support a non-commercial, personal loadout-planning tool,
+and no ownership of it is claimed.
+
+If you are Capcom and would like this data removed, please open an issue.
+
+Monster Hunter and Monster Hunter: World are trademarks of CAPCOM CO., LTD.
+This project is not affiliated with, endorsed by, or sponsored by Capcom.
+
+MH Rise
+-------
+The `mh-rise` title in `lib/data/rise.ts` is a small hand-authored sample used to
+exercise multi-title support. It is not an import of real MH Rise data.
