@@ -44,16 +44,17 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
 - [X] T008 Define shared domain + game-model TypeScript types (SkillGrant, Selection, normalized GameData, entities) in `lib/domain/types.ts`
-- [ ] T009 [P] Author game-data JSON Schema (weapons, armor, decorations, charms, skills, set/group bonuses, provenance) in `data/schema/gamedata.schema.json`
+- [X] T009 [P] Author game-data JSON Schema (weapons, armor, decorations, charms, skills, set/group bonuses, provenance) in `data/schema/gamedata.schema.json`
 - [X] T010 [P] Add a small hand-written MH World fixture dataset for tests in `tests/fixtures/mh-world/` (schema-valid, known-correct builds)
-- [X] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` and `lib/data/loader.ts`
-- [ ] T012 [P] Test (write first — must FAIL): import pipeline output is schema-valid and records title, data version, and source/provenance in `tests/integration/import.test.ts` (FR-008; Principle III)
+- [X] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` (loader folded into the registry rather than a separate `loader.ts`)
+- [X] T012 [P] Test (write first — must FAIL): import pipeline output is schema-valid and records title, data version, and source/provenance in `tests/integration/import.test.ts` (FR-008; Principle III)
 - [ ] T013 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts` (FR-007, FR-008)
+      - Partial: Ajv-validate, write, and provenance stamping are implemented and covered by T012. **Still pending**: `readSource()` returns the bundled sample dataset instead of fetching/transforming a real upstream source, the license is unverified (`TBD`), and no `data/mh-world/<version>/` bundle has been generated yet.
 - [X] T014 Create Supabase migration for `profile`, `loadout`, `share_link` tables + indexes in `supabase/migrations/0001_core.sql`
 - [X] T015 Add RLS policies (owner-scoped) + `get_shared_loadout(token)` SECURITY DEFINER function + profile auto-insert trigger in `supabase/migrations/0002_rls.sql`
 - [X] T016 Generate typed DB types to `lib/db/types.ts` and add Supabase server/browser client helpers in `lib/db/client.ts`
 - [X] T017 [P] Add API v1 error helper + JSON response conventions (matches `contracts/openapi.yaml` Error schema) in `lib/api/respond.ts`
-- [ ] T018 [P] Build accessible app shell: root layout, nav, and active-title context provider in `app/layout.tsx` and `components/app-shell/`
+- [X] T018 [P] Build accessible app shell: root layout, nav, and active-title context provider in `app/layout.tsx`, `lib/data/title-context.tsx`, and `components/app-shell/`
 
 **Checkpoint**: Foundation ready — user stories can now proceed.
 
@@ -133,7 +134,7 @@ account cannot see it.
 
 - [X] T041 [US2] Loadouts API (list/create/get/put/delete) in `app/api/v1/loadouts/route.ts` and `app/api/v1/loadouts/[id]/route.ts` with server-side `lib/domain` validation before persist (FR-015, FR-005)
 - [X] T042 [P] [US2] Duplicate endpoint in `app/api/v1/loadouts/[id]/duplicate/route.ts` (FR-016)
-- [X] T043 [P] [US2] Loadouts collection UI (list/open/rename/delete) in `app/loadouts/page.tsx` and `components/loadouts/`
+- [X] T043 [P] [US2] Loadouts collection UI (list/open/rename/delete) in `app/loadouts/page.tsx` (built inline; no `components/loadouts/` extraction)
 - [X] T044 [US2] Add "Save"/"Save as" from the builder wired to the loadouts API in `app/build/page.tsx` (FR-015)
 
 **Checkpoint**: US1 + US2 + US4 work independently; loadouts persist privately.
@@ -159,7 +160,7 @@ viewers can copy a shared build into their own collection.
 - [X] T048 [US3] Public resolver `GET /api/v1/shares/[token]` via `get_shared_loadout` in `app/api/v1/shares/[token]/route.ts` (FR-019)
 - [X] T049 [P] [US3] Copy endpoint `POST /api/v1/shares/[token]/copy` in `app/api/v1/shares/[token]/copy/route.ts` (FR-021)
 - [X] T050 [P] [US3] Public read-only shared build page in `app/share/[token]/page.tsx` (FR-019)
-- [X] T051 [US3] Share/revoke controls + copy action in `components/loadouts/ShareControls.tsx` (FR-018, FR-020, FR-021)
+- [X] T051 [US3] Share/revoke controls + copy action, built inline in `app/loadouts/page.tsx` (no `ShareControls.tsx` extraction) (FR-018, FR-020, FR-021)
 
 **Checkpoint**: Sharing works end-to-end and is revocable; manager remains usable without it.
 
@@ -191,7 +192,7 @@ cross-title mixing is possible.
 
 **Purpose**: Quality, correctness, and release-readiness across stories.
 
-- [ ] T056 [P] Handle stale/removed gear when opening a loadout after a data-version change (graceful notice) in `lib/data/loader.ts` and `components/loadouts/`
+- [ ] T056 [P] Handle stale/removed gear when opening a loadout after a data-version change (graceful notice) in `lib/data/registry.ts` and `app/loadouts/page.tsx`
 - [ ] T057 [P] Performance check: verify instant (<100 ms) recompute on typical edits (SC-005) in `tests/unit/perf.test.ts`
 - [X] T058 [P] Accessibility sweep (keyboard + axe) across build/save/share flows (SC-006)
 - [ ] T059 Security/RLS review: confirm no cross-account access and shares are read-only + revocable (Principle IV)

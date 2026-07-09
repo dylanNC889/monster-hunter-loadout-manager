@@ -10,8 +10,10 @@
     "lint": "next lint",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "import:mh-world": "tsx scripts/import-data/mh-world.ts"
   },
   "dependencies": {
     "@supabase/ssr": "0.5.2",
@@ -30,6 +32,7 @@
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.1.6",
     "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }
