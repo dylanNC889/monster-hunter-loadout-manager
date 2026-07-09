@@ -156,6 +156,15 @@ input[type='search'] {
   align-items: center;
   gap: 1rem;
 }
+.title-selector {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.4rem;
+  font: inherit;
+  max-width: 16rem;
+}
 .inline-form {
   display: inline;
 }

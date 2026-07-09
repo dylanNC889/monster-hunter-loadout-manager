@@ -31,7 +31,7 @@ export default function LoadoutsPage() {
   }
 
   async function copyLink(l: StoredLoadout) {
-    const url = `${window.location.origin}/build?b=${encodeBuild(l.selection)}`;
+    const url = `${window.location.origin}/build?b=${encodeBuild(l.titleId, l.selection)}`;
     try {
       await navigator.clipboard.writeText(url);
       setMsg('Build link copied to clipboard.');

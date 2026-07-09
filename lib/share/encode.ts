@@ -18,15 +18,27 @@ function fromBase64Url(input: string): string {
     : Buffer.from(b64, 'base64').toString('utf-8');
 }
 
-export function encodeBuild(selection: Selection): string {
-  return toBase64Url(JSON.stringify(selection));
+export interface SharedBuild {
+  titleId: string;
+  selection: Selection;
 }
 
-/** Decode a build token back into a Selection, or null if malformed. */
-export function decodeBuild(token: string): Selection | null {
+/** Encode a build (its title + selection) into a URL-safe token. */
+export function encodeBuild(titleId: string, selection: Selection): string {
+  return toBase64Url(JSON.stringify({ t: titleId, s: selection }));
+}
+
+/** Decode a build token back into { titleId, selection }, or null if malformed. */
+export function decodeBuild(token: string): SharedBuild | null {
   try {
     const obj: unknown = JSON.parse(fromBase64Url(token));
-    return isSelection(obj) ? obj : null;
+    if (obj && typeof obj === 'object') {
+      const o = obj as Record<string, unknown>;
+      if (typeof o.t === 'string' && isSelection(o.s)) {
+        return { titleId: o.t, selection: o.s };
+      }
+    }
+    return null;
   } catch {
     return null;
   }

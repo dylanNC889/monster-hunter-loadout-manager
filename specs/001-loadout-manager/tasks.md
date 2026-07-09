@@ -46,7 +46,7 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 - [X] T008 Define shared domain + game-model TypeScript types (SkillGrant, Selection, normalized GameData, entities) in `lib/domain/types.ts`
 - [ ] T009 [P] Author game-data JSON Schema (weapons, armor, decorations, charms, skills, set/group bonuses, provenance) in `data/schema/gamedata.schema.json`
 - [X] T010 [P] Add a small hand-written MH World fixture dataset for tests in `tests/fixtures/mh-world/` (schema-valid, known-correct builds)
-- [ ] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` and `lib/data/loader.ts`
+- [X] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` and `lib/data/loader.ts`
 - [ ] T012 [P] Test (write first — must FAIL): import pipeline output is schema-valid and records title, data version, and source/provenance in `tests/integration/import.test.ts` (FR-008; Principle III)
 - [ ] T013 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts` (FR-007, FR-008)
 - [X] T014 Create Supabase migration for `profile`, `loadout`, `share_link` tables + indexes in `supabase/migrations/0001_core.sql`
@@ -176,12 +176,12 @@ cross-title mixing is possible.
 ### Tests for User Story 5 (write first — must FAIL) ⚠️
 
 - [ ] T052 [P] [US5] E2E test for title switching + cross-title isolation in `tests/e2e/titles.spec.ts` (FR-009)
-- [ ] T053 [P] [US5] Unit test asserting registry/loader isolation (adding a title = data only) in `tests/unit/registry.test.ts` (SC-007)
+- [X] T053 [P] [US5] Unit test asserting registry/loader isolation (adding a title = data only) in `tests/unit/registry.test.ts` (SC-007)
 
 ### Implementation for User Story 5
 
-- [ ] T054 [US5] Title selector UI wired to the active-title context in `components/app-shell/TitleSelector.tsx` (FR-009)
-- [ ] T055 [US5] Enforce title consistency in builder + on persist (reject cross-title selections) in `lib/domain/validate.ts` and `app/api/v1/loadouts/route.ts`
+- [X] T054 [US5] Title selector UI wired to the active-title context in `components/app-shell/TitleSelector.tsx` (FR-009)
+- [X] T055 [US5] Enforce title consistency in builder + on persist (reject cross-title selections) in `lib/domain/validate.ts` and `app/api/v1/loadouts/route.ts`
 
 **Checkpoint**: All five user stories independently functional.
 

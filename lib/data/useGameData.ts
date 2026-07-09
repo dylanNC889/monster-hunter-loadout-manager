@@ -1,15 +1,18 @@
 import { useMemo } from 'react';
 import { indexGameData, type GameIndex } from '../domain/types';
-import { sampleMHWorld } from './sample';
+import { getGameData, DEFAULT_TITLE_ID } from './registry';
+import { useActiveTitle } from './title-context';
 
 /**
- * Provide the active title's indexed game data to the client.
- *
- * For the local demo this returns the bundled sample synchronously. When the
- * backend + import pipeline land, this becomes a data fetch (TanStack Query) of
- * the versioned bundled dataset — the return shape (a GameIndex) stays the same,
- * so consumers do not change.
+ * Indexed game data for the currently active title. Reads the active title from
+ * context (set via the header selector) and returns its bundled dataset. When the
+ * backend + import pipeline land, only the registry/loader changes — consumers stay
+ * the same.
  */
 export function useGameData(): GameIndex {
-  return useMemo(() => indexGameData(sampleMHWorld), []);
+  const { titleId } = useActiveTitle();
+  return useMemo(() => {
+    const data = getGameData(titleId) ?? getGameData(DEFAULT_TITLE_ID);
+    return indexGameData(data!);
+  }, [titleId]);
 }

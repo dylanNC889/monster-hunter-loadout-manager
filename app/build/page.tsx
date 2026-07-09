@@ -11,6 +11,7 @@ import {
 import { computeBuild } from '../../lib/domain/build';
 import { explainSkills } from '../../lib/domain/explain';
 import { useGameData } from '../../lib/data/useGameData';
+import { useActiveTitle } from '../../lib/data/title-context';
 import { GearPicker } from '../../components/build/GearPicker';
 import { DecorationSlots } from '../../components/build/DecorationSlots';
 import { SkillsPanel } from '../../components/build/SkillsPanel';
@@ -29,7 +30,9 @@ const SLOT_LABEL: Record<ArmorSlot, string> = {
 
 export default function BuildPage() {
   const idx = useGameData();
+  const { titleId, setTitleId } = useActiveTitle();
   const [selection, setSelection] = useState<Selection>(EMPTY);
+  const [selectionTitle, setSelectionTitle] = useState(titleId);
   const [name, setName] = useState('');
   const [loadedId, setLoadedId] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -45,7 +48,9 @@ export default function BuildPage() {
     if (b) {
       const decoded = decodeBuild(b);
       if (decoded) {
-        setSelection(decoded);
+        setTitleId(decoded.titleId);
+        setSelectionTitle(decoded.titleId);
+        setSelection(decoded.selection);
         setMsg('Loaded a shared build. Save it to keep your own copy.');
       } else {
         setMsg('That shared build link looks invalid.');
@@ -56,6 +61,8 @@ export default function BuildPage() {
     if (id) {
       const found = getOne(window.localStorage, id);
       if (found) {
+        setTitleId(found.titleId);
+        setSelectionTitle(found.titleId);
         setSelection(found.selection);
         setName(found.name);
         setLoadedId(found.id);
@@ -63,7 +70,19 @@ export default function BuildPage() {
         setMsg('Could not find that saved loadout in this browser.');
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Switching the active title resets the build (gear differs per title; FR-009).
+  useEffect(() => {
+    if (titleId !== selectionTitle) {
+      setSelection(EMPTY);
+      setSelectionTitle(titleId);
+      setLoadedId(null);
+      setName('');
+      setMsg(null);
+    }
+  }, [titleId, selectionTitle]);
 
   const skillNames = (grants: SkillGrant[]): string =>
     grants.map((g) => `${idx.skill.get(g.skillId)?.name ?? g.skillId} +${g.level}`).join(', ');
@@ -117,7 +136,7 @@ export default function BuildPage() {
   }
 
   async function copyLink() {
-    const url = `${window.location.origin}/build?b=${encodeBuild(selection)}`;
+    const url = `${window.location.origin}/build?b=${encodeBuild(idx.data.title.id, selection)}`;
     try {
       await navigator.clipboard.writeText(url);
       setMsg('Build link copied to clipboard.');
