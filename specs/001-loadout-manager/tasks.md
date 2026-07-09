@@ -104,7 +104,8 @@ credentials rejected with a non-revealing error.
 ### Tests for User Story 4 (write first — must FAIL) ⚠️
 
 - [ ] T033 [P] [US4] E2E test for register / sign-in / sign-out + bad-credential rejection in `tests/e2e/auth.spec.ts` (FR-011, FR-012)
-- [ ] T034 [P] [US4] Integration test for account export + delete cascade in `tests/integration/account.test.ts` (FR-014)
+      - Blocked: needs a live Supabase Auth (GoTrue), which needs Docker + the Supabase CLI, or hosted-project credentials in `.env.local`. None are present, so this cannot be written and verified yet.
+- [X] T034 [P] [US4] Integration test for account export + delete cascade in `tests/integration/account.test.ts` (FR-014)
 
 ### Implementation for User Story 4
 
@@ -127,7 +128,7 @@ account cannot see it.
 
 ### Tests for User Story 2 (write first — must FAIL) ⚠️
 
-- [ ] T039 [P] [US2] Integration tests for loadouts CRUD + RLS owner-scoping in `tests/integration/loadouts.test.ts` (FR-013, FR-015–017)
+- [X] T039 [P] [US2] Integration tests for loadouts CRUD + RLS owner-scoping in `tests/integration/loadouts.test.ts` (FR-013, FR-015–017)
 - [X] T040 [P] [US2] E2E test for save/edit/rename/duplicate/delete/persist in `tests/e2e/loadouts.spec.ts` (SC-003)
 
 ### Implementation for User Story 2
@@ -151,7 +152,7 @@ viewers can copy a shared build into their own collection.
 
 ### Tests for User Story 3 (write first — must FAIL) ⚠️
 
-- [ ] T045 [P] [US3] Integration tests for share create/resolve/revoke + copy in `tests/integration/shares.test.ts` (FR-018–021)
+- [X] T045 [P] [US3] Integration tests for share create/resolve/revoke + copy in `tests/integration/shares.test.ts` (FR-018–021)
 - [X] T046 [P] [US3] E2E test for read-only shared view + revoke + copy-to-own in `tests/e2e/share.spec.ts` (SC-004)
 
 ### Implementation for User Story 3
@@ -196,6 +197,8 @@ cross-title mixing is possible.
 - [ ] T057 [P] Performance check: verify instant (<100 ms) recompute on typical edits (SC-005) in `tests/unit/perf.test.ts`
 - [X] T058 [P] Accessibility sweep (keyboard + axe) across build/save/share flows (SC-006)
 - [ ] T059 Security/RLS review: confirm no cross-account access and shares are read-only + revocable (Principle IV)
+      - RLS half done: found and fixed a hole where any signed-in user could read another user's private loadout by forging a `share_link` row and resolving it through the SECURITY DEFINER resolver (`supabase/migrations/0003_share_link_integrity.sql`). Now asserted by `tests/integration/{loadouts,shares,account}.test.ts`, which run the real migrations against PGlite.
+      - Remaining: review of the auth flows themselves, which rides with T033.
 - [ ] T060 [P] Documentation: update `README.md` with setup + `import:mh-world` usage
 - [ ] T061 Run `quickstart.md` validation scenarios end-to-end and confirm all suites green
 
