@@ -12,6 +12,7 @@ import { computeBuild } from '../../lib/domain/build';
 import { explainSkills } from '../../lib/domain/explain';
 import { useGameData } from '../../lib/data/useGameData';
 import { useActiveTitle } from '../../lib/data/title-context';
+import { ARMOR_RANK_ORDER, armorRankLabel, weaponTypeLabel } from '../../lib/data/labels';
 import { GearPicker } from '../../components/build/GearPicker';
 import { DecorationSlots } from '../../components/build/DecorationSlots';
 import { SkillsPanel } from '../../components/build/SkillsPanel';
@@ -189,13 +190,15 @@ export default function BuildPage() {
           <GearPicker
             label="Weapon"
             searchable
+            groupNoun="type"
             value={weaponSel?.id ?? null}
             onChange={selectWeapon}
             options={idx.data.weapons.map((w) => ({
               id: w.id,
               name: w.name,
-              hint: w.type,
-              keywords: skillNames(w.skills),
+              group: weaponTypeLabel(w.type),
+              // The type moves into the category dropdown, but stays searchable.
+              keywords: `${weaponTypeLabel(w.type)} ${w.type} ${skillNames(w.skills)}`,
             }))}
           />
           {weapon && weaponSel && (
@@ -221,6 +224,8 @@ export default function BuildPage() {
                 <GearPicker
                   label={SLOT_LABEL[slot]}
                   searchable
+                  groupNoun="rank"
+                  groupOrder={ARMOR_RANK_ORDER}
                   value={sel?.id ?? null}
                   onChange={(id) => selectArmor(slot, id)}
                   options={idx.data.armor
@@ -228,7 +233,8 @@ export default function BuildPage() {
                     .map((a) => ({
                       id: a.id,
                       name: a.name,
-                      hint: a.setId ?? a.groupId,
+                      hint: a.setName,
+                      group: a.rank ? armorRankLabel(a.rank) : undefined,
                       keywords: skillNames(a.skills),
                     }))}
                 />

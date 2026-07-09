@@ -44,6 +44,10 @@ export interface ArmorPiece {
   skills: SkillGrant[];
   /** Set membership (drives set bonuses). */
   setId?: string;
+  /** Display name of the owning set, for labels. Not used by domain logic. */
+  setName?: string;
+  /** Progression tier, e.g. 'low' | 'high' | 'master'. Title-specific; presentation only. */
+  rank?: string;
   /** Group membership (drives group bonuses). */
   groupId?: string;
 }

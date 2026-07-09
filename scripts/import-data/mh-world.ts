@@ -49,9 +49,12 @@ interface RawArmor {
   id: number;
   name: string;
   type: string;
+  /** Progression tier: 'low' | 'high' | 'master'. */
+  rank: string;
   slots: RawSlot[];
   skills: RawGrant[];
-  armorSet: { id: number } | null;
+  /** The /armor response embeds the owning set, name included. */
+  armorSet: { id: number; name: string } | null;
 }
 interface RawSet {
   id: number;
@@ -161,7 +164,11 @@ function transform(raw: RawSource): Omit<GameData, 'title'> {
       decorationSlots: a.slots.map((s) => s.rank),
       skills: toGrants(a.skills),
     };
-    if (a.armorSet) piece.setId = setId(a.armorSet.id);
+    if (a.armorSet) {
+      piece.setId = setId(a.armorSet.id);
+      piece.setName = a.armorSet.name;
+    }
+    if (a.rank) piece.rank = a.rank;
     return [piece];
   });
 

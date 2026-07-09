@@ -77,6 +77,8 @@
         "decorationSlots": { "$ref": "#/definitions/slotSizes" },
         "skills": { "type": "array", "items": { "$ref": "#/definitions/skillGrant" } },
         "setId": { "type": "string" },
+        "setName": { "type": "string", "minLength": 1 },
+        "rank": { "type": "string", "minLength": 1 },
         "groupId": { "type": "string" }
       }
     },

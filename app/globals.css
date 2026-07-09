@@ -120,6 +120,28 @@ a {
   font-weight: 600;
 }
 
+/* Category narrower + search box sit on one row above the item dropdown; they
+   stack on narrow screens rather than squeezing. */
+.picker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.picker-controls:empty {
+  display: none;
+}
+.picker-category {
+  flex: 0 1 12rem;
+}
+.picker-controls .gear-search {
+  flex: 1 1 10rem;
+  margin-bottom: 0;
+}
+
+.picker-count {
+  align-self: flex-end;
+}
+
 select,
 .gear-search {
   background: var(--panel-2);

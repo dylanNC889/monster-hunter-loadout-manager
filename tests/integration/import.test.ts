@@ -28,17 +28,19 @@ const RAW: RawSource = {
       id: 10,
       name: 'Leather Headgear',
       type: 'head',
+      rank: 'low',
       slots: [{ rank: 1 }],
       skills: [{ skill: 1, level: 2 }],
-      armorSet: { id: 100 },
+      armorSet: { id: 100, name: 'Leather' },
     },
     {
       id: 11,
       name: 'Leather Gloves',
       type: 'gloves', // upstream name for the `arms` slot
+      rank: 'master',
       slots: [],
       skills: [{ skill: 2, level: 1 }],
-      armorSet: { id: 101 },
+      armorSet: { id: 101, name: 'Bazel' },
     },
   ],
   sets: [
@@ -98,6 +100,14 @@ describe('MH World import pipeline', () => {
 
   it('maps the upstream `gloves` slot onto the domain `arms` slot', () => {
     expect(bundle.armor.find((a) => a.id === 'mhw-armor-11')?.slot).toBe('arms');
+  });
+
+  // Both drive picker grouping/labels; neither is read by domain logic.
+  it('carries the armor rank and the owning set name', () => {
+    const head = bundle.armor.find((a) => a.id === 'mhw-armor-10');
+    expect(head?.rank).toBe('low');
+    expect(head?.setName).toBe('Leather');
+    expect(bundle.armor.find((a) => a.id === 'mhw-armor-11')?.rank).toBe('master');
   });
 
   it('flattens each charm rank into its own equippable charm', () => {
