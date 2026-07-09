@@ -3,7 +3,7 @@ import { expectNoA11yViolations } from './axe';
 
 test('save, list, persist, open, and delete a loadout locally (US2)', async ({ page }) => {
   await page.goto('/build');
-  await page.getByLabel('Head', { exact: true }).selectOption('mhw-armor-517');
+  await page.getByLabel('Head', { exact: true }).selectOption('mhw-armor-522');
   await page.getByLabel('Loadout name').fill('E2E Test Build');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('Saved in this browser.')).toBeVisible();
@@ -19,7 +19,7 @@ test('save, list, persist, open, and delete a loadout locally (US2)', async ({ p
   // Open restores the exact build
   await page.getByRole('link', { name: 'Open' }).first().click();
   await expect(page.getByLabel('Loadout name')).toHaveValue('E2E Test Build');
-  await expect(page.getByLabel('Head', { exact: true })).toHaveValue('mhw-armor-517');
+  await expect(page.getByLabel('Head', { exact: true })).toHaveValue('mhw-armor-522');
 
   // Delete removes it
   await page.goto('/loadouts');

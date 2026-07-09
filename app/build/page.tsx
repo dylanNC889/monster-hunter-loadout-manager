@@ -12,7 +12,9 @@ import { computeBuild } from '../../lib/domain/build';
 import { explainSkills } from '../../lib/domain/explain';
 import { useGameData } from '../../lib/data/useGameData';
 import { useActiveTitle } from '../../lib/data/title-context';
+import { getGameIndex } from '../../lib/data/registry';
 import { ARMOR_RANK_ORDER, armorRankLabel, weaponTypeLabel } from '../../lib/data/labels';
+import { describeMissing, findMissingEntities, isStaleVersion, pruneMissing } from '../../lib/data/stale';
 import { GearPicker } from '../../components/build/GearPicker';
 import { DecorationSlots } from '../../components/build/DecorationSlots';
 import { SkillsPanel } from '../../components/build/SkillsPanel';
@@ -37,10 +39,47 @@ export default function BuildPage() {
   const [name, setName] = useState('');
   const [loadedId, setLoadedId] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
 
   const build = useMemo(() => computeBuild(selection, idx), [selection, idx]);
   const sources = useMemo(() => explainSkills(selection, idx), [selection, idx]);
   const decorations = idx.data.decorations;
+
+  /**
+   * Adopt a selection saved against possibly-older game data (T056): drop gear the
+   * current data no longer knows about, and say so, rather than leaving an empty
+   * picker beside a build that merely claims to be invalid.
+   */
+  function adoptSelection(
+    incoming: Selection,
+    incomingTitleId: string,
+    savedVersion: string | null,
+  ): void {
+    // Resolve against the incoming build's OWN title, not the active one.
+    const loadIdx = getGameIndex(incomingTitleId);
+    if (!loadIdx) {
+      setMsg(`That build is for an unsupported game title (${incomingTitleId}).`);
+      return;
+    }
+    setTitleId(incomingTitleId);
+    setSelectionTitle(incomingTitleId);
+
+    const missing = findMissingEntities(incoming, loadIdx);
+    setSelection(missing.length ? pruneMissing(incoming, loadIdx) : incoming);
+
+    const current = loadIdx.data.title.dataVersion;
+    if (missing.length) {
+      const one = missing.length === 1;
+      const from = savedVersion ? ` (${savedVersion})` : '';
+      setWarning(
+        `This build was made with older game data${from}. ` +
+          `${missing.length} item${one ? '' : 's'} no longer exist${one ? 's' : ''} and ` +
+          `${one ? 'was' : 'were'} cleared: ${describeMissing(missing)}.`,
+      );
+    } else if (isStaleVersion(savedVersion, current)) {
+      setWarning(`This build was made with older game data (${savedVersion}), but all its gear still exists.`);
+    }
+  }
 
   // On arrival: ?b=<encoded> loads a shared build; ?load=<id> loads a saved one.
   useEffect(() => {
@@ -49,9 +88,8 @@ export default function BuildPage() {
     if (b) {
       const decoded = decodeBuild(b);
       if (decoded) {
-        setTitleId(decoded.titleId);
-        setSelectionTitle(decoded.titleId);
-        setSelection(decoded.selection);
+        // Share links carry no data version; only missing gear is detectable.
+        adoptSelection(decoded.selection, decoded.titleId, null);
         setMsg('Loaded a shared build. Save it to keep your own copy.');
       } else {
         setMsg('That shared build link looks invalid.');
@@ -62,9 +100,7 @@ export default function BuildPage() {
     if (id) {
       const found = getOne(window.localStorage, id);
       if (found) {
-        setTitleId(found.titleId);
-        setSelectionTitle(found.titleId);
-        setSelection(found.selection);
+        adoptSelection(found.selection, found.titleId, found.dataVersion);
         setName(found.name);
         setLoadedId(found.id);
       } else {
@@ -82,6 +118,7 @@ export default function BuildPage() {
       setLoadedId(null);
       setName('');
       setMsg(null);
+      setWarning(null);
     }
   }, [titleId, selectionTitle]);
 
@@ -151,6 +188,7 @@ export default function BuildPage() {
     setLoadedId(null);
     setName('');
     setMsg(null);
+    setWarning(null);
   }
 
   const weaponSel = selection.weapon;
@@ -184,6 +222,11 @@ export default function BuildPage() {
           </button>
         </div>
         {msg && <p className="badge ok save-msg">{msg}</p>}
+        {warning && (
+          <p className="badge warn save-msg" role="status">
+            {warning}
+          </p>
+        )}
 
         <fieldset className="group">
           <legend>Weapon</legend>
@@ -197,6 +240,7 @@ export default function BuildPage() {
               id: w.id,
               name: w.name,
               group: weaponTypeLabel(w.type),
+              rarity: w.rarity,
               // The type moves into the category dropdown, but stays searchable.
               keywords: `${weaponTypeLabel(w.type)} ${w.type} ${skillNames(w.skills)}`,
             }))}
@@ -235,7 +279,9 @@ export default function BuildPage() {
                       name: a.name,
                       hint: a.setName,
                       group: a.rank ? armorRankLabel(a.rank) : undefined,
-                      keywords: skillNames(a.skills),
+                      rarity: a.rarity,
+                      // Velkhana's armor is named "Rimeguard": the monster makes it findable.
+                      keywords: `${a.monster ?? ''} ${skillNames(a.skills)}`,
                     }))}
                 />
                 {piece && sel && (
@@ -264,6 +310,7 @@ export default function BuildPage() {
             options={idx.data.charms.map((c) => ({
               id: c.id,
               name: c.name,
+              rarity: c.rarity,
               keywords: skillNames(c.skills),
             }))}
           />

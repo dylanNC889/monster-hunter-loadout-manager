@@ -25,11 +25,11 @@ export const sampleMHRise: GameData = {
   ],
 
   armor: [
-    { id: 'r-a-head', name: 'Rakna Helm', slot: 'head', decorationSlots: [1], skills: [{ skillId: 'r-we', level: 1 }], setId: 'rakna' },
-    { id: 'r-a-chest', name: 'Rakna Mail', slot: 'chest', decorationSlots: [2], skills: [{ skillId: 'r-atk', level: 1 }], setId: 'rakna' },
-    { id: 'r-a-arms', name: 'Rakna Braces', slot: 'arms', decorationSlots: [1], skills: [{ skillId: 'r-ce', level: 1 }], setId: 'rakna' },
-    { id: 'r-a-waist', name: 'Rakna Coil', slot: 'waist', decorationSlots: [1], skills: [{ skillId: 'r-atk', level: 1 }], setId: 'rakna' },
-    { id: 'r-a-legs', name: 'Rakna Greaves', slot: 'legs', decorationSlots: [], skills: [{ skillId: 'r-cb', level: 1 }], setId: 'rakna' },
+    { id: 'r-a-head', name: 'Rakna Helm', slot: 'head', decorationSlots: [1], skills: [{ skillId: 'r-we', level: 1 }], setId: 'rakna', bonusId: 'rakna-bonus' },
+    { id: 'r-a-chest', name: 'Rakna Mail', slot: 'chest', decorationSlots: [2], skills: [{ skillId: 'r-atk', level: 1 }], setId: 'rakna', bonusId: 'rakna-bonus' },
+    { id: 'r-a-arms', name: 'Rakna Braces', slot: 'arms', decorationSlots: [1], skills: [{ skillId: 'r-ce', level: 1 }], setId: 'rakna', bonusId: 'rakna-bonus' },
+    { id: 'r-a-waist', name: 'Rakna Coil', slot: 'waist', decorationSlots: [1], skills: [{ skillId: 'r-atk', level: 1 }], setId: 'rakna', bonusId: 'rakna-bonus' },
+    { id: 'r-a-legs', name: 'Rakna Greaves', slot: 'legs', decorationSlots: [], skills: [{ skillId: 'r-cb', level: 1 }], setId: 'rakna', bonusId: 'rakna-bonus' },
     { id: 'r-a-head-spirit', name: 'Kamura Helm', slot: 'head', decorationSlots: [1], skills: [{ skillId: 'r-spirit', level: 1 }] },
   ],
 
@@ -46,6 +46,6 @@ export const sampleMHRise: GameData = {
   ],
 
   bonuses: [
-    { id: 'r-rakna-set', name: 'Rakna-Kadaki Ambition', kind: 'set', memberId: 'rakna', ranks: [{ piecesRequired: 3, skill: { skillId: 'r-bonus', level: 1 } }] },
+    { id: 'r-rakna-set', name: 'Rakna-Kadaki Ambition', kind: 'set', memberId: 'rakna-bonus', ranks: [{ piecesRequired: 3, skill: { skillId: 'r-bonus', level: 1 } }] },
   ],
 };

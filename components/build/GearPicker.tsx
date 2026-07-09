@@ -11,7 +11,11 @@ export interface Option {
   keywords?: string;
   /** Display label of the category this option belongs to (e.g. 'Great Sword'). */
   group?: string;
+  /** Drives the "Rarity" sort. Options without it sort last. */
+  rarity?: number;
 }
+
+type SortKey = 'rarity' | 'name';
 
 interface GearPickerProps {
   label: string;
@@ -48,6 +52,11 @@ export function GearPicker({
 }: GearPickerProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>(ALL);
+  const [sort, setSort] = useState<SortKey>('rarity');
+
+  // A title whose data carries no rarity (MH Rise) just sorts by name.
+  const hasRarity = useMemo(() => options.some((o) => typeof o.rarity === 'number'), [options]);
+  const activeSort: SortKey = hasRarity ? sort : 'name';
 
   const groups = useMemo(() => {
     const present = new Set<string>();
@@ -75,10 +84,17 @@ export function GearPicker({
       : inCategory;
 
   // Keep the currently selected option available even if narrowed or filtered out.
-  const shown =
+  const available =
     value && !filtered.some((o) => o.id === value)
       ? [...filtered, ...options.filter((o) => o.id === value)]
       : filtered;
+
+  // Endgame gear first by default; ties (and rarity-less data) fall back to name.
+  const shown = [...available].sort((a, b) =>
+    activeSort === 'name'
+      ? a.name.localeCompare(b.name)
+      : (b.rarity ?? -1) - (a.rarity ?? -1) || a.name.localeCompare(b.name),
+  );
 
   return (
     <div className="picker">
@@ -98,6 +114,17 @@ export function GearPicker({
                 {g}
               </option>
             ))}
+          </select>
+        )}
+        {hasRarity && (
+          <select
+            className="picker-sort"
+            value={activeSort}
+            onChange={(e) => setSort(e.target.value as SortKey)}
+            aria-label={`Sort ${label}`}
+          >
+            <option value="rarity">Rarity (high → low)</option>
+            <option value="name">Name (A–Z)</option>
           </select>
         )}
         {searchable && (

@@ -4,25 +4,34 @@ NOTICE
 Game data
 ---------
 The Monster Hunter: World game data bundled under `data/mh-world/` is imported
-from the mhw-db.com community dataset:
+from the MHWorldData community dataset:
 
-    Source:  https://mhw-db.com
-    Project: https://github.com/LartTyler/MHWDB-API
+    Project: https://github.com/gatheringhallstudios/MHWorldData
+    Commit:  be7362213d7d1e30b794e3b58d3f87712035658d
     Import:  `npm run import:mh-world` (see scripts/import-data/mh-world.ts)
 
-The mhw-db.com project's own source code is licensed AGPL-3.0. That license
-covers their code, not the game data it serves.
+MHWorldData's own build code is licensed MIT. That license covers their code, not
+the game data it ships. Their README says as much: "Data and images are from
+Monster Hunter World, which is owned by Capcom."
 
 The underlying game data -- item names, skills, armor sets, decorations, set
-bonuses and so on -- originates from Monster Hunter: World, which is
-© CAPCOM CO., LTD. Capcom has not licensed this data for redistribution. It is
-included here only to support a non-commercial, personal loadout-planning tool,
-and no ownership of it is claimed.
+bonuses and so on -- originates from Monster Hunter: World and its Iceborne
+expansion, which are © CAPCOM CO., LTD. Capcom has not licensed this data for
+redistribution. It is included here only to support a non-commercial, personal
+loadout-planning tool, and no ownership of it is claimed.
 
 If you are Capcom and would like this data removed, please open an issue.
 
-Monster Hunter and Monster Hunter: World are trademarks of CAPCOM CO., LTD.
-This project is not affiliated with, endorsed by, or sponsored by Capcom.
+Monster Hunter, Monster Hunter: World, and Iceborne are trademarks of
+CAPCOM CO., LTD. This project is not affiliated with, endorsed by, or sponsored
+by Capcom.
+
+Previously: mhw-db.com
+---------------------
+An earlier revision imported from https://mhw-db.com (LartTyler/MHWDB-API,
+AGPL-3.0 server code). It was replaced because its weapon data stops at the base
+game -- max rarity 8, with none of Iceborne's rarity 9-12 weapons -- while
+MHWorldData covers Iceborne across every entity.
 
 MH Rise
 -------

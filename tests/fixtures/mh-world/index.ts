@@ -14,13 +14,21 @@ export const fixtureGameData: GameData = {
     { id: 'hb', name: 'Health Boost', maxLevel: 3 },
     { id: 'bonusA', name: 'Alpha Mastery', maxLevel: 1 },
   ],
-  weapons: [{ id: 'w1', name: 'Test Blade', type: 'great-sword', slots: [2, 1], skills: [] }],
+  weapons: [
+    { id: 'w1', name: 'Test Blade', type: 'great-sword', slots: [2, 1], skills: [] },
+    // Carries the set bonus itself, like MH World's Kjarr weapons.
+    { id: 'w-kjarr', name: 'Kjarr Test Blade', type: 'great-sword', slots: [], skills: [], bonusId: 'alpha-bonus' },
+  ],
+  // `alpha` and `beta` are distinct SETS sharing one BONUS, so mixing them must
+  // still activate it -- exactly the Bazel Alpha / Bazel Beta case.
   armor: [
-    { id: 'head-alpha', name: 'Alpha Helm', slot: 'head', decorationSlots: [1], skills: [{ skillId: 'atk', level: 1 }], setId: 'alpha' },
-    { id: 'chest-alpha', name: 'Alpha Mail', slot: 'chest', decorationSlots: [2], skills: [{ skillId: 'we', level: 1 }], setId: 'alpha' },
-    { id: 'arms-alpha', name: 'Alpha Vambraces', slot: 'arms', decorationSlots: [1], skills: [{ skillId: 'atk', level: 1 }], setId: 'alpha' },
-    { id: 'waist-alpha', name: 'Alpha Coil', slot: 'waist', decorationSlots: [], skills: [{ skillId: 'ce', level: 2 }], setId: 'alpha' },
-    { id: 'legs-alpha', name: 'Alpha Greaves', slot: 'legs', decorationSlots: [1], skills: [{ skillId: 'hb', level: 1 }], setId: 'alpha' },
+    { id: 'head-alpha', name: 'Alpha Helm', slot: 'head', decorationSlots: [1], skills: [{ skillId: 'atk', level: 1 }], setId: 'alpha', bonusId: 'alpha-bonus' },
+    { id: 'chest-alpha', name: 'Alpha Mail', slot: 'chest', decorationSlots: [2], skills: [{ skillId: 'we', level: 1 }], setId: 'alpha', bonusId: 'alpha-bonus' },
+    { id: 'arms-alpha', name: 'Alpha Vambraces', slot: 'arms', decorationSlots: [1], skills: [{ skillId: 'atk', level: 1 }], setId: 'alpha', bonusId: 'alpha-bonus' },
+    { id: 'waist-alpha', name: 'Alpha Coil', slot: 'waist', decorationSlots: [], skills: [{ skillId: 'ce', level: 2 }], setId: 'alpha', bonusId: 'alpha-bonus' },
+    { id: 'legs-alpha', name: 'Alpha Greaves', slot: 'legs', decorationSlots: [1], skills: [{ skillId: 'hb', level: 1 }], setId: 'alpha', bonusId: 'alpha-bonus' },
+    { id: 'head-beta', name: 'Beta Helm', slot: 'head', decorationSlots: [1], skills: [{ skillId: 'atk', level: 1 }], setId: 'beta', bonusId: 'alpha-bonus' },
+    { id: 'chest-beta', name: 'Beta Mail', slot: 'chest', decorationSlots: [2], skills: [{ skillId: 'we', level: 1 }], setId: 'beta', bonusId: 'alpha-bonus' },
   ],
   decorations: [
     { id: 'atk-deco', name: 'Attack Jewel', size: 1, skills: [{ skillId: 'atk', level: 1 }] },
@@ -34,7 +42,7 @@ export const fixtureGameData: GameData = {
       id: 'alpha-set',
       name: 'Alpha Set Bonus',
       kind: 'set',
-      memberId: 'alpha',
+      memberId: 'alpha-bonus',
       ranks: [{ piecesRequired: 3, skill: { skillId: 'bonusA', level: 1 } }],
     },
   ],

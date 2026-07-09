@@ -6,9 +6,9 @@ test.describe('Build & validate a loadout (US1)', () => {
   // pieces, and stack Earplugs to 3 (head 2 + arms 1).
   test('assembles a set and shows skills, set bonus, and validity', async ({ page }) => {
     await page.goto('/build');
-    await page.getByLabel('Head', { exact: true }).selectOption('mhw-armor-517'); // Bazel Helm Alpha
-    await page.getByLabel('Chest', { exact: true }).selectOption('mhw-armor-518'); // Bazel Mail Alpha
-    await page.getByLabel('Arms', { exact: true }).selectOption('mhw-armor-519'); // Bazel Vambraces Alpha
+    await page.getByLabel('Head', { exact: true }).selectOption('mhw-armor-522'); // Bazel Helm α
+    await page.getByLabel('Chest', { exact: true }).selectOption('mhw-armor-523'); // Bazel Mail α
+    await page.getByLabel('Arms', { exact: true }).selectOption('mhw-armor-524'); // Bazel Vambraces Alpha
 
     const panel = page.locator('.panel');
     await expect(panel.getByText('Earplugs').first()).toBeVisible();

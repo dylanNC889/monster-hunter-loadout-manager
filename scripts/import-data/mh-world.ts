@@ -3,6 +3,7 @@ import type {
   ArmorPiece,
   ArmorSlot,
   Bonus,
+  BonusRank,
   Charm,
   Decoration,
   GameData,
@@ -10,85 +11,84 @@ import type {
   SkillGrant,
   Weapon,
 } from '../../lib/domain/types';
+import { parseCsv, type CsvRow } from './csv';
 import schema from '../../data/schema/gamedata.schema.json';
 
 /**
  * Offline import pipeline for Monster Hunter World game data (T013, FR-007/FR-008).
  *
- * Fetches the open community dataset at mhw-db.com, transforms it into our
- * normalized `GameData` shape, validates it against the published JSON Schema
- * plus a referential-integrity pass, and writes a versioned, provenance-stamped
- * bundle to `data/mh-world/<version>/`.
+ * Source: gatheringhallstudios/MHWorldData, pinned to a commit. It is the only
+ * open dataset that covers Iceborne across every entity -- weapons included.
+ * (mhw-db.com, the previous source, stops at base-game weapons: rarity <= 8.)
  *
- * Licensing: the mhw-db.com server code is AGPL-3.0 (LartTyler/MHWDB-API), but
- * that covers their code, not the game data. The underlying Monster Hunter: World
- * data is Capcom's. See NOTICE at the repo root.
+ * Licensing: MHWorldData's build code is MIT, but that covers their code, not the
+ * game data. The data itself is Capcom's. See NOTICE at the repo root.
  *
- * The network call lives in `fetchSource()` alone; `buildBundle()` is pure, so
+ * The network calls live in `fetchSource()` alone; `buildBundle()` is pure, so
  * tests exercise the transform against a fixture without touching the network.
  */
 
-const API_BASE = 'https://mhw-db.com';
+/** Upstream is a git snapshot, not a versioned API, so pin the commit. */
+const UPSTREAM_COMMIT = 'be7362213d7d1e30b794e3b58d3f87712035658d';
+const RAW_BASE = `https://raw.githubusercontent.com/gatheringhallstudios/MHWorldData/${UPSTREAM_COMMIT}/source_data`;
 
-// --- Upstream shapes (only the fields we consume) -------------------------------
-
-/** Upstream grants carry BOTH a rank id (`id`) and the skill-tree id (`skill`). */
-interface RawGrant {
-  skill: number;
-  level: number;
-}
-interface RawSkill {
-  id: number;
-  name: string;
-  ranks: { level: number }[];
-}
-interface RawSlot {
-  rank: number;
-}
-interface RawArmor {
-  id: number;
-  name: string;
-  type: string;
-  /** Progression tier: 'low' | 'high' | 'master'. */
-  rank: string;
-  slots: RawSlot[];
-  skills: RawGrant[];
-  /** The /armor response embeds the owning set, name included. */
-  armorSet: { id: number; name: string } | null;
-}
-interface RawSet {
-  id: number;
-  bonus: {
-    name: string;
-    ranks: { pieces: number; skill: RawGrant }[];
-  } | null;
-}
-interface RawDecoration {
-  id: number;
-  name: string;
-  slot: number;
-  skills: RawGrant[];
-}
-interface RawCharm {
-  id: number;
-  ranks: { level: number; name: string; skills: RawGrant[] }[];
-}
-interface RawWeapon {
-  id: number;
-  name: string;
-  type: string;
-  slots: RawSlot[];
-  skills?: RawGrant[];
-}
+// --- Source ---------------------------------------------------------------------
 
 export interface RawSource {
-  skills: RawSkill[];
-  armor: RawArmor[];
-  sets: RawSet[];
-  decorations: RawDecoration[];
-  charms: RawCharm[];
-  weapons: RawWeapon[];
+  skills: CsvRow[];
+  skillLevels: CsvRow[];
+  armor: CsvRow[];
+  armorSkills: CsvRow[];
+  sets: CsvRow[];
+  setBonuses: CsvRow[];
+  decorations: CsvRow[];
+  charms: CsvRow[];
+  weapons: CsvRow[];
 }
+
+const FILES: Record<keyof RawSource, string> = {
+  skills: 'skills/skill_base.csv',
+  skillLevels: 'skills/skill_levels.csv',
+  armor: 'armors/armor_base.csv',
+  armorSkills: 'armors/armor_skills_ext.csv',
+  sets: 'armors/armorset_base.csv',
+  setBonuses: 'armors/armorset_bonus_base.csv',
+  decorations: 'decorations/decoration_base.csv',
+  charms: 'charms/charm_base.csv',
+  weapons: 'weapons/weapon_base.csv',
+};
+
+async function getCsv(base: string, path: string): Promise<CsvRow[]> {
+  const res = await fetch(`${base}/${path}`);
+  if (!res.ok) throw new Error(`GET ${base}/${path} → ${res.status} ${res.statusText}`);
+  return parseCsv(await res.text(), path);
+}
+
+export async function fetchSource(base: string = RAW_BASE): Promise<RawSource> {
+  const entries = Object.entries(FILES) as [keyof RawSource, string][];
+  const loaded = await Promise.all(entries.map(([, path]) => getCsv(base, path)));
+  return Object.fromEntries(entries.map(([key], i) => [key, loaded[i]])) as unknown as RawSource;
+}
+
+// --- Ids ------------------------------------------------------------------------
+
+const GREEK: Record<string, string> = { α: 'alpha', β: 'beta', γ: 'gamma' };
+
+/** `Dragon α+` → `dragon-alpha-plus`; `Razor Sharp/Spare Shot` → `razor-sharp-spare-shot`. */
+export function slug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[αβγ]/g, (ch) => GREEK[ch] ?? ch)
+    .replace(/\+/g, '-plus')
+    .replace(/&/g, '-and-')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+const skillId = (name: string) => `mhw-skill-${slug(name)}`;
+const setId = (name: string) => `mhw-set-${slug(name)}`;
+const bonusId = (name: string) => `mhw-bonus-${slug(name)}`;
 
 // --- Bundle ---------------------------------------------------------------------
 
@@ -103,120 +103,166 @@ export interface Bundle extends GameData {
   provenance: Provenance;
 }
 
-// --- Fetch ----------------------------------------------------------------------
-
-async function getJson<T>(baseUrl: string, path: string): Promise<T> {
-  const res = await fetch(`${baseUrl}/${path}`);
-  if (!res.ok) throw new Error(`GET ${baseUrl}/${path} → ${res.status} ${res.statusText}`);
-  return (await res.json()) as T;
-}
-
-export async function fetchSource(baseUrl: string = API_BASE): Promise<RawSource> {
-  const [skills, armor, sets, decorations, charms, weapons] = await Promise.all([
-    getJson<RawSkill[]>(baseUrl, 'skills'),
-    getJson<RawArmor[]>(baseUrl, 'armor'),
-    getJson<RawSet[]>(baseUrl, 'armor/sets'),
-    getJson<RawDecoration[]>(baseUrl, 'decorations'),
-    getJson<RawCharm[]>(baseUrl, 'charms'),
-    getJson<RawWeapon[]>(baseUrl, 'weapons'),
-  ]);
-  return { skills, armor, sets, decorations, charms, weapons };
-}
-
 // --- Transform ------------------------------------------------------------------
 
-/** Upstream calls the hands slot `gloves`; the domain calls it `arms`. */
-const ARMOR_SLOT_BY_TYPE: Record<string, ArmorSlot> = {
-  head: 'head',
-  chest: 'chest',
-  gloves: 'arms',
-  waist: 'waist',
-  legs: 'legs',
+const ARMOR_SLOT_KEYS: readonly ArmorSlot[] = ['head', 'chest', 'arms', 'waist', 'legs'];
+const RANKS: Record<string, string> = { LR: 'low', HR: 'high', MR: 'master' };
+
+const num = (v: string | undefined, fallback = 0): number => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
 };
 
-const skillId = (id: number) => `mhw-skill-${id}`;
-const setId = (id: number) => `mhw-set-${id}`;
+/** Slot columns hold 0 for "no slot"; the domain wants only real sizes. */
+const slotsOf = (row: CsvRow): number[] =>
+  [row.slot_1, row.slot_2, row.slot_3].map((v) => num(v)).filter((n) => n >= 1);
 
-/** Map upstream grants onto SkillGrant, keying on the skill-TREE id (`skill`). */
-function toGrants(raw: readonly RawGrant[] | undefined): SkillGrant[] {
-  return (raw ?? [])
-    .filter((g) => g.level >= 1)
-    .map((g) => ({ skillId: skillId(g.skill), level: g.level }));
+/** Upstream stores up to two (skill, level) pairs per row. */
+function grantsOf(row: CsvRow, pairs: readonly (readonly [string, string])[]): SkillGrant[] {
+  const out: SkillGrant[] = [];
+  for (const [nameKey, levelKey] of pairs) {
+    const name = row[nameKey]?.trim();
+    if (!name) continue;
+    out.push({ skillId: skillId(name), level: Math.max(1, num(row[levelKey], 1)) });
+  }
+  return out;
 }
+
+const SKILL_PAIRS = [
+  ['skill1_name', 'skill1_level'],
+  ['skill2_name', 'skill2_level'],
+] as const;
 
 const byId = <T extends { id: string }>(xs: T[]): T[] =>
   [...xs].sort((a, b) => a.id.localeCompare(b.id));
 
-function transform(raw: RawSource): Omit<GameData, 'title'> {
-  const skills: Skill[] = raw.skills.map((s) => ({
-    id: skillId(s.id),
-    name: s.name,
-    maxLevel: Math.max(...s.ranks.map((r) => r.level)),
-  }));
+interface SetInfo {
+  setName: string;
+  rank: string;
+  monster: string;
+  bonus: string;
+}
 
-  const armor: ArmorPiece[] = raw.armor.flatMap((a) => {
-    const slot = ARMOR_SLOT_BY_TYPE[a.type];
-    if (!slot) return []; // unknown slot type: skip rather than emit invalid data
-    const piece: ArmorPiece = {
-      id: `mhw-armor-${a.id}`,
-      name: a.name,
-      slot,
-      decorationSlots: a.slots.map((s) => s.rank),
-      skills: toGrants(a.skills),
-    };
-    if (a.armorSet) {
-      piece.setId = setId(a.armorSet.id);
-      piece.setName = a.armorSet.name;
-    }
-    if (a.rank) piece.rank = a.rank;
-    return [piece];
+function transform(raw: RawSource): Omit<GameData, 'title'> {
+  // skills ---------------------------------------------------------------------
+  const maxLevel = new Map<string, number>();
+  for (const row of raw.skillLevels) {
+    const name = row.base_name_en ?? '';
+    maxLevel.set(name, Math.max(maxLevel.get(name) ?? 0, num(row.level, 1)));
+  }
+  const skills: Skill[] = raw.skills.map((row) => {
+    const name = row.name_en ?? '';
+    const max = maxLevel.get(name);
+    if (!max) throw new Error(`skill "${name}" has no levels in skill_levels.csv`);
+    return { id: skillId(name), name, maxLevel: max };
   });
 
-  // Upstream reuses one bonus id across several sets (id 7 covers Anja Alpha,
-  // Anja Beta, Aloy Alpha, Aloy Gamma), so key the bonus on its set instead --
-  // a set has exactly one bonus, and memberId must point at that set.
-  const bonuses: Bonus[] = raw.sets.flatMap((s) =>
-    s.bonus
-      ? [
-          {
-            id: `mhw-bonus-${s.id}`,
-            name: s.bonus.name,
-            kind: 'set' as const,
-            memberId: setId(s.id),
-            ranks: [...s.bonus.ranks]
-              .sort((a, b) => a.pieces - b.pieces)
-              .map((r) => ({
-                piecesRequired: r.pieces,
-                skill: { skillId: skillId(r.skill.skill), level: r.skill.level },
-              })),
-          },
-        ]
-      : [],
-  );
+  // sets: piece name → owning set. Every armor piece belongs to exactly one set.
+  const setOfPiece = new Map<string, SetInfo>();
+  for (const row of raw.sets) {
+    const info: SetInfo = {
+      setName: row.name_en ?? '',
+      rank: RANKS[row.rank ?? ''] ?? row.rank ?? '',
+      monster: row.monster ?? '',
+      bonus: row.bonus ?? '',
+    };
+    for (const slot of ARMOR_SLOT_KEYS) {
+      const pieceName = row[slot];
+      if (pieceName) setOfPiece.set(pieceName, info);
+    }
+  }
 
-  const decorations: Decoration[] = raw.decorations.map((d) => ({
-    id: `mhw-deco-${d.id}`,
-    name: d.name,
-    size: d.slot,
-    skills: toGrants(d.skills),
+  // armor ----------------------------------------------------------------------
+  const skillsOfPiece = new Map<string, SkillGrant[]>();
+  for (const row of raw.armorSkills) {
+    skillsOfPiece.set(row.base_name_en ?? '', grantsOf(row, SKILL_PAIRS));
+  }
+
+  const armor: ArmorPiece[] = raw.armor.map((row) => {
+    const name = row.name_en ?? '';
+    const slot = row.type as ArmorSlot;
+    if (!ARMOR_SLOT_KEYS.includes(slot)) throw new Error(`armor "${name}": bad slot "${row.type}"`);
+    const info = setOfPiece.get(name);
+    if (!info) throw new Error(`armor "${name}" belongs to no set`);
+
+    const piece: ArmorPiece = {
+      id: `mhw-armor-${row.id}`,
+      name,
+      slot,
+      decorationSlots: slotsOf(row),
+      skills: skillsOfPiece.get(name) ?? [],
+      setId: setId(info.setName),
+      setName: info.setName,
+      rarity: num(row.rarity),
+    };
+    if (info.rank) piece.rank = info.rank;
+    if (info.monster) piece.monster = info.monster;
+    // A bonus spans several sets (Dragon α+ and Dragon β+ both feed Fatalis
+    // Legend), so pieces tag the BONUS, not the set. See lib/domain/bonuses.ts.
+    if (info.bonus) piece.bonusId = bonusId(info.bonus);
+    return piece;
+  });
+
+  // set bonuses ----------------------------------------------------------------
+  const bonuses: Bonus[] = raw.setBonuses.map((row) => {
+    const name = row.name_en ?? '';
+    const ranks: BonusRank[] = [];
+    for (const [nameKey, reqKey] of [
+      ['skill1_name', 'skill1_required'],
+      ['skill2_name', 'skill2_required'],
+    ] as const) {
+      const skillName = row[nameKey]?.trim();
+      if (!skillName) continue;
+      // Upstream records the threshold but not a level: a set bonus grants one
+      // level of its (usually secret) skill.
+      ranks.push({ piecesRequired: num(row[reqKey], 1), skill: { skillId: skillId(skillName), level: 1 } });
+    }
+    ranks.sort((a, b) => a.piecesRequired - b.piecesRequired);
+    return { id: bonusId(name), name, kind: 'set' as const, memberId: bonusId(name), ranks };
+  });
+
+  // weapons --------------------------------------------------------------------
+  const skillNames = new Set(raw.skills.map((r) => r.name_en));
+  const bonusNames = new Set(raw.setBonuses.map((r) => r.name_en));
+
+  const weapons: Weapon[] = raw.weapons.map((row) => {
+    const name = row.name_en ?? '';
+    const weapon: Weapon = {
+      id: `mhw-weapon-${row.id}`,
+      name,
+      type: row.weapon_type ?? '',
+      slots: slotsOf(row),
+      skills: [],
+      rarity: num(row.rarity),
+    };
+    const grant = row.skill?.trim();
+    if (grant) {
+      if (skillNames.has(grant)) {
+        weapon.skills = [{ skillId: skillId(grant), level: 1 }];
+      } else if (bonusNames.has(grant)) {
+        // Kjarr weapons carry a SET BONUS, not a skill: they count as one piece.
+        weapon.bonusId = bonusId(grant);
+      } else {
+        throw new Error(`weapon "${name}": "${grant}" is neither a skill nor a set bonus`);
+      }
+    }
+    return weapon;
+  });
+
+  // decorations / charms -------------------------------------------------------
+  const decorations: Decoration[] = raw.decorations.map((row) => ({
+    id: `mhw-deco-${row.id}`,
+    name: row.name_en ?? '',
+    size: num(row.slot, 1),
+    skills: grantsOf(row, SKILL_PAIRS),
+    rarity: num(row.rarity),
   }));
 
-  // Each upstream charm is a tree; every rank is a distinct equippable charm.
-  const charms: Charm[] = raw.charms.flatMap((c) =>
-    c.ranks.map((r) => ({
-      id: `mhw-charm-${c.id}-${r.level}`,
-      name: r.name,
-      skills: toGrants(r.skills),
-    })),
-  );
-
-  // mhw-db carries no innate weapon skills; slots are what the domain needs.
-  const weapons: Weapon[] = raw.weapons.map((w) => ({
-    id: `mhw-weapon-${w.id}`,
-    name: w.name,
-    type: w.type,
-    slots: w.slots.map((s) => s.rank),
-    skills: toGrants(w.skills),
+  const charms: Charm[] = raw.charms.map((row) => ({
+    id: `mhw-charm-${row.id}`,
+    name: row.name_en ?? '',
+    skills: grantsOf(row, SKILL_PAIRS),
+    rarity: num(row.rarity),
   }));
 
   return {
@@ -229,21 +275,19 @@ function transform(raw: RawSource): Omit<GameData, 'title'> {
   };
 }
 
-/** `2026-07-09T…` → `mhw-db-2026-07-09`. */
-export function dataVersionFor(importedAt: string): string {
-  return `mhw-db-${importedAt.slice(0, 10)}`;
+export function dataVersionFor(commit: string = UPSTREAM_COMMIT): string {
+  return `mhwd-${commit.slice(0, 7)}`;
 }
 
 export function buildBundle(raw: RawSource, importedAt: string): Bundle {
-  const dataVersion = dataVersionFor(importedAt);
   return {
-    title: { id: 'mh-world', name: 'Monster Hunter: World', dataVersion },
+    title: { id: 'mh-world', name: 'Monster Hunter: World', dataVersion: dataVersionFor() },
     provenance: {
-      source: 'https://mhw-db.com (LartTyler/MHWDB-API)',
-      sourceVersion: dataVersion,
+      source: 'https://github.com/gatheringhallstudios/MHWorldData',
+      sourceVersion: UPSTREAM_COMMIT,
       importedAt,
       license:
-        'API server code: AGPL-3.0. Game data: © Capcom, not covered by that ' +
+        'MHWorldData build code: MIT. Game data: © Capcom, not covered by that ' +
         'license; bundled for a non-commercial personal tool. See NOTICE.',
     },
     ...transform(raw),
@@ -263,13 +307,14 @@ export function validateBundle(bundle: unknown): { valid: boolean; errors: strin
 }
 
 /**
- * Schema-valid is not the same as coherent: every referenced skill must exist,
- * every bonus must point at a set some armor piece belongs to, and ids must be
+ * Schema-valid is not the same as coherent: every referenced skill and bonus must
+ * exist, every bonus must have at least one piece that feeds it, and ids must be
  * unique within each collection (loadouts reference entities by id).
  */
 export function checkIntegrity(bundle: Bundle): string[] {
   const errors: string[] = [];
   const skillIds = new Set(bundle.skills.map((s) => s.id));
+  const bonusIds = new Set(bundle.bonuses.map((b) => b.id));
 
   const checkGrants = (where: string, grants: SkillGrant[]) => {
     for (const g of grants) {
@@ -283,11 +328,24 @@ export function checkIntegrity(bundle: Bundle): string[] {
   for (const c of bundle.charms) checkGrants(`charm ${c.id}`, c.skills);
   for (const b of bundle.bonuses) checkGrants(`bonus ${b.id}`, b.ranks.map((r) => r.skill));
 
-  const armorSetIds = new Set(bundle.armor.flatMap((a) => (a.setId ? [a.setId] : [])));
-  for (const b of bundle.bonuses) {
-    if (!armorSetIds.has(b.memberId)) {
-      errors.push(`bonus ${b.id} references set ${b.memberId} with no armor pieces`);
+  for (const a of bundle.armor) {
+    if (a.bonusId && !bonusIds.has(a.bonusId)) {
+      errors.push(`armor ${a.id} references unknown bonus ${a.bonusId}`);
     }
+  }
+  for (const w of bundle.weapons) {
+    if (w.bonusId && !bonusIds.has(w.bonusId)) {
+      errors.push(`weapon ${w.id} references unknown bonus ${w.bonusId}`);
+    }
+  }
+
+  const contributors = new Set([
+    ...bundle.armor.flatMap((a) => (a.bonusId ? [a.bonusId] : [])),
+    ...bundle.weapons.flatMap((w) => (w.bonusId ? [w.bonusId] : [])),
+  ]);
+  for (const b of bundle.bonuses) {
+    if (!contributors.has(b.memberId)) errors.push(`bonus ${b.id} has no gear that feeds it`);
+    if (b.ranks.length === 0) errors.push(`bonus ${b.id} has no ranks`);
   }
 
   const collections: [string, { id: string }[]][] = [
@@ -336,13 +394,13 @@ export async function writeBundle(bundle: Bundle, baseDir: string): Promise<stri
 }
 
 async function main(): Promise<void> {
-  console.log(`Fetching ${API_BASE} …`);
+  console.log(`Fetching MHWorldData @ ${UPSTREAM_COMMIT.slice(0, 7)} …`);
   const raw = await fetchSource();
   const bundle = buildBundle(raw, new Date().toISOString());
 
   const { valid, errors } = validateBundle(bundle);
   if (!valid) {
-    console.error('❌ Game-data schema validation failed:\n' + errors.join('\n'));
+    console.error('❌ Game-data schema validation failed:\n' + errors.slice(0, 20).join('\n'));
     process.exit(1);
   }
 
@@ -353,9 +411,10 @@ async function main(): Promise<void> {
   }
 
   const dir = await writeBundle(bundle, 'data');
+  const iceborne = bundle.weapons.filter((w) => (w.rarity ?? 0) >= 9).length;
   const counts = [
     `${bundle.skills.length} skills`,
-    `${bundle.weapons.length} weapons`,
+    `${bundle.weapons.length} weapons (${iceborne} Iceborne)`,
     `${bundle.armor.length} armor`,
     `${bundle.decorations.length} decorations`,
     `${bundle.charms.length} charms`,

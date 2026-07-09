@@ -49,10 +49,11 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 - [X] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` (loader folded into the registry rather than a separate `loader.ts`)
 - [X] T012 [P] Test (write first — must FAIL): import pipeline output is schema-valid and records title, data version, and source/provenance in `tests/integration/import.test.ts` (FR-008; Principle III)
 - [X] T013 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts` (FR-007, FR-008)
-      - Imports the real dataset from mhw-db.com: 181 skills, 1299 weapons, 1677 armor, 405 decorations, 314 charms, 171 set bonuses. Validated by Ajv **and** a referential-integrity pass (no dangling skill refs, no duplicate ids, every bonus points at a set with armor).
-      - Licensing verified: mhw-db.com's code is AGPL-3.0, but the game data is Capcom's and is not covered by it. Recorded in `NOTICE` and stamped into `provenance.json`.
-      - `lib/data/registry.ts` now serves this bundle (via the generated `data/mh-world/current.ts` pointer), so FR-007 holds for the running app. The old hand-authored `lib/data/sample.ts` is deleted; `lib/data/rise.ts` remains as the second title.
-      - Known data gap: mhw-db carries **no innate weapon skills** (0 of 1299), only decoration slots. Skill-based gear search (FR-010) therefore applies to armor/decorations/charms, not weapons.
+      - Imports **MHWorldData**, pinned to commit `be73622`: 178 skills, 3544 weapons (1767 Iceborne), 1595 armor, 404 decorations, 317 charms, 69 set bonuses. Joins are by English name and all resolve; validated by Ajv **and** a referential-integrity pass (no dangling skill/bonus refs, no duplicate ids, every bonus has gear that feeds it).
+      - Licensing verified: MHWorldData's build code is MIT, but the game data is Capcom's and is not covered by it. Recorded in `NOTICE` and stamped into `provenance.json`.
+      - `lib/data/registry.ts` serves this bundle (via the generated `data/mh-world/current.ts` pointer), so FR-007 holds for the running app. `lib/data/rise.ts` remains as the second title.
+      - Superseded mhw-db.com, whose weapons stop at the base game (max rarity 8, zero Iceborne) and which records no innate weapon skills at all. MHWorldData has 276 weapons with innate skills, so skill-based search (FR-010) works on weapons again.
+      - `data/mh-world/<version>/` is keyed on the upstream commit, so a re-import is reproducible rather than minting a new version per day.
 - [X] T014 Create Supabase migration for `profile`, `loadout`, `share_link` tables + indexes in `supabase/migrations/0001_core.sql`
 - [X] T015 Add RLS policies (owner-scoped) + `get_shared_loadout(token)` SECURITY DEFINER function + profile auto-insert trigger in `supabase/migrations/0002_rls.sql`
 - [X] T016 Generate typed DB types to `lib/db/types.ts` and add Supabase server/browser client helpers in `lib/db/client.ts`
@@ -84,10 +85,11 @@ known-correct values and invalid decoration placement is rejected (no account ne
 
 - [X] T024 [P] [US1] Implement skill aggregation + capping in `lib/domain/skills.ts` (FR-002, FR-003)
 - [X] T025 [P] [US1] Implement set/group bonus evaluation in `lib/domain/bonuses.ts` (FR-004)
+      - Fixed: bonuses were counted by `setId`, but one bonus spans several sets (Bazel α and Bazel β both feed "Bazelgeuse Protection"), so mixing them never activated the bonus though it does in game. Pieces now carry a `bonusId` and are counted by that. Weapons may carry one too — MH World's Kjarr weapons count as a piece toward Kulve Taroth Essence.
 - [X] T026 [P] [US1] Implement slot-fit + build validation in `lib/domain/validate.ts` (FR-005)
 - [X] T027 [US1] Implement the compose/recompute entry point in `lib/domain/build.ts` (depends on T024–T026; FR-006)
 - [X] T028 [US1] Load game data on the client via TanStack Query in `lib/data/useGameData.ts`
-      - Built without TanStack Query: the bundle is statically imported and indexed in a `useMemo`, so there is nothing async to cache. Adds ~51 kB gzipped to the `/build` chunk. Revisit if data ever moves behind a fetch.
+      - Built without TanStack Query: the bundle is statically imported and indexed in a `useMemo`, so there is nothing async to cache. The data chunk is ~87 kB gzipped (1015 kB raw). Revisit if data ever moves behind a fetch.
 - [X] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearPicker.tsx` (FR-001, FR-010)
 - [X] T030 [P] [US1] Build decoration slot editor in `components/build/DecorationSlots.tsx` (FR-005)
 - [X] T031 [P] [US1] Build skills + set-bonus results panel in `components/build/SkillsPanel.tsx` (FR-002–004)
@@ -197,7 +199,9 @@ cross-title mixing is possible.
 
 **Purpose**: Quality, correctness, and release-readiness across stories.
 
-- [ ] T056 [P] Handle stale/removed gear when opening a loadout after a data-version change (graceful notice) in `lib/data/registry.ts` and `app/loadouts/page.tsx`
+- [X] T056 [P] Handle stale/removed gear when opening a loadout after a data-version change (graceful notice) in `lib/data/stale.ts`, `app/build/page.tsx`, and `app/loadouts/page.tsx`
+      - Pure detection/pruning in `lib/data/stale.ts`. Opening a build with vanished gear now clears just that gear, keeps the rest, and explains why; the loadouts list flags stale saves. Previously it rendered a blank picker beside an `UNKNOWN_ENTITY` validation error.
+      - Exercised for real by the MHWorldData migration, which re-derived every entity id.
 - [ ] T057 [P] Performance check: verify instant (<100 ms) recompute on typical edits (SC-005) in `tests/unit/perf.test.ts`
 - [X] T058 [P] Accessibility sweep (keyboard + axe) across build/save/share flows (SC-006)
 - [ ] T059 Security/RLS review: confirm no cross-account access and shares are read-only + revocable (Principle IV)

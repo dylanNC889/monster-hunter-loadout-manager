@@ -130,8 +130,9 @@ a {
 .picker-controls:empty {
   display: none;
 }
-.picker-category {
-  flex: 0 1 12rem;
+.picker-category,
+.picker-sort {
+  flex: 0 1 11rem;
 }
 .picker-controls .gear-search {
   flex: 1 1 10rem;
