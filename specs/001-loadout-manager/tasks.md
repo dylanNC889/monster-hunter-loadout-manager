@@ -28,9 +28,9 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 **Purpose**: Project initialization and tooling.
 
 - [X] T001 Initialize Next.js (App Router) + TypeScript project at repo root (`package.json`, `tsconfig.json`, `next.config.mjs`, base `app/layout.tsx` and `app/page.tsx`)
-- [ ] T002 [P] Configure ESLint + Prettier in `.eslintrc.cjs` and `.prettierrc`
+- [X] T002 [P] Configure ESLint + Prettier in `.eslintrc.cjs` and `.prettierrc`
 - [X] T003 [P] Configure Vitest (unit + integration projects) in `vitest.config.ts`
-- [ ] T004 [P] Configure Playwright + axe-core in `playwright.config.ts` and `tests/e2e/axe.ts`
+- [X] T004 [P] Configure Playwright + axe-core in `playwright.config.ts` and `tests/e2e/axe.ts`
 - [X] T005 [P] Add `.env.example` and confirm `.env*` is git-ignored (Supabase URL/anon/service-role keys)
 - [X] T006 Initialize Supabase local dev config in `supabase/config.toml` (CLI stack)
 - [X] T007 [P] Add npm scripts (`dev`, `test:unit`, `test:integration`, `test:e2e`, `test`, `import:mh-world`) to `package.json`
@@ -73,8 +73,8 @@ known-correct values and invalid decoration placement is rejected (no account ne
 - [X] T019 [P] [US1] Unit tests for skill aggregation + max-level capping/wasted points (fixtures) in `tests/unit/skills.test.ts` (FR-002, FR-003)
 - [X] T020 [P] [US1] Unit tests for set/group bonus threshold activation in `tests/unit/bonuses.test.ts` (FR-004)
 - [X] T021 [P] [US1] Unit tests for decoration slot-fit + build validation (incl. partial builds) in `tests/unit/validate.test.ts` (FR-005)
-- [ ] T022 [P] [US1] E2E + axe test for the build flow in `tests/e2e/build.spec.ts` (FR-001, FR-006, SC-006)
-- [ ] T023 [P] [US1] E2E test for gear search/filter by name/skill/slot in `tests/e2e/search.spec.ts` (FR-010)
+- [X] T022 [P] [US1] E2E + axe test for the build flow in `tests/e2e/build.spec.ts` (FR-001, FR-006, SC-006)
+- [X] T023 [P] [US1] E2E test for gear search/filter by name/skill/slot in `tests/e2e/search.spec.ts` (FR-010)
 
 ### Implementation for User Story 1
 
@@ -127,7 +127,7 @@ account cannot see it.
 ### Tests for User Story 2 (write first — must FAIL) ⚠️
 
 - [ ] T039 [P] [US2] Integration tests for loadouts CRUD + RLS owner-scoping in `tests/integration/loadouts.test.ts` (FR-013, FR-015–017)
-- [ ] T040 [P] [US2] E2E test for save/edit/rename/duplicate/delete/persist in `tests/e2e/loadouts.spec.ts` (SC-003)
+- [X] T040 [P] [US2] E2E test for save/edit/rename/duplicate/delete/persist in `tests/e2e/loadouts.spec.ts` (SC-003)
 
 ### Implementation for User Story 2
 
@@ -151,7 +151,7 @@ viewers can copy a shared build into their own collection.
 ### Tests for User Story 3 (write first — must FAIL) ⚠️
 
 - [ ] T045 [P] [US3] Integration tests for share create/resolve/revoke + copy in `tests/integration/shares.test.ts` (FR-018–021)
-- [ ] T046 [P] [US3] E2E test for read-only shared view + revoke + copy-to-own in `tests/e2e/share.spec.ts` (SC-004)
+- [X] T046 [P] [US3] E2E test for read-only shared view + revoke + copy-to-own in `tests/e2e/share.spec.ts` (SC-004)
 
 ### Implementation for User Story 3
 
@@ -175,7 +175,7 @@ cross-title mixing is possible.
 
 ### Tests for User Story 5 (write first — must FAIL) ⚠️
 
-- [ ] T052 [P] [US5] E2E test for title switching + cross-title isolation in `tests/e2e/titles.spec.ts` (FR-009)
+- [X] T052 [P] [US5] E2E test for title switching + cross-title isolation in `tests/e2e/titles.spec.ts` (FR-009)
 - [X] T053 [P] [US5] Unit test asserting registry/loader isolation (adding a title = data only) in `tests/unit/registry.test.ts` (SC-007)
 
 ### Implementation for User Story 5
@@ -193,7 +193,7 @@ cross-title mixing is possible.
 
 - [ ] T056 [P] Handle stale/removed gear when opening a loadout after a data-version change (graceful notice) in `lib/data/loader.ts` and `components/loadouts/`
 - [ ] T057 [P] Performance check: verify instant (<100 ms) recompute on typical edits (SC-005) in `tests/unit/perf.test.ts`
-- [ ] T058 [P] Accessibility sweep (keyboard + axe) across build/save/share flows (SC-006)
+- [X] T058 [P] Accessibility sweep (keyboard + axe) across build/save/share flows (SC-006)
 - [ ] T059 Security/RLS review: confirm no cross-account access and shares are read-only + revocable (Principle IV)
 - [ ] T060 [P] Documentation: update `README.md` with setup + `import:mh-world` usage
 - [ ] T061 Run `quickstart.md` validation scenarios end-to-end and confirm all suites green

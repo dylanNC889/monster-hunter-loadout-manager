@@ -10,6 +10,7 @@
     "lint": "next lint",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
+    "test:e2e": "playwright test",
     "test:watch": "vitest"
   },
   "dependencies": {
@@ -20,9 +21,15 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "ajv": "^8.17.1",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.1.6",
+    "prettier": "^3.4.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }
