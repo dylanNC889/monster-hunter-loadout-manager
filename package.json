@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",
+    "@electric-sql/pglite": "^0.5.4",
     "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
