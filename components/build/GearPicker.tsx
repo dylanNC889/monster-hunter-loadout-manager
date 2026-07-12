@@ -33,6 +33,8 @@ interface GearPickerProps {
   groupNoun?: string;
   /** Categories to list first, in this order. The rest sort alphabetically. */
   groupOrder?: readonly string[];
+  /** Text of the "nothing selected" option. */
+  emptyLabel?: string;
 }
 
 const ALL = '__all__';
@@ -49,6 +51,7 @@ export function GearPicker({
   searchable = false,
   groupNoun,
   groupOrder,
+  emptyLabel = '— none —',
 }: GearPickerProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>(ALL);
@@ -140,7 +143,7 @@ export function GearPicker({
       </div>
 
       <select value={value ?? ''} onChange={(e) => onChange(e.target.value || null)} aria-label={label}>
-        <option value="">— none —</option>
+        <option value="">{emptyLabel}</option>
         {shown.map((o) => (
           <option key={o.id} value={o.id}>
             {o.name}

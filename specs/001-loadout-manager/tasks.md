@@ -92,6 +92,7 @@ known-correct values and invalid decoration placement is rejected (no account ne
       - Built without TanStack Query: the bundle is statically imported and indexed in a `useMemo`, so there is nothing async to cache. The data chunk is ~87 kB gzipped (1015 kB raw). Revisit if data ever moves behind a fetch.
 - [X] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearPicker.tsx` (FR-001, FR-010)
 - [X] T030 [P] [US1] Build decoration slot editor in `components/build/DecorationSlots.tsx` (FR-005)
+      - Each slot reuses `GearPicker`, so it narrows by decoration size (size-4 first), sorts by rarity, and searches by name or granted skill — a size-4 slot otherwise offers all 404 decorations, 299 of them size-4 combo jewels. Slots are labelled per owning piece (`Weapon slot 1`, `Head slot 2`) to stay unique.
 - [X] T031 [P] [US1] Build skills + set-bonus results panel in `components/build/SkillsPanel.tsx` (FR-002–004)
 - [X] T032 [US1] Assemble the builder page wiring instant recompute + validity display in `app/build/page.tsx` (depends on T027–T031; FR-006, SC-005)
 

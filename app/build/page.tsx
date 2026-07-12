@@ -249,9 +249,11 @@ export default function BuildPage() {
             <>
               {weapon.skills.length > 0 && <p className="piece-skills">{skillNames(weapon.skills)}</p>}
               <DecorationSlots
+                owner="Weapon"
                 slots={weapon.slots}
                 value={weaponSel.decorations}
                 decorations={decorations}
+                idx={idx}
                 onChange={setWeaponDeco}
               />
             </>
@@ -288,9 +290,11 @@ export default function BuildPage() {
                   <>
                     {piece.skills.length > 0 && <p className="piece-skills">{skillNames(piece.skills)}</p>}
                     <DecorationSlots
+                      owner={SLOT_LABEL[slot]}
                       slots={piece.decorationSlots}
                       value={sel.decorations}
                       decorations={decorations}
+                      idx={idx}
                       onChange={(i, decoId) => setArmorDeco(slot, i, decoId)}
                     />
                   </>

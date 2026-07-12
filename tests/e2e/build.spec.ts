@@ -20,7 +20,7 @@ test.describe('Build & validate a loadout (US1)', () => {
     await page.goto('/build');
     // Purgation's Atrocity has exactly one size-1 slot.
     await page.getByLabel('Weapon', { exact: true }).selectOption('mhw-weapon-10');
-    const slot = page.getByLabel(/Slot 1/);
+    const slot = page.getByLabel('Weapon slot 1', { exact: true });
     await expect(slot).toBeVisible();
     await expect(slot.locator('option', { hasText: 'size 2' })).toHaveCount(0);
     await expect(slot.locator('option', { hasText: 'size 1' })).not.toHaveCount(0);
