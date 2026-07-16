@@ -33,21 +33,31 @@ test.describe('Advanced filters and sorts', () => {
   test('rarity options list every tier from 12 down to 1', async ({ page }) => {
     await page.goto('/build');
     await page.getByRole('button', { name: /More filters/ }).first().click();
-    await expect(page.getByLabel('Weapon minimum rarity').locator('option')).toHaveText([
-      'Any rarity',
-      'R12+',
-      'R11+',
-      'R10+',
-      'R9+',
-      'R8+',
-      'R7+',
-      'R6+',
-      'R5+',
-      'R4+',
-      'R3+',
-      'R2+',
-      'R1+',
-    ]);
+    const expected = ['Any', 'R12', 'R11', 'R10', 'R9', 'R8', 'R7', 'R6', 'R5', 'R4', 'R3', 'R2', 'R1'];
+    await expect(page.getByLabel('Weapon minimum rarity').locator('option')).toHaveText(expected);
+    await expect(page.getByLabel('Weapon maximum rarity').locator('option')).toHaveText(expected);
+  });
+
+  test('rarity min and max together pick a single rarity', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByLabel('Weapon type').selectOption('Bow');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await page.getByLabel('Weapon minimum rarity').selectOption('12');
+    await page.getByLabel('Weapon maximum rarity').selectOption('12');
+    // Only R12 bows: the R12 Alatreon bow stays, the R11 Accursed Arc drops.
+    await expect(gearOption(page, 'Weapon', 'Alatreon Commandment')).not.toHaveCount(0);
+    await expect(gearOption(page, 'Weapon', 'Accursed Arc')).toHaveCount(0);
+  });
+
+  test('rarity min and max form a range', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByLabel('Weapon type').selectOption('Bow');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await page.getByLabel('Weapon minimum rarity').selectOption('10');
+    await page.getByLabel('Weapon maximum rarity').selectOption('11');
+    // R10–11 only: the R12 Alatreon bow is excluded, but the range is non-empty.
+    await expect(gearOption(page, 'Weapon', 'Alatreon Commandment')).toHaveCount(0);
+    await expect(gearNames(page, 'Weapon')).not.toHaveCount(0);
   });
 
   test('element filter narrows weapons to one element', async ({ page }) => {

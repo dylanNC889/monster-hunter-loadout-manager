@@ -264,21 +264,38 @@ export function GearListbox({
             </label>
           )}
           {filters?.rarity && rarityChoices.length > 0 && (
-            <label className="filter-field">
-              <span className="small">Min rarity</span>
-              <select
-                value={model.minRarity}
-                onChange={(e) => model.setMinRarity(Number(e.target.value))}
-                aria-label={`${label} minimum rarity`}
-              >
-                <option value={0}>Any rarity</option>
-                {rarityChoices.map((r) => (
-                  <option key={r} value={r}>
-                    R{r}+
-                  </option>
-                ))}
-              </select>
-            </label>
+            <>
+              <label className="filter-field">
+                <span className="small">Min rarity</span>
+                <select
+                  value={model.minRarity}
+                  onChange={(e) => model.setMinRarity(Number(e.target.value))}
+                  aria-label={`${label} minimum rarity`}
+                >
+                  <option value={0}>Any</option>
+                  {rarityChoices.map((r) => (
+                    <option key={r} value={r}>
+                      R{r}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="filter-field">
+                <span className="small">Max rarity</span>
+                <select
+                  value={model.maxRarity}
+                  onChange={(e) => model.setMaxRarity(Number(e.target.value))}
+                  aria-label={`${label} maximum rarity`}
+                >
+                  <option value={0}>Any</option>
+                  {rarityChoices.map((r) => (
+                    <option key={r} value={r}>
+                      R{r}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </>
           )}
           {filters?.slots && (
             <label className="filter-field">

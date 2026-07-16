@@ -88,9 +88,11 @@ export function usePickerModel(
   const [category, setCategory] = useState<string>(ALL);
   const [sort, setSort] = useState<string>(sorts[0]?.key ?? 'name');
 
-  // Advanced-filter state.
+  // Advanced-filter state. Rarity is a min/max pair: equal = one rarity, different
+  // = a range, either at 0 = open on that end.
   const [skill, setSkill] = useState<string>(ALL);
   const [minRarity, setMinRarity] = useState(0);
+  const [maxRarity, setMaxRarity] = useState(0);
   const [minSlot, setMinSlot] = useState(0);
   const [element, setElement] = useState<string>(ALL);
 
@@ -127,6 +129,9 @@ export function usePickerModel(
   if (filters?.rarity && minRarity > 0) {
     pool = pool.filter((o) => (o.rarity ?? 0) >= minRarity);
   }
+  if (filters?.rarity && maxRarity > 0) {
+    pool = pool.filter((o) => (o.rarity ?? 0) <= maxRarity);
+  }
   if (filters?.slots && minSlot > 0) {
     pool = pool.filter((o) => (o.slots ?? []).some((s) => s >= minSlot));
   }
@@ -150,13 +155,14 @@ export function usePickerModel(
 
   const activeFilterCount =
     (filters?.skills && skill !== ALL ? 1 : 0) +
-    (filters?.rarity && minRarity > 0 ? 1 : 0) +
+    (filters?.rarity && (minRarity > 0 || maxRarity > 0) ? 1 : 0) +
     (filters?.slots && minSlot > 0 ? 1 : 0) +
     (filters?.elements && element !== ALL ? 1 : 0);
 
   function clearFilters() {
     setSkill(ALL);
     setMinRarity(0);
+    setMaxRarity(0);
     setMinSlot(0);
     setElement(ALL);
   }
@@ -178,6 +184,8 @@ export function usePickerModel(
     setSkill,
     minRarity,
     setMinRarity,
+    maxRarity,
+    setMaxRarity,
     minSlot,
     setMinSlot,
     element,
