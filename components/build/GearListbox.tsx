@@ -3,6 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import {
   FILTER_ALL,
+  FILTER_NONE,
   rarityTier,
   usePickerModel,
   type FilterConfig,
@@ -305,6 +306,7 @@ export function GearListbox({
                 aria-label={`${label} element`}
               >
                 <option value={FILTER_ALL}>Any element</option>
+                <option value={FILTER_NONE}>None (raw)</option>
                 {filters.elements.map((el) => (
                   <option key={el} value={el}>
                     {el}

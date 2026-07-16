@@ -52,6 +52,7 @@ export interface PickerModelOptions {
 }
 
 const ALL = '__all__';
+const NONE = '__none__';
 const DEFAULT_SORTS: SortDef[] = [
   { key: 'rarity', label: 'Rarity (high → low)' },
   { key: 'name', label: 'Name (A–Z)' },
@@ -130,7 +131,7 @@ export function usePickerModel(
     pool = pool.filter((o) => (o.slots ?? []).some((s) => s >= minSlot));
   }
   if (filters?.elements && element !== ALL) {
-    pool = pool.filter((o) => o.element === element);
+    pool = element === NONE ? pool.filter((o) => !o.element) : pool.filter((o) => o.element === element);
   }
 
   // Keep the currently selected option available even if narrowed or filtered out.
@@ -196,3 +197,5 @@ export function rarityTier(rarity: number): number {
 }
 
 export const FILTER_ALL = ALL;
+/** Element-filter value for "no element" (raw weapons). */
+export const FILTER_NONE = NONE;

@@ -25,6 +25,17 @@ test.describe('Advanced filters and sorts', () => {
     await expect(gearOption(page, 'Weapon', 'Alatreon Commandment')).toHaveCount(0);
   });
 
+  test('element filter can isolate raw (elementless) weapons', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByLabel('Weapon type').selectOption('Great Sword');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await page.getByLabel('Weapon element').selectOption({ label: 'None (raw)' });
+
+    // Raw great swords remain; elemental ones (Alatreon Revolution is Dragon) drop.
+    await expect(gearNames(page, 'Weapon')).not.toHaveCount(0);
+    await expect(gearOption(page, 'Weapon', 'Alatreon Revolution')).toHaveCount(0);
+  });
+
   test('the filter button shows how many filters are active, and clears them', async ({ page }) => {
     await page.goto('/build');
     const toggle = page.getByRole('button', { name: /More filters/ }).first();
