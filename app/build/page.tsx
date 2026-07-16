@@ -15,7 +15,7 @@ import { useActiveTitle } from '../../lib/data/title-context';
 import { getGameIndex } from '../../lib/data/registry';
 import { ARMOR_RANK_ORDER, armorRankLabel, weaponTypeLabel } from '../../lib/data/labels';
 import { describeMissing, findMissingEntities, isStaleVersion, pruneMissing } from '../../lib/data/stale';
-import { GearPicker } from '../../components/build/GearPicker';
+import { GearListbox } from '../../components/build/GearListbox';
 import { DecorationSlots } from '../../components/build/DecorationSlots';
 import { SkillsPanel } from '../../components/build/SkillsPanel';
 import { getOne, saveNew, updateOne } from '../../lib/local/store';
@@ -230,9 +230,8 @@ export default function BuildPage() {
 
         <fieldset className="group">
           <legend>Weapon</legend>
-          <GearPicker
+          <GearListbox
             label="Weapon"
-            searchable
             groupNoun="type"
             value={weaponSel?.id ?? null}
             onChange={selectWeapon}
@@ -241,6 +240,8 @@ export default function BuildPage() {
               name: w.name,
               group: weaponTypeLabel(w.type),
               rarity: w.rarity,
+              slots: w.slots,
+              detail: skillNames(w.skills) || undefined,
               // The type moves into the category dropdown, but stays searchable.
               keywords: `${weaponTypeLabel(w.type)} ${w.type} ${skillNames(w.skills)}`,
             }))}
@@ -267,9 +268,8 @@ export default function BuildPage() {
             const piece = sel ? idx.armor.get(sel.id) : undefined;
             return (
               <div key={slot} className="armor-row">
-                <GearPicker
+                <GearListbox
                   label={SLOT_LABEL[slot]}
-                  searchable
                   groupNoun="rank"
                   groupOrder={ARMOR_RANK_ORDER}
                   value={sel?.id ?? null}
@@ -282,6 +282,8 @@ export default function BuildPage() {
                       hint: a.setName,
                       group: a.rank ? armorRankLabel(a.rank) : undefined,
                       rarity: a.rarity,
+                      slots: a.decorationSlots,
+                      detail: skillNames(a.skills) || undefined,
                       // Velkhana's armor is named "Rimeguard": the monster makes it findable.
                       keywords: `${a.monster ?? ''} ${skillNames(a.skills)}`,
                     }))}
@@ -306,15 +308,15 @@ export default function BuildPage() {
 
         <fieldset className="group">
           <legend>Charm</legend>
-          <GearPicker
+          <GearListbox
             label="Charm"
-            searchable
             value={selection.charm?.id ?? null}
             onChange={selectCharm}
             options={idx.data.charms.map((c) => ({
               id: c.id,
               name: c.name,
               rarity: c.rarity,
+              detail: skillNames(c.skills) || undefined,
               keywords: skillNames(c.skills),
             }))}
           />

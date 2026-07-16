@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { expectGearEmpty, expectGearSelected } from './gear';
 
 /**
  * T056: a loadout saved against older game data must announce itself, not render a
@@ -8,7 +9,8 @@ import { test, expect, type Page } from '@playwright/test';
  * `mhw-weapon-999999` is the shape of an id that used to resolve and no longer does.
  */
 const KEY = 'mhlm.loadouts.v1';
-const HEAD = 'mhw-armor-522'; // Bazel Helm α — still exists
+const HEAD = 'mhw-armor-522'; // stored by id (localStorage keeps ids)
+const HEAD_NAME = 'Bazel Helm α'; // …the same piece, addressed by name in the UI
 
 const STORED = [
   {
@@ -59,12 +61,11 @@ test.describe('Stale game data (T056)', () => {
     await page.goto('/build?load=stale-missing');
 
     await expect(page.getByText(/older game data/i)).toBeVisible();
-    await expect(page.getByText(/no longer exists/i)).toBeVisible();
-    await expect(page.getByText(/weapon/i).first()).toBeVisible();
+    await expect(page.getByText(/cleared: weapon/i)).toBeVisible();
 
     // The vanished weapon is cleared; the gear that survives is kept.
-    await expect(page.getByLabel('Weapon', { exact: true })).toHaveValue('');
-    await expect(page.getByLabel('Head', { exact: true })).toHaveValue(HEAD);
+    await expectGearEmpty(page, 'Weapon');
+    await expectGearSelected(page, 'Head', HEAD_NAME);
 
     // ...and the pruned build computes rather than reporting UNKNOWN_ENTITY.
     await expect(page.locator('.panel').getByText('Build is valid')).toBeVisible();
@@ -75,14 +76,14 @@ test.describe('Stale game data (T056)', () => {
     await page.goto('/build?load=stale-version-only');
 
     await expect(page.getByText(/all its gear still exists/i)).toBeVisible();
-    await expect(page.getByLabel('Head', { exact: true })).toHaveValue(HEAD);
+    await expectGearSelected(page, 'Head', HEAD_NAME);
   });
 
   test('a build saved against the current data shows no warning', async ({ page }) => {
     await seed(page);
     await page.goto('/build?load=current');
 
-    await expect(page.getByLabel('Head', { exact: true })).toHaveValue(HEAD);
+    await expectGearSelected(page, 'Head', HEAD_NAME);
     await expect(page.getByText(/older game data/i)).toHaveCount(0);
   });
 

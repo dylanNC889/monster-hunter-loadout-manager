@@ -143,6 +143,113 @@ a {
   align-self: flex-end;
 }
 
+/* Rich gear list (main gear slots) --------------------------------------------- */
+.gear-listbox {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  max-height: 20rem;
+  overflow-y: auto;
+  margin-top: 0.35rem;
+}
+.gear-listbox:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.gear-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.gear-option:last-child {
+  border-bottom: none;
+}
+.gear-option.none-option {
+  /* Italic (not dim) de-emphasises this: muted text fails AA contrast once the
+     row is selected and gets the accent wash. */
+  color: var(--text);
+  font-style: italic;
+}
+/* Hover and keyboard-active share the same subtle wash... */
+.gear-option:hover,
+.gear-option.active {
+  background: rgba(232, 147, 58, 0.1);
+}
+/* ...while the committed selection gets an accent rail so it stays distinct. */
+.gear-option.selected {
+  background: rgba(232, 147, 58, 0.16);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.gear-option-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.gear-option-name {
+  font-weight: 600;
+}
+.gear-option-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+.gear-option-hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.gear-option-detail {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+/* On a selected row the accent wash lifts the background enough that muted text
+   drops below AA contrast, so brighten the secondary text there. */
+.gear-option.selected .gear-option-detail,
+.gear-option.selected .gear-option-hint {
+  color: var(--text);
+}
+
+.rarity-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.rarity-chip.tier-1 { background: #3a4048; color: #cbd2dc; }
+.rarity-chip.tier-2 { background: #2f4a3a; color: #8fe0b4; }
+.rarity-chip.tier-3 { background: #34406b; color: #a9bcff; }
+.rarity-chip.tier-4 { background: #503a66; color: #d7b0ff; }
+.rarity-chip.tier-5 { background: #5c3320; color: #ffb27a; border-color: var(--accent); }
+
+.slot-pips {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+.slot-pip {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 3px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--text);
+}
+
+.gear-listbox-empty {
+  padding: 0.6rem;
+  margin: 0;
+}
+
 select,
 .gear-search {
   background: var(--panel-2);

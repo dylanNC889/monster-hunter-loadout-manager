@@ -1,21 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { matchesQuery } from '../../lib/data/filter';
+import { usePickerModel, type Option, type SortKey } from './picker-model';
 
-export interface Option {
-  id: string;
-  name: string;
-  hint?: string;
-  /** Extra searchable text (e.g. granted skill names) not shown in the label. */
-  keywords?: string;
-  /** Display label of the category this option belongs to (e.g. 'Great Sword'). */
-  group?: string;
-  /** Drives the "Rarity" sort. Options without it sort last. */
-  rarity?: number;
-}
-
-type SortKey = 'rarity' | 'name';
+export type { Option };
 
 interface GearPickerProps {
   label: string;
@@ -41,8 +28,9 @@ const ALL = '__all__';
 
 /** Accessible labeled dropdown for choosing a single gear piece (or none), with an
  *  optional category narrower and a search box that filters by name, hint, or
- *  granted skill. Both are plain <select>s, so keyboard nav and screen-reader
- *  support come from the platform. */
+ *  granted skill. Plain <select>s, so keyboard nav and screen-reader support come
+ *  from the platform. Used where space is tight (decoration slots); the main gear
+ *  slots use the richer GearListbox. */
 export function GearPicker({
   label,
   options,
@@ -53,77 +41,33 @@ export function GearPicker({
   groupOrder,
   emptyLabel = '— none —',
 }: GearPickerProps) {
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<string>(ALL);
-  const [sort, setSort] = useState<SortKey>('rarity');
-
-  // A title whose data carries no rarity (MH Rise) just sorts by name.
-  const hasRarity = useMemo(() => options.some((o) => typeof o.rarity === 'number'), [options]);
-  const activeSort: SortKey = hasRarity ? sort : 'name';
-
-  const groups = useMemo(() => {
-    const present = new Set<string>();
-    for (const o of options) if (o.group) present.add(o.group);
-    const alphabetical = [...present].sort((a, b) => a.localeCompare(b));
-    if (!groupOrder) return alphabetical;
-    const first = groupOrder.filter((g) => present.has(g));
-    return [...first, ...alphabetical.filter((g) => !first.includes(g))];
-  }, [options, groupOrder]);
-
-  const showCategories = Boolean(groupNoun) && groups.length > 1;
-
-  // Derived, not stored: switching game title swaps the option set, and a category
-  // from the old title must not silently empty the list.
-  const activeCategory = category !== ALL && groups.includes(category) ? category : ALL;
-
-  const inCategory =
-    showCategories && activeCategory !== ALL
-      ? options.filter((o) => o.group === activeCategory)
-      : options;
-
-  const filtered =
-    searchable && query.trim()
-      ? inCategory.filter((o) => matchesQuery(`${o.name} ${o.hint ?? ''} ${o.keywords ?? ''}`, query))
-      : inCategory;
-
-  // Keep the currently selected option available even if narrowed or filtered out.
-  const available =
-    value && !filtered.some((o) => o.id === value)
-      ? [...filtered, ...options.filter((o) => o.id === value)]
-      : filtered;
-
-  // Endgame gear first by default; ties (and rarity-less data) fall back to name.
-  const shown = [...available].sort((a, b) =>
-    activeSort === 'name'
-      ? a.name.localeCompare(b.name)
-      : (b.rarity ?? -1) - (a.rarity ?? -1) || a.name.localeCompare(b.name),
-  );
+  const model = usePickerModel(options, value, { searchable, groupNoun, groupOrder });
 
   return (
     <div className="picker">
       <span className="picker-label">{label}</span>
 
       <div className="picker-controls">
-        {showCategories && (
+        {model.showCategories && (
           <select
             className="picker-category"
-            value={activeCategory}
-            onChange={(e) => setCategory(e.target.value)}
+            value={model.category}
+            onChange={(e) => model.setCategory(e.target.value)}
             aria-label={`${label} ${groupNoun}`}
           >
             <option value={ALL}>All {groupNoun}s</option>
-            {groups.map((g) => (
+            {model.groups.map((g) => (
               <option key={g} value={g}>
                 {g}
               </option>
             ))}
           </select>
         )}
-        {hasRarity && (
+        {model.hasRarity && (
           <select
             className="picker-sort"
-            value={activeSort}
-            onChange={(e) => setSort(e.target.value as SortKey)}
+            value={model.sort}
+            onChange={(e) => model.setSort(e.target.value as SortKey)}
             aria-label={`Sort ${label}`}
           >
             <option value="rarity">Rarity (high → low)</option>
@@ -135,8 +79,8 @@ export function GearPicker({
             type="search"
             className="gear-search"
             placeholder={`Filter ${label.toLowerCase()}…`}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={model.query}
+            onChange={(e) => model.setQuery(e.target.value)}
             aria-label={`Filter ${label} by name or skill`}
           />
         )}
@@ -144,7 +88,7 @@ export function GearPicker({
 
       <select value={value ?? ''} onChange={(e) => onChange(e.target.value || null)} aria-label={label}>
         <option value="">{emptyLabel}</option>
-        {shown.map((o) => (
+        {model.shown.map((o) => (
           <option key={o.id} value={o.id}>
             {o.name}
             {o.hint ? ` — ${o.hint}` : ''}
@@ -153,7 +97,7 @@ export function GearPicker({
       </select>
 
       <span className="picker-count small muted">
-        {shown.length} {shown.length === 1 ? 'option' : 'options'}
+        {model.shown.length} {model.shown.length === 1 ? 'option' : 'options'}
       </span>
     </div>
   );

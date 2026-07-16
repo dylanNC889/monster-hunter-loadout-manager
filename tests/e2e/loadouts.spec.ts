@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { expectNoA11yViolations } from './axe';
+import { expectGearSelected, pickGear } from './gear';
 
 test('save, list, persist, open, and delete a loadout locally (US2)', async ({ page }) => {
   await page.goto('/build');
-  await page.getByLabel('Head', { exact: true }).selectOption('mhw-armor-522');
+  await pickGear(page, 'Head', 'Bazel Helm α');
   await page.getByLabel('Loadout name').fill('E2E Test Build');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('Saved in this browser.')).toBeVisible();
@@ -19,7 +20,7 @@ test('save, list, persist, open, and delete a loadout locally (US2)', async ({ p
   // Open restores the exact build
   await page.getByRole('link', { name: 'Open' }).first().click();
   await expect(page.getByLabel('Loadout name')).toHaveValue('E2E Test Build');
-  await expect(page.getByLabel('Head', { exact: true })).toHaveValue('mhw-armor-522');
+  await expectGearSelected(page, 'Head', 'Bazel Helm α');
 
   // Delete removes it
   await page.goto('/loadouts');

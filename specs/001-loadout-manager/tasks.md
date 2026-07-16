@@ -90,7 +90,8 @@ known-correct values and invalid decoration placement is rejected (no account ne
 - [X] T027 [US1] Implement the compose/recompute entry point in `lib/domain/build.ts` (depends on T024–T026; FR-006)
 - [X] T028 [US1] Load game data on the client via TanStack Query in `lib/data/useGameData.ts`
       - Built without TanStack Query: the bundle is statically imported and indexed in a `useMemo`, so there is nothing async to cache. The data chunk is ~87 kB gzipped (1015 kB raw). Revisit if data ever moves behind a fetch.
-- [X] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearPicker.tsx` (FR-001, FR-010)
+- [X] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearListbox.tsx` (FR-001, FR-010)
+      - The main gear slots use `GearListbox`: a custom accessible listbox (role=listbox, arrow/Enter keyboard nav) with rich rows — name, rarity chip, slot pips, granted skills — so a long list is scannable rather than a wall of text. Filter/narrow/sort logic is shared with the decoration dropdowns via `usePickerModel` (components/build/picker-model.ts). Rows are capped at 50 (a weapon list is 3544); the rest are reached by narrowing/searching, and the selection always stays visible.
 - [X] T030 [P] [US1] Build decoration slot editor in `components/build/DecorationSlots.tsx` (FR-005)
       - Each slot reuses `GearPicker`, so it narrows by decoration size (size-4 first), sorts by rarity, and searches by name or granted skill — a size-4 slot otherwise offers all 404 decorations, 299 of them size-4 combo jewels. Slots are labelled per owning piece (`Weapon slot 1`, `Head slot 2`) to stay unique.
 - [X] T031 [P] [US1] Build skills + set-bonus results panel in `components/build/SkillsPanel.tsx` (FR-002–004)

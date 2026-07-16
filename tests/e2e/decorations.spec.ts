@@ -1,16 +1,18 @@
 import { test, expect } from '@playwright/test';
+import { pickGear } from './gear';
 
 /**
- * Decoration slots use the same controls as the gear pickers: a size-4 slot
- * otherwise offers all 404 decorations, 299 of which are size-4 combo jewels.
+ * Decoration slots use the same controls as the gear pickers, but stay native
+ * dropdowns (a build can show a dozen of them at once). A size-4 slot otherwise
+ * offers all 404 decorations, 299 of which are size-4 combo jewels.
  */
-const SIZE_4_WEAPON = 'mhw-weapon-20001'; // Safi's Hellsplitter — one size-4 slot
-const SIZE_1_WEAPON = 'mhw-weapon-10'; // Purgation's Atrocity — one size-1 slot
+const SIZE_4_WEAPON = "Safi's Hellsplitter"; // one size-4 slot
+const SIZE_1_WEAPON = "Purgation's Atrocity"; // one size-1 slot
 
 test.describe('Decoration slots', () => {
   test('a size-4 slot narrows by decoration size', async ({ page }) => {
     await page.goto('/build');
-    await page.getByLabel('Weapon', { exact: true }).selectOption(SIZE_4_WEAPON);
+    await pickGear(page, 'Weapon', SIZE_4_WEAPON);
     const slot = page.getByLabel('Weapon slot 1', { exact: true });
 
     // Everything that fits is offered until a size is chosen.
@@ -25,7 +27,7 @@ test.describe('Decoration slots', () => {
   // Only size-1 decorations fit a size-1 slot, so there is nothing to narrow.
   test('a size-1 slot hides the size dropdown', async ({ page }) => {
     await page.goto('/build');
-    await page.getByLabel('Weapon', { exact: true }).selectOption(SIZE_1_WEAPON);
+    await pickGear(page, 'Weapon', SIZE_1_WEAPON);
 
     await expect(page.getByLabel('Weapon slot 1', { exact: true })).toBeVisible();
     await expect(page.getByLabel('Weapon slot 1 size')).toHaveCount(0);
@@ -33,7 +35,7 @@ test.describe('Decoration slots', () => {
 
   test('sorts decorations by rarity, then by name on request', async ({ page }) => {
     await page.goto('/build');
-    await page.getByLabel('Weapon', { exact: true }).selectOption(SIZE_4_WEAPON);
+    await pickGear(page, 'Weapon', SIZE_4_WEAPON);
     const slot = page.getByLabel('Weapon slot 1', { exact: true });
 
     // Index 0 is the "— empty —" placeholder.
@@ -45,7 +47,7 @@ test.describe('Decoration slots', () => {
   // "Ironwall Jewel 1" grants Guard but says so nowhere in its name.
   test('filters decorations by the skill they grant', async ({ page }) => {
     await page.goto('/build');
-    await page.getByLabel('Weapon', { exact: true }).selectOption(SIZE_1_WEAPON);
+    await pickGear(page, 'Weapon', SIZE_1_WEAPON);
     const slot = page.getByLabel('Weapon slot 1', { exact: true });
 
     await page.getByLabel('Filter Weapon slot 1 by name or skill').fill('guard');
@@ -56,8 +58,8 @@ test.describe('Decoration slots', () => {
   // Each equipped piece gets its own slot controls; they must not collide.
   test('slots on different pieces are independently labelled', async ({ page }) => {
     await page.goto('/build');
-    await page.getByLabel('Weapon', { exact: true }).selectOption(SIZE_4_WEAPON);
-    await page.getByLabel('Head', { exact: true }).selectOption('mhw-armor-522'); // Bazel Helm α
+    await pickGear(page, 'Weapon', SIZE_4_WEAPON);
+    await pickGear(page, 'Head', 'Bazel Helm α'); // Bazel Helm α
 
     await expect(page.getByLabel('Weapon slot 1', { exact: true })).toBeVisible();
     await expect(page.getByLabel('Head slot 1', { exact: true })).toBeVisible();
