@@ -49,6 +49,15 @@ export async function expectGearSelected(page: Page, label: string, name: string
   await expect(exactRow(page, label, name)).toHaveAttribute('aria-selected', 'true');
 }
 
+/** Set a range <input> to a value the way a React controlled input expects. */
+export async function setRange(locator: Locator, value: number): Promise<void> {
+  await locator.evaluate((el, v) => {
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+    setter?.call(el, String(v));
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+}
+
 /** Assert nothing is selected in a slot (the None row is the selection). */
 export async function expectGearEmpty(page: Page, label: string): Promise<void> {
   // Matched by class, not name: "None" is a substring of e.g. "Donnerkanone".

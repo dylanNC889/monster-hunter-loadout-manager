@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { gearNames, gearOption } from './gear';
+import { expectNoA11yViolations } from './axe';
+import { gearNames, gearOption, setRange } from './gear';
 
 /** The advanced "More filters" panel and the extra sort options. */
 test.describe('Advanced filters and sorts', () => {
@@ -10,6 +11,9 @@ test.describe('Advanced filters and sorts', () => {
     await expect(page.getByLabel('Weapon element')).toBeVisible();
     await expect(page.getByLabel('Weapon minimum rarity')).toBeVisible();
     await expect(page.getByLabel('Weapon skill filter')).toBeVisible();
+
+    // Sweep the open panel (slider handles included) for WCAG violations.
+    await expectNoA11yViolations(page);
   });
 
   test('element options are ordered elements-then-status, raw at the top', async ({ page }) => {
@@ -30,31 +34,32 @@ test.describe('Advanced filters and sorts', () => {
     ]);
   });
 
-  test('rarity options list every tier from 12 down to 1', async ({ page }) => {
+  test('rarity is a min/max slider spanning every tier', async ({ page }) => {
     await page.goto('/build');
     await page.getByRole('button', { name: /More filters/ }).first().click();
-    const expected = ['Any', 'R12', 'R11', 'R10', 'R9', 'R8', 'R7', 'R6', 'R5', 'R4', 'R3', 'R2', 'R1'];
-    await expect(page.getByLabel('Weapon minimum rarity').locator('option')).toHaveText(expected);
-    await expect(page.getByLabel('Weapon maximum rarity').locator('option')).toHaveText(expected);
+    const min = page.getByLabel('Weapon minimum rarity');
+    await expect(min).toHaveAttribute('min', '1');
+    await expect(min).toHaveAttribute('max', '12');
+    await expect(page.getByLabel('Weapon maximum rarity')).toHaveAttribute('max', '12');
   });
 
-  test('rarity min and max together pick a single rarity', async ({ page }) => {
+  test('rarity slider handles at the same value pick a single rarity', async ({ page }) => {
     await page.goto('/build');
     await page.getByLabel('Weapon type').selectOption('Bow');
     await page.getByRole('button', { name: /More filters/ }).first().click();
-    await page.getByLabel('Weapon minimum rarity').selectOption('12');
-    await page.getByLabel('Weapon maximum rarity').selectOption('12');
+    await setRange(page.getByLabel('Weapon minimum rarity'), 12);
+    await setRange(page.getByLabel('Weapon maximum rarity'), 12);
     // Only R12 bows: the R12 Alatreon bow stays, the R11 Accursed Arc drops.
     await expect(gearOption(page, 'Weapon', 'Alatreon Commandment')).not.toHaveCount(0);
     await expect(gearOption(page, 'Weapon', 'Accursed Arc')).toHaveCount(0);
   });
 
-  test('rarity min and max form a range', async ({ page }) => {
+  test('rarity slider handles apart pick a range', async ({ page }) => {
     await page.goto('/build');
     await page.getByLabel('Weapon type').selectOption('Bow');
     await page.getByRole('button', { name: /More filters/ }).first().click();
-    await page.getByLabel('Weapon minimum rarity').selectOption('10');
-    await page.getByLabel('Weapon maximum rarity').selectOption('11');
+    await setRange(page.getByLabel('Weapon minimum rarity'), 10);
+    await setRange(page.getByLabel('Weapon maximum rarity'), 11);
     // R10–11 only: the R12 Alatreon bow is excluded, but the range is non-empty.
     await expect(gearOption(page, 'Weapon', 'Alatreon Commandment')).toHaveCount(0);
     await expect(gearNames(page, 'Weapon')).not.toHaveCount(0);
@@ -65,7 +70,7 @@ test.describe('Advanced filters and sorts', () => {
     await page.getByLabel('Weapon type').selectOption('Bow');
     await page.getByRole('button', { name: /More filters/ }).first().click();
     await page.getByLabel('Weapon element').selectOption('Ice');
-    await page.getByLabel('Weapon minimum rarity').selectOption('12');
+    await setRange(page.getByLabel('Weapon minimum rarity'), 12);
 
     // Only R12 ice bows remain; sorted by rarity then name, Alluring Evelia leads.
     await expect(gearNames(page, 'Weapon').first()).toHaveText('Alluring Evelia');
@@ -88,11 +93,11 @@ test.describe('Advanced filters and sorts', () => {
     await page.goto('/build');
     const toggle = page.getByRole('button', { name: /More filters/ }).first();
     await toggle.click();
-    await page.getByLabel('Weapon minimum rarity').selectOption('12');
+    await setRange(page.getByLabel('Weapon minimum rarity'), 12);
     await expect(page.getByRole('button', { name: 'More filters (1)' }).first()).toBeVisible();
 
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    await expect(page.getByLabel('Weapon minimum rarity')).toHaveValue('0');
+    await expect(page.getByRole('button', { name: 'More filters (1)' })).toHaveCount(0);
   });
 
   test('slot filter keeps only gear with a big enough slot', async ({ page }) => {

@@ -131,9 +131,22 @@ export function GearListbox({
     setActive(next);
   }
 
-  const maxRarity = options.reduce((m, o) => Math.max(m, o.rarity ?? 0), 0);
-  // Every rarity from the highest present down to 1.
-  const rarityChoices = Array.from({ length: maxRarity }, (_, i) => maxRarity - i);
+  // Rarity is a two-handle range slider. Model state keeps 0 = "no bound", so a
+  // handle parked at the extreme means no filtering on that end.
+  const rarities = options.map((o) => o.rarity).filter((r): r is number => typeof r === 'number');
+  const rarityMin = rarities.length ? Math.min(...rarities) : 0;
+  const rarityMax = rarities.length ? Math.max(...rarities) : 0;
+  const rLow = model.minRarity || rarityMin;
+  const rHigh = model.maxRarity || rarityMax;
+  const rPct = (v: number) => (rarityMax > rarityMin ? ((v - rarityMin) / (rarityMax - rarityMin)) * 100 : 0);
+  const setLow = (v: number) => {
+    const nv = Math.min(v, rHigh);
+    model.setMinRarity(nv <= rarityMin ? 0 : nv);
+  };
+  const setHigh = (v: number) => {
+    const nv = Math.max(v, rLow);
+    model.setMaxRarity(nv >= rarityMax ? 0 : nv);
+  };
 
   const rows: React.ReactNode[] = [];
   for (let i = start; i < end; i++) {
@@ -263,39 +276,34 @@ export function GearListbox({
               </select>
             </label>
           )}
-          {filters?.rarity && rarityChoices.length > 0 && (
-            <>
-              <label className="filter-field">
-                <span className="small">Min rarity</span>
-                <select
-                  value={model.minRarity}
-                  onChange={(e) => model.setMinRarity(Number(e.target.value))}
+          {filters?.rarity && rarityMax > rarityMin && (
+            <div className="filter-field rarity-range">
+              <span className="small">
+                Rarity {rLow === rHigh ? `R${rLow}` : `R${rLow}–R${rHigh}`}
+              </span>
+              <div className="range-track">
+                <div className="range-rail" />
+                <div className="range-fill" style={{ left: `${rPct(rLow)}%`, right: `${100 - rPct(rHigh)}%` }} />
+                <input
+                  type="range"
+                  min={rarityMin}
+                  max={rarityMax}
+                  step={1}
+                  value={rLow}
+                  onChange={(e) => setLow(Number(e.target.value))}
                   aria-label={`${label} minimum rarity`}
-                >
-                  <option value={0}>Any</option>
-                  {rarityChoices.map((r) => (
-                    <option key={r} value={r}>
-                      R{r}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="filter-field">
-                <span className="small">Max rarity</span>
-                <select
-                  value={model.maxRarity}
-                  onChange={(e) => model.setMaxRarity(Number(e.target.value))}
+                />
+                <input
+                  type="range"
+                  min={rarityMin}
+                  max={rarityMax}
+                  step={1}
+                  value={rHigh}
+                  onChange={(e) => setHigh(Number(e.target.value))}
                   aria-label={`${label} maximum rarity`}
-                >
-                  <option value={0}>Any</option>
-                  {rarityChoices.map((r) => (
-                    <option key={r} value={r}>
-                      R{r}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </>
+                />
+              </div>
+            </div>
           )}
           {filters?.slots && (
             <label className="filter-field">
