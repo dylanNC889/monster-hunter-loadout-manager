@@ -47,6 +47,9 @@ const ARMOR_SORTS = [
   { key: 'name', label: 'Name (A–Z)' },
 ];
 
+// Elements first, status effects second (matches the in-game ordering).
+const ELEMENT_ORDER = ['Fire', 'Water', 'Thunder', 'Ice', 'Dragon', 'Poison', 'Paralysis', 'Sleep', 'Blast'];
+
 export default function BuildPage() {
   const idx = useGameData();
   const { titleId, setTitleId } = useActiveTitle();
@@ -69,11 +72,12 @@ export default function BuildPage() {
         .sort((a, b) => a.name.localeCompare(b.name)),
     [idx],
   );
-  const weaponElements = useMemo(
-    () =>
-      [...new Set(idx.data.weapons.map((w) => w.element).filter((e): e is string => Boolean(e)))].sort(),
-    [idx],
-  );
+  const weaponElements = useMemo(() => {
+    const present = new Set(
+      idx.data.weapons.map((w) => w.element).filter((e): e is string => Boolean(e)),
+    );
+    return ELEMENT_ORDER.filter((e) => present.has(e));
+  }, [idx]);
 
   /**
    * Adopt a selection saved against possibly-older game data (T056): drop gear the

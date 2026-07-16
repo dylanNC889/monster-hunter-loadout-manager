@@ -33,7 +33,6 @@ interface GearListboxProps {
 const ROW_H = 46;
 const VIEW_H = 320; // matches the .gear-listbox max-height
 const OVERSCAN = 4;
-const RARITY_STEPS = [6, 8, 10, 11, 12];
 
 function RarityChip({ rarity }: { rarity: number }) {
   return (
@@ -133,7 +132,8 @@ export function GearListbox({
   }
 
   const maxRarity = options.reduce((m, o) => Math.max(m, o.rarity ?? 0), 0);
-  const rarityChoices = RARITY_STEPS.filter((r) => r <= maxRarity);
+  // Every rarity from the highest present down to 1.
+  const rarityChoices = Array.from({ length: maxRarity }, (_, i) => maxRarity - i);
 
   const rows: React.ReactNode[] = [];
   for (let i = start; i < end; i++) {

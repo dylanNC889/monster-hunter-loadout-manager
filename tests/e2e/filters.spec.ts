@@ -12,6 +12,44 @@ test.describe('Advanced filters and sorts', () => {
     await expect(page.getByLabel('Weapon skill filter')).toBeVisible();
   });
 
+  test('element options are ordered elements-then-status, raw at the top', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await expect(page.getByLabel('Weapon element').locator('option')).toHaveText([
+      'Any element',
+      'None (raw)',
+      'Fire',
+      'Water',
+      'Thunder',
+      'Ice',
+      'Dragon',
+      'Poison',
+      'Paralysis',
+      'Sleep',
+      'Blast',
+    ]);
+  });
+
+  test('rarity options list every tier from 12 down to 1', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await expect(page.getByLabel('Weapon minimum rarity').locator('option')).toHaveText([
+      'Any rarity',
+      'R12+',
+      'R11+',
+      'R10+',
+      'R9+',
+      'R8+',
+      'R7+',
+      'R6+',
+      'R5+',
+      'R4+',
+      'R3+',
+      'R2+',
+      'R1+',
+    ]);
+  });
+
   test('element filter narrows weapons to one element', async ({ page }) => {
     await page.goto('/build');
     await page.getByLabel('Weapon type').selectOption('Bow');
