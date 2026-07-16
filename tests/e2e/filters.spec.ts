@@ -43,6 +43,19 @@ test.describe('Advanced filters and sorts', () => {
     await expect(page.getByLabel('Weapon maximum rarity')).toHaveAttribute('max', '12');
   });
 
+  test('the last-touched rarity handle is raised above the other', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    const min = page.getByLabel('Weapon minimum rarity');
+    const max = page.getByLabel('Weapon maximum rarity');
+    const z = (l: typeof min) => l.evaluate((el) => Number(getComputedStyle(el).zIndex));
+
+    await min.focus();
+    expect(await z(min)).toBeGreaterThan(await z(max));
+    await max.focus();
+    expect(await z(max)).toBeGreaterThan(await z(min));
+  });
+
   test('rarity slider handles at the same value pick a single rarity', async ({ page }) => {
     await page.goto('/build');
     await page.getByLabel('Weapon type').selectOption('Bow');

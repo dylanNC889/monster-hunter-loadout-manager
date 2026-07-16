@@ -81,6 +81,8 @@ export function GearListbox({
   const listRef = useRef<HTMLDivElement>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [scrollTop, setScrollTop] = useState(0);
+  // Which rarity handle was touched last, so it sits on top when they overlap.
+  const [activeHandle, setActiveHandle] = useState<'min' | 'max'>('max');
 
   const list = model.shown;
   const totalRows = list.length + 1; // index 0 is the None row
@@ -147,6 +149,11 @@ export function GearListbox({
     const nv = Math.max(v, rLow);
     model.setMaxRarity(nv >= rarityMax ? 0 : nv);
   };
+  // The last-touched handle is raised so it can be dragged off an overlap. When
+  // both sit at the ceiling the max handle can't move up, so keep min on top there.
+  const overlapping = rLow === rHigh;
+  const minZ = overlapping ? (rHigh === rarityMax ? 4 : 3) : activeHandle === 'min' ? 4 : 3;
+  const maxZ = overlapping ? (rHigh === rarityMax ? 3 : 4) : activeHandle === 'max' ? 4 : 3;
 
   const rows: React.ReactNode[] = [];
   for (let i = start; i < end; i++) {
@@ -290,6 +297,9 @@ export function GearListbox({
                   max={rarityMax}
                   step={1}
                   value={rLow}
+                  style={{ zIndex: minZ }}
+                  onPointerDown={() => setActiveHandle('min')}
+                  onFocus={() => setActiveHandle('min')}
                   onChange={(e) => setLow(Number(e.target.value))}
                   aria-label={`${label} minimum rarity`}
                 />
@@ -299,6 +309,9 @@ export function GearListbox({
                   max={rarityMax}
                   step={1}
                   value={rHigh}
+                  style={{ zIndex: maxZ }}
+                  onPointerDown={() => setActiveHandle('max')}
+                  onFocus={() => setActiveHandle('max')}
                   onChange={(e) => setHigh(Number(e.target.value))}
                   aria-label={`${label} maximum rarity`}
                 />
