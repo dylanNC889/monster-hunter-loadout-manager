@@ -194,6 +194,7 @@ function transform(raw: RawSource): Omit<GameData, 'title'> {
       setId: setId(info.setName),
       setName: info.setName,
       rarity: num(row.rarity),
+      defense: num(row.defense_base),
     };
     if (info.rank) piece.rank = info.rank;
     if (info.monster) piece.monster = info.monster;
@@ -234,6 +235,9 @@ function transform(raw: RawSource): Omit<GameData, 'title'> {
       slots: slotsOf(row),
       skills: [],
       rarity: num(row.rarity),
+      attack: num(row.attack),
+      affinity: num(row.affinity),
+      element: row.element1?.trim() || undefined,
     };
     const grant = row.skill?.trim();
     if (grant) {

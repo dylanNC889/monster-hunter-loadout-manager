@@ -37,6 +37,12 @@ export interface Weapon {
   skills: SkillGrant[];
   /** Rarity tier. Presentation only (sorting); domain logic ignores it. */
   rarity?: number;
+  /** Raw attack. Presentation only (sort/filter). */
+  attack?: number;
+  /** Affinity percent, may be negative. Presentation only. */
+  affinity?: number;
+  /** Element, e.g. 'Fire'. Presentation only (filter). Empty when none. */
+  element?: string;
   /**
    * Set bonus this weapon counts toward, if any. MH World's Kjarr weapons count
    * as one piece toward Kulve Taroth Essence.
@@ -69,6 +75,8 @@ export interface ArmorPiece {
   monster?: string;
   /** Rarity tier. Presentation only (sorting); domain logic ignores it. */
   rarity?: number;
+  /** Base defense. Presentation only (sort). */
+  defense?: number;
   /** Group membership (drives group bonuses). */
   groupId?: string;
 }

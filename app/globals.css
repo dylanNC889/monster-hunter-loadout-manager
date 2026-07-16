@@ -160,13 +160,14 @@ a {
 .gear-option {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.45rem 0.6rem;
+  justify-content: center;
+  gap: 0.1rem;
+  /* Fixed height so the list can virtualize without measuring each row. */
+  height: 46px;
+  padding: 0 0.6rem;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
-}
-.gear-option:last-child {
-  border-bottom: none;
+  overflow: hidden;
 }
 .gear-option.none-option {
   /* Italic (not dim) de-emphasises this: muted text fails AA contrast once the
@@ -193,6 +194,8 @@ a {
 }
 .gear-option-name {
   font-weight: 600;
+  flex: 1;
+  min-width: 0;
 }
 .gear-option-tags {
   display: inline-flex;
@@ -207,6 +210,9 @@ a {
 .gear-option-detail {
   color: var(--muted);
   font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 /* On a selected row the accent wash lifts the background enough that muted text
    drops below AA contrast, so brighten the secondary text there. */
@@ -248,6 +254,49 @@ a {
 .gear-listbox-empty {
   padding: 0.6rem;
   margin: 0;
+}
+
+/* "More filters" toggle + advanced panel */
+.more-filters {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.more-filters.has-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-end;
+  margin-top: 0.35rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1 1 9rem;
+}
+.clear-filters {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  cursor: pointer;
 }
 
 select,

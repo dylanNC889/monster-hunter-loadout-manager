@@ -28,9 +28,11 @@ test.describe('Gear picker categories', () => {
     ]);
 
     await rank.selectOption('Low Rank');
-    await expect(gearOption(page, 'Head', 'Leather Headgear')).not.toHaveCount(0);
-    // Bazel Helm α is high rank.
+    // Bazel Helm α is high rank, so it's excluded entirely (virtualization-proof).
     await expect(gearOption(page, 'Head', 'Bazel Helm α')).toHaveCount(0);
+    // A low-rank piece is still reachable — narrow to it so it renders.
+    await page.getByLabel('Filter Head by name or skill').fill('Leather Headgear');
+    await expect(gearOption(page, 'Head', 'Leather Headgear')).not.toHaveCount(0);
   });
 
   test('a chosen piece stays selectable after narrowing past it', async ({ page }) => {

@@ -31,6 +31,22 @@ const SLOT_LABEL: Record<ArmorSlot, string> = {
   legs: 'Legs',
 };
 
+const WEAPON_SORTS = [
+  { key: 'rarity', label: 'Rarity (high → low)' },
+  { key: 'attack', label: 'Attack (high → low)' },
+  { key: 'affinity', label: 'Affinity (high → low)' },
+  { key: 'slots', label: 'Slots (most)' },
+  { key: 'slotLevels', label: 'Slot value (most)' },
+  { key: 'name', label: 'Name (A–Z)' },
+];
+const ARMOR_SORTS = [
+  { key: 'rarity', label: 'Rarity (high → low)' },
+  { key: 'defense', label: 'Defense (high → low)' },
+  { key: 'slots', label: 'Slots (most)' },
+  { key: 'slotLevels', label: 'Slot value (most)' },
+  { key: 'name', label: 'Name (A–Z)' },
+];
+
 export default function BuildPage() {
   const idx = useGameData();
   const { titleId, setTitleId } = useActiveTitle();
@@ -44,6 +60,20 @@ export default function BuildPage() {
   const build = useMemo(() => computeBuild(selection, idx), [selection, idx]);
   const sources = useMemo(() => explainSkills(selection, idx), [selection, idx]);
   const decorations = idx.data.decorations;
+
+  // Shared advanced-filter option lists, derived once per title.
+  const skillOptions = useMemo(
+    () =>
+      idx.data.skills
+        .map((s) => ({ id: s.id, name: s.name }))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [idx],
+  );
+  const weaponElements = useMemo(
+    () =>
+      [...new Set(idx.data.weapons.map((w) => w.element).filter((e): e is string => Boolean(e)))].sort(),
+    [idx],
+  );
 
   /**
    * Adopt a selection saved against possibly-older game data (T056): drop gear the
@@ -233,6 +263,8 @@ export default function BuildPage() {
           <GearListbox
             label="Weapon"
             groupNoun="type"
+            sorts={WEAPON_SORTS}
+            filters={{ skills: skillOptions, rarity: true, slots: true, elements: weaponElements }}
             value={weaponSel?.id ?? null}
             onChange={selectWeapon}
             options={idx.data.weapons.map((w) => ({
@@ -241,9 +273,15 @@ export default function BuildPage() {
               group: weaponTypeLabel(w.type),
               rarity: w.rarity,
               slots: w.slots,
-              detail: skillNames(w.skills) || undefined,
+              element: w.element,
+              skillIds: w.skills.map((g) => g.skillId),
+              metrics: { attack: w.attack ?? 0, affinity: w.affinity ?? 0 },
+              detail:
+                [w.element, w.attack ? `Atk ${w.attack}` : '', w.affinity ? `Aff ${w.affinity}%` : '', skillNames(w.skills)]
+                  .filter(Boolean)
+                  .join(' · ') || undefined,
               // The type moves into the category dropdown, but stays searchable.
-              keywords: `${weaponTypeLabel(w.type)} ${w.type} ${skillNames(w.skills)}`,
+              keywords: `${weaponTypeLabel(w.type)} ${w.type} ${w.element ?? ''} ${skillNames(w.skills)}`,
             }))}
           />
           {weapon && weaponSel && (
@@ -272,6 +310,8 @@ export default function BuildPage() {
                   label={SLOT_LABEL[slot]}
                   groupNoun="rank"
                   groupOrder={ARMOR_RANK_ORDER}
+                  sorts={ARMOR_SORTS}
+                  filters={{ skills: skillOptions, rarity: true, slots: true }}
                   value={sel?.id ?? null}
                   onChange={(id) => selectArmor(slot, id)}
                   options={idx.data.armor
@@ -283,7 +323,12 @@ export default function BuildPage() {
                       group: a.rank ? armorRankLabel(a.rank) : undefined,
                       rarity: a.rarity,
                       slots: a.decorationSlots,
-                      detail: skillNames(a.skills) || undefined,
+                      skillIds: a.skills.map((g) => g.skillId),
+                      metrics: { defense: a.defense ?? 0 },
+                      detail:
+                        [a.defense ? `Def ${a.defense}` : '', skillNames(a.skills)]
+                          .filter(Boolean)
+                          .join(' · ') || undefined,
                       // Velkhana's armor is named "Rimeguard": the monster makes it findable.
                       keywords: `${a.monster ?? ''} ${skillNames(a.skills)}`,
                     }))}
@@ -310,12 +355,14 @@ export default function BuildPage() {
           <legend>Charm</legend>
           <GearListbox
             label="Charm"
+            filters={{ skills: skillOptions, rarity: true }}
             value={selection.charm?.id ?? null}
             onChange={selectCharm}
             options={idx.data.charms.map((c) => ({
               id: c.id,
               name: c.name,
               rarity: c.rarity,
+              skillIds: c.skills.map((g) => g.skillId),
               detail: skillNames(c.skills) || undefined,
               keywords: skillNames(c.skills),
             }))}

@@ -1,6 +1,6 @@
 'use client';
 
-import { usePickerModel, type Option, type SortKey } from './picker-model';
+import { usePickerModel, type Option } from './picker-model';
 
 export type { Option };
 
@@ -67,11 +67,14 @@ export function GearPicker({
           <select
             className="picker-sort"
             value={model.sort}
-            onChange={(e) => model.setSort(e.target.value as SortKey)}
+            onChange={(e) => model.setSort(e.target.value)}
             aria-label={`Sort ${label}`}
           >
-            <option value="rarity">Rarity (high → low)</option>
-            <option value="name">Name (A–Z)</option>
+            {model.sorts.map((s) => (
+              <option key={s.key} value={s.key}>
+                {s.label}
+              </option>
+            ))}
           </select>
         )}
         {searchable && (

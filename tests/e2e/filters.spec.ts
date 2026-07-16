@@ -1,0 +1,62 @@
+import { test, expect } from '@playwright/test';
+import { gearNames, gearOption } from './gear';
+
+/** The advanced "More filters" panel and the extra sort options. */
+test.describe('Advanced filters and sorts', () => {
+  test('the More filters panel is hidden until toggled', async ({ page }) => {
+    await page.goto('/build');
+    await expect(page.getByLabel('Weapon element')).toHaveCount(0);
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await expect(page.getByLabel('Weapon element')).toBeVisible();
+    await expect(page.getByLabel('Weapon minimum rarity')).toBeVisible();
+    await expect(page.getByLabel('Weapon skill filter')).toBeVisible();
+  });
+
+  test('element filter narrows weapons to one element', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByLabel('Weapon type').selectOption('Bow');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await page.getByLabel('Weapon element').selectOption('Ice');
+    await page.getByLabel('Weapon minimum rarity').selectOption('12');
+
+    // Only R12 ice bows remain; sorted by rarity then name, Alluring Evelia leads.
+    await expect(gearNames(page, 'Weapon').first()).toHaveText('Alluring Evelia');
+    // Alatreon Commandment is a Dragon bow, so the ice filter drops it.
+    await expect(gearOption(page, 'Weapon', 'Alatreon Commandment')).toHaveCount(0);
+  });
+
+  test('the filter button shows how many filters are active, and clears them', async ({ page }) => {
+    await page.goto('/build');
+    const toggle = page.getByRole('button', { name: /More filters/ }).first();
+    await toggle.click();
+    await page.getByLabel('Weapon minimum rarity').selectOption('12');
+    await expect(page.getByRole('button', { name: 'More filters (1)' }).first()).toBeVisible();
+
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await expect(page.getByLabel('Weapon minimum rarity')).toHaveValue('0');
+  });
+
+  test('slot filter keeps only gear with a big enough slot', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByLabel('Weapon type').selectOption('Bow');
+    await page.getByLabel('Sort Weapon').selectOption('slots');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await page.getByLabel('Weapon minimum slot').selectOption('4');
+
+    // Top of a slots-desc list, restricted to size-4-slot bows: still non-empty.
+    await expect(gearNames(page, 'Weapon')).not.toHaveCount(0);
+  });
+
+  test('sorting weapons by attack puts the strongest first', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByLabel('Sort Weapon').selectOption('attack');
+    // Fatalis Demolisher (great sword) has the highest raw attack in the game.
+    await expect(gearNames(page, 'Weapon').first()).toHaveText('Fatalis Demolisher');
+  });
+
+  test('armor offers a defense sort; weapon sorts do not leak in', async ({ page }) => {
+    await page.goto('/build');
+    await expect(page.getByLabel('Sort Head').locator('option')).toContainText(['Defense (high → low)']);
+    await expect(page.getByLabel('Sort Head').locator('option')).not.toContainText(['Attack (high → low)']);
+  });
+});

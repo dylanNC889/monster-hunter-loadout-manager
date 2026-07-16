@@ -65,6 +65,9 @@
         "slots": { "$ref": "#/definitions/slotSizes" },
         "skills": { "type": "array", "items": { "$ref": "#/definitions/skillGrant" } },
         "rarity": { "type": "integer", "minimum": 0 },
+        "attack": { "type": "integer", "minimum": 0 },
+        "affinity": { "type": "integer" },
+        "element": { "type": "string" },
         "bonusId": { "type": "string", "minLength": 1 }
       }
     },
@@ -84,6 +87,7 @@
         "rank": { "type": "string", "minLength": 1 },
         "monster": { "type": "string", "minLength": 1 },
         "rarity": { "type": "integer", "minimum": 0 },
+        "defense": { "type": "integer", "minimum": 0 },
         "groupId": { "type": "string" }
       }
     },

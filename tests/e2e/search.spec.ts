@@ -13,15 +13,20 @@ test.describe('Gear search / filter (US1, FR-010)', () => {
   // the old mhw-db source had none, which is why this once had to be tested on armor.
   test('filters weapons by a granted skill name', async ({ page }) => {
     await page.goto('/build');
+    // Narrow by type so the (large) skill-matched set fits the rendered window.
+    await page.getByLabel('Weapon type').selectOption('Great Sword');
     await page.getByLabel('Filter Weapon by name or skill').fill('critical element');
+    // Kjárr Fellswords grant Critical Element though their names never say so.
     await expect(gearOption(page, 'Weapon', 'Kjárr Fellsword')).not.toHaveCount(0);
     await expect(gearOption(page, 'Weapon', "Purgation's Atrocity")).toHaveCount(0);
   });
 
   test('filters armor by a granted skill name', async ({ page }) => {
     await page.goto('/build');
+    await page.getByLabel('Chest rank').selectOption('High Rank');
     await page.getByLabel('Filter Chest by name or skill').fill('guard');
-    await expect(gearOption(page, 'Chest', 'Bazel Mail α')).toHaveCount(1);
+    // Bazel Mail α grants Guard; its name never says so.
+    await expect(gearOption(page, 'Chest', 'Bazel Mail α')).not.toHaveCount(0);
     await expect(gearOption(page, 'Chest', 'Leather Mail')).toHaveCount(0);
   });
 

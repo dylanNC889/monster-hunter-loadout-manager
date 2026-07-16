@@ -28,8 +28,8 @@ const RAW: RawSource = {
     { base_name_en: 'Inheritance', level: '1' },
   ],
   armor: [
-    { id: '10', name_en: 'Dragonhead α+', type: 'head', rarity: '12', slot_1: '4', slot_2: '0', slot_3: '0' },
-    { id: '11', name_en: 'Dragonhide β+', type: 'chest', rarity: '12', slot_1: '0', slot_2: '0', slot_3: '0' },
+    { id: '10', name_en: 'Dragonhead α+', type: 'head', rarity: '12', defense_base: '78', slot_1: '4', slot_2: '0', slot_3: '0' },
+    { id: '11', name_en: 'Dragonhide β+', type: 'chest', rarity: '12', defense_base: '78', slot_1: '0', slot_2: '0', slot_3: '0' },
   ],
   armorSkills: [
     { base_name_en: 'Dragonhead α+', skill1_name: 'Attack Boost', skill1_level: '4', skill2_name: '', skill2_level: '' },
@@ -49,9 +49,9 @@ const RAW: RawSource = {
   ],
   charms: [{ id: '30', name_en: 'Attack Charm III', rarity: '7', skill1_name: 'Attack Boost', skill1_level: '3', skill2_name: '', skill2_level: '' }],
   weapons: [
-    { id: '40', name_en: 'Buster Sword', weapon_type: 'great-sword', rarity: '1', slot_1: '1', slot_2: '0', slot_3: '0', skill: '' },
-    { id: '41', name_en: 'Kjarr Sword "Decay"', weapon_type: 'sword-and-shield', rarity: '12', slot_1: '0', slot_2: '0', slot_3: '0', skill: 'Kulve Taroth Essence' },
-    { id: '42', name_en: 'Empress Blade', weapon_type: 'long-sword', rarity: '11', slot_1: '2', slot_2: '1', slot_3: '0', skill: 'Critical Element' },
+    { id: '40', name_en: 'Buster Sword', weapon_type: 'great-sword', rarity: '1', attack: '384', affinity: '0', element1: '', slot_1: '1', slot_2: '0', slot_3: '0', skill: '' },
+    { id: '41', name_en: 'Kjarr Sword "Decay"', weapon_type: 'sword-and-shield', rarity: '12', attack: '238', affinity: '15', element1: 'Dragon', slot_1: '0', slot_2: '0', slot_3: '0', skill: 'Kulve Taroth Essence' },
+    { id: '42', name_en: 'Empress Blade', weapon_type: 'long-sword', rarity: '11', attack: '1008', affinity: '-15', element1: 'Blast', slot_1: '2', slot_2: '1', slot_3: '0', skill: 'Critical Element' },
   ],
 };
 // The Kjarr weapon feeds a bonus, so that bonus must exist in setBonuses.
@@ -101,9 +101,16 @@ describe('MH World import pipeline', () => {
     expect(head?.setId).not.toBe(chest?.setId);
   });
 
-  it('carries rank, monster, set name, and rarity for grouping', () => {
+  it('carries rank, monster, set name, rarity, and defense for grouping', () => {
     const head = bundle.armor.find((a) => a.id === 'mhw-armor-10');
-    expect(head).toMatchObject({ rank: 'master', monster: 'Fatalis', setName: 'Dragon α+', rarity: 12 });
+    expect(head).toMatchObject({ rank: 'master', monster: 'Fatalis', setName: 'Dragon α+', rarity: 12, defense: 78 });
+  });
+
+  it('carries weapon stats for sort and filter (attack, affinity, element)', () => {
+    const empress = bundle.weapons.find((w) => w.id === 'mhw-weapon-42');
+    expect(empress).toMatchObject({ attack: 1008, affinity: -15, element: 'Blast' });
+    // A weapon with no element carries none rather than an empty string.
+    expect(bundle.weapons.find((w) => w.id === 'mhw-weapon-40')?.element).toBeUndefined();
   });
 
   it('reads a weapon whose `skill` column names a set bonus as a bonus, not a skill', () => {

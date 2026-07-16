@@ -10,42 +10,92 @@ export interface Option {
   keywords?: string;
   /** Display label of the category this option belongs to (e.g. 'Great Sword'). */
   group?: string;
-  /** Drives the "Rarity" sort and the rarity chip. Options without it sort last. */
+  /** Drives the rarity chip, the rarity sort, and the rarity filter. */
   rarity?: number;
-  /** Decoration slot sizes the gear provides, rendered as pips in the rich list. */
+  /** Decoration slot sizes provided; drives pips, slot sorts, and the slot filter. */
   slots?: number[];
   /** Secondary line for the rich list, e.g. the skills the gear grants. */
   detail?: string;
+  /** Extra numeric metrics available to sorts, e.g. { attack, affinity, defense }. */
+  metrics?: Record<string, number>;
+  /** Skill ids the gear grants; drives the skill filter. */
+  skillIds?: string[];
+  /** Element, e.g. 'Fire'; drives the element filter. */
+  element?: string;
 }
 
-export type SortKey = 'rarity' | 'name';
+/** A selectable sort. `key` is 'name', 'rarity', 'slots', 'slotLevels', or a metric key. */
+export interface SortDef {
+  key: string;
+  label: string;
+}
+
+export interface FilterConfig {
+  /** Enable a "grants skill" filter with these options. */
+  skills?: { id: string; name: string }[];
+  /** Enable a minimum-rarity filter. */
+  rarity?: boolean;
+  /** Enable a "has a slot of at least size N" filter. */
+  slots?: boolean;
+  /** Enable an element filter with these values. */
+  elements?: string[];
+}
 
 export interface PickerModelOptions {
   searchable?: boolean;
   groupNoun?: string;
   groupOrder?: readonly string[];
+  /** Sorts offered; defaults to rarity then name. First is the default. */
+  sorts?: SortDef[];
+  /** Advanced filters offered behind the "More filters" toggle. */
+  filters?: FilterConfig;
 }
 
 const ALL = '__all__';
+const DEFAULT_SORTS: SortDef[] = [
+  { key: 'rarity', label: 'Rarity (high → low)' },
+  { key: 'name', label: 'Name (A–Z)' },
+];
+
+/** The value a sort key reads from an option. Missing → sorts last under desc. */
+function sortValue(o: Option, key: string): number | string {
+  switch (key) {
+    case 'name':
+      return o.name;
+    case 'rarity':
+      return o.rarity ?? -Infinity;
+    case 'slots':
+      return o.slots?.length ?? -Infinity;
+    case 'slotLevels':
+      return o.slots?.reduce((a, b) => a + b, 0) ?? -Infinity;
+    default:
+      return o.metrics?.[key] ?? -Infinity;
+  }
+}
 
 /**
  * Shared filter / narrow / sort logic for the gear pickers, so the dropdown
- * (`GearPicker`, used by decoration slots) and the rich list (`GearListbox`, used
- * by the main gear slots) can never drift apart. Behaviour is covered by the e2e
- * suites for both.
+ * (`GearPicker`, decoration slots) and the rich list (`GearListbox`, main gear
+ * slots) can never drift apart. Behaviour is covered by the e2e suites for both.
  */
 export function usePickerModel(
   options: Option[],
   value: string | null,
-  { searchable = false, groupNoun, groupOrder }: PickerModelOptions,
+  { searchable = false, groupNoun, groupOrder, sorts = DEFAULT_SORTS, filters }: PickerModelOptions,
 ) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>(ALL);
-  const [sort, setSort] = useState<SortKey>('rarity');
+  const [sort, setSort] = useState<string>(sorts[0]?.key ?? 'name');
+
+  // Advanced-filter state.
+  const [skill, setSkill] = useState<string>(ALL);
+  const [minRarity, setMinRarity] = useState(0);
+  const [minSlot, setMinSlot] = useState(0);
+  const [element, setElement] = useState<string>(ALL);
 
   // A title whose data carries no rarity (MH Rise) just sorts by name.
   const hasRarity = useMemo(() => options.some((o) => typeof o.rarity === 'number'), [options]);
-  const activeSort: SortKey = hasRarity ? sort : 'name';
+  const activeSortKey = hasRarity ? sort : 'name';
 
   const groups = useMemo(() => {
     const present = new Set<string>();
@@ -62,40 +112,77 @@ export function usePickerModel(
   // from the old title must not silently empty the list.
   const activeCategory = category !== ALL && groups.includes(category) ? category : ALL;
 
-  const inCategory =
+  let pool =
     showCategories && activeCategory !== ALL
       ? options.filter((o) => o.group === activeCategory)
       : options;
 
-  const filtered =
-    searchable && query.trim()
-      ? inCategory.filter((o) => matchesQuery(`${o.name} ${o.hint ?? ''} ${o.keywords ?? ''}`, query))
-      : inCategory;
+  if (searchable && query.trim()) {
+    pool = pool.filter((o) => matchesQuery(`${o.name} ${o.hint ?? ''} ${o.keywords ?? ''}`, query));
+  }
+  if (filters?.skills && skill !== ALL) {
+    pool = pool.filter((o) => o.skillIds?.includes(skill));
+  }
+  if (filters?.rarity && minRarity > 0) {
+    pool = pool.filter((o) => (o.rarity ?? 0) >= minRarity);
+  }
+  if (filters?.slots && minSlot > 0) {
+    pool = pool.filter((o) => (o.slots ?? []).some((s) => s >= minSlot));
+  }
+  if (filters?.elements && element !== ALL) {
+    pool = pool.filter((o) => o.element === element);
+  }
 
   // Keep the currently selected option available even if narrowed or filtered out.
   const available =
-    value && !filtered.some((o) => o.id === value)
-      ? [...filtered, ...options.filter((o) => o.id === value)]
-      : filtered;
+    value && !pool.some((o) => o.id === value)
+      ? [...pool, ...options.filter((o) => o.id === value)]
+      : pool;
 
-  // Endgame gear first by default; ties (and rarity-less data) fall back to name.
-  const shown = [...available].sort((a, b) =>
-    activeSort === 'name'
-      ? a.name.localeCompare(b.name)
-      : (b.rarity ?? -1) - (a.rarity ?? -1) || a.name.localeCompare(b.name),
-  );
+  const shown = [...available].sort((a, b) => {
+    if (activeSortKey === 'name') return a.name.localeCompare(b.name);
+    const av = sortValue(a, activeSortKey);
+    const bv = sortValue(b, activeSortKey);
+    // Numeric sorts run high → low; ties fall back to name.
+    return (Number(bv) - Number(av)) || a.name.localeCompare(b.name);
+  });
+
+  const activeFilterCount =
+    (filters?.skills && skill !== ALL ? 1 : 0) +
+    (filters?.rarity && minRarity > 0 ? 1 : 0) +
+    (filters?.slots && minSlot > 0 ? 1 : 0) +
+    (filters?.elements && element !== ALL ? 1 : 0);
+
+  function clearFilters() {
+    setSkill(ALL);
+    setMinRarity(0);
+    setMinSlot(0);
+    setElement(ALL);
+  }
 
   return {
     query,
     setQuery,
     category: activeCategory,
     setCategory,
-    sort: activeSort,
+    sort: activeSortKey,
     setSort,
+    sorts,
     groups,
     showCategories,
     hasRarity,
     shown,
+    // advanced filters
+    skill,
+    setSkill,
+    minRarity,
+    setMinRarity,
+    minSlot,
+    setMinSlot,
+    element,
+    setElement,
+    activeFilterCount,
+    clearFilters,
   };
 }
 
@@ -107,3 +194,5 @@ export function rarityTier(rarity: number): number {
   if (rarity >= 4) return 2;
   return 1;
 }
+
+export const FILTER_ALL = ALL;
