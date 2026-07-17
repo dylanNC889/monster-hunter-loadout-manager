@@ -1,10 +1,13 @@
 <!-- SPECKIT START -->
 # Monster Hunter Loadout Manager — Agent Context
 
-**Active plan**: [specs/001-loadout-manager/plan.md](specs/001-loadout-manager/plan.md)
+**Active plan**: [specs/002-build-planner/plan.md](specs/002-build-planner/plan.md)
 (spec, research, data-model, contracts, and quickstart live alongside it in
-`specs/001-loadout-manager/`). Feature 002 (build planner) is specified in
-`specs/002-build-planner/` and not yet planned.
+`specs/002-build-planner/`). Feature 001 (loadout manager) is built; its plan is at
+`specs/001-loadout-manager/plan.md`. Feature 002 (build planner) is an optional,
+code-split companion that reuses the 001 stack — planner reference data (recipes,
+items, sources, quests) is a separate per-title bundle; goals + progress are private
+(RLS / browser-local); the planner's correctness core lives in `lib/domain/planner/`.
 
 ## Stack (see plan.md / research.md for rationale)
 - **App**: single full-stack Next.js (App Router, React + TypeScript); versioned REST API under `/api/v1`.

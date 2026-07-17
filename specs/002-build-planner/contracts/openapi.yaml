@@ -1,0 +1,199 @@
+openapi: 3.1.0
+info:
+  title: Monster Hunter Build Target Planner API
+  version: "1.0.0"
+  description: >
+    Versioned REST API (v1) additions for the Build Target Planner (Feature 002).
+    Persists user-owned goals + acquisition progress; private-by-default via Supabase
+    RLS. Materials, sources, and gating are computed client-side from the read-only
+    per-title planner bundle (not served here). See ../data-model.md and ../spec.md
+    (FR IDs noted). Reuses the v1 Error schema from Feature 001.
+servers:
+  - url: /api/v1
+tags:
+  - name: goals
+
+paths:
+  /goals:
+    get:
+      tags: [goals]
+      summary: List the signed-in user's goals (FR-003)
+      responses:
+        "200":
+          description: The caller's goals (owner-scoped by RLS)
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Goal" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/BackendUnavailable" }
+    post:
+      tags: [goals]
+      summary: Create a goal (FR-001) — from a loadout, a share token, or a direct build
+      description: >
+        Exactly one source must be given. `fromLoadoutId` / `fromShareToken` snapshot
+        that build's selection (FR-002); `selection` supplies a directly-assembled
+        target (US1 scenario 3). The selection is server-validated against the title's
+        gear before persisting (reuses 001's loadout-input validation).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GoalCreate" }
+      responses:
+        "201":
+          description: Created goal
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Goal" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/BackendUnavailable" }
+
+  /goals/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [goals]
+      summary: Get one goal (FR-003)
+      responses:
+        "200":
+          description: The goal
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Goal" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [goals]
+      summary: Rename or re-sync a goal (FR-002, FR-003)
+      description: >
+        Rename via `name`. Re-sync the target build via `selection` (an explicit
+        overwrite — goals never auto-update from a source loadout, FR-002).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GoalUpdate" }
+      responses:
+        "200":
+          description: Updated goal
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Goal" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [goals]
+      summary: Delete a goal (FR-003)
+      responses:
+        "204": { description: Deleted }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /goals/{id}/progress:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    patch:
+      tags: [goals]
+      summary: Update acquisition progress (FR-012)
+      description: >
+        Mark materials collected, pieces crafted, and set the self-reported hunter
+        rank. Remaining/completion are computed client-side from these values.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProgressUpdate" }
+      responses:
+        "200":
+          description: Updated goal (with new progress)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Goal" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /loadouts/from-goal/{id}:
+    post:
+      tags: [goals]
+      summary: Convert a completed goal into a saved loadout (FR-017)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "201":
+          description: The newly created loadout (see Feature 001 Loadout schema)
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+components:
+  schemas:
+    Goal:
+      type: object
+      required: [id, titleId, name, selection, collected, crafted, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        titleId: { type: string }
+        dataVersion: { type: string, nullable: true }
+        name: { type: string }
+        selection:
+          type: object
+          description: Target-build snapshot; same Selection shape as a loadout (FR-002)
+        collected:
+          type: object
+          additionalProperties: { type: integer, minimum: 0 }
+          description: "{ itemId: quantity collected }"
+        crafted:
+          type: array
+          items: { type: string }
+          description: crafted piece keys
+        hunterRank: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    GoalCreate:
+      type: object
+      required: [name, titleId]
+      description: Provide exactly one of fromLoadoutId / fromShareToken / selection.
+      properties:
+        name: { type: string }
+        titleId: { type: string }
+        fromLoadoutId: { type: string, format: uuid }
+        fromShareToken: { type: string }
+        selection: { type: object }
+    GoalUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        selection:
+          type: object
+          description: Explicit re-sync of the target build (FR-002)
+    ProgressUpdate:
+      type: object
+      properties:
+        collected:
+          type: object
+          additionalProperties: { type: integer, minimum: 0 }
+        crafted:
+          type: array
+          items: { type: string }
+        hunterRank: { type: string }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+        details: { type: array, items: { type: string } }
+  responses:
+    BadRequest:
+      description: Invalid input
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Unauthorized:
+      description: Not signed in
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    NotFound:
+      description: Not found or not owned by the caller
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    BackendUnavailable:
+      description: Supabase not configured (local mode) — goals persist in the browser instead
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
