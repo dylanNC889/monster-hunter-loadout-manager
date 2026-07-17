@@ -2,6 +2,7 @@
 
 import type { PieceRequirement } from '../../lib/domain/planner/requirements';
 import type { MaterialWithSources } from '../../lib/domain/planner/sources';
+import type { GoalGating } from '../../lib/domain/planner/gating';
 import type { ItemSource } from '../../lib/domain/planner/types';
 
 const RANK_LABEL: Record<string, string> = { low: 'LR', high: 'HR', master: 'MR' };
@@ -22,12 +23,15 @@ function describeSource(s: ItemSource): string {
 export function MaterialsTable({
   totals,
   pieces,
+  gating,
   gearName,
 }: {
   totals: MaterialWithSources[];
   pieces: PieceRequirement[];
+  gating?: GoalGating;
   gearName: (gearId: string) => string;
 }) {
+  const gatingByGear = new Map((gating?.pieces ?? []).map((p) => [p.gearId, p]));
   return (
     <div className="planner-requirements">
       <h2>Total materials</h2>
@@ -74,6 +78,17 @@ export function MaterialsTable({
         {pieces.map((p) => (
           <li key={p.gearId} className="planner-piece">
             <span className="planner-piece-name">{gearName(p.gearId)}</span>
+            {(() => {
+              const g = gatingByGear.get(p.gearId);
+              if (!g?.requiredRank) return null;
+              return (
+                <span className={`piece-rank small${g.locked ? ' locked' : ''}`}>
+                  {' '}
+                  {rankLabel(g.requiredRank)}
+                  {g.locked ? ' · Locked' : ''}
+                </span>
+              );
+            })()}
             {p.dataGap ? (
               <span className="badge warn small">No recipe data for this piece</span>
             ) : !p.craftable ? (

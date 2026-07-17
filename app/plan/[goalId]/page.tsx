@@ -2,12 +2,14 @@
 
 import { use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { getGoal } from '../../../lib/local/goal-store';
+import { getGoal, updateGoal } from '../../../lib/local/goal-store';
 import { getPlannerIndex } from '../../../lib/data/planner';
 import { getGameIndex } from '../../../lib/data/registry';
 import { computeRequirements } from '../../../lib/domain/planner/requirements';
 import { resolveSources } from '../../../lib/domain/planner/sources';
+import { computeGating } from '../../../lib/domain/planner/gating';
 import { MaterialsTable } from '../../../components/planner/MaterialsTable';
+import { GatingControls } from '../../../components/planner/GatingControls';
 import type { Goal } from '../../../lib/domain/planner/types';
 
 /** Goal detail (US2): the materials, per piece and aggregated, needed to make the
@@ -31,6 +33,17 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
     () => (req && plannerIdx ? resolveSources(req.totals, plannerIdx) : []),
     [req, plannerIdx],
   );
+  const gating = useMemo(
+    () => (req ? computeGating(req, goal?.progress.hunterRank) : null),
+    [req, goal?.progress.hunterRank],
+  );
+
+  function setHunterRank(rank: string | undefined) {
+    if (!goal) return;
+    const progress = { ...goal.progress, hunterRank: rank };
+    updateGoal(window.localStorage, goal.id, { progress });
+    setGoal({ ...goal, progress });
+  }
 
   const gearName = useMemo(
     () => (id: string) =>
@@ -64,7 +77,10 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
       {!plannerIdx ? (
         <p className="badge warn">No planner data is bundled for this game title yet.</p>
       ) : req ? (
-        <MaterialsTable totals={totals} pieces={req.pieces} gearName={gearName} />
+        <>
+          {gating && <GatingControls gating={gating} onRankChange={setHunterRank} />}
+          <MaterialsTable totals={totals} pieces={req.pieces} gating={gating ?? undefined} gearName={gearName} />
+        </>
       ) : null}
     </section>
   );

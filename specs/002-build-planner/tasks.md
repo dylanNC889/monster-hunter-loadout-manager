@@ -123,12 +123,12 @@ implementable and testable. MVP = US1 + US2.
 
 ### Tests for User Story 4 ⚠️ (write first)
 
-- [ ] T027 [P] [US4] Unit test: required-rank per piece/source, locked flags vs a self-reported hunter rank, and the forge-unlock gap surfaced (material-source quests shown instead), in `tests/unit/planner-gating.test.ts` (FR-009, FR-010, FR-015)
+- [X] T027 [P] [US4] Unit test: required-rank per piece/source, locked flags vs a self-reported hunter rank, and the forge-unlock gap surfaced (material-source quests shown instead), in `tests/unit/planner-gating.test.ts` (FR-009, FR-010, FR-015)
 
 ### Implementation for User Story 4
 
-- [ ] T028 [US4] Implement gating — required rank per piece/source, locked vs `hunter_rank`, and gap markers where forge-unlock data is absent (research D3) — in `lib/domain/planner/gating.ts` (FR-009, FR-010, FR-015)
-- [ ] T029 [US4] Self-reported hunter-rank input + locked/unlock indicators in `components/planner/Gating.tsx`, wired into the goal detail page (FR-009, FR-010)
+- [X] T028 [US4] Implement gating — required rank per piece/source, locked vs `hunter_rank`, and gap markers where forge-unlock data is absent (research D3) — in `lib/domain/planner/gating.ts` (FR-009, FR-010, FR-015)
+- [X] T029 [US4] Self-reported hunter-rank input + locked/unlock indicators in `components/planner/Gating.tsx`, wired into the goal detail page (FR-009, FR-010)
 
 **Checkpoint**: The player can see what's reachable now and what's gated.
 

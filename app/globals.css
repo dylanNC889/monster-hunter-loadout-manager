@@ -131,6 +131,19 @@ a {
   margin: 0.3rem 0 0 1rem;
   color: var(--muted);
 }
+.gating {
+  margin: 0.5rem 0 1rem;
+}
+.gating-summary {
+  margin-top: 0.35rem;
+}
+.piece-rank {
+  color: var(--muted);
+}
+.piece-rank.locked {
+  color: var(--warn);
+  font-weight: 600;
+}
 
 /* Sticky quick-nav to each gear piece; the page is tall once every slot is a
    rich list. */
