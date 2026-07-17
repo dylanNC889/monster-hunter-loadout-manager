@@ -6,6 +6,7 @@ import { getGoal } from '../../../lib/local/goal-store';
 import { getPlannerIndex } from '../../../lib/data/planner';
 import { getGameIndex } from '../../../lib/data/registry';
 import { computeRequirements } from '../../../lib/domain/planner/requirements';
+import { resolveSources } from '../../../lib/domain/planner/sources';
 import { MaterialsTable } from '../../../components/planner/MaterialsTable';
 import type { Goal } from '../../../lib/domain/planner/types';
 
@@ -25,6 +26,10 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
   const req = useMemo(
     () => (goal && plannerIdx ? computeRequirements(goal.selection, plannerIdx) : null),
     [goal, plannerIdx],
+  );
+  const totals = useMemo(
+    () => (req && plannerIdx ? resolveSources(req.totals, plannerIdx) : []),
+    [req, plannerIdx],
   );
 
   const gearName = useMemo(
@@ -59,7 +64,7 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
       {!plannerIdx ? (
         <p className="badge warn">No planner data is bundled for this game title yet.</p>
       ) : req ? (
-        <MaterialsTable req={req} gearName={gearName} />
+        <MaterialsTable totals={totals} pieces={req.pieces} gearName={gearName} />
       ) : null}
     </section>
   );

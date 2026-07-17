@@ -124,6 +124,13 @@ a {
   margin: 0.25rem 0 0 1rem;
   color: var(--muted);
 }
+.source-details summary {
+  cursor: pointer;
+}
+.source-list {
+  margin: 0.3rem 0 0 1rem;
+  color: var(--muted);
+}
 
 /* Sticky quick-nav to each gear piece; the page is tall once every slot is a
    rich list. */

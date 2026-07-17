@@ -104,12 +104,12 @@ implementable and testable. MVP = US1 + US2.
 
 ### Tests for User Story 3 ⚠️ (write first)
 
-- [ ] T024 [P] [US3] Unit test: source resolution and most-accessible ordering (rank LR<HR<MR, then chance desc), across monster / gather / quest kinds, in `tests/unit/planner-sources.test.ts` (FR-007, FR-008)
+- [X] T024 [P] [US3] Unit test: source resolution and most-accessible ordering (rank LR<HR<MR, then chance desc), across monster / gather / quest kinds, in `tests/unit/planner-sources.test.ts` (FR-007, FR-008)
 
 ### Implementation for User Story 3
 
-- [ ] T025 [US3] Implement source resolution + ordering in `lib/domain/planner/sources.ts` (FR-007, FR-008)
-- [ ] T026 [US3] Per-material source display (monster + method + rank + %, gather location, recommended-source flag) in `components/planner/MaterialSources.tsx`, wired into the goal detail page (FR-007, FR-008)
+- [X] T025 [US3] Implement source resolution + ordering in `lib/domain/planner/sources.ts` (FR-007, FR-008)
+- [X] T026 [US3] Per-material source display (monster + method + rank + %, gather location, recommended-source flag) in `components/planner/MaterialSources.tsx`, wired into the goal detail page (FR-007, FR-008)
 
 **Checkpoint**: Every material shows where to get it.
 

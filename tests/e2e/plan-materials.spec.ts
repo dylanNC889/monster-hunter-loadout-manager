@@ -17,6 +17,9 @@ test('a goal shows the materials needed to make it', async ({ page }) => {
   const totalRow = page.locator('.mats tr', { hasText: 'Bazelgeuse Carapace' });
   await expect(totalRow).toBeVisible();
   await expect(totalRow).toContainText('5×');
+  // US3: the row also shows where to get it (Bazelgeuse, a High Rank source).
+  await expect(totalRow).toContainText('Bazelgeuse');
+  await expect(totalRow).toContainText('HR');
 
   // Per-piece breakdown names the piece.
   await expect(page.getByRole('heading', { name: 'By piece' })).toBeVisible();

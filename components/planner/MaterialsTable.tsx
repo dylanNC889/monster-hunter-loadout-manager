@@ -1,21 +1,37 @@
 'use client';
 
-import type { Requirements } from '../../lib/domain/planner/requirements';
+import type { PieceRequirement } from '../../lib/domain/planner/requirements';
+import type { MaterialWithSources } from '../../lib/domain/planner/sources';
+import type { ItemSource } from '../../lib/domain/planner/types';
 
-/** Renders a goal's required materials: the deduplicated grand total (FR-005) and a
- *  per-piece breakdown, with non-craftable pieces shown by acquisition (FR-006) and
- *  gear with no recipe data flagged as a gap (FR-015). */
+const RANK_LABEL: Record<string, string> = { low: 'LR', high: 'HR', master: 'MR' };
+const rankLabel = (r: string) => RANK_LABEL[r] ?? r;
+
+/** A source as a one-line string: "Bazelgeuse · HR Wound Back (69%)". */
+function describeSource(s: ItemSource): string {
+  const rank = rankLabel(s.rank);
+  const pct = typeof s.chance === 'number' ? ` (${s.chance}%)` : '';
+  if (s.via === 'gather') return `Gather: ${s.refName} · ${rank}`;
+  if (s.via === 'quest') return `Quest: ${s.refName} · ${rank}`;
+  return `${s.refName} · ${rank}${s.method ? ` ${s.method}` : ''}${pct}`;
+}
+
+/** Renders a goal's requirements: the deduplicated grand total with where to get
+ *  each material (FR-005, FR-007, FR-008), a per-piece breakdown, non-craftable
+ *  pieces by acquisition (FR-006), and gaps surfaced not hidden (FR-015). */
 export function MaterialsTable({
-  req,
+  totals,
+  pieces,
   gearName,
 }: {
-  req: Requirements;
+  totals: MaterialWithSources[];
+  pieces: PieceRequirement[];
   gearName: (gearId: string) => string;
 }) {
   return (
     <div className="planner-requirements">
       <h2>Total materials</h2>
-      {req.totals.length === 0 ? (
+      {totals.length === 0 ? (
         <p className="muted">Nothing to craft — this build has no craftable materials.</p>
       ) : (
         <table className="mats">
@@ -23,15 +39,30 @@ export function MaterialsTable({
             <tr>
               <th className="mats-qty">Qty</th>
               <th>Material</th>
-              <th>Rarity</th>
+              <th>Where to get it</th>
             </tr>
           </thead>
           <tbody>
-            {req.totals.map((t) => (
-              <tr key={t.itemId}>
-                <td className="mats-qty">{t.qty}×</td>
-                <td>{t.name}</td>
-                <td className="muted small">{typeof t.rarity === 'number' ? `R${t.rarity}` : ''}</td>
+            {totals.map((m) => (
+              <tr key={m.itemId}>
+                <td className="mats-qty">{m.qty}×</td>
+                <td>{m.name}</td>
+                <td>
+                  {!m.hasSource ? (
+                    <span className="badge warn small">Source data unavailable</span>
+                  ) : m.sources.length === 1 ? (
+                    <span>{describeSource(m.sources[0]!)}</span>
+                  ) : (
+                    <details className="source-details">
+                      <summary>{describeSource(m.recommended!)}</summary>
+                      <ul className="source-list">
+                        {m.sources.map((s, i) => (
+                          <li key={i}>{describeSource(s)}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -40,7 +71,7 @@ export function MaterialsTable({
 
       <h2>By piece</h2>
       <ul className="planner-pieces">
-        {req.pieces.map((p) => (
+        {pieces.map((p) => (
           <li key={p.gearId} className="planner-piece">
             <span className="planner-piece-name">{gearName(p.gearId)}</span>
             {p.dataGap ? (
