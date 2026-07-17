@@ -10,10 +10,18 @@ test.describe('Advanced filters and sorts', () => {
     await page.getByRole('button', { name: /More filters/ }).first().click();
     await expect(page.getByLabel('Weapon element')).toBeVisible();
     await expect(page.getByLabel('Weapon minimum rarity')).toBeVisible();
-    await expect(page.getByLabel('Weapon skill filter')).toBeVisible();
+    // Weapons carry almost no innate skills, so they get no skill filter.
+    await expect(page.getByLabel('Weapon skill filter')).toHaveCount(0);
 
     // Sweep the open panel (slider handles included) for WCAG violations.
     await expectNoA11yViolations(page);
+  });
+
+  test('armor has a skill filter but no element filter', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByRole('button', { name: /More filters/ }).nth(1).click(); // Head slot
+    await expect(page.getByLabel('Head skill filter')).toBeVisible();
+    await expect(page.getByLabel('Head element')).toHaveCount(0);
   });
 
   test('element options are ordered elements-then-status, raw at the top', async ({ page }) => {

@@ -268,7 +268,7 @@ export default function BuildPage() {
             label="Weapon"
             groupNoun="type"
             sorts={WEAPON_SORTS}
-            filters={{ skills: skillOptions, rarity: true, slots: true, elements: weaponElements }}
+            filters={{ rarity: true, slots: true, elements: weaponElements }}
             value={weaponSel?.id ?? null}
             onChange={selectWeapon}
             options={idx.data.weapons.map((w) => ({
@@ -278,7 +278,6 @@ export default function BuildPage() {
               rarity: w.rarity,
               slots: w.slots,
               element: w.element,
-              skillIds: w.skills.map((g) => g.skillId),
               metrics: { attack: w.attack ?? 0, affinity: w.affinity ?? 0 },
               detail:
                 [w.element, w.attack ? `Atk ${w.attack}` : '', w.affinity ? `Aff ${w.affinity}%` : '', skillNames(w.skills)]
