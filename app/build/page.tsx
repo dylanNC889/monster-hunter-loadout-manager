@@ -274,7 +274,17 @@ export default function BuildPage() {
           </p>
         )}
 
-        <fieldset className="group">
+        <nav className="gear-jump" aria-label="Jump to gear piece">
+          <a href="#slot-weapon">Weapon</a>
+          {ARMOR_SLOTS.map((slot) => (
+            <a key={slot} href={`#slot-${slot}`}>
+              {SLOT_LABEL[slot]}
+            </a>
+          ))}
+          <a href="#slot-charm">Charm</a>
+        </nav>
+
+        <fieldset className="group" id="slot-weapon">
           <legend>Weapon</legend>
           <GearListbox
             label="Weapon"
@@ -321,7 +331,7 @@ export default function BuildPage() {
             const sel = selection.armor[slot] ?? null;
             const piece = sel ? idx.armor.get(sel.id) : undefined;
             return (
-              <div key={slot} className="armor-row">
+              <div key={slot} className="armor-row" id={`slot-${slot}`}>
                 <GearListbox
                   label={SLOT_LABEL[slot]}
                   groupNoun="rank"
@@ -367,7 +377,7 @@ export default function BuildPage() {
           })}
         </fieldset>
 
-        <fieldset className="group">
+        <fieldset className="group" id="slot-charm">
           <legend>Charm</legend>
           <GearListbox
             label="Charm"

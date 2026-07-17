@@ -15,6 +15,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -87,6 +91,42 @@ a {
   .builder {
     grid-template-columns: 1fr;
   }
+}
+
+/* Sticky quick-nav to each gear piece; the page is tall once every slot is a
+   rich list. */
+.gear-jump {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.gear-jump a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--text);
+  white-space: nowrap;
+}
+.gear-jump a:hover,
+.gear-jump a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Keep an anchored section clear of the sticky jump bar. */
+.group,
+.armor-row {
+  scroll-margin-top: 3.75rem;
 }
 
 .builder-topline {
