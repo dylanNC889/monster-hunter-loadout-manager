@@ -27,8 +27,8 @@ implementable and testable. MVP = US1 + US2.
 
 **Purpose**: Planner-specific scaffolding. No new runtime dependencies (reuses the 001 stack).
 
-- [ ] T001 [P] Author the planner JSON Schema (items, recipes with steps, item sources, quests, monsters, provenance) in `data/schema/planner.schema.json` (FR-014)
-- [ ] T002 [P] Define planner domain + data types (`Item`, `Recipe`, `RecipeStep`, `ItemSource`, `Quest`, `Monster`, `Goal`, `Progress`) in `lib/domain/planner/types.ts` (data-model.md)
+- [X] T001 [P] Author the planner JSON Schema (items, recipes with steps, item sources, quests, monsters, provenance) in `data/schema/planner.schema.json` (FR-014)
+- [X] T002 [P] Define planner domain + data types (`Item`, `Recipe`, `RecipeStep`, `ItemSource`, `Quest`, `Monster`, `Goal`, `Progress`) in `lib/domain/planner/types.ts` (data-model.md)
 
 ---
 
@@ -38,12 +38,12 @@ implementable and testable. MVP = US1 + US2.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T003 Test (write first — MUST FAIL): planner import output is schema-valid AND referentially coherent (every recipe material, source item, quest, and monster ref resolves; no duplicate ids) in `tests/integration/planner-import.test.ts` (FR-014, FR-015, Principle III)
-- [ ] T004 Implement the offline planner import — fetch `armor_craft_ext`, `weapon_craft`, `charm_craft`, `item_base`, `monster_rewards`, `reward_conditions_base`, `location_items`, `quest_base`, `quest_rewards`, `quest_monsters`; transform → recipes (weapon upgrade chains via `previous_en`, Create+Upgrade), items, ordered item-sources, quests; Ajv-validate + integrity pass — in `scripts/import-data/planner.ts` (FR-004–FR-009, FR-014)
-- [ ] T005 Wire the planner import into `npm run import:mh-world`, scoped to gear-reachable data (research D1); generate the committed `data/mh-world/<version>/planner.json` + provenance stamp + a generated `data/mh-world/planner-current.ts` pointer (FR-014, FR-016)
-- [ ] T006 [P] Read-only, per-title planner loader that is dynamically imported (code-split) so it loads only under `/plan`, in `lib/data/planner.ts` (FR-014, FR-016, SC-007)
-- [ ] T007 [P] Supabase migration: `goal` table (`owner_id`, `title_id`, `data_version`, `name`, `selection` jsonb, `collected` jsonb, `crafted` jsonb, `hunter_rank`) + owner-scoped RLS policies + `updated_at` trigger in `supabase/migrations/0004_goals.sql` (FR-013)
-- [ ] T008 [P] Add a `/plan` nav entry + route skeleton that lazy-loads the planner bundle only here (keeps the loadout manager unaffected) in `app/plan/page.tsx` and the app shell (FR-016, SC-007)
+- [X] T003 Test (write first — MUST FAIL): planner import output is schema-valid AND referentially coherent (every recipe material, source item, quest, and monster ref resolves; no duplicate ids) in `tests/integration/planner-import.test.ts` (FR-014, FR-015, Principle III)
+- [X] T004 Implement the offline planner import — fetch `armor_craft_ext`, `weapon_craft`, `charm_craft`, `item_base`, `monster_rewards`, `reward_conditions_base`, `location_items`, `quest_base`, `quest_rewards`, `quest_monsters`; transform → recipes (weapon upgrade chains via `previous_en`, Create+Upgrade), items, ordered item-sources, quests; Ajv-validate + integrity pass — in `scripts/import-data/planner.ts` (FR-004–FR-009, FR-014)
+- [X] T005 Wire the planner import into `npm run import:mh-world`, scoped to gear-reachable data (research D1); generate the committed `data/mh-world/<version>/planner.json` + provenance stamp + a generated `data/mh-world/planner-current.ts` pointer (FR-014, FR-016)
+- [X] T006 [P] Read-only, per-title planner loader that is dynamically imported (code-split) so it loads only under `/plan`, in `lib/data/planner.ts` (FR-014, FR-016, SC-007)
+- [X] T007 [P] Supabase migration: `goal` table (`owner_id`, `title_id`, `data_version`, `name`, `selection` jsonb, `collected` jsonb, `crafted` jsonb, `hunter_rank`) + owner-scoped RLS policies + `updated_at` trigger in `supabase/migrations/0004_goals.sql` (FR-013)
+- [X] T008 [P] Add a `/plan` nav entry + route skeleton that lazy-loads the planner bundle only here (keeps the loadout manager unaffected) in `app/plan/page.tsx` and the app shell (FR-016, SC-007)
 
 **Checkpoint**: Planner data importable, validated, loadable; goal storage exists — user stories can begin.
 
@@ -57,18 +57,18 @@ implementable and testable. MVP = US1 + US2.
 
 ### Tests for User Story 1 ⚠️ (write first)
 
-- [ ] T009 [P] [US1] Integration test: goal create/list/get/rename/delete + RLS owner-scoping (a second account cannot see or touch the first's goals) against PGlite in `tests/integration/goals.test.ts` (FR-001, FR-003, FR-013)
-- [ ] T010 [P] [US1] Unit test: a goal snapshot is independent of later source-loadout edits, and explicit re-sync overwrites the snapshot, in `tests/unit/goal-snapshot.test.ts` (FR-002)
-- [ ] T011 [P] [US1] E2E: create a goal from a saved loadout, from a shared build, and by assembling a target directly; it persists across reload, in `tests/e2e/plan-goal.spec.ts` (US1 scenarios 1–3)
+- [X] T009 [P] [US1] Integration test: goal create/list/get/rename/delete + RLS owner-scoping (a second account cannot see or touch the first's goals) against PGlite in `tests/integration/goals.test.ts` (FR-001, FR-003, FR-013)
+- [X] T010 [P] [US1] Unit test: a goal snapshot is independent of later source-loadout edits, and explicit re-sync overwrites the snapshot, in `tests/unit/goal-snapshot.test.ts` (FR-002)
+- [X] T011 [P] [US1] E2E: create a goal from a saved loadout, from a shared build, and by assembling a target directly; it persists across reload, in `tests/e2e/plan-goal.spec.ts` (US1 scenarios 1–3)
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Goal input parse/validate — title present, `selection` validated against the title's gear (reuse `lib/domain` validation) — in `lib/server/goal-input.ts` (FR-001, FR-002)
-- [ ] T013 [P] [US1] Browser-local goal store (create/list/get/update/delete, snapshot semantics) in `lib/local/goal-store.ts`, mirroring `lib/local/store.ts` (FR-001–003, local mode)
-- [ ] T014 [US1] Goals API: `GET` list / `POST` create (from `fromLoadoutId`, `fromShareToken`, or direct `selection`) in `app/api/v1/goals/route.ts` (FR-001, FR-002)
-- [ ] T015 [US1] Goal API: `GET` / `PUT` (rename + explicit re-sync) / `DELETE` in `app/api/v1/goals/[id]/route.ts` (FR-002, FR-003)
-- [ ] T016 [P] [US1] "Set as goal" action from the builder, the loadouts list, and the shared-build view in `app/build/page.tsx`, `app/loadouts/page.tsx`, `app/share/[token]/page.tsx` (FR-001, FR-017 loadout→goal)
-- [ ] T017 [US1] Goals collection UI: list / create / rename / delete + "assemble a target directly" entry in `app/plan/page.tsx` and `components/planner/GoalList.tsx` (FR-003, US1 scenario 3)
+- [X] T012 [P] [US1] Goal input parse/validate — title present, `selection` validated against the title's gear (reuse `lib/domain` validation) — in `lib/server/goal-input.ts` (FR-001, FR-002)
+- [X] T013 [P] [US1] Browser-local goal store (create/list/get/update/delete, snapshot semantics) in `lib/local/goal-store.ts`, mirroring `lib/local/store.ts` (FR-001–003, local mode)
+- [X] T014 [US1] Goals API: `GET` list / `POST` create (from `fromLoadoutId`, `fromShareToken`, or direct `selection`) in `app/api/v1/goals/route.ts` (FR-001, FR-002)
+- [X] T015 [US1] Goal API: `GET` / `PUT` (rename + explicit re-sync) / `DELETE` in `app/api/v1/goals/[id]/route.ts` (FR-002, FR-003)
+- [X] T016 [P] [US1] "Set as goal" action from the builder, the loadouts list, and the shared-build view in `app/build/page.tsx`, `app/loadouts/page.tsx`, `app/share/[token]/page.tsx` (FR-001, FR-017 loadout→goal)
+- [X] T017 [US1] Goals collection UI: list / create / rename / delete + "assemble a target directly" entry in `app/plan/page.tsx` and `components/planner/GoalList.tsx` (FR-003, US1 scenario 3)
 
 **Checkpoint**: Goals can be created from any source and managed privately — independently testable.
 

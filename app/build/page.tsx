@@ -19,6 +19,7 @@ import { GearListbox } from '../../components/build/GearListbox';
 import { DecorationSlots } from '../../components/build/DecorationSlots';
 import { SkillsPanel } from '../../components/build/SkillsPanel';
 import { getOne, saveNew, updateOne } from '../../lib/local/store';
+import { createGoal } from '../../lib/local/goal-store';
 import { decodeBuild, encodeBuild } from '../../lib/share/encode';
 
 const EMPTY: Selection = { weapon: null, armor: {}, charm: null };
@@ -229,6 +230,18 @@ export default function BuildPage() {
     }
   }
 
+  // Snapshot the current build as a planner goal (FR-001, FR-002). Independent of
+  // any saved loadout — assembling a target directly here is a valid goal source.
+  function setAsGoal() {
+    createGoal(window.localStorage, {
+      name: `${name.trim() || 'Untitled'} (goal)`,
+      titleId: idx.data.title.id,
+      dataVersion: idx.data.title.dataVersion,
+      selection,
+    });
+    setMsg('Set as a goal — open the Planner to see what it takes to make it.');
+  }
+
   function reset() {
     setSelection(EMPTY);
     setLoadedId(null);
@@ -265,6 +278,9 @@ export default function BuildPage() {
           </button>
           <button type="button" onClick={copyLink}>
             Copy link
+          </button>
+          <button type="button" onClick={setAsGoal}>
+            Set as goal
           </button>
         </div>
         {msg && <p className="badge ok save-msg">{msg}</p>}

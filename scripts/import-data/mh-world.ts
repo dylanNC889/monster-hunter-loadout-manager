@@ -72,19 +72,8 @@ export async function fetchSource(base: string = RAW_BASE): Promise<RawSource> {
 
 // --- Ids ------------------------------------------------------------------------
 
-const GREEK: Record<string, string> = { α: 'alpha', β: 'beta', γ: 'gamma' };
-
-/** `Dragon α+` → `dragon-alpha-plus`; `Razor Sharp/Spare Shot` → `razor-sharp-spare-shot`. */
-export function slug(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/[αβγ]/g, (ch) => GREEK[ch] ?? ch)
-    .replace(/\+/g, '-plus')
-    .replace(/&/g, '-and-')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/-{2,}/g, '-')
-    .replace(/^-|-$/g, '');
-}
+import { slug } from './slug';
+export { slug };
 
 const skillId = (name: string) => `mhw-skill-${slug(name)}`;
 const setId = (name: string) => `mhw-set-${slug(name)}`;
@@ -425,6 +414,10 @@ async function main(): Promise<void> {
     `${bundle.bonuses.length} set bonuses`,
   ].join(', ');
   console.log(`✅ ${dir}/ — ${counts}`);
+
+  // Feature 002: build the planner bundle in the same run, from the gear just written.
+  const { runPlannerImport, gearFromGameData } = await import('./planner');
+  await runPlannerImport(gearFromGameData(bundle), 'data', bundle.provenance.importedAt);
 }
 
 // Run only when executed as a script (not when imported by tests).

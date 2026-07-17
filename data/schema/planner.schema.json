@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mhlm/schema/planner.schema.json",
+  "title": "Bundled build-planner data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "provenance", "items", "recipes", "sources", "quests", "monsters"],
+  "properties": {
+    "title": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "dataVersion"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "dataVersion": { "type": "string", "minLength": 1 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "importedAt"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "sourceVersion": { "type": "string" },
+        "importedAt": { "type": "string", "minLength": 1 },
+        "license": { "type": "string" }
+      }
+    },
+    "items": { "type": "array", "items": { "$ref": "#/definitions/item" } },
+    "recipes": { "type": "array", "items": { "$ref": "#/definitions/recipe" } },
+    "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } },
+    "quests": { "type": "array", "items": { "$ref": "#/definitions/quest" } },
+    "monsters": { "type": "array", "items": { "$ref": "#/definitions/monster" } }
+  },
+  "definitions": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "rarity": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "recipeStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["materials"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "zenny": { "type": "integer", "minimum": 0 },
+        "rank": { "type": "string", "minLength": 1 },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["itemId", "qty"],
+            "properties": {
+              "itemId": { "type": "string", "minLength": 1 },
+              "qty": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gearId", "craftable", "steps"],
+      "properties": {
+        "gearId": { "type": "string", "minLength": 1 },
+        "craftable": { "type": "boolean" },
+        "acquisition": { "type": "string" },
+        "steps": { "type": "array", "items": { "$ref": "#/definitions/recipeStep" } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["itemId", "via", "ref", "refName", "rank"],
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1 },
+        "via": { "enum": ["monster", "gather", "quest"] },
+        "ref": { "type": "string", "minLength": 1 },
+        "refName": { "type": "string", "minLength": 1 },
+        "method": { "type": "string" },
+        "rank": { "type": "string", "minLength": 1 },
+        "chance": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "quest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "rank"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "rank": { "type": "string", "minLength": 1 },
+        "stars": { "type": "integer", "minimum": 0 },
+        "type": { "type": "string" }
+      }
+    },
+    "monster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

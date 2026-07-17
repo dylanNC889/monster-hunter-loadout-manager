@@ -54,7 +54,7 @@ const SUPABASE_SHIM = `
 // instead of proving the policies deny it.
 const GRANTS = `
   grant select, insert, update, delete
-    on public.profile, public.loadout, public.share_link
+    on public.profile, public.loadout, public.share_link, public.goal
     to anon, authenticated;
   grant execute on function public.get_shared_loadout(text) to anon, authenticated;
 `;
