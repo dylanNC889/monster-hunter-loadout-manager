@@ -206,13 +206,16 @@ cross-title mixing is possible.
 - [X] T056 [P] Handle stale/removed gear when opening a loadout after a data-version change (graceful notice) in `lib/data/stale.ts`, `app/build/page.tsx`, and `app/loadouts/page.tsx`
       - Pure detection/pruning in `lib/data/stale.ts`. Opening a build with vanished gear now clears just that gear, keeps the rest, and explains why; the loadouts list flags stale saves. Previously it rendered a blank picker beside an `UNKNOWN_ENTITY` validation error.
       - Exercised for real by the MHWorldData migration, which re-derived every entity id.
-- [ ] T057 [P] Performance check: verify instant (<100 ms) recompute on typical edits (SC-005) in `tests/unit/perf.test.ts`
+- [X] T057 [P] Performance check: verify instant (<100 ms) recompute on typical edits (SC-005) in `tests/unit/perf.test.ts`
+      - Times `computeBuild` + `explainSkills` on a fully-equipped build against the real imported dataset (worst case). ~0.07 ms per recompute — 200 runs + the validity check complete in ~14 ms, far under the 100 ms bound.
 - [X] T058 [P] Accessibility sweep (keyboard + axe) across build/save/share flows (SC-006)
 - [ ] T059 Security/RLS review: confirm no cross-account access and shares are read-only + revocable (Principle IV)
       - RLS half done: found and fixed a hole where any signed-in user could read another user's private loadout by forging a `share_link` row and resolving it through the SECURITY DEFINER resolver (`supabase/migrations/0003_share_link_integrity.sql`). Now asserted by `tests/integration/{loadouts,shares,account}.test.ts`, which run the real migrations against PGlite.
       - Remaining: review of the auth flows themselves, which rides with T033.
-- [ ] T060 [P] Documentation: update `README.md` with setup + `import:mh-world` usage
-- [ ] T061 Run `quickstart.md` validation scenarios end-to-end and confirm all suites green
+- [X] T060 [P] Documentation: update `README.md` with setup + `import:mh-world` usage
+      - New `README.md`: local-mode quick start, optional Supabase setup, `import:mh-world` (provenance/NOTICE), the PGlite RLS test harness, and project structure.
+- [X] T061 Run `quickstart.md` validation scenarios end-to-end and confirm all suites green
+      - All suites green: 106 Vitest (unit + integration) + 44 Playwright (incl. axe), tsc + lint clean. `quickstart.md` reconciled with the real tree (npm not pnpm, integration `.test.ts` filenames, local-mode-without-Supabase, T033 auth e2e flagged pending).
 
 ---
 
