@@ -3,8 +3,10 @@
 import { use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { getGoal, updateGoal } from '../../../lib/local/goal-store';
+import { saveNew } from '../../../lib/local/store';
 import { getPlannerIndex } from '../../../lib/data/planner';
 import { getGameIndex } from '../../../lib/data/registry';
+import { describeMissing, findMissingEntities } from '../../../lib/data/stale';
 import { computeRequirements } from '../../../lib/domain/planner/requirements';
 import { resolveSources } from '../../../lib/domain/planner/sources';
 import { computeGating, computeProgression } from '../../../lib/domain/planner/gating';
@@ -21,6 +23,7 @@ import type { Goal, GoalProgress } from '../../../lib/domain/planner/types';
 export default function GoalDetailPage({ params }: { params: Promise<{ goalId: string }> }) {
   const { goalId } = use(params);
   const [goal, setGoal] = useState<Goal | null | undefined>(undefined);
+  const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
     setGoal(getGoal(window.localStorage, goalId));
@@ -73,6 +76,25 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
     persistProgress({ ...goal.progress, crafted: [...set] });
   }
 
+  // Convert this goal into a saved loadout (FR-017).
+  function saveAsLoadout() {
+    if (!goal) return;
+    saveNew(window.localStorage, {
+      name: goal.name,
+      titleId: goal.titleId,
+      dataVersion: goal.dataVersion,
+      selection: goal.selection,
+    });
+    setMsg('Saved as a loadout in My Loadouts.');
+  }
+
+  // Gear that no longer exists in the current data (goal saved against an older
+  // version) — surfaced, not silently dropped (FR-015, T044).
+  const missing = useMemo(
+    () => (goal && gearIdx ? findMissingEntities(goal.selection, gearIdx) : []),
+    [goal, gearIdx],
+  );
+
   const gearName = useMemo(
     () => (id: string) =>
       gearIdx?.weapon.get(id)?.name ??
@@ -99,8 +121,21 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
       <p className="muted small">
         <Link href="/plan">← Planner</Link>
       </p>
-      <h1>{goal.name}</h1>
+      <div className="builder-topline">
+        <h1>{goal.name}</h1>
+        <button type="button" onClick={saveAsLoadout}>
+          Save as loadout
+        </button>
+      </div>
       <p className="muted small">Target build · {goal.titleId}</p>
+      {msg && <p className="badge ok save-msg">{msg}</p>}
+      {missing.length > 0 && (
+        <p className="badge warn save-msg" role="status">
+          This goal was made with older game data — {missing.length} item
+          {missing.length === 1 ? '' : 's'} no longer exist ({describeMissing(missing)}); their
+          requirements are omitted.
+        </p>
+      )}
 
       {!plannerIdx ? (
         <p className="badge warn">No planner data is bundled for this game title yet.</p>

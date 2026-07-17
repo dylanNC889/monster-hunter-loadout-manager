@@ -178,15 +178,15 @@ implementable and testable. MVP = US1 + US2.
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T040 Goal → loadout conversion: `POST /api/v1/loadouts/from-goal/[id]` + a "save as loadout" action on a goal in `app/api/v1/loadouts/from-goal/[id]/route.ts` and `components/planner/` (FR-017)
-- [ ] T041 Include goals in account export and account-delete cascade; extend `app/api/v1/account/route.ts` and assert in `tests/integration/account.test.ts` (FR-013, Principle IV)
-- [ ] T042 [P] Optionality guard: assert the builder route does not import the planner bundle (code-split) — a build-graph / module-boundary check in `tests/e2e/` or a unit assertion (FR-016, SC-007)
-- [ ] T043 [P] Accessibility sweep (keyboard + axe) across the planner flows (goals list, goal detail, checklist) in `tests/e2e/` (WCAG 2.1 AA)
-- [ ] T044 [P] Stale-goal handling: a goal saved against an older `data_version` whose gear/materials changed shows a graceful notice (reuse the `lib/data/stale` pattern) in `lib/data/planner.ts` + `app/plan/[goalId]/page.tsx` (FR-015, edge cases)
-- [ ] T045 Data-gap surfacing pass: materials with no source and non-craftable pieces without acquisition get clear UI indicators, not empty rows, in `components/planner/` (FR-015)
-- [ ] T046 [P] Docs: extend `README.md` + this feature's `quickstart.md` with the planner, `import:mh-world` planner output, and `/plan` usage
-- [ ] T047 Run `quickstart.md` validation scenarios end-to-end and confirm all suites green (unit + integration + e2e/a11y)
-- [ ] T048 [P] Performance check: requirements/sources/gating recompute for a full goal stays < 100 ms in `tests/unit/planner-perf.test.ts` (SC-002)
+- [X] T040 Goal → loadout conversion: `POST /api/v1/loadouts/from-goal/[id]` + a "save as loadout" action on a goal in `app/api/v1/loadouts/from-goal/[id]/route.ts` and `components/planner/` (FR-017)
+- [X] T041 Include goals in account export and account-delete cascade; extend `app/api/v1/account/route.ts` and assert in `tests/integration/account.test.ts` (FR-013, Principle IV)
+- [X] T042 [P] Optionality guard: assert the builder route does not import the planner bundle (code-split) — a build-graph / module-boundary check in `tests/e2e/` or a unit assertion (FR-016, SC-007)
+- [X] T043 [P] Accessibility sweep (keyboard + axe) across the planner flows (goals list, goal detail, checklist) in `tests/e2e/` (WCAG 2.1 AA)
+- [X] T044 [P] Stale-goal handling: a goal saved against an older `data_version` whose gear/materials changed shows a graceful notice (reuse the `lib/data/stale` pattern) in `lib/data/planner.ts` + `app/plan/[goalId]/page.tsx` (FR-015, edge cases)
+- [X] T045 Data-gap surfacing pass: materials with no source and non-craftable pieces without acquisition get clear UI indicators, not empty rows, in `components/planner/` (FR-015)
+- [X] T046 [P] Docs: extend `README.md` + this feature's `quickstart.md` with the planner, `import:mh-world` planner output, and `/plan` usage
+- [X] T047 Run `quickstart.md` validation scenarios end-to-end and confirm all suites green (unit + integration + e2e/a11y)
+- [X] T048 [P] Performance check: requirements/sources/gating recompute for a full goal stays < 100 ms in `tests/unit/planner-perf.test.ts` (SC-002)
 
 ---
 

@@ -13,10 +13,11 @@ export async function GET() {
   } = await supabase.auth.getUser();
   if (!user) return unauthorized();
 
-  const [profile, loadouts, shares] = await Promise.all([
+  const [profile, loadouts, shares, goals] = await Promise.all([
     supabase.from('profile').select('*').eq('id', user.id).maybeSingle(),
     supabase.from('loadout').select('*').eq('owner_id', user.id),
     supabase.from('share_link').select('*').eq('owner_id', user.id),
+    supabase.from('goal').select('*').eq('owner_id', user.id),
   ]);
 
   return ok({
@@ -24,6 +25,7 @@ export async function GET() {
     profile: profile.data,
     loadouts: loadouts.data ?? [],
     shareLinks: shares.data ?? [],
+    goals: goals.data ?? [],
   });
 }
 

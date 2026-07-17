@@ -42,12 +42,37 @@ describe('account export + delete cascade', () => {
     expect(exported.shareLinks).toEqual([]);
   });
 
-  it('cascades profile, loadouts, and share links when the user is deleted (FR-014)', async () => {
+  it('includes goals in a scoped export (FR-013)', async () => {
+    await db.asUser(ALICE, () =>
+      db.raw.query(
+        `insert into public.goal (owner_id, title_id, name, selection) values ($1,'mh-world','Alice goal','{}'::jsonb)`,
+        [ALICE],
+      ),
+    );
+    await db.asUser(BOB, () =>
+      db.raw.query(
+        `insert into public.goal (owner_id, title_id, name, selection) values ($1,'mh-world','Bob goal','{}'::jsonb)`,
+        [BOB],
+      ),
+    );
+    const goals = await db.asUser(ALICE, async () =>
+      (await db.raw.query<{ name: string }>('select name from public.goal')).rows,
+    );
+    expect(goals.map((g) => g.name)).toEqual(['Alice goal']);
+  });
+
+  it('cascades profile, loadouts, share links, and goals when the user is deleted (FR-014)', async () => {
     const loadoutId = await seedLoadout(db, ALICE, 'Alice build');
     await db.asUser(ALICE, () =>
       db.raw.query(
         'insert into public.share_link (loadout_id, owner_id, token) values ($1, $2, $3)',
         [loadoutId, ALICE, 'alice-token'],
+      ),
+    );
+    await db.asUser(ALICE, () =>
+      db.raw.query(
+        `insert into public.goal (owner_id, title_id, name, selection) values ($1,'mh-world','Alice goal','{}'::jsonb)`,
+        [ALICE],
       ),
     );
 
@@ -62,6 +87,7 @@ describe('account export + delete cascade', () => {
     expect(await counts('profile')).toBe('1'); // Bob's survives
     expect(await counts('loadout')).toBe('0');
     expect(await counts('share_link')).toBe('0');
+    expect(await counts('goal')).toBe('0');
 
     const { rows } = await db.raw.query<{ id: string }>('select id from public.profile');
     expect(first(rows).id).toBe(BOB);

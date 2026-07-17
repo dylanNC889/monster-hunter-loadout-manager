@@ -5,6 +5,11 @@ decorations, and a charm; the app aggregates skills, activates set bonuses, and
 flags invalid builds instantly. Works fully offline in the browser; add a Supabase
 backend to get accounts, cloud-saved loadouts, and shareable links.
 
+An optional **Build Planner** (`/plan`) turns any build into a goal and shows what it
+takes to make it — the materials (summed across weapon upgrade trees), where each
+comes from, the rank/quest gating, and an acquisition checklist. It's independent:
+the loadout manager never loads the planner's data unless you open a goal.
+
 Monster Hunter: World data (including Iceborne) is imported from the open
 [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) dataset. The
 game data is Capcom's — see [`NOTICE`](./NOTICE).
@@ -61,9 +66,11 @@ the result against `data/schema/gamedata.schema.json` **and** a referential-inte
 pass (no dangling skill/bonus references, no duplicate ids), and writes:
 
 - `data/mh-world/<version>/gamedata.json` — the bundle the app serves.
+- `data/mh-world/<version>/planner.json` — the build-planner bundle (recipes, items,
+  material sources, quests), loaded only under `/plan` (code-split).
 - `data/mh-world/<version>/provenance.json` — source, commit, license note.
-- `data/mh-world/current.ts` — a generated pointer keeping the import path stable
-  while the data stays versioned on disk.
+- `data/mh-world/current.ts` / `planner-current.ts` — generated pointers keeping the
+  import paths stable while the data stays versioned on disk.
 
 The data version is derived from the upstream commit, so re-importing is reproducible.
 `lib/data/registry.ts` serves the bundle; MH Rise is a small hand-authored sample used
