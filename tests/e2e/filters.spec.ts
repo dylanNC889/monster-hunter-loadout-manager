@@ -10,8 +10,7 @@ test.describe('Advanced filters and sorts', () => {
     await page.getByRole('button', { name: /More filters/ }).first().click();
     await expect(page.getByLabel('Weapon element')).toBeVisible();
     await expect(page.getByLabel('Weapon minimum rarity')).toBeVisible();
-    // Weapons carry almost no innate skills, so they get no skill filter.
-    await expect(page.getByLabel('Weapon skill filter')).toHaveCount(0);
+    await expect(page.getByLabel('Weapon skill filter')).toBeVisible();
 
     // Sweep the open panel (slider handles included) for WCAG violations.
     await expectNoA11yViolations(page);
@@ -22,6 +21,31 @@ test.describe('Advanced filters and sorts', () => {
     await page.getByRole('button', { name: /More filters/ }).nth(1).click(); // Head slot
     await expect(page.getByLabel('Head skill filter')).toBeVisible();
     await expect(page.getByLabel('Head element')).toHaveCount(0);
+  });
+
+  // Weapons grant only a handful of skills (Kjárr etc.), so the dropdown must not
+  // list all 178.
+  test('the weapon skill filter lists only skills weapons actually grant', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await expect(page.getByLabel('Weapon skill filter').locator('option')).toHaveText([
+      'Any skill',
+      'Critical Element',
+      'Critical Status',
+      'Guts',
+      'Hasten Recovery',
+      'Protective Polish',
+      'Razor Sharp/Spare Shot',
+    ]);
+  });
+
+  test('the weapon skill filter narrows to weapons granting that skill', async ({ page }) => {
+    await page.goto('/build');
+    await page.getByLabel('Weapon type').selectOption('Great Sword');
+    await page.getByRole('button', { name: /More filters/ }).first().click();
+    await page.getByLabel('Weapon skill filter').selectOption({ label: 'Critical Element' });
+    await expect(gearOption(page, 'Weapon', 'Kjárr Fellsword')).not.toHaveCount(0);
+    await expect(gearOption(page, 'Weapon', "Purgation's Atrocity")).toHaveCount(0);
   });
 
   test('element options are ordered elements-then-status, raw at the top', async ({ page }) => {

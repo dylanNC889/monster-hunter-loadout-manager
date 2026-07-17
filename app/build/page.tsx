@@ -64,14 +64,26 @@ export default function BuildPage() {
   const sources = useMemo(() => explainSkills(selection, idx), [selection, idx]);
   const decorations = idx.data.decorations;
 
-  // Shared advanced-filter option lists, derived once per title.
-  const skillOptions = useMemo(
-    () =>
+  // Skill-filter options per gear type: only skills that some item of that type
+  // actually grants, so (e.g.) the weapon list shows the ~6 Kjárr skills, not all 178.
+  const skillFilters = useMemo(() => {
+    const toOptions = (ids: Set<string>) =>
       idx.data.skills
+        .filter((s) => ids.has(s.id))
         .map((s) => ({ id: s.id, name: s.name }))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [idx],
-  );
+        .sort((a, b) => a.name.localeCompare(b.name));
+    const granted = (items: { skills: { skillId: string }[] }[]) =>
+      new Set(items.flatMap((x) => x.skills.map((g) => g.skillId)));
+    const armor = {} as Record<ArmorSlot, { id: string; name: string }[]>;
+    for (const slot of ARMOR_SLOTS) {
+      armor[slot] = toOptions(granted(idx.data.armor.filter((a) => a.slot === slot)));
+    }
+    return {
+      weapon: toOptions(granted(idx.data.weapons)),
+      armor,
+      charm: toOptions(granted(idx.data.charms)),
+    };
+  }, [idx]);
   const weaponElements = useMemo(() => {
     const present = new Set(
       idx.data.weapons.map((w) => w.element).filter((e): e is string => Boolean(e)),
@@ -268,7 +280,7 @@ export default function BuildPage() {
             label="Weapon"
             groupNoun="type"
             sorts={WEAPON_SORTS}
-            filters={{ rarity: true, slots: true, elements: weaponElements }}
+            filters={{ skills: skillFilters.weapon, rarity: true, slots: true, elements: weaponElements }}
             value={weaponSel?.id ?? null}
             onChange={selectWeapon}
             options={idx.data.weapons.map((w) => ({
@@ -278,6 +290,7 @@ export default function BuildPage() {
               rarity: w.rarity,
               slots: w.slots,
               element: w.element,
+              skillIds: w.skills.map((g) => g.skillId),
               metrics: { attack: w.attack ?? 0, affinity: w.affinity ?? 0 },
               detail:
                 [w.element, w.attack ? `Atk ${w.attack}` : '', w.affinity ? `Aff ${w.affinity}%` : '', skillNames(w.skills)]
@@ -314,7 +327,7 @@ export default function BuildPage() {
                   groupNoun="rank"
                   groupOrder={ARMOR_RANK_ORDER}
                   sorts={ARMOR_SORTS}
-                  filters={{ skills: skillOptions, rarity: true, slots: true }}
+                  filters={{ skills: skillFilters.armor[slot], rarity: true, slots: true }}
                   value={sel?.id ?? null}
                   onChange={(id) => selectArmor(slot, id)}
                   options={idx.data.armor
@@ -358,7 +371,7 @@ export default function BuildPage() {
           <legend>Charm</legend>
           <GearListbox
             label="Charm"
-            filters={{ skills: skillOptions, rarity: true }}
+            filters={{ skills: skillFilters.charm, rarity: true }}
             value={selection.charm?.id ?? null}
             onChange={selectCharm}
             options={idx.data.charms.map((c) => ({
