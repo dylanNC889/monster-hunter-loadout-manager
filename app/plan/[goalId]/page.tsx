@@ -7,10 +7,11 @@ import { getPlannerIndex } from '../../../lib/data/planner';
 import { getGameIndex } from '../../../lib/data/registry';
 import { computeRequirements } from '../../../lib/domain/planner/requirements';
 import { resolveSources } from '../../../lib/domain/planner/sources';
-import { computeGating } from '../../../lib/domain/planner/gating';
+import { computeGating, computeProgression } from '../../../lib/domain/planner/gating';
 import { computeProgress } from '../../../lib/domain/planner/progress';
 import { MaterialsTable } from '../../../components/planner/MaterialsTable';
 import { GatingControls } from '../../../components/planner/GatingControls';
+import { ProgressionPath } from '../../../components/planner/ProgressionPath';
 import { Checklist } from '../../../components/planner/Checklist';
 import type { Goal, GoalProgress } from '../../../lib/domain/planner/types';
 
@@ -106,6 +107,7 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
       ) : req ? (
         <>
           {gating && <GatingControls gating={gating} onRankChange={setHunterRank} />}
+          {gating && <ProgressionPath progression={computeProgression(gating)} />}
           {summary && (
             <Checklist
               summary={summary}

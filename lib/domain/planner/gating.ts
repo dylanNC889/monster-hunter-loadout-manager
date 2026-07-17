@@ -50,6 +50,47 @@ export interface GoalGating {
   anyLocked: boolean;
 }
 
+export interface ProgressionStep {
+  rank: string;
+  /** How many of the goal's pieces this rank unlocks. */
+  pieceCount: number;
+  /** The player has reached this rank. */
+  reached: boolean;
+  /** The next rank to reach (lowest needed rank not yet reached). */
+  isNext: boolean;
+}
+
+export interface Progression {
+  /** The ranks the build needs, ordered low → master. */
+  steps: ProgressionStep[];
+  nextRank?: string;
+}
+
+/**
+ * The ordered path of ranks a goal requires, with the next actionable step
+ * highlighted (FR-011). Since MHWorldData has no forge-unlock quests, the path is
+ * expressed as rank tiers (each material's source quests are shown separately).
+ */
+export function computeProgression(gating: GoalGating): Progression {
+  const needed = [...new Set(gating.pieces.map((p) => p.requiredRank).filter((r): r is string => Boolean(r)))].sort(
+    (a, b) => (RANK_ORDER[a] ?? 0) - (RANK_ORDER[b] ?? 0),
+  );
+  const h = gating.hunterRank;
+  let nextRank: string | undefined;
+  const steps: ProgressionStep[] = needed.map((rank) => {
+    const reached = h !== undefined && (RANK_ORDER[rank] ?? 0) <= (RANK_ORDER[h] ?? 0);
+    if (!reached && nextRank === undefined) nextRank = rank;
+    return {
+      rank,
+      pieceCount: gating.pieces.filter((p) => p.requiredRank === rank).length,
+      reached,
+      isNext: false,
+    };
+  });
+  for (const s of steps) s.isNext = s.rank === nextRank;
+  return { steps, nextRank };
+}
+
 export function computeGating(req: Requirements, hunterRank: string | undefined): GoalGating {
   const pieces: PieceGating[] = req.pieces.map((p) => {
     const requiredRank = maxRank(p.steps.map((s) => s.rank).filter((r): r is string => Boolean(r)));

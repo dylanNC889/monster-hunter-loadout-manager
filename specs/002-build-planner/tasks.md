@@ -164,13 +164,13 @@ implementable and testable. MVP = US1 + US2.
 
 ### Tests for User Story 6 ⚠️ (write first)
 
-- [ ] T036 [P] [US6] Unit test: ordered progression path (by rank then stars) and next-step / blocker highlighting given the player's progress, in `tests/unit/planner-progression.test.ts` (FR-011)
+- [X] T036 [P] [US6] Unit test: ordered progression path (by rank then stars) and next-step / blocker highlighting given the player's progress, in `tests/unit/planner-progression.test.ts` (FR-011)
 
 ### Implementation for User Story 6
 
-- [ ] T037 [US6] Implement progression ordering + blocker detection in `lib/domain/planner/gating.ts` (FR-011)
-- [ ] T038 [US6] Progression path UI (ordered steps, next actionable, current blockers) in `components/planner/ProgressionPath.tsx`, wired into the goal detail page (FR-011)
-- [ ] T039 [P] [US6] E2E: progression path + gating shown end-to-end for a gated goal in `tests/e2e/plan-progression.spec.ts` (US6)
+- [X] T037 [US6] Implement progression ordering + blocker detection in `lib/domain/planner/gating.ts` (FR-011)
+- [X] T038 [US6] Progression path UI (ordered steps, next actionable, current blockers) in `components/planner/ProgressionPath.tsx`, wired into the goal detail page (FR-011)
+- [X] T039 [P] [US6] E2E: progression path + gating shown end-to-end for a gated goal in `tests/e2e/plan-progression.spec.ts` (US6)
 
 **Checkpoint**: All six stories independently functional.
 
