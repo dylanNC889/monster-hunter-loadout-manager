@@ -24,3 +24,8 @@ Sketch / open questions to flesh out:
   Game-Data Integrity discipline as gear/planner bundles (Principle III).
 - Depends on Feature 002 (goals) for the "set as goal" hand-off; do this after 002
   is complete.
+- **Direction (discussed):** a standalone, curated, **weapon-based** progression
+  section (its own `/guides` area) that feeds the builder ("open in builder") and
+  planner ("set as goal"). Checkpoints on two axes: rank/star level and story
+  milestone (monster beaten). Source guides collected in
+  [docs/build-progression-sources.md](docs/build-progression-sources.md).
