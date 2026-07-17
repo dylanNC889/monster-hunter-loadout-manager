@@ -145,6 +145,37 @@ a {
   font-weight: 600;
 }
 
+/* Progress checklist */
+.progress-meter {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.2s ease;
+}
+.checklist-mats,
+.checklist-pieces {
+  list-style: none;
+  padding: 0;
+}
+.checklist-mats li,
+.checklist-pieces li {
+  padding: 0.2rem 0;
+}
+.checklist-mats li.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.checklist-mats label,
+.checklist-pieces label {
+  cursor: pointer;
+}
+
 /* Sticky quick-nav to each gear piece; the page is tall once every slot is a
    rich list. */
 .gear-jump {

@@ -8,9 +8,11 @@ import { getGameIndex } from '../../../lib/data/registry';
 import { computeRequirements } from '../../../lib/domain/planner/requirements';
 import { resolveSources } from '../../../lib/domain/planner/sources';
 import { computeGating } from '../../../lib/domain/planner/gating';
+import { computeProgress } from '../../../lib/domain/planner/progress';
 import { MaterialsTable } from '../../../components/planner/MaterialsTable';
 import { GatingControls } from '../../../components/planner/GatingControls';
-import type { Goal } from '../../../lib/domain/planner/types';
+import { Checklist } from '../../../components/planner/Checklist';
+import type { Goal, GoalProgress } from '../../../lib/domain/planner/types';
 
 /** Goal detail (US2): the materials, per piece and aggregated, needed to make the
  *  target build. Importing the planner loader here code-splits the (large) planner
@@ -37,12 +39,37 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
     () => (req ? computeGating(req, goal?.progress.hunterRank) : null),
     [req, goal?.progress.hunterRank],
   );
+  const summary = useMemo(
+    () => (req && goal ? computeProgress(req, goal.progress) : null),
+    [req, goal],
+  );
+
+  function persistProgress(progress: GoalProgress) {
+    if (!goal) return;
+    updateGoal(window.localStorage, goal.id, { progress });
+    setGoal({ ...goal, progress });
+  }
 
   function setHunterRank(rank: string | undefined) {
     if (!goal) return;
-    const progress = { ...goal.progress, hunterRank: rank };
-    updateGoal(window.localStorage, goal.id, { progress });
-    setGoal({ ...goal, progress });
+    persistProgress({ ...goal.progress, hunterRank: rank });
+  }
+
+  function toggleMaterial(itemId: string, done: boolean) {
+    if (!goal || !req) return;
+    const required = req.totals.find((t) => t.itemId === itemId)?.qty ?? 0;
+    persistProgress({
+      ...goal.progress,
+      collected: { ...goal.progress.collected, [itemId]: done ? required : 0 },
+    });
+  }
+
+  function toggleCraft(gearId: string, crafted: boolean) {
+    if (!goal) return;
+    const set = new Set(goal.progress.crafted);
+    if (crafted) set.add(gearId);
+    else set.delete(gearId);
+    persistProgress({ ...goal.progress, crafted: [...set] });
   }
 
   const gearName = useMemo(
@@ -79,6 +106,14 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
       ) : req ? (
         <>
           {gating && <GatingControls gating={gating} onRankChange={setHunterRank} />}
+          {summary && (
+            <Checklist
+              summary={summary}
+              gearName={gearName}
+              onToggleMaterial={toggleMaterial}
+              onToggleCraft={toggleCraft}
+            />
+          )}
           <MaterialsTable totals={totals} pieces={req.pieces} gating={gating ?? undefined} gearName={gearName} />
         </>
       ) : null}

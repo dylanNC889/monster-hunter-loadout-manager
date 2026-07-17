@@ -142,15 +142,15 @@ implementable and testable. MVP = US1 + US2.
 
 ### Tests for User Story 5 ⚠️ (write first)
 
-- [ ] T030 [P] [US5] Unit test: remaining + overall completion from `collected`/`crafted`; a piece is ready-to-craft when its materials are complete, in `tests/unit/planner-progress.test.ts` (FR-012)
-- [ ] T031 [P] [US5] Integration test: progress PATCH persists, is owner-scoped, and survives reopen across many update/reopen cycles (SC-004) in `tests/integration/goal-progress.test.ts` (FR-012, FR-013)
+- [X] T030 [P] [US5] Unit test: remaining + overall completion from `collected`/`crafted`; a piece is ready-to-craft when its materials are complete, in `tests/unit/planner-progress.test.ts` (FR-012)
+- [X] T031 [P] [US5] Integration test: progress PATCH persists, is owner-scoped, and survives reopen across many update/reopen cycles (SC-004) in `tests/integration/goal-progress.test.ts` (FR-012, FR-013)
 
 ### Implementation for User Story 5
 
-- [ ] T032 [US5] Implement progress computation (remaining, completion, ready-to-craft) in `lib/domain/planner/progress.ts` (FR-012)
-- [ ] T033 [US5] Progress API: `PATCH` collected / crafted / hunter-rank in `app/api/v1/goals/[id]/progress/route.ts` (FR-012)
-- [ ] T034 [P] [US5] Progress persistence in the local goal store in `lib/local/goal-store.ts` (FR-012, FR-013, local mode)
-- [ ] T035 [US5] Checklist UI — mark materials collected / pieces crafted + a completion meter — in `components/planner/Checklist.tsx`, wired into the goal detail page (FR-012)
+- [X] T032 [US5] Implement progress computation (remaining, completion, ready-to-craft) in `lib/domain/planner/progress.ts` (FR-012)
+- [X] T033 [US5] Progress API: `PATCH` collected / crafted / hunter-rank in `app/api/v1/goals/[id]/progress/route.ts` (FR-012)
+- [X] T034 [P] [US5] Progress persistence in the local goal store in `lib/local/goal-store.ts` (FR-012, FR-013, local mode)
+- [X] T035 [US5] Checklist UI — mark materials collected / pieces crafted + a completion meter — in `components/planner/Checklist.tsx`, wired into the goal detail page (FR-012)
 
 **Checkpoint**: The plan is a working, persistent checklist.
 
