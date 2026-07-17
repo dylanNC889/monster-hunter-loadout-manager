@@ -82,15 +82,15 @@ implementable and testable. MVP = US1 + US2.
 
 ### Tests for User Story 2 ⚠️ (write first)
 
-- [ ] T018 [P] [US2] Unit test: per-piece materials and the aggregated deduplicated total, summed across an upgrade chain and shared across pieces, against a hand-verified fixture, in `tests/unit/planner-requirements.test.ts` (FR-004, FR-005, SC-001, SC-003)
-- [ ] T019 [P] [US2] Unit test: a non-craftable piece yields its acquisition method (or a surfaced gap), not an empty recipe, in `tests/unit/planner-requirements.test.ts` (FR-006, FR-015)
-- [ ] T020 [P] [US2] E2E: open a goal and see per-piece materials + the grand-total list in `tests/e2e/plan-materials.spec.ts` (US2)
+- [X] T018 [P] [US2] Unit test: per-piece materials and the aggregated deduplicated total, summed across an upgrade chain and shared across pieces, against a hand-verified fixture, in `tests/unit/planner-requirements.test.ts` (FR-004, FR-005, SC-001, SC-003)
+- [X] T019 [P] [US2] Unit test: a non-craftable piece yields its acquisition method (or a surfaced gap), not an empty recipe, in `tests/unit/planner-requirements.test.ts` (FR-006, FR-015)
+- [X] T020 [P] [US2] E2E: open a goal and see per-piece materials + the grand-total list in `tests/e2e/plan-materials.spec.ts` (US2)
 
 ### Implementation for User Story 2
 
-- [ ] T021 [US2] Implement requirements aggregation — walk each piece's craft chain (armor/charm one step; weapon `previous_en` Create+Upgrade), sum and dedupe across the whole goal — in `lib/domain/planner/requirements.ts` (FR-004, FR-005)
-- [ ] T022 [US2] Represent non-craftable pieces by acquisition method / surfaced gap in `lib/domain/planner/requirements.ts` (FR-006, FR-015)
-- [ ] T023 [US2] Goal detail page + materials table (per-piece and aggregated, with costs) in `app/plan/[goalId]/page.tsx` and `components/planner/MaterialsTable.tsx` (FR-004, FR-005)
+- [X] T021 [US2] Implement requirements aggregation — walk each piece's craft chain (armor/charm one step; weapon `previous_en` Create+Upgrade), sum and dedupe across the whole goal — in `lib/domain/planner/requirements.ts` (FR-004, FR-005)
+- [X] T022 [US2] Represent non-craftable pieces by acquisition method / surfaced gap in `lib/domain/planner/requirements.ts` (FR-006, FR-015)
+- [X] T023 [US2] Goal detail page + materials table (per-piece and aggregated, with costs) in `app/plan/[goalId]/page.tsx` and `components/planner/MaterialsTable.tsx` (FR-004, FR-005)
 
 **Checkpoint**: MVP — a build becomes a full materials plan. Stop and validate US1 + US2.
 

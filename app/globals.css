@@ -93,6 +93,38 @@ a {
   }
 }
 
+/* Planner: materials table + per-piece breakdown */
+.mats {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+}
+.mats th,
+.mats td {
+  text-align: left;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.mats-qty {
+  width: 4rem;
+  white-space: nowrap;
+}
+.planner-pieces {
+  list-style: none;
+  padding: 0;
+}
+.planner-piece {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.planner-piece-name {
+  font-weight: 600;
+}
+.planner-piece-mats {
+  margin: 0.25rem 0 0 1rem;
+  color: var(--muted);
+}
+
 /* Sticky quick-nav to each gear piece; the page is tall once every slot is a
    rich list. */
 .gear-jump {
