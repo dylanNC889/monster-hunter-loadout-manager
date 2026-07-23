@@ -27,9 +27,15 @@ sources map onto them as follows:
 | `charge-blade.md` | Charge Blade | Progression + endgame + **anti-monster** (milestone) | 73 |
 | `base-game.md` | all (HR) | Base-game High Rank endgame (post-IB meta) | 26 |
 | `bow.md` | Bow | Endgame, by element | 23 |
-| `hammer.md`, `greatsword.md`, `longsword.md`, `sword-and-shield.md`, `switch-axe.md`, `hunting-horn.md`, `lance.md`, `gunlance.md`, `insect-glaive.md`, `light-bowgun.md`, `heavy-bowgun.md` | one each | **Iceborne endgame** (Fatalis-patch meta) | ~100 total |
+| `hammer.md`, `greatsword.md`, `longsword.md`, `sword-and-shield.md`, `switch-axe.md`, `hunting-horn.md`, `lance.md`, `gunlance.md`, `insect-glaive.md`, `light-bowgun.md`, `heavy-bowgun.md` | one each | **Iceborne endgame** (Fatalis-patch meta) — the current/authoritative tier | ~100 total |
+| `safi-endgame.md` | 11 weapons + farming | **Safi'jiiva endgame** (pre-Fatalis, Alatreon-patch meta) — a distinct endgame checkpoint | 119 |
+| `steam-launch-endgame.md` | 10 weapons | **Steam-launch endgame** (earliest Iceborne PC meta) — the oldest endgame checkpoint | 92 |
 
-Roughly **250+ transcribed builds** across all 14 weapons plus base game.
+Roughly **460+ transcribed builds** across all 14 weapons plus base game. The three endgame
+tiers (Steam-launch → Safi'jiiva → Fatalis) are reconciled in
+[endgame-tiers-crosscheck.md](endgame-tiers-crosscheck.md): the newest tier a weapon appears
+in is authoritative, older tiers are kept as checkpoints and for elemental/crafted coverage
+the newer albums omit.
 
 ## Notes on the two progression-relevant files
 
@@ -50,8 +56,10 @@ Roughly **250+ transcribed builds** across all 14 weapons plus base game.
 - `dual-blades.md` keeps the full stage skeleton; stages whose gear was image-less on the
   source are marked `(no build card image)` rather than fabricated.
 - Reddit sources are now reachable via the browser path (`chrome-devtools` MCP +
-  `reddit-fetch` skill). The Fatalis compilation's per-weapon albums were confirmed
-  already extracted here; its predecessor threads' **Master Rank Transitional Sets** were
-  imported into `transitional.md`. Two older endgame meta tiers (Safi'jiiva, Steam-launch)
-  remain un-extracted by choice — see the "Reddit compilations" section of
-  [../build-progression-sources.md](../build-progression-sources.md).
+  `reddit-fetch` skill). All three EchoesPartOne compilation tiers are imported: the Fatalis
+  albums were confirmed already extracted (per-weapon files), the **MR Transitional Sets** →
+  `transitional.md`, and the two older endgame tiers → `safi-endgame.md` +
+  `steam-launch-endgame.md`, reconciled in `endgame-tiers-crosscheck.md`.
+- **Four Steam-launch albums (Greatsword, Longsword, Dual Blades, Gunlance) had been deleted
+  from imgur** and were unrecoverable; those weapons rely on the Safi'jiiva/Fatalis tiers.
+  The Safi'jiiva Gunlance album was byte-identical to the Fatalis one and was not duplicated.

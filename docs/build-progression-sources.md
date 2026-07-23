@@ -93,20 +93,24 @@ per-weapon albums. They form a natural checkpoint ladder for Feature 003:
   + `imgur.com/a/yD2btE2` (T01110100), a single SnS Max-Might card `i.imgur.com/cIgITV9.png`
   (Fharlion), and an r/MonsterHunterMeta album index.
 - **[Steam Launch / pre-Safi](https://www.reddit.com/r/MonsterHunterWorld/comments/em0sil/pc_iceborne_meta_builds_compilation_steam_launch/)**
-  (Jan 2020, launch patch) — **"Master Rank Transitional Sets" ✅ extracted** →
+  (Jan 2020, launch patch) — ✅ **extracted.** "Master Rank Transitional Sets" →
   [curated-builds/transitional.md](curated-builds/transitional.md) (progression chart +
-  7 early/mid-MR meta sets: `ND0oNj7`, `KcgNwIu`, `bv5Chce`, `Pl6324r`, `ZclxjK4`,
-  `jOyvkCt`, `X15V37d`). Its **launch-patch endgame albums are ⏳ not extracted** (oldest,
-  superseded tier): GS `9xJGepf`, LS `qb4mhRO`, SnS `IIfX1AS`, DB `lyT0qHp`, CB
-  mhwbuilds.net, SA `Zy7q5tM`, Hammer `XoUPgdH`, HH `kuHlxv0`, Lance `w98ePwT`, GL
-  `0nx7eyd`, IG `2aR50Gz`, Bow `Ld9NH7D`, LBG raw `zgScQI0` / elem `NeJLhV8`, HBG `4g7KjBC`.
+  7 early/mid-MR meta sets). Launch-patch **endgame albums (92 builds)** →
+  [curated-builds/steam-launch-endgame.md](curated-builds/steam-launch-endgame.md): SnS
+  `IIfX1AS`, SA `Zy7q5tM`, Hammer `XoUPgdH`, HH `kuHlxv0`, Lance `w98ePwT`, IG `2aR50Gz`,
+  Bow `Ld9NH7D`, LBG raw `zgScQI0` / elem `NeJLhV8`, HBG `4g7KjBC`. **Deleted from imgur
+  (unrecoverable):** GS `9xJGepf`, LS `qb4mhRO`, DB `lyT0qHp`, GL `0nx7eyd`. CB was the
+  external mhwbuilds.net site.
 - **[Safi'jiiva Edition / pre-Fatalis](https://www.reddit.com/r/MonsterHunterWorld/comments/fhf5bk/iceborne_meta_builds_compilation_safijiiva_edition/)**
-  (Mar 2020, patch 12–15) — ⏳ **not extracted** (intermediate endgame tier, Safi-relic
-  meta): Safi farming `zMH5yKy` (anti-Safi) + `PSWBdSm` (P1/R15 sets); GS `CpjA4wZ`, LS
-  `oS5hQDB` (+ deleted `VxmX3Ve` via Wayback), SnS `YMlXvFD`, DB `rVFAvnt`, CB
-  mhchargeblade, SA `higkyc2`, Hammer `vIl6kx9`, HH `aM0yrAv`, Lance `TrvUiBK`, GL
-  `007kkv3` (same as Fatalis — unchanged), IG `dC2z3sZ`, Bow mhwbowbuilds `/14-00/`, LBG
-  `wBZCXrj`, HBG `zGK6eBc`.
+  (Mar 2020, patch 12–15) — ✅ **extracted (119 builds)** →
+  [curated-builds/safi-endgame.md](curated-builds/safi-endgame.md): GS `CpjA4wZ`, LS
+  `oS5hQDB`, SnS `YMlXvFD`, DB `rVFAvnt`, SA `higkyc2`, Hammer `vIl6kx9`, HH `aM0yrAv`,
+  Lance `TrvUiBK`, IG `dC2z3sZ`, LBG `wBZCXrj`, HBG `zGK6eBc`, plus Safi farming `zMH5yKy`
+  (anti-Safi) + `PSWBdSm` (P1/R15). **Skipped:** GL `007kkv3` (byte-identical to the Fatalis
+  album); CB was the external mhchargeblade site; Bow was the mhwbowbuilds `/14-00/` page.
+- **Cross-check:** the three endgame tiers are reconciled in
+  [curated-builds/endgame-tiers-crosscheck.md](curated-builds/endgame-tiers-crosscheck.md) —
+  newest tier authoritative, older kept for checkpoints + elemental/crafted coverage.
 
 Shared reference resources these threads cite (data-pipeline aids, not builds): Mathalos
 Nest Discord, Weapon Attack Tables + General Data Sheet (Google Sheets), Kiranico, PoEDB,
