@@ -1,301 +1,631 @@
-# Dual Blades — build progression
-**Source:** Pilgrim2092, MHW:IB Dual Blades guide (Google Doc) — https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk
-**Extracted:** faithful transcription for Feature 003 curation seed; verify against source before shipping.
+# Dual Blades — Iceborne progression & meta (full guide)
 
-> **Extraction caveat (read first).** In the source, each build's concrete card —
-> the head/chest/arms/waist/legs armor pieces, the decoration list, the charm, and
-> exact skill levels — is an **embedded image**. Those images did **not** survive the
-> plain-text export, so the per-build gear tables below are mostly empty. What the
-> text *does* carry, and what is transcribed here faithfully, is: weapon names
-> (section headers), the author's prose note per build, the shared armor/decoration/
-> charm pools quoted per Act, the set-skill framework (Rathalos Mastery → Velkhana
-> Divinity → Fatalis/AT-Velkhana), and the global skill priorities. Wherever a build
-> is weapon-name-only in the text, it is marked **[card is image-only in source]**.
-> Verify every gear list against the original Doc images before shipping.
+Source: [Dual Blades builds — Google Doc](https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk)
+
+Full weapon-progression guide for Monster Hunter World: Iceborne Dual Blades
+(Pilgrim2092), running from base-game Low/High Rank through the Iceborne endgame,
+organized by the guide's numbered stages. **34 build-card screenshots were transcribed
+and aligned to those stages.** Of the 34, **28 are Honey-Hunter-World set-builder cards**
+(weapon + armor + charm + decorations + skills + set bonus + an "Attack Status" damage
+line) and are transcribed in full below. The remaining **6 images (`image1.png`,
+`image24.png`, `image57.png`, `image58.png`, `image85.png`, `image105.png`) are not build
+cards — they are the Frostcraft "Blade Dance damage vs. hitcount" comparison graphs** for
+section 6.2, and are transcribed as damage data (the underlying gear card for those Ice-tier
+element sets is not among the 34 images).
+
+Stages that exist in the guide but have no card image among the 34 are kept in the skeleton
+and marked `(no build card image)` — gear is never invented for them.
+
+> **Transcription notes.** Armor pieces are the builder's left-column icon list
+> (head / chest / arms / waist / legs) then charm. Decoration counts are as shown
+> (`N x Jewel`). Skill levels are read off the level bars. "Attack Status" is the
+> builder's damage readout: `Sixfold -> Blade Dance Damage`, the raw/element split,
+> and the sharpness hit-count line. `(illegible)` marks any unreadable field.
 
 ## Guide-wide skill philosophy (applies to all stages)
 - Dual Blades are an **Element** weapon (low Motion Values); always target the monster's
-  weakest hit zone. **Weakness Exploit** is a top priority skill throughout.
-- **Critical Element** is described as "on almost every build" during Iceborne progression;
-  it is gated behind the **Rathalos Mastery** set skill until Act IV, then **Velkhana Divinity**.
-- **Health Boost Lv3** becomes a priority from the start of Iceborne progression onward.
-- Sharpness upkeep rule the sets are built to: **120-hit** minimum with **Protective Polish**
-  + **Item Prolonger Lv3** + **Whetfish Fin+**; if a set has **300+ hits**, just Item Prolonger Lv3.
-- **Endgame skill-priority order (from the FAQ), verbatim intent:** Sharpness comfort (120 hits
-  min w/ Protective Polish, or 300 hits) → Mind's Eye (if Blue Sharpness) → Weakness Exploit
-  Lv1–3 → Element Attack Lv1–3 → Critical Boost Lv1–3 → Agitator Lv1 → Agitator Lv6–7 (needs
-  Agitator Secret / Inheritance) → Element Attack Lv4–6 → Critical Eye Lv1–7 (to 100% Affinity)
-  → Clutch Claw Boost + Item Prolonger Lv3 → Agitator Lv2–5 → Resentment Lv1–5 (if Dragonvein
-  Awakening) → Attack Boost Lv4 → Attack Boost Lv5–7 → Attack Boost Lv1–3 → Coalescence Lv1–3
-  → Peak Performance Lv1–3.
+  weakest hit zone — **Weakness Exploit** is a top priority throughout. Higher Sharpness
+  tiers buff both Raw and Element.
+- **Critical Element** is on nearly every Iceborne build; it is gated behind the **Rathalos
+  Mastery** set bonus until Act IV, when **Velkhana Divinity** (Critical Element + Frostcraft)
+  opens up. Endgame uses **Velkhana Divinity & Fatalis Legend** or the Kjárr weapons' innate
+  Critical Element.
+- **Health Boost Lv3** is prioritized from the start of Iceborne progression.
+- Sharpness upkeep rule the sets target: **120-hit** minimum with **Protective Polish** +
+  **Item Prolonger Lv3** + **Whetfish Fin+**; at **300+ hits**, just Item Prolonger Lv3.
+- Dual Blades have a natural 66.667% sharpness-loss modifier (only ~1/3 of hits cost
+  durability), which is why many cards run comfortably on White/Purple with a big hit range.
 
 ---
 
-## 1. World Progression (story milestones — Low/High Rank)
+## Base game / early — World Progression & Endgame
 
 Whole-section note: the base game is dominated by the **Defender Chainsaws** (Defender Tree —
-strong Raw, Sharpness, and Blast). Guardian armor is an optional high-defense/no-damage choice.
+strong Raw, Sharpness, Blast). World's optional endgame adds **Zireael** (Dragon matchups) and
+the **Kjárr** Dual Blades (innate Critical Element). Augment World Dual Blades with **Attack
+Increase** (+5 True Raw each). These World-endgame sets are optional and not carried past World.
 
-### Act I: Gazing upon the New World — *story milestone*
-- **Weapon:** Defender Chainsaws (Defender Tree).
-- **Armor / notes:** Farm **Bone Mail**, **Kestodon Guards**, **Kulu Greaves** for damage bonuses;
-  remaining slots are free (Guardian armor for defense, or fashion). Prioritize **Affinity Sliding**
-  whenever a skill slot is open (huge 30% Affinity buff off the world's many slopes).
-- **Decorations / charm:** none called out. **Details sparse — card is image-only in source.**
-- **When/why:** use until the hunter's first arrival at the Rotten Vale.
+### 2.1 — Act I: Gazing upon the New World *(no build card image)*
+*Use until the hunter's first arrival at the Rotten Vale.* Weapon: Defender Chainsaws. Farm
+Bone Mail / Kestodon Guards / Kulu Greaves for damage bonuses; prioritize **Affinity Sliding**
+when a slot is free. Remaining slots are free (Guardian armor for defense, or fashion).
 
-### Act II: To the Rotten Vale — *story milestone (endgame of Low Rank)*
-- **Weapon:** Defender Chainsaws (Defender Tree).
-- **Charm/item:** after beating Diablos (5★ quest), buy **Powercharm** from Provisions Stockpile —
-  assumed in inventory from here on.
-- **Armor / decos:** **Details sparse — card is image-only in source.**
-- **When/why:** the endgame set of Low Rank; use until Zorah Magdaros is defeated (unlocks High Rank).
+### 2.2 — Act II: To the Rotten Vale *(no build card image)*
+*Endgame set of Low Rank; use until Zorah Magdaros (unlocks High Rank).* After beating Diablos
+(5★), buy **Powercharm** from Provisions Stockpile — assumed in inventory from here on.
 
-### Act III: The Cycle Goes On — *story milestone*
-- **Weapon:** Defender Chainsaws (unchanged, still stronger than competitors for all matchups).
-- **Skills note:** trades out **Affinity Sliding** for more consistent damage. Free **Attack Jewel 1**
-  is obtained from the Elder inside the ship.
-- **Armor / decos:** **Details sparse — card is image-only in source.**
-- **When/why:** use until the hunter has investigated and defeated the Pink Rathian.
+### 2.3 — Act III: The Cycle Goes On *(no build card image)*
+*Use until Pink Rathian is investigated and defeated.* Trades **Affinity Sliding** for
+consistent damage; free **Attack Jewel 1** from the Elder inside the ship. Weapon unchanged.
 
-### Act IV: The Admiral Blows In — *story milestone*
-- **Weapon:** Defender Chainsaws.
-- **Charm/item:** with **Bazel Talon** + Powercharm, craft a **Powertalon**, then re-buy a Powercharm;
-  the pair gives **+15 True Raw** and should always be in inventory.
-- **Armor / decos:** **Details sparse — card is image-only in source.**
-- **When/why:** use until Nergigante is slain.
+### 2.4 — Act IV: The Admiral Blows In *(no build card image)*
+*Use until Nergigante is slain.* Craft a **Powertalon** (Bazel Talon + Powercharm), then re-buy
+a Powercharm; the pair gives **+15 True Raw** and should always be carried.
 
-### Act V: Ever-growing Enigmas — *story milestone (final World set)*
-- **Weapon:** Defender Chainsaws.
-- **Armor / decos:** **Details sparse — card is image-only in source.**
-- **When/why:** the final set before World postgame / entering Iceborne; use up to Xeno'jiiva.
-  After Xeno'jiiva, hunter may skip to Iceborne or stay for Extreme Behemoth / Ancient Leshen.
+### 2.5 — Act V: Ever-growing Enigmas (`image113.jpg`)
+*The final World set before postgame / Iceborne; use up to Xeno'jiiva.*
+- **Weapon:** Defender Chainsaws V
+- **Head:** Strategist Spectacles α
+- **Chest:** Nergigante Mail β
+- **Arms:** Kaiser Vambraces α
+- **Waist:** Kaiser Coil α
+- **Legs:** Kaiser Greaves α
+- **Charm:** Attack Charm III
+- **Decorations:** 1× Attack Jewel 1
+- **Skills:** Attack Boost 4, Blast Attack 3, Weakness Exploit 3, Critical Eye 2, Latent Power 2, Stamina Surge 2, Agitator 1
+- **Set bonus:** Teostra Technique → Master's Touch 3
+- **Damage:** Sixfold → Blade Dance 742 (30 DPH); Raw 90.84% / Blast 9.16%; 192–530 hits of White Sharpness
 
----
+### 3.1 — Defender Chainsaws V (`image125.jpg`)
+*World endgame; still beats other World postgame gear in most matchups.*
+- **Weapon:** Defender Chainsaws V
+- **Head:** Drachen Armlet α
+- **Chest:** Drachen Mail α
+- **Arms:** Drachen Vambraces α
+- **Waist:** Drachen Coil α
+- **Legs:** Nergigante Greaves γ
+- **Charm:** Health Charm III
+- **Decorations:** 3× Tenderizer Jewel 2, 1× Critical Jewel 2, 1× Challenger Jewel 2, 2× Attack Jewel 1, 1× Expert Jewel 1
+- **Augmentations:** Attack Increase, Attack Increase
+- **Skills:** Critical Eye 7, Attack Boost 6, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Power Prolonger 1, Airborne 1, Agitator 1
+- **Set bonus:** Soul of the Dragoon → Elemental Airborne (2), Master's Touch (4)
+- **Damage:** Sixfold → Blade Dance 874 (35 DPH); Raw 92.68% / Blast 7.32%; 290–9146 hits of White Sharpness
 
-## 2. World Endgame (optional endgame tier — all World decos, pre-Iceborne)
+### 3.2 — Zireael (`image122.jpg`)
+*The Witcher weapon (Ciri's Silver Sword & knife); claims nearly all Dragon-weak matchups except Behemoth.*
+- **Weapon:** Zireael
+- **Head:** Kaiser Crown γ
+- **Chest:** Rathalos Mail β
+- **Arms:** Kaiser Vambraces γ
+- **Waist:** Azure Starlord Tassets α
+- **Legs:** Kaiser Greaves γ
+- **Charm:** Health Charm III
+- **Decorations:** 3× Release Jewel 3, 1× Tenderizer Jewel 2, 1× Critical Jewel 2, 3× Dragon Jewel 1
+- **Augmentations:** Affinity Increase
+- **Skills:** Critical Eye 7, Health Boost 3, Dragon Attack 3, Free Elem/Ammo Up 3, Weakness Exploit 3, Critical Boost 1, Handicraft 1
+- **Set bonuses:** Teostra Technique → Master's Touch 3; Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 851 (34 DPH); Raw 75.09% / Dragon 24.91%; 240–∞ hits of White Sharpness
 
-Whole-section note: optional; these sets use every base-game armor piece + decoration and are **not**
-carried past World's endgame. Augment Dual Blades with **Attack Increase** (+5 True Raw each);
-Health Regen is a "trap" for DB here. Coverage: **Defender Chainsaws V** takes almost all matchups,
-**Zireael** takes the Dragon-weak ones, and the **Kjárr** Dual Blades (innate **Critical Element**)
-take unique matchups.
+### 3.3 — Kjárr Daggers "Spark" (`image80.jpg`)
+*Thunder, innate Critical Element (e.g. for Dodogama).*
+- **Weapon:** Kjárr Daggers "Spark"
+- **Head:** Drachen Armlet α
+- **Chest:** Drachen Mail α
+- **Arms:** Drachen Vambraces α
+- **Waist:** Drachen Coil α
+- **Legs:** Nergigante Greaves γ
+- **Charm:** Health Charm III
+- **Decorations:** 3× Tenderizer Jewel 2, 1× Critical Jewel 2, 1× Attack Jewel 1, 1× Expert Jewel 1, 3× Bolt Jewel 1
+- **Skills:** Critical Eye 7, Attack Boost 5, Health Boost 3, Thunder Attack 3, Critical Boost 3, Weakness Exploit 3, Power Prolonger 1, Airborne 1, Critical Element 1
+- **Set bonus:** Soul of the Dragoon → Elemental Airborne (2), Master's Touch (4)
+- **Damage:** Sixfold → Blade Dance 829 (33 DPH); Raw 77.93% / Thunder 22.07%; 150–∞ hits of White Sharpness
 
-### Defender Chainsaws V — *endgame tier*
-- **Weapon:** Defender Chainsaws V. Note: still beats other World postgame gear in most cases.
-- **Armor / decos / charm:** **Details sparse — card is image-only in source.**
+### 3.4 — Kjárr Daggers "Rage" *(no build card image)*
+*Fire; best for **Ancient Leshen** (Blast-resistant, Fire-weak).*
 
-### Zireael — *endgame tier*
-- **Weapon:** Zireael (Witcher weapon — Ciri's Silver Sword & knife). Claims nearly all Dragon-weak
-  matchups except Behemoth (go for Behemoth's forelegs, not the hard-to-reach Dragon-weak horns).
-- **Armor / decos:** **Details sparse — card is image-only in source.**
+### 3.5 — Kjárr Daggers "Water" (`image162.jpg`)
+*Water; recommended to farm Arch-tempered Teostra (armor useful in Iceborne).*
+- **Weapon:** Kjárr Daggers "Water"
+- **Head:** Drachen Armlet α
+- **Chest:** Drachen Mail α
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kushala Cocoon γ
+- **Legs:** Drachen Greaves α
+- **Charm:** Health Charm III
+- **Decorations:** 2× Handicraft Jewel 3, 3× Tenderizer Jewel 2, 1× Attack Jewel 1, 3× Stream Jewel 1
+- **Skills:** Attack Boost 4, Critical Eye 4, Handicraft 4, Health Boost 3, Water Attack 3, Critical Boost 3, Weakness Exploit 3, Airborne 1, Critical Element 1
+- **Set bonus:** Soul of the Dragoon → Elemental Airborne (2), Master's Touch (4)
+- **Damage:** Sixfold → Blade Dance 790 (32 DPH); Raw 76.84% / Water 23.16%; 138–600 hits of White Sharpness
 
-### Kjárr Daggers "Spark" (Thunder) — *endgame tier*
-- **Weapon:** Kjárr Daggers "Spark" (innate Critical Element). Note: e.g. for Dodogama.
-- **Armor / decos:** **Details sparse — card is image-only in source.**
-
-### Kjárr Daggers "Rage" (Fire) — *endgame tier*
-- **Weapon:** Kjárr Daggers "Rage". Best for **Ancient Leshen** (Blast-resistant, Fire-weak).
-- **Armor / decos:** **Details sparse — card is image-only in source.**
-
-### Kjárr Daggers "Water" — *endgame tier*
-- **Weapon:** Kjárr Daggers "Water". Recommended to farm **Arch-tempered Teostra** (armor useful in IB).
-- **Armor / decos:** **Details sparse — card is image-only in source.**
-
-### Kjárr Daggers "Ice" — *endgame tier*
-- **Weapon:** Kjárr Daggers "Ice". Highest damage for **Kulve Taroth** Siege.
-- **Armor / decos:** **Details sparse — card is image-only in source.**
-
----
-
-## 3. Iceborne Progression (story milestones — early Master Rank)
-
-**Assumed pre-Iceborne acquisitions** (armor pieces used across the following sets): Nergigante
-Greaves γ (AT Nerg), Kaiser Crown γ + Kaiser Vambraces γ (AT Teostra), Empress Vambraces γ
-(AT Lunastra), Kulve Taroth Malice γ (AT Kulve), Drachen Mail/Vambraces/Greaves α (Behemoth),
-plus the Attack Jewel 1 from the Leshen side quest.
-
-**Progression decoration pool (all IB progression sets are built only from these):**
-3× Vitality Jewel 1, 2× Attack Jewel 1, 6× Blaze Jewel 1, 6× Stream Jewel 1, 6× Bolt Jewel 1,
-6× Frost Jewel 1, 6× Dragon Jewel 1, 1× Expert Jewel+ 4. **Health Boost Lv3** is prioritized from
-here on. **Critical Element** is only available via **Rathalos Mastery** (key pieces: **Rath Soul
-Helm β**, **Rathalos Mail β**) until Velkhana Divinity opens in Act IV.
-
-### Act I: Rumblings — *story milestone*
-Act-level extra armor options (fit in if slots allow): Drachen Vambraces α, Beo Coil β+,
-Xeno'jiiva Spurs γ, Drachen Greaves α, appropriate Element III Charms. Ends when the hunter
-embarks into the Hoarfrost Reach blizzard (Barioth). **Per-weapon cards are image-only in source.**
-
-- **Defender Chainsaws V** — still relevant early (gets a coincidental Blast bump at MR); keep using
-  for Fire-weak monsters this Act (Anja Twinrippers I / Kjárr "Rage" not yet strong enough).
-- **Beo Hatchets I** (Ice, Beotodus) — few Ice-weak targets now; grows in importance by Act III.
-- **Kadachi Greathawks I** (Thunder) — strong early but low hit count; also good for Rathian / Pink Rathian.
-- **Zireael** (Dragon) — High Rank carryover; takes Dragon-weak matchups but very hard to build
-  (needs Ancient Leshen mats); **optional / skippable** (Kadachi Greathawk I is the close runner-up
-  for Rathian / Pink Rathian).
-- **Whetfish Sabers** — strongest early-game DB: Purple Sharpness + built-in Protective Polish, but
-  only 30 hits (activate before combat). Run Whetfish Fin+ / Speed Sharpening Lv3 or Item Prolonger
-  for uptime. Beats Jyura Keenblades I even when degraded to White.
-
-### Act II: The Iceborne Wyvern — *story milestone*
-Begins after Barioth / Velkhana intro; ends after the Elder's Recess Velkhana investigation.
-Rathalos Mastery stays important through Act V. Act-level extra armor options: Gala Suit Top Hat α,
-Astral Cloth α+, Ingot Vambraces α+, Beo Coil β+, Odogaron Coil β+, Rathalos Coil β+, Nergigante
-Greaves γ, Xeno'jiiva Spurs γ, Oolong Boots α+. **Per-weapon cards are image-only in source.**
-
-- **Returning:** Beo Hatchets I, Whetfish Sabers.
-- **Asefar al-Nasr II** — anti-Jyuratodus / anti-Banbaro utility; prioritize **Non-elemental Boost**
-  (over its unawakened Sleep). Uses the **Adamantine Charm** (from Optional Quest "The Purr-fect Room:
-  Stone"). The Defender Chainsaws replacement.
-- **Jyura Keenblades II** (Water) — enters the meta; White Sharpness at Handicraft Lv1 lets it steal
-  matchups from Whetfish Sabers. Note: the only weapon here that prefers raising **Handicraft over
-  Critical Boost**.
-- **Shattering Flames I** (Fire, Lavasioth) — best Fire option for now; **do NOT upgrade to Shattering
-  Flames II** — it will be downgraded/swapped to the Glavenus Tree in Act IV.
-- **Kadachi Greathawks II** (Thunder) — "the real winner of Act II"; its upgrades carry most matchups.
-
-### Act III: A Wish Inherited — *story milestone*
-Begins with Shrieking Legiana's defeat; ends with Velkhana's defeat at Hoarfrost Reach. Act-level
-extra armor options: Brachydios Helm β+, Astral Cloth α+, Jyura Vambraces β+, Ingot Vambraces α+,
-Beo Coil β+, Legiana Coil β+, Odogaron Coil β+, Rathalos Coil β+, Fulgur Coil α+, Death Garon Coil
-β+, Azure Starlord Greaves α, Nergigante Greaves γ, Xeno'jiiva Spurs γ, Oolong Boots α+, Clockwork
-Greaves α+. **Razor Sharp Charm** now available ("The Purr-fect Room: Light Iron") — recommended on
-Jyura Keenblades II and Kadachi Greathawks II if decos allow. **Per-weapon cards are image-only.**
-
-- **Returning:** Whetfish Sabers, Asefar al-Nasr II, Jyura Keenblades II, Kadachi Greathawks II.
-- **Anja Twinrippers II** (Fire, Anjanath) — "the first relevant Fire weapon"; the weapon to slay
-  Velkhana. Temporarily dropped for Smoldering Kingdoms in Act IV; returns stronger post-story via Custom Mods.
-- **Beo Hatchets II** (Ice) — Element-loaded, so upgrade **Ice Attack over Attack Boost**; steals the
-  Azure Rathalos matchup from Nether Chainblades.
-- **Nether Chainblades** (Dragon) — first major Dragon-weak option; also claims Banbaro.
-
-### Act IV: Unnatural Disasters — *story milestone (two deco-availability variants)*
-Follows Velkhana; ends at the Namielle follow-up + Ruiner Nergigante / Shara Ishvalda. Beo Hatchets II
-carries over unchanged. Act-level extra armor options: Kirin Jacket α+, Kirin Longarms β+, Odogaron
-Coil α+, Odogaron Coil β+, Rathalos Coil β, Kushala Cocoon β+, Nergigante Greaves γ, Kaiser Greaves γ,
-Oolong Boots α+. **Per-weapon cards are image-only in source.**
-
-**Variant 4.4.1 — Rathalos Mastery (accessible decorations only):**
-- **Returning:** Beo Hatchets II.
-- **Smoldering Kingdoms** (Fire, Glavenus) — stronger than Anja Twinrippers II *for now* (before
-  Augmentation). Tip: downgrade the earlier Shattering Flames I to switch onto the Glavenus Tree.
-- **Enduring Surrender** (Dragon, Dragonbone) — low Raw but insane Element, so prioritize **Element
-  over Raw**; steals Banbaro, Velkhana, Namielle from Smoldering Kingdoms.
-- **Wunderkirins** (Thunder, Tobi-Kadachi) — upgrade to Kadachi Greathawks II with a large hit count;
-  later replaced by Demonlord Hellfists.
-- **Blizzard and Blaze** (Ice + Blast, dual element — value split per blade) — surprisingly effective
-  vs Ruiner Nergigante; "the next universal set after Asefar al-Nasr II."
-- **Whetfish Sabers+** — the joke fish-slapper carryover.
-
-**Variant 4.4.2 — Velkhana Divinity (all High Rank decorations):** same six weapons
-(Beo Hatchets II, Smoldering Kingdoms, Enduring Surrender, Wunderkirins, Blizzard and Blaze,
-Whetfish Sabers+), rebuilt with **Velkhana Divinity** + more decos for extra buffs. This is the first
-point **Critical Element** becomes accessible off Rathalos Mastery. **Cards are image-only in source.**
+### 3.6 — Kjárr Daggers "Ice" (`image5.jpg`)
+*Ice; highest damage output for Kulve Taroth Siege.*
+- **Weapon:** Kjárr Daggers "Ice"
+- **Head:** Drachen Armlet α
+- **Chest:** Drachen Mail α
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kushala Cocoon γ
+- **Legs:** Drachen Greaves α
+- **Charm:** Health Charm III
+- **Decorations:** 2× Handicraft Jewel 3, 3× Tenderizer Jewel 2, 1× Attack Jewel 1, 3× Frost Jewel 1
+- **Skills:** Attack Boost 4, Critical Eye 4, Handicraft 4, Health Boost 3, Ice Attack 3, Critical Boost 3, Weakness Exploit 3, Airborne 1, Critical Element 1
+- **Set bonus:** Soul of the Dragoon → Elemental Airborne (2), Master's Touch (4)
+- **Damage:** Sixfold → Blade Dance 802 (32 DPH); Raw 77.18% / Ice 22.82%; 150–900 hits of White Sharpness
 
 ---
 
-## 4. Iceborne Postgame (endgame tiers — Guiding Lands → Fatalis doorstep)
+## Iceborne — Act I: Rumblings
 
-Whole-section note: all decorations now assumed available; sets assume **100% enrage uptime** (wall-slam
-every monster). Comfort via **Health Boost** + Fatalis set bonus. Peak Performance / Coalescence added
-only when nothing better fits. **Per-weapon cards are image-only in source unless a detail is quoted below.**
+Whole-section note: the Defender Tree begins to drop out; hunters start learning matchups.
+**Critical Element** comes only from **Rathalos Mastery** (key pieces **Rath Soul Helm β** +
+**Rathalos Mail β**). Progression deco pool is limited (Vitality/Attack/Blaze/Stream/Bolt/
+Frost/Dragon Jewel 1, plus the single Expert Jewel+ 4). *Ends at the Hoarfrost Reach blizzard (Barioth).*
 
-### Act V: Onward to the Guiding Lands — *postgame / endgame tier*
-Grind the Guiding Lands for Silver Rathalos set + augment mats; run **Geologist Lv1**. New Elder Melder
-decos: Non-elemental Attack, Protective Polish, Clutch Claw Boost.
-- **Bergel Vetra** (Ice, Frostfang Barioth) — Event-only (Frostfang Tickets, MR24); very strong, used
-  into the next stage.
-- **Anja Twinrippers II** (Fire) — returns via Custom Upgrades + **Handicraft Charm IV**.
-- **Enduring Surrender** (Dragon) — "good for Fatalis," but pursue Safi/Kulve sets first.
-- **Demonlord Hellfists** (Thunder, Furious Rajang) — new Element weapon; better for Alatreon's Ice
-  form than Anja but lower Element (harder to clear thresholds).
-- **Lightbreak Twins** (Raging Brachydios) — replaces Blizzard and Blaze; strong Raw + Sharpness,
-  "the Defender Chainsaw of Master Rank."
-- **Whetfish Sabers+** — joke carryover.
+### 4.1.1 — Defender Chainsaws V (`image78.jpg`)
+*Still relevant early (gets a coincidental MR Blast bump); keep for Fire-weak monsters this Act.*
+- **Weapon:** Defender Chainsaws V
+- **Head:** Oolong Hair α+
+- **Chest:** Drachen Mail α
+- **Arms:** Empress Vambraces γ
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Drachen Greaves α
+- **Charm:** Exploiter Charm II
+- **Decorations:** 1× Expert Jewel+ 4, 1× Vitality Jewel 1, 1× Attack Jewel 1
+- **Augmentations:** Attack Increase, Attack Increase
+- **Skills:** Critical Eye 7, Attack Boost 4, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Agitator 2, Evade Extender 1
+- **Set bonus:** (none shown)
+- **Damage:** Sixfold → Blade Dance 890 (36 DPH); Raw 90% / Blast 10%; 150 hits of White Sharpness
 
-### Enter Safi'jiiva — *endgame tier*
-Safi weapons all share stats; the element differentiator is the armor's Element Attack skill. Note:
-**Dragonvein Awakening (DVA) is not yet stronger than True Critical Element** — only the Lightbreak
-Twins DVA set uses it here.
+### 4.1.2 — Beo Hatchets I (`image75.jpg`)
+*Ice (Beotodus); few Ice-weak targets now, grows in importance by Act III.*
+- **Weapon:** Beo Hatchets I
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Clockwork Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 5× Frost Jewel 1
+- **Skills:** Critical Eye 7, Ice Attack 5, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Attack Boost 1, Bombardier 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 934 (37 DPH); Raw 72.38% / Ice 27.62%; 210 hits of White Sharpness
+
+### 4.1.3 — Kadachi Greathawks I (`image130.jpg`)
+*Thunder; strong early but low hit count; also good for Rathian / Pink Rathian.*
+- **Weapon:** Kadachi Greathawks I
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Clockwork Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 4× Bolt Jewel 1
+- **Skills:** Critical Eye 7, Thunder Attack 4, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Attack Boost 1, Bombardier 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 907 (36 DPH); Raw 77.07% / Thunder 22.93%; 120 hits of White Sharpness
+
+### 4.1.4 — Zireael (`image212.jpg`)
+*Dragon; High Rank carryover but hard to build (Ancient Leshen mats) — optional/skippable.*
+- **Weapon:** Zireael
+- **Head:** Oolong Hair α+
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice β
+- **Legs:** Rathalos Greaves α
+- **Charm:** Exploiter Charm II
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Dragon Jewel 1
+- **Augmentations:** Affinity Increase
+- **Skills:** Critical Eye 7, Health Boost 3, Dragon Attack 3, Free Elem/Ammo Up 3, Weakness Exploit 3, Attack Boost 1, Handicraft 1, Jump Master 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 838 (34 DPH); Raw 74.7% / Dragon 25.3%; 120 hits of White Sharpness
+
+### 4.1.5 — Whetfish Sabers (`image110.jpg`)
+*Strongest early-game DB: Purple Sharpness + built-in Protective Polish, but only 30 hits (activate before combat).*
+- **Weapon:** Whetfish Sabers
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Clockwork Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Stream Jewel 1
+- **Skills:** Critical Eye 7, Health Boost 3, Water Attack 3, Critical Boost 3, Weakness Exploit 3, Attack Boost 1, Bombardier 1, Protective Polish 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 986 (39 DPH); Raw 70.89% / Water 29.11%; 30 hits of Purple Sharpness, use Protective Polish
+
+---
+
+## Iceborne — Act II: The Iceborne Wyvern
+
+Whole-section note: begins after Barioth / Velkhana intro; ends after the Elder's Recess
+Velkhana investigation. Rathalos Mastery stays important through Act V.
+
+### 4.2.1 — Returning Builds *(no build card image)*
+Beo Hatchets I (§4.1.2) and Whetfish Sabers (§4.1.5) carry over.
+
+### 4.2.2 — Asefar al-Nasr II *(no build card image)*
+*Anti-Jyuratodus / anti-Banbaro utility; prioritize **Non-elemental Boost**; uses the **Adamantine Charm** ("The Purr-fect Room: Stone"). The Defender Chainsaws replacement.*
+
+### 4.2.3 — Jyura Keenblades II (`image139.jpg`)
+*Water; White Sharpness at Handicraft Lv1 lets it steal matchups from Whetfish Sabers — the only weapon here that prefers Handicraft over Critical Boost.*
+- **Weapon:** Jyura Keenblades II
+- **Head:** Oolong Hair α+
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Azure Starlord Tassets α
+- **Legs:** Dante's Leather Boots α
+- **Charm:** Handicraft Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 2× Attack Jewel 1, 3× Stream Jewel 1
+- **Skills:** Critical Eye 7, Handicraft 4, Attack Boost 3, Health Boost 3, Water Attack 3, Weakness Exploit 3
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 1017 (41 DPH); Raw 74.63% / Water 25.37%; 120 hits of White Sharpness
+
+### 4.2.4 — Shattering Flames I (`image180.jpg`)
+*Fire (Lavasioth); best Fire option for now. Do NOT upgrade to Shattering Flames II — downgrade/swap to the Glavenus Tree in Act IV.*
+- **Weapon:** Shattering Flames I
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail α
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Drachen Greaves α
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 2× Attack Jewel 1, 2× Blaze Jewel 1
+- **Skills:** Critical Eye 7, Attack Boost 5, Health Boost 3, Fire Attack 3, Critical Boost 3, Weakness Exploit 3
+- **Set bonuses:** Soul of the Dragoon → Elemental Airborne (2), Master's Touch (4); Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 930 (37 DPH); Raw 83.01% / Fire 16.99%; 240 hits of Blue Sharpness
+
+### 4.2.5 — Kadachi Greathawks II (`image141.jpg`)
+*"The real winner of Act II"; its upgrades carry most matchups.*
+- **Weapon:** Kadachi Greathawks II
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Clockwork Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 1× Attack Jewel 1, 3× Bolt Jewel 1
+- **Skills:** Critical Eye 7, Health Boost 3, Thunder Attack 3, Critical Boost 3, Weakness Exploit 3, Attack Boost 2, Bombardier 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 1053 (42 DPH); Raw 73.12% / Thunder 26.88%; 120 hits of White Sharpness
+
+---
+
+## Iceborne — Act III: A Wish Inherited
+
+Whole-section note: begins with Shrieking Legiana's defeat; ends with Velkhana's defeat at
+Hoarfrost Reach. **Razor Sharp Charm** becomes available ("The Purr-fect Room: Light Iron").
+
+### 4.3.1 — Returning Builds *(no build card image)*
+Whetfish Sabers, Asefar al-Nasr II, Jyura Keenblades II, and Kadachi Greathawks II carry over.
+
+### 4.3.2 — Anja Twinrippers II (`image102.jpg`)
+*First relevant Fire weapon; the weapon to slay Velkhana. Returns post-story via Custom Mods.*
+- **Weapon:** Anja Twinrippers II
+- **Head:** Oolong Hair α+
+- **Chest:** Rathalos Mail α+
+- **Arms:** Drachen Vambraces α
+- **Waist:** Azure Starlord Tassets α
+- **Legs:** Rathalos Greaves α
+- **Charm:** Handicraft Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 2× Blaze Jewel 1
+- **Skills:** Critical Eye 7, Handicraft 4, Health Boost 3, Fire Attack 3, Weakness Exploit 3, Attack Boost 1, Jump Master 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 1005 (40 DPH); Raw 73.93% / Fire 26.07%; 120 hits of White Sharpness
+
+### 4.3.3 — Beo Hatchets II (`image204.jpg`)
+*Ice; Element-loaded (upgrade Ice Attack over Attack Boost); steals the Azure Rathalos matchup from Nether Chainblades.*
+- **Weapon:** Beo Hatchets II
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Rath Soul Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 5× Frost Jewel 1
+- **Skills:** Critical Eye 7, Ice Attack 5, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Windproof 1, Attack Boost 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 1112 (44 DPH); Raw 71.94% / Ice 28.06%; 210 hits of White Sharpness
+
+### 4.3.4 — Nether Chainblades (`image148.jpg`)
+*First major Dragon-weak option; also claims Banbaro.*
+- **Weapon:** Nether Chainblades
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Rath Soul Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Dragon Jewel 1
+- **Skills:** Critical Eye 7, Health Boost 3, Dragon Attack 3, Critical Boost 3, Weakness Exploit 3, Windproof 1, Attack Boost 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 971 (39 DPH); Raw 78.17% / Dragon 21.83%; 270 hits of White Sharpness
+
+---
+
+## Iceborne — Act IV: Unnatural Disasters
+
+Whole-section note: follows Velkhana; ends at the Namielle follow-up + Ruiner Nergigante /
+Shara Ishvalda. Two deco-availability variants are offered — **4.4.1** uses only accessible
+decorations (Rathalos Mastery), **4.4.2** assumes all High Rank decorations (Velkhana Divinity,
+first access to Critical Element off a Frostcraft set).
+
+### Variant 4.4.1 — Rathalos Mastery (accessible decorations only)
+
+#### 4.4.1.1 — Returning: Beo Hatchets II *(no build card image)*
+Beo Hatchets II (§4.3.3) carries over unchanged.
+
+#### 4.4.1.2 — Smoldering Kingdoms (`image6.jpg`)
+*Fire (Glavenus); stronger than Anja Twinrippers II for now (pre-Augmentation).*
+- **Weapon:** Smoldering Kingdoms
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Rath Soul Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 1× Attack Jewel 1, 3× Blaze Jewel 1
+- **Skills:** Critical Eye 7, Health Boost 3, Fire Attack 3, Critical Boost 3, Weakness Exploit 3, Attack Boost 2, Windproof 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 1039 (42 DPH); Raw 79.98% / Fire 20.02%; 240 hits of White Sharpness
+
+#### 4.4.1.3 — Enduring Surrender (`image199.jpg`)
+*Dragon (Dragonbone); low Raw but insane Element (prioritize Element over Raw); steals Banbaro / Velkhana / Namielle from Smoldering Kingdoms.*
+- **Weapon:** Enduring Surrender
+- **Head:** Kaiser Crown γ
+- **Chest:** Rathalos Mail β
+- **Arms:** Kaiser Vambraces γ
+- **Waist:** Kaiser Coil β+
+- **Legs:** Rathalos Greaves α
+- **Charm:** Handicraft Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 5× Dragon Jewel 1
+- **Skills:** Critical Eye 7, Dragon Attack 5, Health Boost 3, Weakness Exploit 3, Handicraft 3, Jump Master 1
+- **Set bonuses:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4); Teostra Technique → Master's Touch 3
+- **Damage:** Sixfold → Blade Dance 1101 (44 DPH); Raw 62.22% / Dragon 37.78%; 100–600 hits of White Sharpness
+
+#### 4.4.1.4 — Wunderkirins (`image35.jpg`)
+*Thunder (Tobi-Kadachi); upgrade to Kadachi Greathawks II with a large hit count.*
+- **Weapon:** Wunderkirins
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Rath Soul Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Bolt Jewel 1
+- **Skills:** Critical Eye 7, Health Boost 3, Thunder Attack 3, Critical Boost 3, Weakness Exploit 3, Windproof 1, Attack Boost 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 1110 (44 DPH); Raw 69.28% / Thunder 30.72%; 270 hits of White Sharpness
+
+#### 4.4.1.5 — Blizzard and Blaze (`image161.jpg`)
+*Dual element — Ice on one blade, Blast on the other (value split per blade); surprisingly effective vs Ruiner Nergigante.*
+- **Weapon:** Blizzard and Blaze
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Rath Soul Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 1× Attack Jewel 1, 3× Frost Jewel 1
+- **Skills:** Critical Eye 7, Health Boost 3, Ice Attack 3, Critical Boost 3, Weakness Exploit 3, Attack Boost 2, Windproof 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 1060 (42 DPH); Raw 81.32% / Ice 12.17% / Blast 6.51%; 120 hits of White Sharpness
+
+#### 4.4.1.6 — Whetfish Sabers+ (`image13.jpg`)
+*The joke fish-slapper carryover — Purple Sharpness + built-in Protective Polish.*
+- **Weapon:** Whetfish Sabers+
+- **Head:** Rath Soul Helm β
+- **Chest:** Rathalos Mail β
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kulve Taroth's Malice γ
+- **Legs:** Rath Soul Greaves β+
+- **Charm:** Master's Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Stream Jewel 1
+- **Skills:** Critical Eye 7, Health Boost 3, Water Attack 3, Critical Boost 3, Weakness Exploit 3, Windproof 1, Attack Boost 1, Protective Polish 1
+- **Set bonus:** Rathalos Mastery → Critical Element (2), Mind's Eye/Ballistics (4)
+- **Damage:** Sixfold → Blade Dance 1125 (45 DPH); Raw 70.04% / Water 29.96%; 90 hits of Purple Sharpness
+
+### Variant 4.4.2 — Velkhana Divinity (all High Rank decorations)
+
+Set bonus for the whole variant: **Velkhana Divinity → Critical Element (2), Frostcraft (4)**.
+Rimeguard / Kirin pieces enable Divine Blessing, Coalescence, and higher element caps.
+
+#### 4.4.2.1 — Beo Hatchets II (`image83.jpg`)
+*Ice; a few buffs from Velkhana Divinity + more decos.*
+- **Weapon:** Beo Hatchets II
+- **Head:** Rimeguard Helm α+
+- **Chest:** Kirin Jacket α+
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kushala Cocoon β+
+- **Legs:** Rimeguard Greaves α+
+- **Charm:** Health Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 2× Attack Jewel 1, 3× Frost Jewel 1
+- **Skills:** Critical Eye 7, Ice Attack 6, Attack Boost 3, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Divine Blessing 3, Critical Draw 2, Coalescence 2
+- **Set bonus:** Velkhana Divinity → Critical Element (2), Frostcraft (4)
+- **Damage:** Sixfold → Blade Dance 1153–1224 (46–49 DPH); Raw 70.77% / Ice 29.23%; 210 hits of White Sharpness
+
+#### 4.4.2.2 — Smoldering Kingdoms (`image17.jpg`)
+*Fire (Glavenus).*
+- **Weapon:** Smoldering Kingdoms
+- **Head:** Rathalos Helm α+
+- **Chest:** Kirin Jacket α+
+- **Arms:** Drachen Vambraces α
+- **Waist:** Rimeguard Coil α+
+- **Legs:** Rimeguard Greaves β+
+- **Charm:** Health Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 1× Attack Jewel 1, 3× Blaze Jewel 1
+- **Skills:** Critical Eye 7, Attack Boost 4, Fire Attack 4, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Critical Draw 2, Divine Blessing 1, Flinch Free 1, Coalescence 1
+- **Set bonus:** Velkhana Divinity → Critical Element (2), Frostcraft (4)
+- **Damage:** Sixfold → Blade Dance 1098–1136 (44–45 DPH); Raw 78.78% / Fire 21.22%; 240 hits of White Sharpness
+
+#### 4.4.2.3 — Enduring Surrender (`image72.jpg`)
+*Dragon (Dragonbone); uses **Vaal Hazak Braces γ** for Coalescence.*
+- **Weapon:** Enduring Surrender
+- **Head:** Rimeguard Helm α+
+- **Chest:** Kirin Jacket α+
+- **Arms:** Vaal Hazak Braces γ
+- **Waist:** Rimeguard Coil β+
+- **Legs:** Nergigante Greaves γ
+- **Charm:** Health Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 2× Expert Jewel 1, 3× Dragon Jewel 1
+- **Skills:** Critical Eye 7, Dragon Attack 6, Attack Boost 3, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Divine Blessing 3, Flinch Free 1, Coalescence 1
+- **Set bonus:** Velkhana Divinity → Critical Element (2), Frostcraft (4)
+- **Damage:** Sixfold → Blade Dance 1128–1166 (45–47 DPH); Raw 63.12% / Dragon 36.88%; 240 hits of Blue Sharpness
+
+#### 4.4.2.4 — Wunderkirins (`image29.jpg`)
+*Thunder (Tobi-Kadachi).*
+- **Weapon:** Wunderkirins
+- **Head:** Rimeguard Helm α+
+- **Chest:** Kirin Jacket α+
+- **Arms:** Kirin Longarms β+
+- **Waist:** Rimeguard Coil α+
+- **Legs:** Nergigante Greaves γ
+- **Charm:** Health Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 2× Expert Jewel 1, 2× Bolt Jewel 1
+- **Skills:** Critical Eye 7, Thunder Attack 5, Attack Boost 3, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Divine Blessing 3, Coalescence 2, Flinch Free 1
+- **Set bonus:** Velkhana Divinity → Critical Element (2), Frostcraft (4)
+- **Damage:** Sixfold → Blade Dance 1173–1247 (47–50 DPH); Raw 67.01% / Thunder 32.99%; 270 hits of White Sharpness
+
+#### 4.4.2.5 — Blizzard and Blaze (`image157.jpg`)
+*Dual element (Ice + Blast, split per blade).*
+- **Weapon:** Blizzard and Blaze
+- **Head:** Rimeguard Helm α+
+- **Chest:** Kirin Jacket α+
+- **Arms:** Drachen Vambraces α
+- **Waist:** Kushala Cocoon β+
+- **Legs:** Rimeguard Greaves α+
+- **Charm:** Attack Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 3× Vitality Jewel 1, 1× Attack Jewel 1
+- **Skills:** Critical Eye 7, Attack Boost 5, Ice Attack 3, Health Boost 3, Critical Boost 3, Weakness Exploit 3, Divine Blessing 3, Critical Draw 2, Coalescence 2
+- **Set bonus:** Velkhana Divinity → Critical Element (2), Frostcraft (4)
+- **Damage:** Sixfold → Blade Dance 1137 (45 DPH); Raw 82.15% / Ice 11.34% / Blast 6.51%; 120 hits of White Sharpness
+
+#### 4.4.2.6 — Whetfish Sabers+ (`image10.jpg`)
+*Fish slapper; Purple Sharpness + built-in Protective Polish.*
+- **Weapon:** Whetfish Sabers+
+- **Head:** Rimeguard Helm α+
+- **Chest:** Kirin Jacket α+
+- **Arms:** Drachen Vambraces α
+- **Waist:** Rimeguard Coil β+
+- **Legs:** Nergigante Greaves γ
+- **Charm:** Health Charm III
+- **Decorations:** 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 3× Stream Jewel 1
+- **Skills:** Critical Eye 7, Attack Boost 4, Health Boost 3, Water Attack 3, Critical Boost 3, Weakness Exploit 3, Divine Blessing 3, Flinch Free 1, Protective Polish 1, Coalescence 1
+- **Set bonus:** Velkhana Divinity → Critical Element (2), Frostcraft (4)
+- **Damage:** Sixfold → Blade Dance 1168–1231 (47–49 DPH); Raw 71.15% / Water 28.85%; 90 hits of Purple Sharpness, use Protective Polish
+
+---
+
+## Iceborne Postgame — Act V, Safi, Kulve, Alatreon *(no build card images among the 34)*
+
+Whole-section note: all decorations now assumed available; sets assume **100% enrage uptime**
+(wall-slam every monster). Comfort via **Health Boost** + Fatalis set bonus. **Dragonvein
+Awakening (DVA)** matchups are separated (self-harm), and each Kjárr set has a normal + a DVA
+variant. None of these postgame stages have a set-builder card among the 34 images.
+
+### 5.1 — Onward to the Guiding Lands
+- **5.1.1 Bergel Vetra** (Ice, Frostfang Barioth) — Event-only (Frostfang Tickets, MR24); used into the next stage.
+- **5.1.2 Anja Twinrippers II** (Fire) — returns via Custom Upgrades + Handicraft Charm IV.
+- **5.1.3 Enduring Surrender** (Dragon) — "good for Fatalis," but pursue Safi/Kulve sets first.
+- **5.1.4 Demonlord Hellfists** (Thunder, Furious Rajang) — better for Alatreon's Ice form than Anja, but lower Element.
+- **5.1.5 Lightbreak Twins** (Raging Brachydios) — strong Raw + Sharpness, "the Defender Chainsaw of Master Rank."
+- **5.1.6 Whetfish Sabers+** — joke carryover.
+
+### 5.2 — Enter Safi'jiiva
+Safi weapons share stats; the element differentiator is the armor's Element Attack skill. **DVA
+is not yet stronger than True Critical Element** here — only Lightbreak Twins DVA uses it.
 - **Returning:** Bergel Vetra, Demonlord Hellfists, Lightbreak Twins.
-- **Lightbreak Twins (Dragonvein Awakening)** — first set to use DVA; steals a couple matchups.
-- **Safi's Hellclaws** (Fire) — 2nd-best Safi variant (Fire Attack sits on Silver Rathalos armor);
-  "most important Safi weapon" — used beyond this section.
-- **Safi's Aquaclaws** (Water) — the **strongest** Safi variant (Azure Age has built-in Water Attack).
-- **Safi's Boltclaws** (Thunder) — replaces Demonlord Hellfists for most matchups (except Raw-side).
-- **Safi's Frostclaws** (Ice) — competes with Bergel Vetra; wins when Ice Element is favored.
-- **Safi's Drakclaws** (Dragon) — "bare minimum" set for tackling Fatalis.
+- **5.2.2 Lightbreak Twins (DVA)** — first set to use DVA.
+- **5.2.3 Safi's Hellclaws** (Fire) — "most important Safi weapon"; used beyond this section.
+- **5.2.4 Safi's Aquaclaws** (Water) — the strongest Safi variant (Azure Age has built-in Water Attack).
+- **5.2.5 Safi's Boltclaws** (Thunder) — replaces Demonlord Hellfists for most matchups.
+- **5.2.6 Safi's Frostclaws** (Ice) — competes with Bergel Vetra; wins when Ice Element is favored.
+- **5.2.7 Safi's Drakclaws** (Dragon) — "bare minimum" set for tackling Fatalis.
 
-### Enter Master Rank Kulve Taroth & Arch-tempered Namielle — *endgame tier*
-"The best Dual Blades in Iceborne are the Kulve Taroth (Kjárr) Dual Blades" — innate **Critical
-Element** combines with **True Dragonvein Awakening**. Each Kjárr set has a **normal** and a **DVA**
-variant. Taroth Daggers "Water"/"Ice" later overtake their Kjárr counterparts.
+### 5.3 — Enter MR Kulve Taroth & Arch-tempered Namielle
+"The best Dual Blades in Iceborne are the Kulve Taroth (Kjárr) Dual Blades" — innate Critical
+Element combines with True Dragonvein Awakening. Each Kjárr set has a **normal** and a **DVA**
+variant; later, Taroth Daggers "Water"/"Ice" overtake their Kjárr counterparts.
 - **Returning:** Lightbreak Twins (DVA), Safi's Hellclaws.
-- **Kjárr Daggers "Spark"** (Thunder) — normal + DVA variants. *Cards image-only.*
-- **Kjárr Daggers "Rage"** (Fire) — normal + DVA variants. *Cards image-only.*
-- **Kjárr Daggers "Water"** — normal + DVA variants. *Cards image-only.*
-- **Kjárr Daggers "Ice"** — normal + DVA variants. *Cards image-only.*
-- **Kjárr Daggers "Dragon"** — normal + DVA variants. Note: oddball set using **Vaal Hazak Braces γ**
-  to get **Coalescence Lv1**.
+- **Kjárr Daggers "Spark"** (5.3.2 / 5.3.3 DVA), **"Rage"** (5.3.4 / 5.3.5 DVA), **"Water"** (5.3.6 / 5.3.7 DVA), **"Ice"** (5.3.8 / 5.3.9 DVA).
+- **Kjárr Daggers "Dragon"** (5.3.10 / 5.3.11 DVA) — oddball set using **Vaal Hazak Braces γ** for Coalescence Lv1.
 
-### Enter Alatreon — *endgame tier*
+### 5.4 — Enter Alatreon
 Alatreon Madness weapon + **Element Conversion** set skill (author rates it "mediocre"). Alatreon
-Madness is Element-sided; Kjárr "Dragon" is Raw-sided. For the Alatreon fight itself, pick Fire-start
-quests ("Blazing Black Twilight" / "The Evening Star") and use Fire or Ice sets per the cheat sheet.
-- **Returning (DVA):** Lightbreak Twins, Safi's Hellclaws, Kjárr "Spark", "Rage", "Water", "Ice", "Dragon".
-- **Alatreon Madness** (Dragon) — "the strongest Dual Blades in the game"; takes the majority of Dragon
-  matchups. Note: it does **not** benefit from DVA (fixed-value Element → prefers Critical Element).
-- **Kjárr Daggers "Spark" / "Rage" / "Water" / "Ice" / "Dragon"** — normal variants. *Cards image-only.*
+Madness is Element-sided; Kjárr "Dragon" is Raw-sided. For the fight, pick Fire-start quests.
+- **Returning (DVA):** Lightbreak Twins, Safi's Hellclaws, Kjárr "Spark"/"Rage"/"Water"/"Ice"/"Dragon".
+- **5.4.2 Alatreon Madness** (Dragon) — "the strongest Dual Blades in the game"; does **not** benefit from DVA (fixed-value Element → prefers Critical Element).
+- **Kjárr Daggers "Spark"/"Rage"/"Water"/"Ice"/"Dragon"** — normal variants.
 
 ---
 
-## 5. Iceborne Endgame (four archetypes × elements — final tier)
+## Iceborne Endgame — archetype × element tiers
 
-Whole-section note: defined by **Fatalis** and **Arch-tempered Velkhana** armor. Coalescence and Peak
-Performance are now priority (easy to slot). **Author's overall pick: Standard** for most, except Ice
-(Frostcraft) and Universal (Dragonvein Awakening viable). **All element cards are image-only in source;
-the armor identity is the archetype's set-skill package below.**
+Whole-section note: defined by **Fatalis** and **Arch-tempered Velkhana** armor. Coalescence
+and Peak Performance become priority skills. Author's overall pick: **Standard** for most,
+**Frostcraft** for Ice, **Dragonvein Awakening** viable universally. Of the four archetypes,
+only the **Frostcraft** element tier has images among the 34 — and those are the damage-vs-hitcount
+graphs, not gear cards.
 
-### 5.1 Standard — *endgame tier*
-Set-skill base: **Inheritance (Agitator Secret)** + **Critical Element**; armor = **Velkhana Divinity
-& Fatalis Legend**. Comfort: Protective Polish, Health Boost Lv3, Item Prolonger Lv3, Dash Juice /
-Might Seed / Demon Powder, Clutch Claw Boost. Highest potential output; has Evade Window Lv1, Quick
-Sheath Lv2, Resuscitate.
-- Fire — **Safi's Hellclaws**  · Water — **Taroth Daggers "Water"**  · Thunder — **Kjárr Daggers "Spark"**
-- Ice — **Taroth Daggers "Ice"**  · Dragon I — **Alatreon Madness**  · Dragon II — **Fatalis Dual Skies**
+### 6.1 — Standard *(no build card images)*
+Set-skill base: **Inheritance (Agitator Secret) + Critical Element**; armor = **Velkhana
+Divinity & Fatalis Legend**. Highest potential output; has Evade Window Lv1, Quick Sheath Lv2,
+Resuscitate.
+- Fire — **Safi's Hellclaws** · Water — **Taroth Daggers "Water"** · Thunder — **Kjárr Daggers "Spark"**
+- Ice — **Taroth Daggers "Ice"** · Dragon I — **Alatreon Madness** · Dragon II — **Fatalis Dual Skies**
 
-### 5.2 Frostcraft — *endgame tier*
-Frostcraft gauge (from AT Velkhana armor; turns off after the 29th DB hit — Clutch-Claw to regen).
-Briefly the strongest output; falls behind Standard at ~50–75 hits (Ice lasts ~150–175 hits because
-AT-Velkhana armor has innate Ice Attack). Has Quick Sheath Lv2, Recovery Up Lv3, Resuscitate.
-- Fire — **Safi's Hellclaws**  · Water — **Kjárr Daggers "Water"**  · Thunder — **Kjárr Daggers "Spark"**
-- Ice — **Taroth Daggers "Ice"** *(author's recommended Ice set)*  · Dragon I — **Alatreon Madness**
-  · Dragon II — **Fatalis Dual Skies**
+### 6.2 — Frostcraft (damage graphs)
 
-### 5.3 Dragonvein Awakening — *endgame tier*
-Set-skill base: **Critical Element + Dragonvein Awakening + Agitator Secret**, best with **Inheritance**;
-armor = **Safi'jiiva Seal & Fatalis Legend**. Best *consistent* damage; DVA quick-heals after enough
-hits. Runs **Health Regen I** augment (may block Resentment — swap for Element/Status Up III for more
-damage). Has Blight Resistance Lv1, Evade Window Lv2. Downside: health drain on every hit (incl. misses).
-- Fire — **Kjárr Daggers "Rage"**  · Water — **Kjárr Daggers "Water"**  · Thunder — **Kjárr Daggers "Spark"**
-- Ice — **Kjárr Daggers "Ice"**  · Dragon I — **Alatreon Madness** (uses the **Standard** set — Alatreon
-  Madness dislikes DVA)  · Dragon II — **Fatalis Dual Skies**
+Frostcraft gauge (from AT-Velkhana armor) turns off for Dual Blades after the 29th hit and
+regenerates while sheathed. The six graphs below plot Frostcraft's `Sixfold → Blade Dance`
+damage as it decays with hit count, against the flat baselines of the other three archetypes.
+Peak (gauge full) damage is at 0 hits; every set except Ice drops below Standard at roughly
+50–75 hits, while **Ice stays ahead until ~150–175 hits** (AT-Velkhana armor has innate Ice Attack).
+These are the guide's comparison charts — **no gear card for these Ice-tier element sets is among the 34 images.**
 
-### 5.4 Transcendence — *endgame tier (comfort meta)*
-Fatalis 4-piece grants **Transcendence** = pseudo Health Boost Lv3 + 100 Stamina + **True Razor Sharp**
-(removes need for Health Boost & Protective Polish). Lacks Critical Element, so **Kjárr Daggers**
-(innate Crit Element) are used for every set; **Alatreon Madness is not used here**. Comfort:
-**Tool Specialist** prioritized. Weakest damage of the four (~50 pts / ~3% per combo below Standard).
-- Fire — **Kjárr Daggers "Rage"**  · Water — **Kjárr Daggers "Water"**  · Thunder — **Kjárr Daggers "Spark"**
-- Ice — **Kjárr Daggers "Ice"**  · Dragon I — **Kjárr Daggers "Dragon"**  · Dragon II — **Fatalis Dual Skies**
+#### 6.2.1 — Fire ~ Safi's Hellclaws (`image24.png` — graph)
+Frostcraft Blade Dance: 1785 (0 hits) → 1551 (50) → 1486 (75) → 1464 (100) → … → 1433 (300).
+Baselines: Standard ≈ 1516, Dragonvein Awakening ≈ 1573, Transcendence ≈ 1515. Frostcraft drops below Standard/Transcendence by ~60–75 hits.
+
+#### 6.2.2 — Water ~ Kjárr Daggers "Water" (`image57.png` — graph)
+Frostcraft: 1845 (0) → 1616 (50) → 1550 (75) → 1528 (100) → … → 1496 (300).
+Baselines: Standard ≈ 1602, Dragonvein Awakening ≈ 1659, Transcendence ≈ 1586. Crosses below Standard by ~55 hits.
+
+#### 6.2.3 — Thunder ~ Kjárr Daggers "Spark" (`image85.png` — graph)
+Frostcraft: 1833 (0) → 1610 (50) → 1541 (75) → 1517 (100) → … → 1484 (300).
+Baselines: Standard & Transcendence ≈ 1564 (overlapping), Dragonvein Awakening ≈ 1632. Crosses below Standard by ~70 hits.
+
+#### 6.2.4 — Ice ~ Taroth Daggers "Ice" (`image58.png` — graph)
+Frostcraft: 1978 (0) → 1723 (50) → 1648 (75) → 1623 (100) → 1611 (125) → 1603 (150) → … → 1585 (300).
+Baselines: Standard ≈ 1602, Dragonvein Awakening ≈ 1660, Transcendence ≈ 1586. The Ice exception — stays above Standard until ~150–175 hits. (Author's recommended Ice set.)
+
+#### 6.2.5 — Dragon I ~ Alatreon Madness (`image1.png` — graph)
+Frostcraft: 1951 (0) → 1707 (50) → 1635 (75) → 1611 (100) → … → 1576 (300).
+Baselines: Standard ≈ 1665, Transcendence ≈ 1585; no Dragonvein Awakening line shown (Alatreon Madness dislikes DVA). Crosses below Standard by ~60 hits.
+
+#### 6.2.6 — Dragon II ~ Fatalis Dual Skies (`image105.png` — graph, titled "Frostcraft - Raw (with a splash of Dragon)")
+Frostcraft: 1844 (0) → 1607 (50) → 1537 (75) → 1513 (100) → … → 1479 (300).
+Baselines: Standard ≈ 1618, Dragonvein Awakening ≈ 1684, Transcendence ≈ 1590. Crosses below Standard by ~55 hits.
+
+### 6.3 — Dragonvein Awakening *(no build card images)*
+Set-skill base: **Critical Element + Dragonvein Awakening + Agitator Secret**, best with
+**Inheritance**; armor = **Safi'jiiva Seal & Fatalis Legend**. Best consistent damage; runs
+**Health Regen I** augment (may block Resentment). Health drain on every hit (incl. misses).
+- Fire — **Kjárr Daggers "Rage"** · Water — **Kjárr Daggers "Water"** · Thunder — **Kjárr Daggers "Spark"**
+- Ice — **Kjárr Daggers "Ice"** · Dragon I — **Alatreon Madness** (uses the Standard set) · Dragon II — **Fatalis Dual Skies**
+
+### 6.4 — Transcendence *(no build card images)*
+Fatalis 4-piece grants **Transcendence** = pseudo Health Boost Lv3 + 100 Stamina + **True Razor
+Sharp** (removes need for Health Boost & Protective Polish). No Critical Element, so **Kjárr
+Daggers** (innate Crit Element) are used for every set; Alatreon Madness is not used. Comfort:
+**Tool Specialist**. Weakest damage of the four (~50 pts / ~3% per combo below Standard).
+- Fire — **Kjárr Daggers "Rage"** · Water — **Kjárr Daggers "Water"** · Thunder — **Kjárr Daggers "Spark"**
+- Ice — **Kjárr Daggers "Ice"** · Dragon I — **Kjárr Daggers "Dragon"** · Dragon II — **Fatalis Dual Skies**
 
 ---
 
 ## Appendix — Cheat Sheet (best DB per monster, by archetype)
 
-Transcribed from the guide's per-monster table (Standard / Frostcraft / Dragonvein Awakening /
-Transcendence). `**` = "use the Alatreon Madness Standard variant, it performs better."
-`(HR)` = High Rank hit zones. This is matchup guidance, not full builds.
+Transcribed from the guide's per-monster table (§7.2). `**` = "use the Alatreon Madness Standard
+variant, it performs better." `(HR)` = High Rank hit zones. Matchup guidance, not full builds.
 
 | Monster | Standard | Frostcraft | Dragonvein Awakening | Transcendence |
 |---|---|---|---|---|

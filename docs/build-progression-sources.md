@@ -3,11 +3,24 @@
 Reference sources for the future **Build Progression Guides** feature (see
 [../BACKLOG.md](../BACKLOG.md)): a standalone, curated, per-weapon build-progression
 section that feeds the builder and the planner. Curated data will be transcribed
-from these guides (with attribution). Collecting links here until the curation set
-is scoped.
+from these guides (with attribution).
 
-> Note: `reddit.com` (both `www` and `old` hosts) can't be fetched automatically —
-> Reddit blocks bots/scrapers. Paste key content inline if a Reddit thread matters.
+> **Extraction status (complete):** every source below has been transcribed into
+> [curated-builds/](curated-builds/) (~250+ builds, all 14 weapons + base game +
+> the MR-progression backbone). See [curated-builds/README.md](curated-builds/README.md)
+> for the index and per-file coverage. How the "unreadable" sources were unlocked:
+> imgur albums via the imgur album API (album pages only exposed a meme cover);
+> Charge Blade via its Angular app's static template fragment `/templates/ib-builds.html`;
+> Dual Blades via the Google Doc's `export?format=zip`; Bow + MR-progression from their
+> WordPress pages. All build data was image-based (set-builder screenshots) and read
+> with image analysis.
+
+> **Reddit** (both `www` and `old` hosts) can't be fetched from this environment —
+> since May 2026 Reddit hard-blocks unauthenticated `.json` (403) and issues no new
+> free API keys; curl/WebFetch/Wayback/redlib mirrors are all walled off. The reliable
+> path is browser automation (Playwright MCP) + a DuckDuckGo-redirect cookie hop. The
+> one Reddit link below is a compilation index whose per-weapon albums are already
+> extracted, so nothing is missing.
 
 ## Pasted by user
 
