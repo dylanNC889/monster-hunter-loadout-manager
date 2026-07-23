@@ -74,7 +74,26 @@ from these guides (with attribution).
 - [Iceborne Story Progression Builds — Steam Community guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2131777366)
   — milestone-anchored ("until Tigrex", "beat Velkhana → Critical Element").
 - [MHW Gear Progression Guide (LR/HR/Endgame) — Team BRG](https://teambrg.com/monster-hunter-world/mhw-gear-progression-guide-low-rank-high-rank-endgame/)
-  — base-game (Low/High Rank) progression structure.
+  — base-game (Low/High Rank) progression structure. **✅ extracted** → `curated-builds/base-game-progression.md`.
+
+## Base-game (Low → High Rank) progression (extracted 2026-07-23)
+
+Fills the LR→HR journey before Master Rank, so the rank axis is now unbroken start-of-LR →
+end-of-MR. Extracted into [curated-builds/base-game-progression.md](curated-builds/base-game-progression.md),
+cross-referencing three text guides (armour + skills, not screenshots):
+- **[Team BRG gear progression](https://teambrg.com/monster-hunter-world/mhw-gear-progression-guide-low-rank-high-rank-endgame/)**
+  — the general (weapon-agnostic) rank-by-rank armour path: LR shared set → early-HR shared set
+  → three mid-HR templates (Handicraft-5 / Maximum-Might-3 / raw-DPS).
+- **[gamestegy base-game Bow progression](https://gamestegy.com/post/monster-hunter-world-iceborne/404/base-game-bow-gear-progression-for-low-and-high-rank)**
+  — a fully worked per-weapon, per-rarity example (Bow R1→R8). gamestegy's other MHW base-game
+  weapon pages don't exist (their per-weapon series is MH Rise); Bow is the only one.
+- **[Game8 "Best Builds (Base Game)" — all 14 weapons](https://game8.co/games/Monster-Hunter-World/archives/313887)**
+  (hub → per-weapon pages, archives 314993–315275). Each per-weapon page is **HR-endgame only**
+  (no Low Rank): used for the weapon-specific skills + armour divergence. Key finding — all 14
+  lead with Health Boost + Weakness Exploit; the 9 melee weapons share the **Drachen α** core and
+  the 3 gunners share the **Xeno'jiiva γ** core, diverging mainly in head + third skill + weapon.
+- Bow-specific extras noted but not separately extracted: the situational base-game Bow imgur
+  album `imgur.com/a/XCJleqI` ("PC Bow Sets", 9 images).
 
 ## Reddit compilations (imported 2026-07-23)
 

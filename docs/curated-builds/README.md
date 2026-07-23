@@ -21,6 +21,7 @@ sources map onto them as follows:
 
 | File | Weapon(s) | Tier / checkpoint axis | Builds |
 |------|-----------|------------------------|-------:|
+| `base-game-progression.md` | all (shared) + per-weapon | **Low Rank → High Rank** journey (rank axis) — shared armour early, weapon-specific HR endgame | path + 14-weapon table |
 | `progression.md` | 11 weapons | **MR star tier** (1★→6★, MR50) — the rank axis (craftable "poverty") | ~51 |
 | `transitional.md` | all (chart) + 6 sets | **Early/Mid MR** meta transitional (rank axis) — the meta counterpart to `progression.md` | 7 |
 | `dual-blades.md` | Dual Blades | **Story stages** (World → IB Acts I–IV → endgame) — milestone axis | ~28 |
@@ -36,6 +37,13 @@ tiers (Steam-launch → Safi'jiiva → Fatalis) are reconciled in
 [endgame-tiers-crosscheck.md](endgame-tiers-crosscheck.md): the newest tier a weapon appears
 in is authoritative, older tiers are kept as checkpoints and for elemental/crafted coverage
 the newer albums omit.
+
+**Unbroken rank-axis coverage (start of Low Rank → end of Master Rank):**
+`base-game-progression.md` (LR → HR journey, shared armour → weapon-specific) → `base-game.md`
+(HR-endgame meta destination) → `transitional.md` + `progression.md` (Early-MR → MR 6★/MR50) →
+the endgame tiers (Steam-launch → Safi'jiiva → Fatalis). `base-game-progression.md` is
+text-sourced (Team BRG / gamestegy / Game8), so it lists armour sets + skills + the recommended
+weapon, but not per-slot decorations or damage read-outs like the screenshot-sourced files.
 
 ## Notes on the two progression-relevant files
 
