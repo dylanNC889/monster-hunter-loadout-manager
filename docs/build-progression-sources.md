@@ -15,12 +15,12 @@ from these guides (with attribution).
 > WordPress pages. All build data was image-based (set-builder screenshots) and read
 > with image analysis.
 
-> **Reddit** (both `www` and `old` hosts) can't be fetched from this environment —
+> **Reddit** (both `www` and `old` hosts) can't be fetched by `curl`/`WebFetch` —
 > since May 2026 Reddit hard-blocks unauthenticated `.json` (403) and issues no new
-> free API keys; curl/WebFetch/Wayback/redlib mirrors are all walled off. The reliable
-> path is browser automation (Playwright MCP) + a DuckDuckGo-redirect cookie hop. The
-> one Reddit link below is a compilation index whose per-weapon albums are already
-> extracted, so nothing is missing.
+> free API keys; curl/WebFetch/Wayback/redlib mirrors are all walled off. **Now
+> unblocked** via the browser path: the `chrome-devtools` MCP + a DuckDuckGo-redirect
+> cookie hop (see the `reddit-fetch` skill). Pulled 2026-07-23 — see "Reddit
+> compilations (imported)" below.
 
 ## Pasted by user
 
@@ -75,3 +75,39 @@ from these guides (with attribution).
   — milestone-anchored ("until Tigrex", "beat Velkhana → Critical Element").
 - [MHW Gear Progression Guide (LR/HR/Endgame) — Team BRG](https://teambrg.com/monster-hunter-world/mhw-gear-progression-guide-low-rank-high-rank-endgame/)
   — base-game (Low/High Rank) progression structure.
+
+## Reddit compilations (imported 2026-07-23)
+
+The r/MonsterHunterWorld "Meta Builds Compilation" chain by u/EchoesPartOne (Mathalos
+Nest crunching team). All three were fetch-blocked before; pulled via the browser path.
+Each is a **patch-era meta tier** — a distinct endgame checkpoint — with its own set of
+per-weapon albums. They form a natural checkpoint ladder for Feature 003:
+**MR story → Steam-launch endgame → Safi'jiiva endgame → Fatalis endgame.**
+
+- **[Fatalis Empire](https://www.reddit.com/r/MonsterHunterWorld/comments/j4wwwl/iceborne_meta_builds_compilation_the_fatalis/)**
+  (Oct 2020, current endgame) — ✅ **fully extracted.** Confirmed: every per-weapon
+  album it links (base-game `N3zfBew`, GS `frMTiqW`, LS `h8gC4IN`, SnS `OiS8iP2`, DB
+  Google Doc, CB mhchargeblade, SA `4amwT9f`, Hammer `isPQLuu`, HH `mhQcfZM`, Lance
+  `WQN2hMX`, GL `007kkv3`, IG `FZwC71d`, Bow mhwbowbuilds, LBG `Li0SM67`, HBG `05MG7fC`)
+  is already in `curated-builds/`. Comments add minor user variants: `imgur.com/a/0C03maR`
+  + `imgur.com/a/yD2btE2` (T01110100), a single SnS Max-Might card `i.imgur.com/cIgITV9.png`
+  (Fharlion), and an r/MonsterHunterMeta album index.
+- **[Steam Launch / pre-Safi](https://www.reddit.com/r/MonsterHunterWorld/comments/em0sil/pc_iceborne_meta_builds_compilation_steam_launch/)**
+  (Jan 2020, launch patch) — **"Master Rank Transitional Sets" ✅ extracted** →
+  [curated-builds/transitional.md](curated-builds/transitional.md) (progression chart +
+  7 early/mid-MR meta sets: `ND0oNj7`, `KcgNwIu`, `bv5Chce`, `Pl6324r`, `ZclxjK4`,
+  `jOyvkCt`, `X15V37d`). Its **launch-patch endgame albums are ⏳ not extracted** (oldest,
+  superseded tier): GS `9xJGepf`, LS `qb4mhRO`, SnS `IIfX1AS`, DB `lyT0qHp`, CB
+  mhwbuilds.net, SA `Zy7q5tM`, Hammer `XoUPgdH`, HH `kuHlxv0`, Lance `w98ePwT`, GL
+  `0nx7eyd`, IG `2aR50Gz`, Bow `Ld9NH7D`, LBG raw `zgScQI0` / elem `NeJLhV8`, HBG `4g7KjBC`.
+- **[Safi'jiiva Edition / pre-Fatalis](https://www.reddit.com/r/MonsterHunterWorld/comments/fhf5bk/iceborne_meta_builds_compilation_safijiiva_edition/)**
+  (Mar 2020, patch 12–15) — ⏳ **not extracted** (intermediate endgame tier, Safi-relic
+  meta): Safi farming `zMH5yKy` (anti-Safi) + `PSWBdSm` (P1/R15 sets); GS `CpjA4wZ`, LS
+  `oS5hQDB` (+ deleted `VxmX3Ve` via Wayback), SnS `YMlXvFD`, DB `rVFAvnt`, CB
+  mhchargeblade, SA `higkyc2`, Hammer `vIl6kx9`, HH `aM0yrAv`, Lance `TrvUiBK`, GL
+  `007kkv3` (same as Fatalis — unchanged), IG `dC2z3sZ`, Bow mhwbowbuilds `/14-00/`, LBG
+  `wBZCXrj`, HBG `zGK6eBc`.
+
+Shared reference resources these threads cite (data-pipeline aids, not builds): Mathalos
+Nest Discord, Weapon Attack Tables + General Data Sheet (Google Sheets), Kiranico, PoEDB,
+robomeche MHW-Database, wiki-db armor set search, mhwleaderboards.

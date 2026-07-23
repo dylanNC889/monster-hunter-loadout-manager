@@ -21,7 +21,8 @@ sources map onto them as follows:
 
 | File | Weapon(s) | Tier / checkpoint axis | Builds |
 |------|-----------|------------------------|-------:|
-| `progression.md` | 11 weapons | **MR star tier** (1★→6★, MR50) — the rank axis | ~51 |
+| `progression.md` | 11 weapons | **MR star tier** (1★→6★, MR50) — the rank axis (craftable "poverty") | ~51 |
+| `transitional.md` | all (chart) + 6 sets | **Early/Mid MR** meta transitional (rank axis) — the meta counterpart to `progression.md` | 7 |
 | `dual-blades.md` | Dual Blades | **Story stages** (World → IB Acts I–IV → endgame) — milestone axis | ~28 |
 | `charge-blade.md` | Charge Blade | Progression + endgame + **anti-monster** (milestone) | 73 |
 | `base-game.md` | all (HR) | Base-game High Rank endgame (post-IB meta) | 26 |
@@ -48,6 +49,9 @@ Roughly **250+ transcribed builds** across all 14 weapons plus base game.
   always 4-slot) rather than guessing. Genuinely unreadable fields are marked `(illegible)`.
 - `dual-blades.md` keeps the full stage skeleton; stages whose gear was image-less on the
   source are marked `(no build card image)` rather than fabricated.
-- Reddit sources are **not** transcribable from this environment (Reddit blocks
-  automated access; needs a browser-automation path). The one Reddit link in the sources
-  is a compilation index whose builds are the imgur albums already extracted here.
+- Reddit sources are now reachable via the browser path (`chrome-devtools` MCP +
+  `reddit-fetch` skill). The Fatalis compilation's per-weapon albums were confirmed
+  already extracted here; its predecessor threads' **Master Rank Transitional Sets** were
+  imported into `transitional.md`. Two older endgame meta tiers (Safi'jiiva, Steam-launch)
+  remain un-extracted by choice — see the "Reddit compilations" section of
+  [../build-progression-sources.md](../build-progression-sources.md).
