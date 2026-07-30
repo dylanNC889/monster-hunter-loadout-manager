@@ -74,9 +74,9 @@ story has an e2e test.
 **Goal**: Send a build into the builder as a pre-populated, editable copy.
 **Independent test**: Full build pre-populates exactly; partial pre-fills known gear/skills with empty deco slots; editing never changes the curated build.
 
-- [ ] T023 [P] [US3] e2e test `tests/e2e/guides-open-in-builder.spec.ts` (single action; full exact; partial + empty deco slots; guide unchanged after editing) [FR-011/012/SC-004]
-- [ ] T024 [US3] Hand-off `lib/domain/guides/to-loadout.ts` — map a GuideBuild to a builder draft (reusing the existing share-decode / `loadouts/from-goal` seed shape); full→all, partial→known + empty deco slots; element-swap applies chosen element
-- [ ] T025 [US3] Wire "Open in builder" from the build detail page into `app/build` (operates on a copy) [FR-011]
+- [x] T023 [P] [US3] e2e test `tests/e2e/guides-open-in-builder.spec.ts` (single action; full exact; partial + empty deco slots; guide unchanged after editing) [FR-011/012/SC-004]
+- [x] T024 [US3] Hand-off `lib/domain/guides/to-loadout.ts` — map a GuideBuild to a builder draft (reusing the existing share-decode / `loadouts/from-goal` seed shape); full→all, partial→known + empty deco slots; element-swap applies chosen element
+- [x] T025 [US3] Wire "Open in builder" from the build detail page into `app/build` (operates on a copy) [FR-011]
 
 ---
 
@@ -85,8 +85,8 @@ story has an e2e test.
 **Goal**: Turn a build into a Feature 002 goal (snapshot), auth-gated.
 **Independent test**: Signed-in "set as goal" creates a goal capturing the build under `/plan`; a later guides-data change doesn't alter it; signed-out prompts sign-in.
 
-- [ ] T026 [P] [US4] e2e test `tests/e2e/guides-set-as-goal.spec.ts` (single-action goal creation; signed-out → sign-in prompt; guide update doesn't mutate goal; **and set-as-goal leaves the source guide build unchanged**) [FR-013/017/SC-004]
-- [ ] T027 [US4] Hand-off: map GuideBuild → goal via `lib/server/goal-input.ts` + `POST /api/v1/goals`; wire "Set as goal" (auth-gated) from build detail [FR-013]
+- [x] T026 [P] [US4] e2e test `tests/e2e/guides-set-as-goal.spec.ts` (single-action goal creation; signed-out → sign-in prompt; guide update doesn't mutate goal; **and set-as-goal leaves the source guide build unchanged**) [FR-013/017/SC-004]
+- [x] T027 [US4] Hand-off: map GuideBuild → goal via `lib/server/goal-input.ts` + `POST /api/v1/goals`; wire "Set as goal" (auth-gated) from build detail [FR-013]
 
 ---
 

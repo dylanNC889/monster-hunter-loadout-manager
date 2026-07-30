@@ -1,8 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { DEFAULT_TITLE_ID, getGameIndex } from '../../lib/data/registry';
 import { getGuides } from '../../lib/data/guides';
+import { encodeBuild } from '../../lib/share/encode';
+import { createGoal } from '../../lib/local/goal-store';
+import { guideBuildToSelection } from '../../lib/domain/guides/to-loadout';
 import { ARMOR_SLOTS } from '../../lib/domain/types';
 import type { GameIndex, SkillGrant } from '../../lib/domain/types';
 import type { GearRef } from '../../lib/domain/guides/types';
@@ -13,6 +17,7 @@ import type { GearRef } from '../../lib/domain/guides/types';
  *  from the resolved gamedata entity, so it's complete for all resolved gear. Full vs
  *  partial is shown honestly (FR-006); unresolved gear is flagged, not hidden (FR-015). */
 export function BuildDetail({ buildId }: { buildId: string }) {
+  const [msg, setMsg] = useState<string | null>(null);
   const bundle = getGuides(DEFAULT_TITLE_ID);
   const idx = getGameIndex(DEFAULT_TITLE_ID);
   const build = bundle?.builds.find((b) => b.id === buildId);
@@ -46,6 +51,16 @@ export function BuildDetail({ buildId }: { buildId: string }) {
   const w = build.weapon.refId ? idx.weapon.get(build.weapon.refId) : undefined;
   const weaponName = (ref: GearRef) => (ref.refId && idx.weapon.get(ref.refId)?.name) || ref.label;
 
+  // Hand-offs (US3/US4): a builder draft / a planner goal, from a copy of this build.
+  const { selection, incomplete } = guideBuildToSelection(build, idx);
+  const goalName = `${build.name} (goal)`;
+  const titleId = bundle.title.id;
+  const dataVersion = bundle.title.dataVersion;
+  function setAsGoal() {
+    createGoal(window.localStorage, { name: goalName, titleId, dataVersion, selection });
+    setMsg('Set as a goal — open the Planner to see what it takes to make it.');
+  }
+
   return (
     <article className="build-detail">
       <p>
@@ -63,6 +78,23 @@ export function BuildDetail({ buildId }: { buildId: string }) {
           {build.fidelity === 'full' ? 'full build (gear + decorations)' : 'set + skills (no per-slot decorations)'}
         </span>
       </p>
+
+      <div className="build-actions">
+        <Link className="btn" href={`/build?b=${encodeBuild(bundle.title.id, selection)}`}>
+          Open in builder
+        </Link>{' '}
+        <button type="button" onClick={setAsGoal}>
+          Set as goal
+        </button>
+        {incomplete ? (
+          <span className="muted small"> · some referenced gear isn’t in the data and was left out</span>
+        ) : null}
+      </div>
+      {msg && (
+        <p className="badge ok save-msg" role="status">
+          {msg}
+        </p>
+      )}
 
       <h2>Gear</h2>
       <ul className="build-gear">
