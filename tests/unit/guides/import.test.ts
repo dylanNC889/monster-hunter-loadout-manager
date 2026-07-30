@@ -1,0 +1,71 @@
+import { describe, it, expect } from 'vitest';
+import guides from '../../../data/mh-world/mhwd-be73622/guides.json';
+import gamedata from '../../../data/mh-world/mhwd-be73622/gamedata.json';
+import supplement from '../../../data/mh-world/mhwd-be73622/gamedata-supplement.json';
+import type { GuidesBundle } from '../../../lib/domain/guides/types';
+import type { GameData } from '../../../lib/domain/types';
+
+// Guards the SHIPPED guides.json (produced by `npm run import:guides`) against the
+// gamedata bundle ∪ supplement. Asserts the FR-014/FR-015 integrity contract and the
+// research.md resolution target (100% of parsed builds resolve, or are flagged).
+const bundle = guides as unknown as GuidesBundle;
+const gd = gamedata as unknown as GameData;
+const supp = supplement as { armor?: GameData['armor']; weapons?: GameData['weapons'] };
+
+const ids = new Set<string>([
+  ...gd.armor.map((a) => a.id),
+  ...gd.weapons.map((w) => w.id),
+  ...gd.charms.map((c) => c.id),
+  ...gd.decorations.map((d) => d.id),
+  ...(supp.armor ?? []).map((a) => a.id),
+  ...(supp.weapons ?? []).map((w) => w.id),
+]);
+const cpIds = new Set(bundle.checkpoints.map((c) => c.id));
+
+describe('shipped guides.json bundle', () => {
+  it('has builds, checkpoints, weapons, and counter guidance', () => {
+    expect(bundle.builds.length).toBeGreaterThan(300);
+    expect(bundle.checkpoints.length).toBeGreaterThan(0);
+    expect(bundle.weapons.length).toBe(14);
+    expect(bundle.counterGuidance.length).toBeGreaterThan(0);
+  });
+
+  it('every build references only existing checkpoints (FR-002)', () => {
+    const bad = bundle.builds.filter((b) => b.checkpointIds.some((id) => !cpIds.has(id)));
+    expect(bad.map((b) => b.id)).toEqual([]);
+  });
+
+  it('every gear ref resolves to a real id OR is flagged unresolved — never dangling (FR-014/015)', () => {
+    const dangling: string[] = [];
+    for (const b of bundle.builds) {
+      const refs = [b.weapon, ...b.armor, ...(b.charm ? [b.charm] : [])];
+      for (const r of refs) {
+        if (r.refId && !ids.has(r.refId)) dangling.push(`${b.id}:${r.refId}`);
+        if (!r.refId && !r.unresolved) dangling.push(`${b.id}:"${r.label}" unflagged`);
+      }
+    }
+    expect(dangling).toEqual([]);
+  });
+
+  it('resolves 100% of parsed build gear on the real corpus (research.md target)', () => {
+    let refs = 0;
+    let unresolved = 0;
+    for (const b of bundle.builds) {
+      for (const r of [b.weapon, ...b.armor, ...(b.charm ? [b.charm] : [])]) {
+        refs++;
+        if (!r.refId) unresolved++;
+      }
+    }
+    expect(refs).toBeGreaterThan(1000);
+    expect(unresolved).toBe(0);
+  });
+
+  it('full-fidelity builds carry per-slot decoration arrays; partial do not (FR-006)', () => {
+    for (const b of bundle.builds.slice(0, 50)) {
+      for (const a of b.armor) {
+        if (b.fidelity === 'full') expect(Array.isArray(a.decorations)).toBe(true);
+        else expect(a.decorations).toBeUndefined();
+      }
+    }
+  });
+});

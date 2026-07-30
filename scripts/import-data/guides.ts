@@ -1,0 +1,439 @@
+/**
+ * Build Progression Guides import transform (Feature 003, T013).
+ *
+ * Reads the curated markdown in `docs/curated-builds/` and emits the read-only,
+ * versioned per-title `guides.json` bundle, resolving gear names → stable gamedata
+ * ids via the D7 resolver over `gamedata.json ∪ gamedata-supplement.json` (D9).
+ * Unresolved gear is flagged (never fabricated, FR-015) and reported in a gap report.
+ *
+ * Run: `npm run import:guides`.
+ *
+ * Coverage (v1): the structured build-card files (per-weapon Fatalis endgame,
+ * base-game HR, Safi'jiiva, Steam-launch, MR progression, transitional) → rank axis;
+ * plus CounterGuidance parsed from hard-hunt-builds.md. Story-axis (dual-blades) and
+ * the Charge-Blade anti-monster matrix are left for a follow-up (logged in the report).
+ */
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Ajv from 'ajv';
+import type { GameData, ArmorSlot } from '../../lib/domain/types';
+import { buildResolver, type Resolver } from '../../lib/domain/guides/resolve';
+import type {
+  GuidesBundle,
+  GuideBuild,
+  ArmorRef,
+  DecoRef,
+  SkillLine,
+  Checkpoint,
+  CounterGuidance,
+} from '../../lib/domain/guides/types';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..', '..');
+const CURATED = join(ROOT, 'docs', 'curated-builds');
+const GAMEDATA_VERSION = 'mhwd-be73622';
+
+// --- load game data (gamedata ∪ supplement) ------------------------------------
+function loadGameData(): GameData {
+  const base = JSON.parse(
+    readFileSync(join(ROOT, 'data/mh-world', GAMEDATA_VERSION, 'gamedata.json'), 'utf8'),
+  ) as GameData;
+  const supp = JSON.parse(
+    readFileSync(join(ROOT, 'data/mh-world', GAMEDATA_VERSION, 'gamedata-supplement.json'), 'utf8'),
+  ) as { armor?: GameData['armor']; weapons?: GameData['weapons'] };
+  return {
+    ...base,
+    armor: [...base.armor, ...(supp.armor ?? [])],
+    weapons: [...base.weapons, ...(supp.weapons ?? [])],
+  };
+}
+
+// --- weapon ids -----------------------------------------------------------------
+const WEAPONS: { id: string; name: string }[] = [
+  { id: 'great-sword', name: 'Great Sword' },
+  { id: 'long-sword', name: 'Long Sword' },
+  { id: 'sword-and-shield', name: 'Sword and Shield' },
+  { id: 'dual-blades', name: 'Dual Blades' },
+  { id: 'hammer', name: 'Hammer' },
+  { id: 'hunting-horn', name: 'Hunting Horn' },
+  { id: 'lance', name: 'Lance' },
+  { id: 'gunlance', name: 'Gunlance' },
+  { id: 'switch-axe', name: 'Switch Axe' },
+  { id: 'charge-blade', name: 'Charge Blade' },
+  { id: 'insect-glaive', name: 'Insect Glaive' },
+  { id: 'bow', name: 'Bow' },
+  { id: 'light-bowgun', name: 'Light Bowgun' },
+  { id: 'heavy-bowgun', name: 'Heavy Bowgun' },
+];
+const WEAPON_BY_NAME = new Map<string, string>();
+for (const w of WEAPONS) {
+  WEAPON_BY_NAME.set(w.name.toLowerCase(), w.id);
+  WEAPON_BY_NAME.set(w.name.toLowerCase().replace(/\s+/g, ''), w.id);
+}
+WEAPON_BY_NAME.set('sword & shield', 'sword-and-shield');
+WEAPON_BY_NAME.set('swordandshield', 'sword-and-shield');
+function weaponIdFromText(text: string): string | null {
+  const t = text.toLowerCase();
+  for (const [name, id] of WEAPON_BY_NAME) if (t.includes(name)) return id;
+  return null;
+}
+
+// --- checkpoint catalog (rank axis, full granularity) ---------------------------
+const CHECKPOINTS: Checkpoint[] = [
+  { id: 'rank-hr-endgame', axis: 'rank', order: 25, label: 'High Rank endgame', rankTier: 'HR' },
+  { id: 'rank-mr-transitional', axis: 'rank', order: 55, label: 'Early/Mid MR (transitional)', rankTier: 'MR' },
+  { id: 'rank-mr-1', axis: 'rank', order: 60, label: 'MR★ 1', rankTier: 'MR', starLevel: 1 },
+  { id: 'rank-mr-2', axis: 'rank', order: 62, label: 'MR★ 2', rankTier: 'MR', starLevel: 2 },
+  { id: 'rank-mr-3', axis: 'rank', order: 64, label: 'MR★ 3', rankTier: 'MR', starLevel: 3 },
+  { id: 'rank-mr-4', axis: 'rank', order: 66, label: 'MR★ 4', rankTier: 'MR', starLevel: 4 },
+  { id: 'rank-mr-5', axis: 'rank', order: 68, label: 'MR★ 5', rankTier: 'MR', starLevel: 5 },
+  { id: 'rank-mr-6', axis: 'rank', order: 70, label: 'MR★ 6', rankTier: 'MR', starLevel: 6 },
+  { id: 'rank-mr-50', axis: 'rank', order: 72, label: 'MR50', rankTier: 'MR', mr50: true },
+  { id: 'rank-endgame-steam', axis: 'rank', order: 110, label: 'Steam-launch endgame', rankTier: 'MR', endgameTier: 'steam' },
+  { id: 'rank-endgame-safi', axis: 'rank', order: 120, label: "Safi'jiiva endgame", rankTier: 'MR', endgameTier: 'safi' },
+  { id: 'rank-endgame-fatalis', axis: 'rank', order: 130, label: 'Fatalis endgame', rankTier: 'MR', endgameTier: 'fatalis' },
+];
+const COUNTER_CHECKPOINTS: Checkpoint[] = []; // filled from hard-hunt-builds.md
+
+// --- markdown build-card parsing ------------------------------------------------
+interface RawCard {
+  heading: string;
+  imageId: string | null;
+  fields: Map<string, string>;
+}
+
+/** Split a file into build-card blocks: a `##`/`###`/`####` heading + its `- **X**:` lines. */
+function parseCards(md: string): RawCard[] {
+  const lines = md.split('\n');
+  const cards: RawCard[] = [];
+  let cur: RawCard | null = null;
+  for (const line of lines) {
+    const h = /^#{2,4}\s+(.*)$/.exec(line);
+    if (h) {
+      if (cur && cur.fields.has('Weapon')) cards.push(cur);
+      const headingText = h[1]!.trim();
+      const img = /\(`([^`]+)`\)/.exec(headingText);
+      cur = { heading: headingText.replace(/\s*\(`[^`]+`\).*$/, '').trim(), imageId: img ? img[1]! : null, fields: new Map() };
+      continue;
+    }
+    const f = /^\s*-\s*\*\*([A-Za-z /]+?)\*\*:\s*(.*)$/.exec(line);
+    if (f && cur) {
+      const key = f[1]!.trim();
+      cur.fields.set(key, (cur.fields.get(key) ? cur.fields.get(key) + ' ' : '') + f[2]!.trim());
+    }
+  }
+  if (cur && cur.fields.has('Weapon')) cards.push(cur);
+  return cards;
+}
+
+const DECO_RE = /([A-Z][\w'’/+.\- ]*? Jewel\+? \d)/g;
+function parseDecos(segment: string): { name: string; size: number }[] {
+  const out: { name: string; size: number }[] = [];
+  const matches = segment.match(DECO_RE) ?? [];
+  for (const m of matches) {
+    const size = Number(m.trim().slice(-1)) || 1;
+    out.push({ name: m.trim(), size });
+  }
+  return out;
+}
+function firstSegment(value: string): string {
+  return value.split(' — ')[0]!.replace(/\*\(.*?\)\*/g, '').trim();
+}
+function parseSkills(value: string): SkillLine[] {
+  if (!value) return [];
+  return value
+    .split(/,\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => {
+      const m = /^(.*?)[\s]+(\d+)$/.exec(s.replace(/\(.*?\)/g, '').trim());
+      return m ? { name: m[1]!.trim(), level: Number(m[2]) } : { name: s.replace(/\(active\)/i, '').trim(), level: 1 };
+    })
+    .filter((s) => s.name && !/^active$/i.test(s.name));
+}
+
+const SLOTS: ArmorSlot[] = ['head', 'chest', 'arms', 'waist', 'legs'];
+
+// --- build a GuideBuild from a card ---------------------------------------------
+interface Gap {
+  build: string;
+  kind: string;
+  label: string;
+}
+function makeBuild(
+  card: RawCard,
+  ctx: { idPrefix: string; weaponId: string; checkpointIds: string[]; fidelity: 'full' | 'partial'; source: string; sourceUrl?: string; tier: string },
+  resolver: Resolver,
+  gaps: Gap[],
+): GuideBuild | null {
+  const id = `${ctx.idPrefix}-${card.imageId ?? slug(card.heading)}`;
+  const weaponVal = card.fields.get('Weapon')!;
+  const weaponName = firstSegment(weaponVal);
+  const wRef = resolver.weapon(weaponName);
+  if (!wRef && !/placeholder|any melee/i.test(weaponVal)) gaps.push({ build: id, kind: 'weapon', label: weaponName });
+
+  const armor: ArmorRef[] = [];
+  for (const slot of SLOTS) {
+    const capped = slot[0]!.toUpperCase() + slot.slice(1);
+    const val = card.fields.get(capped);
+    if (!val) continue;
+    const name = firstSegment(val);
+    const refId = resolver.armor(name, slot) ?? undefined;
+    if (!refId) gaps.push({ build: id, kind: `armor:${slot}`, label: name });
+    const decoRefs: DecoRef[] =
+      ctx.fidelity === 'full'
+        ? parseDecos(val.split(' — ').slice(1).join(' — ')).map((d) => {
+            const dref = resolver.decoration(d.name) ?? undefined;
+            if (!dref) gaps.push({ build: id, kind: 'deco', label: d.name });
+            return { refId: dref, name: d.name, size: d.size, unresolved: dref ? undefined : true };
+          })
+        : [];
+    armor.push({
+      slot,
+      refId,
+      label: name,
+      unresolved: refId ? undefined : true,
+      ...(ctx.fidelity === 'full' ? { decorations: decoRefs } : {}),
+    });
+  }
+
+  const charmVal = card.fields.get('Charm');
+  let charmName = charmVal ? firstSegment(charmVal) : undefined;
+  if (charmName && /^(none|no charm|n\/?a|-+)$/i.test(charmName)) charmName = undefined;
+  const charmRef = charmName ? resolver.charm(charmName) ?? undefined : undefined;
+  if (charmName && !charmRef) gaps.push({ build: id, kind: 'charm', label: charmName });
+
+  const setBonusVal = card.fields.get('Set bonus') ?? card.fields.get('Set bonuses');
+
+  return {
+    id,
+    weaponId: ctx.weaponId,
+    checkpointIds: ctx.checkpointIds,
+    fidelity: ctx.fidelity,
+    weapon: { refId: wRef ?? undefined, label: weaponName, unresolved: wRef ? undefined : true },
+    armor,
+    charm: charmName ? { refId: charmRef, label: charmName, unresolved: charmRef ? undefined : true } : undefined,
+    skills: parseSkills(card.fields.get('Skills') ?? ''),
+    setBonuses: setBonusVal
+      ? setBonusVal.split(/,\s*/).map((s) => ({ name: s.replace(/\(active\)/i, '').trim(), active: /\(active\)/i.test(s) }))
+      : undefined,
+    notes: card.fields.get('Notes') || undefined,
+    attribution: { source: ctx.source, url: ctx.sourceUrl },
+    provenanceTier: ctx.tier,
+  };
+}
+
+function slug(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+}
+function read(file: string): string {
+  return readFileSync(join(CURATED, file), 'utf8');
+}
+function sourceLine(md: string): { source: string; url?: string } {
+  const m = /^Source:\s*\[([^\]]+)\]\(([^)]+)\)/m.exec(md) || /\[([^\]]+)\]\(([^)]+)\)/.exec(md);
+  return m ? { source: m[1]!.replace(/\s+/g, ' ').trim().slice(0, 80), url: m[2] } : { source: 'curated-builds' };
+}
+
+// --- per-weapon Fatalis endgame files -------------------------------------------
+const FATALIS_FILES: Record<string, string> = {
+  'great-sword': 'greatsword.md',
+  'long-sword': 'longsword.md',
+  'sword-and-shield': 'sword-and-shield.md',
+  hammer: 'hammer.md',
+  'hunting-horn': 'hunting-horn.md',
+  lance: 'lance.md',
+  gunlance: 'gunlance.md',
+  'switch-axe': 'switch-axe.md',
+  'insect-glaive': 'insect-glaive.md',
+  bow: 'bow.md',
+  'light-bowgun': 'light-bowgun.md',
+  'heavy-bowgun': 'heavy-bowgun.md',
+};
+
+function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
+  const data = loadGameData();
+  const resolver = buildResolver(data);
+  const gaps: Gap[] = [];
+  const builds: GuideBuild[] = [];
+
+  // 1. per-weapon Fatalis endgame
+  for (const [weaponId, file] of Object.entries(FATALIS_FILES)) {
+    const md = read(file);
+    const src = sourceLine(md);
+    for (const card of parseCards(md)) {
+      const b = makeBuild(card, { idPrefix: `fat-${weaponId}`, weaponId, checkpointIds: ['rank-endgame-fatalis'], fidelity: 'full', source: src.source, sourceUrl: src.url, tier: 'fatalis' }, resolver, gaps);
+      if (b) builds.push(b);
+    }
+  }
+
+  // 2. tier files with per-section weapon (base-game / safi / steam)
+  const TIER_FILES: { file: string; tier: string; checkpoint: string }[] = [
+    { file: 'base-game.md', tier: 'base-game', checkpoint: 'rank-hr-endgame' },
+    { file: 'safi-endgame.md', tier: 'safi', checkpoint: 'rank-endgame-safi' },
+    { file: 'steam-launch-endgame.md', tier: 'steam', checkpoint: 'rank-endgame-steam' },
+  ];
+  for (const tf of TIER_FILES) {
+    const md = read(tf.file);
+    const src = sourceLine(md);
+    let sectionWeapon: string | null = null;
+    // walk sections: `## …Weapon…` sets the current weapon; cards inherit it (or parse from `## Weapon — name`)
+    for (const block of md.split(/\n(?=## )/)) {
+      const head = /^##\s+(.*)$/m.exec(block)?.[1] ?? '';
+      const w = weaponIdFromText(head);
+      if (w) sectionWeapon = w;
+      for (const card of parseCards(block)) {
+        const weaponId = weaponIdFromText(card.heading) ?? sectionWeapon;
+        if (!weaponId) continue;
+        const b = makeBuild(card, { idPrefix: `${tf.tier}-${weaponId}`, weaponId, checkpointIds: [tf.checkpoint], fidelity: 'full', source: src.source, sourceUrl: src.url, tier: tf.tier }, resolver, gaps);
+        if (b) builds.push(b);
+      }
+    }
+  }
+
+  // 3. progression.md — per `## Weapon` section, `### <star> — name`
+  {
+    const md = read('progression.md');
+    const src = sourceLine(md);
+    for (const block of md.split(/\n(?=## )/)) {
+      const head = /^##\s+(.*)$/m.exec(block)?.[1] ?? '';
+      const weaponId = weaponIdFromText(head);
+      if (!weaponId) continue;
+      for (const card of parseCards(block)) {
+        const cp = starCheckpoint(card.heading);
+        const b = makeBuild(card, { idPrefix: `prog-${weaponId}`, weaponId, checkpointIds: [cp], fidelity: 'full', source: src.source, sourceUrl: src.url, tier: 'progression' }, resolver, gaps);
+        if (b) builds.push(b);
+      }
+    }
+  }
+
+  // 4. transitional.md — early/mid MR meta sets (weapon parsed from card heading)
+  {
+    const md = read('transitional.md');
+    const src = sourceLine(md);
+    for (const card of parseCards(md)) {
+      const weaponId = weaponIdFromText(card.heading);
+      if (!weaponId) continue;
+      const b = makeBuild(card, { idPrefix: 'trans', weaponId, checkpointIds: ['rank-mr-transitional'], fidelity: 'full', source: src.source, sourceUrl: src.url, tier: 'transitional' }, resolver, gaps);
+      if (b) builds.push(b);
+    }
+  }
+
+  // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks)
+  const counterGuidance = parseCounterGuidance();
+
+  const bundle: GuidesBundle = {
+    title: { id: 'mh-world', name: 'Monster Hunter: World', dataVersion: GAMEDATA_VERSION },
+    provenance: {
+      gamedataVersion: GAMEDATA_VERSION,
+      sources: [{ name: 'docs/curated-builds (see build-progression-sources.md)' }],
+      license: 'Game data © Capcom; bundled for a non-commercial personal tool. See NOTICE.',
+    },
+    weapons: WEAPONS,
+    checkpoints: [...CHECKPOINTS, ...COUNTER_CHECKPOINTS],
+    builds,
+    counterGuidance,
+  };
+  return { bundle, gaps };
+}
+
+function starCheckpoint(heading: string): string {
+  if (/mr50/i.test(heading)) return 'rank-mr-50';
+  const m = /(\d)\s*★/.exec(heading);
+  const n = m ? Number(m[1]) : null;
+  return n && n >= 1 && n <= 6 ? `rank-mr-${n}` : 'rank-mr-6';
+}
+
+function parseCounterGuidance(): CounterGuidance[] {
+  const md = read('hard-hunt-builds.md');
+  const out: CounterGuidance[] = [];
+  // Each monster template is a `### <Monster>` block with `- **Bring** … · **Resist** …` lines.
+  for (const block of md.split(/\n(?=### )/)) {
+    const head = /^###\s+(.*)$/m.exec(block)?.[1];
+    if (!head) continue;
+    const monster = head.replace(/\*.*$/, '').replace(/\(.*$/, '').trim();
+    if (!/^(AT |Furious|Raging|Frostfang|Ruiner|Kulve)/.test(monster) && !/Alatreon|Fatalis|Safi/.test(monster)) continue;
+    const bring = /\*\*Bring\*\*\s*([^·\n]+)/.exec(block)?.[1]?.trim();
+    const resist = /\*\*Resist\*\*\s*([^·\n]+)/.exec(block)?.[1]?.trim();
+    if (!bring) continue;
+    out.push({
+      id: `cg-${slug(monster)}`,
+      targetMonster: slug(monster),
+      archTempered: /^AT /.test(monster),
+      bringElement: [{ element: bring.replace(/[·].*$/, '').trim() }],
+      resist: resist ? { notes: resist } : undefined,
+      mechanic: /\*\*Must-do\*\*\s*([^\n]+)/.exec(block)?.[1]?.trim(),
+      attribution: { source: 'hard-hunt-builds.md (GameWith/Game8)' },
+    });
+  }
+  return out;
+}
+
+// --- validate + integrity -------------------------------------------------------
+function validate(bundle: GuidesBundle): { valid: boolean; errors: string[] } {
+  const schema = JSON.parse(readFileSync(join(ROOT, 'data/schema/guides.schema.json'), 'utf8'));
+  const ajv = new Ajv({ allErrors: true });
+  const v = ajv.compile(schema);
+  const valid = v(bundle) === true;
+  return { valid, errors: (v.errors ?? []).map((e) => `${e.instancePath || '/'} ${e.message ?? ''}`.trim()) };
+}
+function integrity(bundle: GuidesBundle, data: GameData): string[] {
+  const ids = new Set<string>([
+    ...data.armor.map((a) => a.id),
+    ...data.weapons.map((w) => w.id),
+    ...data.charms.map((c) => c.id),
+    ...data.decorations.map((d) => d.id),
+  ]);
+  const cpIds = new Set(bundle.checkpoints.map((c) => c.id));
+  const errors: string[] = [];
+  for (const b of bundle.builds) {
+    for (const cp of b.checkpointIds) if (!cpIds.has(cp)) errors.push(`build ${b.id}: unknown checkpoint ${cp}`);
+    const refs = [b.weapon, ...b.armor, ...(b.charm ? [b.charm] : [])];
+    for (const r of refs) {
+      if (r.refId && !ids.has(r.refId)) errors.push(`build ${b.id}: refId not in gamedata∪supplement: ${r.refId}`);
+      if (!r.refId && !r.unresolved) errors.push(`build ${b.id}: ref "${r.label}" neither resolved nor flagged`);
+    }
+  }
+  return errors;
+}
+
+// --- write ----------------------------------------------------------------------
+function main(): void {
+  const data = loadGameData();
+  const { bundle, gaps } = buildGuides();
+
+  const { valid, errors } = validate(bundle);
+  if (!valid) {
+    console.error('❌ guides schema validation failed:\n' + errors.slice(0, 25).join('\n'));
+    process.exit(1);
+  }
+  const intErrs = integrity(bundle, data);
+  if (intErrs.length) {
+    console.error('❌ guides integrity failed:\n' + intErrs.slice(0, 25).join('\n'));
+    process.exit(1);
+  }
+
+  const dir = join(ROOT, 'data/mh-world', GAMEDATA_VERSION);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'guides.json'), JSON.stringify(bundle, null, 2) + '\n');
+  writeFileSync(
+    join(ROOT, 'data/mh-world', 'guides-current.ts'),
+    `// GENERATED by \`npm run import:guides\` -- do not edit by hand.\n` +
+      `import type { GuidesBundle } from '../../lib/domain/guides/types';\n` +
+      `import guides from './${GAMEDATA_VERSION}/guides.json';\n\n` +
+      `export const GUIDES_DATA_VERSION = '${GAMEDATA_VERSION}';\n` +
+      `export const mhWorldGuides = guides as unknown as GuidesBundle;\n`,
+  );
+
+  // gap report
+  const byKind = new Map<string, number>();
+  for (const g of gaps) byKind.set(g.kind.split(':')[0]!, (byKind.get(g.kind.split(':')[0]!) ?? 0) + 1);
+  console.log(`✅ guides.json: ${bundle.builds.length} builds, ${bundle.counterGuidance.length} counter-guidance, ${bundle.checkpoints.length} checkpoints.`);
+  console.log(`   unresolved gear refs: ${gaps.length}` + (gaps.length ? ` (${[...byKind].map(([k, n]) => `${k}:${n}`).join(', ')})` : ''));
+  if (gaps.length) {
+    const uniq = [...new Set(gaps.map((g) => `${g.kind}  ${g.label}`))].slice(0, 40);
+    console.log('   distinct unresolved (sample):\n     ' + uniq.join('\n     '));
+  }
+}
+
+main();

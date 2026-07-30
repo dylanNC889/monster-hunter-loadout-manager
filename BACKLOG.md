@@ -61,3 +61,7 @@ Show/record having *some* of a material, not just all-or-nothing.
   done)` for `onSetMaterialQty(itemId, qty)` in `app/plan/[goalId]/page.tsx`. The
   progress meter already sums `min(qty, collected)`, so it updates for free. Do this
   together with the bug fix (both touch the same progress path).
+
+## Guide section (future)
+
+Idea captured 2026-07-30: add a "guide section". To expand on later.
