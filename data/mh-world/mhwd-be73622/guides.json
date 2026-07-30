@@ -170,6 +170,7 @@
   "builds": [
     {
       "id": "fat-great-sword-0njhl4E",
+      "name": "Frostcraft / Critical Element — Rimeguard + Frostfang",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -310,6 +311,7 @@
     },
     {
       "id": "fat-great-sword-CpqQiuw",
+      "name": "Transcendence + Inheritance — Fatalis armor",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -455,6 +457,7 @@
     },
     {
       "id": "fat-great-sword-Y1ipdJR",
+      "name": "Transcendence + Inheritance — Stun Resistance variant",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -595,6 +598,7 @@
     },
     {
       "id": "fat-great-sword-Zh4kgcC",
+      "name": "Safi's Shattersplitter — Frostcraft blast",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -745,6 +749,7 @@
     },
     {
       "id": "fat-long-sword-cabA6Pi",
+      "name": "Build 1 — Stun Resistance / Quick Sheath",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -855,6 +860,7 @@
     },
     {
       "id": "fat-long-sword-hIMiCad",
+      "name": "Build 2 — Punishing Draw / Frostfang",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -956,6 +962,7 @@
     },
     {
       "id": "fat-long-sword-NB8b62e",
+      "name": "Build 3 — Maximum Might / 100% Affinity",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -1071,6 +1078,7 @@
     },
     {
       "id": "fat-long-sword-RnGQ9mY",
+      "name": "Build 4 — Coalescence / Resuscitate",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -1176,6 +1184,7 @@
     },
     {
       "id": "fat-sword-and-shield-9g7fU1k",
+      "name": "Build 1 — Base crit / Stun Resistance",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -1294,6 +1303,7 @@
     },
     {
       "id": "fat-sword-and-shield-FebxcqJ",
+      "name": "Build 2 — Guard / Offensive Guard",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -1449,6 +1459,7 @@
     },
     {
       "id": "fat-sword-and-shield-gCHCbrF",
+      "name": "Build 3 — Maximum Might / Constitution",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -1604,6 +1615,7 @@
     },
     {
       "id": "fat-sword-and-shield-jjF4G5V",
+      "name": "Build 4 — Divine Blessing / Dragon",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -1759,6 +1771,7 @@
     },
     {
       "id": "fat-sword-and-shield-SxH0mKF",
+      "name": "Build 5 — Wide-Range support",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -1914,6 +1927,7 @@
     },
     {
       "id": "fat-sword-and-shield-xAFTzLO",
+      "name": "Build 6 — Frostcraft / Critical Element (Ice)",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -2059,6 +2073,7 @@
     },
     {
       "id": "fat-hammer-0VALuAU",
+      "name": "Build 1 — Base / Attack",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -2188,6 +2203,7 @@
     },
     {
       "id": "fat-hammer-oqIC8g1",
+      "name": "Build 2 — Stun Resistance / Quick Sheath",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -2307,6 +2323,7 @@
     },
     {
       "id": "fat-hammer-WOVcPV7",
+      "name": "Build 3 — Slugger / KO",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -2437,6 +2454,7 @@
     },
     {
       "id": "fat-hunting-horn-01Mexd6",
+      "name": "Fatalis raw / all-rounder",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -2600,6 +2618,7 @@
     },
     {
       "id": "fat-hunting-horn-0w06c2o",
+      "name": "Alatreon Dragon element",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -2794,6 +2813,7 @@
     },
     {
       "id": "fat-hunting-horn-1QV2HSi",
+      "name": "Taroth Sleep status",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -2977,6 +2997,7 @@
     },
     {
       "id": "fat-hunting-horn-bXP3Ztk",
+      "name": "Taroth Water element",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -3175,6 +3196,7 @@
     },
     {
       "id": "fat-hunting-horn-DVKlGE3",
+      "name": "Kjárr Thunder element",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -3359,6 +3381,7 @@
     },
     {
       "id": "fat-hunting-horn-paI4jEX",
+      "name": "Bringuiro Ice element",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -3553,6 +3576,7 @@
     },
     {
       "id": "fat-lance-RaMhn2k",
+      "name": "Build 1 — Guard / Defensive tank",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -3747,6 +3771,7 @@
     },
     {
       "id": "fat-lance-y9FgdTO",
+      "name": "Build 2 — Peak Performance / Quick Sheath",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -3937,6 +3962,7 @@
     },
     {
       "id": "fat-lance-yuIkqQ2",
+      "name": "Build 3 — Coalescence / Elemental",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -4118,6 +4144,7 @@
     },
     {
       "id": "fat-lance-Zmwlxt1",
+      "name": "Build 4 — Peak Performance / Handicraft 5",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -4304,6 +4331,7 @@
     },
     {
       "id": "fat-gunlance-7yQ4FnQ",
+      "name": "Lightbreak Gunlance — Wide shelling, Blast / Peak Performance",
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -4503,6 +4531,7 @@
     },
     {
       "id": "fat-gunlance-Ha5sgP7",
+      "name": "Lightbreak Gunlance — Wide shelling, Blast / Slinger + Stonethrower",
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -4702,6 +4731,7 @@
     },
     {
       "id": "fat-gunlance-aCsYlQQ",
+      "name": "True Fatalis Gunlance — Normal shelling, Stonethrower",
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -4897,6 +4927,7 @@
     },
     {
       "id": "fat-gunlance-rZjEiJU",
+      "name": "True Fatalis Gunlance — Normal shelling, Handicraft (max purple)",
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -5092,6 +5123,7 @@
     },
     {
       "id": "fat-gunlance-FKmYJd2",
+      "name": "Safi's Dreambuster — Long shelling, Sleep support",
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -5294,6 +5326,7 @@
     },
     {
       "id": "fat-gunlance-VOksnjB",
+      "name": "Lightbreak Gunlance — Brachydium/Frostfang, Blast poke",
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -5466,6 +5499,7 @@
     },
     {
       "id": "fat-gunlance-w026OoF",
+      "name": "Safi's Shatterbuster — Normal shelling, Brachydium/Frostfang",
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -5638,6 +5672,7 @@
     },
     {
       "id": "fat-gunlance-w2o4SK7",
+      "name": "Safi's Dreambuster — Zorah/Silver Sol budget Artillery",
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -5745,6 +5780,7 @@
     },
     {
       "id": "fat-switch-axe-3xwqNrf",
+      "name": "Build 1 — Safi'jiiva Resentment",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -5922,6 +5958,7 @@
     },
     {
       "id": "fat-switch-axe-awO6lH5",
+      "name": "Build 2 — Evade Window / Dragon Attack",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -6091,6 +6128,7 @@
     },
     {
       "id": "fat-switch-axe-BAoem7m",
+      "name": "Build 3 — Coalescence / Evade",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -6250,6 +6288,7 @@
     },
     {
       "id": "fat-switch-axe-E4clQLg",
+      "name": "Build 4 — Maximum Might / Constitution",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -6397,6 +6436,7 @@
     },
     {
       "id": "fat-switch-axe-oFT9W2v",
+      "name": "Build 5 — Comfort / Utility",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -6564,6 +6604,7 @@
     },
     {
       "id": "fat-switch-axe-SLCgUA3",
+      "name": "Build 6 — Maximum Might / Coalescence",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -6717,6 +6758,7 @@
     },
     {
       "id": "fat-insect-glaive-cNSi0wM",
+      "name": "Build 1 — True Fatalis Dyaus / Attack + Coalescence",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -6841,6 +6883,7 @@
     },
     {
       "id": "fat-insect-glaive-dxS5Mc6",
+      "name": "Build 2 — Lightbreak Press / Blast + Divine Blessing",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -6950,6 +6993,7 @@
     },
     {
       "id": "fat-insect-glaive-hWDHSm6",
+      "name": "Build 3 — Lightbreak Press / Agitator Secret + Recovery Up",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -7075,6 +7119,7 @@
     },
     {
       "id": "fat-insect-glaive-hyVbqVT",
+      "name": "Build 4 — True Fatalis Dyaus / Stun Resistance + Quick Sheath",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -7204,6 +7249,7 @@
     },
     {
       "id": "fat-insect-glaive-w6TytnN",
+      "name": "Build 5 — True Fatalis Dyaus / Dragon Attack + Recovery Up",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -7333,6 +7379,7 @@
     },
     {
       "id": "fat-insect-glaive-xGxx3Nx",
+      "name": "Build 6 — Safi's Frostspear / Ice + Coalescence",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -7457,6 +7504,7 @@
     },
     {
       "id": "fat-insect-glaive-ZfJUF2p",
+      "name": "Build 7 — Lightbreak Press / Latent Power + Inheritance",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -7576,6 +7624,7 @@
     },
     {
       "id": "fat-insect-glaive-zGk5mVW",
+      "name": "Build 8 — Alatreon Embrace / Dragon elemental",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -7717,6 +7766,7 @@
     },
     {
       "id": "fat-bow-kjarr-king-update.png",
+      "name": "Fire — Kjárr Bow \"King\" (meta / Rimeguard legs)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -7923,6 +7973,7 @@
     },
     {
       "id": "fat-bow-rUFH3fy.png",
+      "name": "Fire — Kjárr Bow \"King\" (Attack Boost / Kulve Wrath legs)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -8130,6 +8181,7 @@
     },
     {
       "id": "fat-bow-m80G9oT.png",
+      "name": "Fire — Taroth Arrow \"Fire\" (Silver Sol / Kulve)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -8300,6 +8352,7 @@
     },
     {
       "id": "fat-bow-aqua-bow-meta-1.png",
+      "name": "Water — Safi's Aquabow (meta)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -8506,6 +8559,7 @@
     },
     {
       "id": "fat-bow-kjarr-water-meta-1.png",
+      "name": "Water — Kjárr Bow \"Water\" (meta)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -8713,6 +8767,7 @@
     },
     {
       "id": "fat-bow-kjarr-water-comfort-1.png",
+      "name": "Water — Kjárr Bow \"Water\" (comfort / Health Boost)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -8920,6 +8975,7 @@
     },
     {
       "id": "fat-bow-kjarr-ice-meta-2.png",
+      "name": "Ice — Kjárr Bow \"Stream\" (meta)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -9123,6 +9179,7 @@
     },
     {
       "id": "fat-bow-iN2NXho.png",
+      "name": "Ice — Kjárr Bow \"Stream\" (Resentment / Safi Crested)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -9330,6 +9387,7 @@
     },
     {
       "id": "fat-bow-kjarr-ice-comfort-2.png",
+      "name": "Ice — Kjárr Bow \"Stream\" (comfort / Health Boost)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -9537,6 +9595,7 @@
     },
     {
       "id": "fat-bow-kjarr-stream-update.png",
+      "name": "Ice — Kjárr Bow \"Stream\" (Fatalis 4pc / Rimeguard legs)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -9743,6 +9802,7 @@
     },
     {
       "id": "fat-bow-VWdZi7O.png",
+      "name": "Ice — Kjárr Bow \"Stream\" (Fatalis 4pc / Kulve Wrath legs)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -9946,6 +10006,7 @@
     },
     {
       "id": "fat-bow-bolt-bow-meta.png",
+      "name": "Thunder — Safi's Boltbow (meta)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -10152,6 +10213,7 @@
     },
     {
       "id": "fat-bow-jlTeGRU.png",
+      "name": "Thunder — Taroth Arrow \"Thunder\" (Silver Sol + Kirin)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -10327,6 +10389,7 @@
     },
     {
       "id": "fat-bow-taroth-thunder-update-1.png",
+      "name": "Thunder — Taroth Arrow \"Thunder\" (update / Azure Age legs)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -10493,6 +10556,7 @@
     },
     {
       "id": "fat-bow-image-5.png",
+      "name": "Dragon — Alatreon Commandment (meta)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -10695,6 +10759,7 @@
     },
     {
       "id": "fat-bow-SBerpio.png",
+      "name": "Dragon — Alatreon Commandment (comfort / Health Boost)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -10901,6 +10966,7 @@
     },
     {
       "id": "fat-bow-kjarr-decay-fatty-version-1.png",
+      "name": "Dragon — Kjárr Bow \"Decay\" (Escadora legs)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -11112,6 +11178,7 @@
     },
     {
       "id": "fat-bow-4HpS5nS.png",
+      "name": "Fatalis Raw — agi-reliant (Expert variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -11303,6 +11370,7 @@
     },
     {
       "id": "fat-bow-agi-reliant-fatty-bow-2.png",
+      "name": "Fatalis Raw — agi-reliant (Dragon-element variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -11498,6 +11566,7 @@
     },
     {
       "id": "fat-bow-agi-reliant-fatty-bow-meta-2.png",
+      "name": "Fatalis Raw — agi-reliant (Fatalis 4pc / Transcendence)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -11701,6 +11770,7 @@
     },
     {
       "id": "fat-bow-non-agi-fatty-bow-meta-1.png",
+      "name": "Fatalis Raw — non-agi",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -11900,6 +11970,7 @@
     },
     {
       "id": "fat-bow-fc-bow-template.png",
+      "name": "Frost Craft — Safi's Hellbow (Fire, FC#3)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -12109,6 +12180,7 @@
     },
     {
       "id": "fat-bow-fc-ice-1.png",
+      "name": "Frost Craft — Safi's Frostbow (Ice, FC#3)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -12302,6 +12374,7 @@
     },
     {
       "id": "fat-light-bowgun-Aa4YpSz",
+      "name": "Pierce — Fatalis Depths",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -12463,6 +12536,7 @@
     },
     {
       "id": "fat-light-bowgun-dCDm7uU",
+      "name": "Spread — Fatalis Depths",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -12624,6 +12698,7 @@
     },
     {
       "id": "fat-light-bowgun-dQKYPMV",
+      "name": "Normal — Taroth Blitz \"Support\"",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -12789,6 +12864,7 @@
     },
     {
       "id": "fat-light-bowgun-XKvhVI5",
+      "name": "Normal — Lightbreak Gun",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -12958,6 +13034,7 @@
     },
     {
       "id": "fat-light-bowgun-iaJxLsQ",
+      "name": "Pierce — Safi's Aquashot",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -13131,6 +13208,7 @@
     },
     {
       "id": "fat-light-bowgun-nejdbaj",
+      "name": "Pierce — Safi's Boltshot",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -13300,6 +13378,7 @@
     },
     {
       "id": "fat-light-bowgun-jEnRY8C",
+      "name": "Spread — Safi's Frostshot",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -13474,6 +13553,7 @@
     },
     {
       "id": "fat-light-bowgun-k9YUw4N",
+      "name": "Spread — Blizzard Gust",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -13638,6 +13718,7 @@
     },
     {
       "id": "fat-light-bowgun-KYclWY7",
+      "name": "Sticky / Cluster — Safi's Aquashot (Artillery)",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -13806,6 +13887,7 @@
     },
     {
       "id": "fat-light-bowgun-CKONRes",
+      "name": "Water Elemental — Safi's Aquashot",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -13971,6 +14053,7 @@
     },
     {
       "id": "fat-light-bowgun-gB5rAw7",
+      "name": "Ice Elemental — Alatreon Dominator",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -14136,6 +14219,7 @@
     },
     {
       "id": "fat-light-bowgun-gh7s0kJ",
+      "name": "Thunder Elemental — Adept Stormslinger",
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -14305,6 +14389,7 @@
     },
     {
       "id": "fat-heavy-bowgun-gfYJJPB",
+      "name": "Normal ammo — Vor Buster",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -14470,6 +14555,7 @@
     },
     {
       "id": "fat-heavy-bowgun-GnCk1S6",
+      "name": "Pierce ammo — Vor Buster",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -14634,6 +14720,7 @@
     },
     {
       "id": "fat-heavy-bowgun-WgaXCkN",
+      "name": "Spread ammo — Vor Buster",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -14789,6 +14876,7 @@
     },
     {
       "id": "fat-heavy-bowgun-2q24kHO",
+      "name": "Spread ammo — Safi's Burstcannon",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -14963,6 +15051,7 @@
     },
     {
       "id": "fat-heavy-bowgun-ZrI9Fpm",
+      "name": "Spread + Guard/Shield — Safi's Burstcannon",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -15141,6 +15230,7 @@
     },
     {
       "id": "fat-heavy-bowgun-tyqJd8X",
+      "name": "Spread ammo — Rajang Destroyer",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -15336,6 +15426,7 @@
     },
     {
       "id": "fat-heavy-bowgun-ezUpJUv",
+      "name": "Cluster ammo — Magda Gemitus Vulcan",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -15499,6 +15590,7 @@
     },
     {
       "id": "fat-heavy-bowgun-NnVe0it",
+      "name": "Cluster ammo — Demonlord Beastbuster",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -15662,6 +15754,7 @@
     },
     {
       "id": "fat-heavy-bowgun-8vigxkC",
+      "name": "Ice elemental — Vor Buster",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -15829,6 +15922,7 @@
     },
     {
       "id": "fat-heavy-bowgun-je5ey5d",
+      "name": "Ice elemental — Kjárr Assault \"Ice\"",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -15998,6 +16092,7 @@
     },
     {
       "id": "fat-heavy-bowgun-YAvoZq7",
+      "name": "Water elemental — Kjárr Assault \"Water\"",
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis"
@@ -16167,6 +16262,7 @@
     },
     {
       "id": "base-game-charge-blade-3FFz2AW",
+      "name": "Charge Blade — Kjárr Strongarm \"Ice\" / crit-ice",
       "weaponId": "charge-blade",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -16326,6 +16422,7 @@
     },
     {
       "id": "base-game-lance-CpyrLRx",
+      "name": "Gunlance — Defender Gunlance V / Wide 4",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -16485,6 +16582,7 @@
     },
     {
       "id": "base-game-great-sword-DsbLPZx",
+      "name": "Great Sword — Defender Great Sword V / TCS crit",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -16620,6 +16718,7 @@
     },
     {
       "id": "base-game-dual-blades-FhjknZS",
+      "name": "Dual Blades — Kjárr Daggers \"Spark\" / crit-thunder",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -16748,6 +16847,7 @@
     },
     {
       "id": "base-game-lance-GUlYytO",
+      "name": "Gunlance — King Gold Exploder / Long 4",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -16841,6 +16941,7 @@
     },
     {
       "id": "base-game-lance-gysjQsP",
+      "name": "Lance — Garon Dhara II / non-element crit",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -16984,6 +17085,7 @@
     },
     {
       "id": "base-game-bow-hkENY0i",
+      "name": "Heavy Bowgun — Taroth Assault \"Glutton\" / spread crit",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -17130,6 +17232,7 @@
     },
     {
       "id": "base-game-hunting-horn-jPn0xaF",
+      "name": "Hunting Horn — Empress Roar \"Blaze\" / Attack Up(L)",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -17277,6 +17380,7 @@
     },
     {
       "id": "base-game-lance-JUYYueq",
+      "name": "Lance — Empress Lance \"Blaze\" / Blast crit",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -17420,6 +17524,7 @@
     },
     {
       "id": "base-game-switch-axe-KP8BNAV",
+      "name": "Switch Axe — Defender Warhatchet V / Agitator crit",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -17556,6 +17661,7 @@
     },
     {
       "id": "base-game-charge-blade-O8LQyai",
+      "name": "Charge Blade — Empress Galea \"Blaze\" / Blast",
       "weaponId": "charge-blade",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -17695,6 +17801,7 @@
     },
     {
       "id": "base-game-dual-blades-ORKeIyn",
+      "name": "Dual Blades — Kjárr Daggers \"Water\" / crit-water",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -17822,6 +17929,7 @@
     },
     {
       "id": "base-game-charge-blade-PGR7KH7",
+      "name": "Charge Blade — Diablos Tyrannis II / Impact Artillery",
       "weaponId": "charge-blade",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -17985,6 +18093,7 @@
     },
     {
       "id": "base-game-bow-qCNhCnL",
+      "name": "Bow — Kjárr Bow \"King\" / Fire crit",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -18138,6 +18247,7 @@
     },
     {
       "id": "base-game-charge-blade-qKjtElD",
+      "name": "Charge Blade — Defender Shield V / Drachen Impact",
       "weaponId": "charge-blade",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -18286,6 +18396,7 @@
     },
     {
       "id": "base-game-bow-rl30B2X",
+      "name": "Heavy Bowgun — Dark Devourer / Spread",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -18441,6 +18552,7 @@
     },
     {
       "id": "base-game-bow-S9CERlV",
+      "name": "Bow — Kjárr Bow \"Stream\" / Ice crit",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -18594,6 +18706,7 @@
     },
     {
       "id": "base-game-charge-blade-SH8uqaF",
+      "name": "Charge Blade — Defender Shield V / Kaiser-Kulve Impact",
       "weaponId": "charge-blade",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -18725,6 +18838,7 @@
     },
     {
       "id": "base-game-bow-tTtcgsQ",
+      "name": "Light Bowgun — Defender Light Bowgun V / rapid crit",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -18876,6 +18990,7 @@
     },
     {
       "id": "base-game-lance-tVsUTiw",
+      "name": "Lance — Defender Lance V / Blast crit",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -19016,6 +19131,7 @@
     },
     {
       "id": "base-game-bow-TYmGFKP",
+      "name": "Heavy Bowgun — Defender Heavy Bowgun / Pierce crit",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -19171,6 +19287,7 @@
     },
     {
       "id": "base-game-bow-WiYCRFl",
+      "name": "Bow — Kjárr Bow \"Water\" / Water crit",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -19325,6 +19442,7 @@
     },
     {
       "id": "base-game-dual-blades-WZx4E4H",
+      "name": "Dual Blades — Kjárr Daggers \"Rage\" / Latent Power fire",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -19461,6 +19579,7 @@
     },
     {
       "id": "base-game-sword-and-shield-XHm0VV7",
+      "name": "Sword and Shield — Empress Edge \"Blaze\" / Peak Performance",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -19600,6 +19719,7 @@
     },
     {
       "id": "base-game-long-sword-z15nH12",
+      "name": "Long Sword — Kjárr Sword \"Fire\" / crit-fire",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -19739,6 +19859,7 @@
     },
     {
       "id": "base-game-bow-ztDuuBV",
+      "name": "Bow — Kjárr Bow \"Decay\" / Dragon crit",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-hr-endgame"
@@ -19894,6 +20015,7 @@
     },
     {
       "id": "safi-great-sword-02_Sv8GOj7.png",
+      "name": "Lightbreak Blade blast set — AGI / WEX+ / COAL",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -20067,6 +20189,7 @@
     },
     {
       "id": "safi-great-sword-03_QnNWmPG.png",
+      "name": "Safi's Shattersplitter (Teostra Essence) blast set — AGI / WEX+ / COAL",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -20254,6 +20377,7 @@
     },
     {
       "id": "safi-great-sword-04_ptRxhJp.png",
+      "name": "Safi's Shattersplitter (Dragonvein Awakening) 5×Attack set — SAFI / AGI / RES / WEX+ / COAL",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -20429,6 +20553,7 @@
     },
     {
       "id": "safi-great-sword-05_rYbnxHw.png",
+      "name": "Safi's Aquasplitter Frostcraft water-element set — FC#3 / AGI / WEX+ / COAL",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -20607,6 +20732,7 @@
     },
     {
       "id": "safi-great-sword-06_lJgScz1.png",
+      "name": "Safi's Shattersplitter Frostcraft blast set — FC#3 / AGI / WEX+ / COAL",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -20789,6 +20915,7 @@
     },
     {
       "id": "safi-long-sword-02_pSptBSN.png",
+      "name": "Raging Brachydios Set (Lightbreak Edge)",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -20955,6 +21082,7 @@
     },
     {
       "id": "safi-sword-and-shield-02_o0ao6tc.png",
+      "name": "Safi's Shatterfang — Blast SnS",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -21134,6 +21262,7 @@
     },
     {
       "id": "safi-sword-and-shield-03_fLHGhGx.png",
+      "name": "Lightbreak Sword — Blast SnS",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -21309,6 +21438,7 @@
     },
     {
       "id": "safi-sword-and-shield-04_Z1Gymwh.png",
+      "name": "Kjárr Slicer \"Numb\" — Paralysis SnS",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -21492,6 +21622,7 @@
     },
     {
       "id": "safi-sword-and-shield-05_vGGEmQU.png",
+      "name": "Safi's Shatterfang — Frostcraft / Velkhana variant",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -21666,6 +21797,7 @@
     },
     {
       "id": "safi-dual-blades-03_1HyMmhz.png",
+      "name": "Alatreon Madness — Full Safi + Rimeguard hybrid (Dragon)",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -21858,6 +21990,7 @@
     },
     {
       "id": "safi-dual-blades-04_jwLHtxw.png",
+      "name": "Kjárr Daggers \"Dragon\" — Full Safi Kjarr",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -22042,6 +22175,7 @@
     },
     {
       "id": "safi-dual-blades-05_zugpHIJ.png",
+      "name": "Kjárr Daggers \"Ice\" — Full Safi Kjarr",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -22230,6 +22364,7 @@
     },
     {
       "id": "safi-dual-blades-06_SnYtBRE.png",
+      "name": "Kjárr Daggers \"Water\" — Full Safi Kjarr",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -22418,6 +22553,7 @@
     },
     {
       "id": "safi-dual-blades-07_lkCOksK.png",
+      "name": "Kjárr Daggers \"Spark\" — Full Safi Kjarr",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -22602,6 +22738,7 @@
     },
     {
       "id": "safi-dual-blades-08_2404r7o.png",
+      "name": "Kjárr Daggers \"Rage\" (Fire) — Full Safi Kjarr, Resentment variant",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -22782,6 +22919,7 @@
     },
     {
       "id": "safi-dual-blades-09_eM6vlM8.png",
+      "name": "Kjárr Daggers \"Rage\" (Fire) — Full Safi Kjarr, Health/Coalescence variant",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -22962,6 +23100,7 @@
     },
     {
       "id": "safi-dual-blades-11_ZJH8CLa.png",
+      "name": "Kjárr Daggers \"Ice\" — MT + Raging Kjarr",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -23137,6 +23276,7 @@
     },
     {
       "id": "safi-dual-blades-12_0673Rqr.png",
+      "name": "Kjárr Daggers \"Dragon\" — MT + Raging Kjarr",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -23321,6 +23461,7 @@
     },
     {
       "id": "safi-dual-blades-13_1N77wqQ.png",
+      "name": "Kjárr Daggers \"Water\" — MT + Raging Kjarr",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -23505,6 +23646,7 @@
     },
     {
       "id": "safi-dual-blades-14_p5LDhht.png",
+      "name": "Kjárr Daggers \"Spark\" — MT + Raging Kjarr",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -23689,6 +23831,7 @@
     },
     {
       "id": "safi-dual-blades-15_kAWQcFo.png",
+      "name": "Kjárr Daggers \"Rage\" (Fire) — MT + Raging Kjarr",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -23873,6 +24016,7 @@
     },
     {
       "id": "safi-hammer-02_AdQ8tIV.png",
+      "name": "Lightbreak Hammer — Blast build",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -24048,6 +24192,7 @@
     },
     {
       "id": "safi-hammer-03_KPag1W1.png",
+      "name": "Safi's Shattercrusher — Blast build",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -24227,6 +24372,7 @@
     },
     {
       "id": "safi-hammer-04_ZYs2JUk.png",
+      "name": "Safi's Dreamcrusher — Sleep build",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -24401,6 +24547,7 @@
     },
     {
       "id": "safi-hammer-05_NcwnudN.png",
+      "name": "Kjárr Hammer \"Water\" — Water element build",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -24580,6 +24727,7 @@
     },
     {
       "id": "safi-hunting-horn-03_LS9BH8A.png",
+      "name": "Kjárr Pipe \"Crusher\" — Blast Raw Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -24763,6 +24911,7 @@
     },
     {
       "id": "safi-hunting-horn-04_nTURHaq.png",
+      "name": "Safi's Shatterhorn — Blast Raw Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -24942,6 +25091,7 @@
     },
     {
       "id": "safi-hunting-horn-05_Bxb1Pzl.png",
+      "name": "Taroth Pipe \"Sleep\" — Non-elemental Raw Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -25131,6 +25281,7 @@
     },
     {
       "id": "safi-hunting-horn-06_hAXlUqI.png",
+      "name": "Taroth Pipe \"Sleep\" — Sleep (Free Element) Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -25320,6 +25471,7 @@
     },
     {
       "id": "safi-hunting-horn-07_uMEb9r1.png",
+      "name": "The Rasping Ballad — Paralysis (Non-elemental Raw) Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -25503,6 +25655,7 @@
     },
     {
       "id": "safi-hunting-horn-09_wGLnxGv.png",
+      "name": "Kjárr Pipe \"Myth\" — Thunder Elemental Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -25683,6 +25836,7 @@
     },
     {
       "id": "safi-hunting-horn-10_mqpJnS7.png",
+      "name": "Kjárr Pipe \"Water\" — Water Elemental Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -25871,6 +26025,7 @@
     },
     {
       "id": "safi-hunting-horn-11_fJbsYfJ.png",
+      "name": "Alatreon Revival — Dragon Elemental Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -26055,6 +26210,7 @@
     },
     {
       "id": "safi-hunting-horn-12_ZQhg3B3.png",
+      "name": "Bringuiro — Ice Elemental Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -26238,6 +26394,7 @@
     },
     {
       "id": "safi-hunting-horn-13_3njQ0kh.png",
+      "name": "Safi's Hellhorn — Fire Elemental Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -26421,6 +26578,7 @@
     },
     {
       "id": "safi-hunting-horn-14_XJb61E7.png",
+      "name": "Safi's Aquahorn — Water Elemental (Crit-heavy) Set",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -26604,6 +26762,7 @@
     },
     {
       "id": "safi-lance-02_VXm2LgZ.png",
+      "name": "Safi's Shattersnout — Raging Brachy + Kaiser blast set",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -26775,6 +26934,7 @@
     },
     {
       "id": "safi-lance-03_hk7fWSK.png",
+      "name": "Lightbreak Lance — Raging Brachy + Kaiser blast set",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -26946,6 +27106,7 @@
     },
     {
       "id": "safi-lance-04_3T79Ur1.png",
+      "name": "Lightbreak Lance — Brachydium tank/survival variant",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -27133,6 +27294,7 @@
     },
     {
       "id": "safi-lance-05_ziTdsPW.png",
+      "name": "Safi's Shattersnout — Dragonvein Awakening / Teostra Essence crit set",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -27317,6 +27479,7 @@
     },
     {
       "id": "safi-lance-06_QFDt6zv.png",
+      "name": "Safi's Hellsnout — Fire element Raging Brachy set",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -27492,6 +27655,7 @@
     },
     {
       "id": "safi-lance-11_HZNHrrC.png",
+      "name": "Kjárr Crest \"Water\" — Kulve Taroth Critical Element water set",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -27672,6 +27836,7 @@
     },
     {
       "id": "safi-lance-12_Nk2BhMP.png",
+      "name": "Kjárr Crest \"Stream\" — Kulve Taroth Critical Element ice set",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -27851,6 +28016,7 @@
     },
     {
       "id": "safi-switch-axe-02_aO28AcS.png",
+      "name": "Safi's Shatteraxe — Master's Touch / Agitator",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -28029,6 +28195,7 @@
     },
     {
       "id": "safi-switch-axe-03_syjUqMU.png",
+      "name": "Safi's Shatteraxe — Master's Touch / Agitator (Expert variant)",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -28220,6 +28387,7 @@
     },
     {
       "id": "safi-switch-axe-04_S7Rodf6.png",
+      "name": "Lightbreak Axe — Master's Touch / Agitator",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -28398,6 +28566,7 @@
     },
     {
       "id": "safi-switch-axe-05_6WVqxtp.png",
+      "name": "Safi's Shatteraxe — Power Prolonger / Escadora + Kulve",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -28573,6 +28742,7 @@
     },
     {
       "id": "safi-switch-axe-06_MjS2mTu.png",
+      "name": "Safi's Shatteraxe — Master's Touch / Brachydium",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -28756,6 +28926,7 @@
     },
     {
       "id": "safi-switch-axe-07_SVY3Msh.png",
+      "name": "Safi's Shatteraxe — Handicraft / Sharpness VI",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -28948,6 +29119,7 @@
     },
     {
       "id": "safi-switch-axe-08_dhAx4Wo.png",
+      "name": "Safi's Shatteraxe — Dragonvein Awakening / Safi + Brachydium",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -29145,6 +29317,7 @@
     },
     {
       "id": "safi-switch-axe-10_wqeoQG8.png",
+      "name": "Kjárr Axe \"Stream\" (Ice) — Safi 5pc",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -29329,6 +29502,7 @@
     },
     {
       "id": "safi-switch-axe-11_yhTX9dU.png",
+      "name": "Kjárr Axe \"Water\" — Safi 5pc",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -29525,6 +29699,7 @@
     },
     {
       "id": "safi-switch-axe-12_XvW3q8f.png",
+      "name": "Kjárr Axe \"King\" (Fire) — Safi 5pc",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -29717,6 +29892,7 @@
     },
     {
       "id": "safi-switch-axe-13_I6wh2cY.png",
+      "name": "Kjárr Axe \"Stream\" (Ice) — Safi 5pc, Furor variant",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -29913,6 +30089,7 @@
     },
     {
       "id": "safi-switch-axe-16_Jx1B6nY.png",
+      "name": "Black Harvest (Dragon) — Dragonvein Awakening / Rimeguard",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -30113,6 +30290,7 @@
     },
     {
       "id": "safi-switch-axe-17_9q0w6VE.png",
+      "name": "Black Harvest (Dragon) — True Critical Element / Silver Sol",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -30286,6 +30464,7 @@
     },
     {
       "id": "safi-switch-axe-18_LxHaGhq.png",
+      "name": "Black Harvest (Dragon) — True Critical Element / Silver Sol + Escadora",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -30463,6 +30642,7 @@
     },
     {
       "id": "safi-switch-axe-19_U6G24Oc.png",
+      "name": "Kjárr Axe \"Water\" — Element Conversion / Escadora",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -30658,6 +30838,7 @@
     },
     {
       "id": "safi-switch-axe-20_92ASyKY.png",
+      "name": "Kjárr Axe \"Water\" — Element Conversion / Escadora, Attack Boost variant",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -30852,6 +31033,7 @@
     },
     {
       "id": "safi-insect-glaive-04_8ShoMmG.png",
+      "name": "Lightbreak Press — Brachydium/Kaiser blast set",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -31035,6 +31217,7 @@
     },
     {
       "id": "safi-insect-glaive-05_C0yrGJS.png",
+      "name": "Lightbreak Press — Brachydium Mail α+ (Blast Attack 4) variant",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -31218,6 +31401,7 @@
     },
     {
       "id": "safi-insect-glaive-06_fjAQRqz.png",
+      "name": "Safi's Shatterspear — Brachydium/Kaiser blast set",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -31400,6 +31584,7 @@
     },
     {
       "id": "safi-insect-glaive-07_lamnGHy.png",
+      "name": "Safi's Shatterspear — Critical Eye 7 variant",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -31579,6 +31764,7 @@
     },
     {
       "id": "safi-insect-glaive-08_492OvR0.png",
+      "name": "Safi's Shatterspear — Teostra Essence / Power Prolonger (Escadora) variant",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -31765,6 +31951,7 @@
     },
     {
       "id": "safi-insect-glaive-09_2atjhgh.png",
+      "name": "Kjárr Glaive \"Paralysis\" — status set",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -31952,6 +32139,7 @@
     },
     {
       "id": "safi-insect-glaive-10_Ve1PtoO.png",
+      "name": "Kjárr Glaive \"Water\" — element set",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -32143,6 +32331,7 @@
     },
     {
       "id": "safi-insect-glaive-11_VmTL6l3.png",
+      "name": "Alatreon Embrace — Dragon (anti-Alatreon) set",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -32332,6 +32521,7 @@
     },
     {
       "id": "safi-insect-glaive-12_PE3k5Fe.png",
+      "name": "Safi's Frostspear — Ice set",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -32516,6 +32706,7 @@
     },
     {
       "id": "safi-insect-glaive-13_FNgonJ6.png",
+      "name": "Safi's Hellspear — Fire set",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -32709,6 +32900,7 @@
     },
     {
       "id": "safi-insect-glaive-16_NuGPtiu.png",
+      "name": "Defender Glaive V — poverty / early-game progression set",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -32850,6 +33042,7 @@
     },
     {
       "id": "safi-insect-glaive-17_oqSUjLD.png",
+      "name": "Kadachi Vipertail I — progression (Paralysis)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -32991,6 +33184,7 @@
     },
     {
       "id": "safi-insect-glaive-18_jMcummV.png",
+      "name": "Kadachi Vipertail II — progression (Paralysis)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -33114,6 +33308,7 @@
     },
     {
       "id": "safi-insect-glaive-19_lB5ZHX4.png",
+      "name": "Kadachi Vipertail II — Kaiser-upgrade progression",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -33264,6 +33459,7 @@
     },
     {
       "id": "safi-insect-glaive-20_UteiSyv.png",
+      "name": "Royal March Banner — non-elemental (hidden water) set",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -33431,6 +33627,7 @@
     },
     {
       "id": "safi-bow-04_PsYRUWr.png",
+      "name": "Blizzard Gust — Spread",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -33601,6 +33798,7 @@
     },
     {
       "id": "safi-bow-05_SO7spSd.png",
+      "name": "Safi's Drakshot — Spread",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -33780,6 +33978,7 @@
     },
     {
       "id": "safi-bow-06_Te0U61v.png",
+      "name": "Safi's Frostshot — Spread",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -33963,6 +34162,7 @@
     },
     {
       "id": "safi-bow-07_7r8C6bZ.png",
+      "name": "Taroth Blitz \"Support\" — Normal/Rapid",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -34150,6 +34350,7 @@
     },
     {
       "id": "safi-bow-08_wIYMZjn.png",
+      "name": "Lightbreak Gun — Normal/Rapid",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -34333,6 +34534,7 @@
     },
     {
       "id": "safi-bow-09_V31wPNS.png",
+      "name": "Safi's Aquashot — Pierce / Max Might",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -34503,6 +34705,7 @@
     },
     {
       "id": "safi-bow-10_1RaLLei.png",
+      "name": "Safi's Boltshot — Pierce / Max Might",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -34686,6 +34889,7 @@
     },
     {
       "id": "safi-bow-12_YykCbcg.png",
+      "name": "Safi's Aquashot — Sticky",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -34851,6 +35055,7 @@
     },
     {
       "id": "safi-bow-14_UnhAJGA.png",
+      "name": "Adept Stormslinger — Thunder Element",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -35027,6 +35232,7 @@
     },
     {
       "id": "safi-bow-15_5wiENZ8.png",
+      "name": "Safi's Aquashot — Water Element",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -35199,6 +35405,7 @@
     },
     {
       "id": "safi-bow-16_riaJNzt.png",
+      "name": "Alatreon Dominator — Ice Element",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -35371,6 +35578,7 @@
     },
     {
       "id": "safi-bow-04_b9XuKnh.png",
+      "name": "Safi's Burstcannon — Spread",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -35552,6 +35760,7 @@
     },
     {
       "id": "safi-bow-05_gWAJU4S.png",
+      "name": "Safi's Burstcannon — Spread + Shield",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -35728,6 +35937,7 @@
     },
     {
       "id": "safi-bow-06_faeNyje.png",
+      "name": "Safi's Snipecannon — Pierce",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -35913,6 +36123,7 @@
     },
     {
       "id": "safi-bow-07_ASIXFFC.png",
+      "name": "Demonlord Beastmaster — Normal",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -36098,6 +36309,7 @@
     },
     {
       "id": "safi-bow-09_wCmKg98.png",
+      "name": "Demonlord Beastbuster — Sticky/KO",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -36255,6 +36467,7 @@
     },
     {
       "id": "safi-bow-10_Q9nePlL.png",
+      "name": "Magda Gemitus Vulcan — Cluster/Sticky",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -36416,6 +36629,7 @@
     },
     {
       "id": "safi-bow-12_Y3L6jBp.png",
+      "name": "Kjárr Assault \"Ice\" — Ice element",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -36588,6 +36802,7 @@
     },
     {
       "id": "safi-bow-13_x8O2s50.png",
+      "name": "Kjárr Assault \"Water\" — Water element",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -36760,6 +36975,7 @@
     },
     {
       "id": "safi-bow-15_o8wOsGb.png",
+      "name": "Rajang Destroyer — Spread + Wyvernheart",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -36941,6 +37157,7 @@
     },
     {
       "id": "safi-bow-03_VPhr9eA.png",
+      "name": "Thunder elemental Light Bowgun — \"Soulfire Rasp Styx\" (Partbreaker/Max Might variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -37105,6 +37322,7 @@
     },
     {
       "id": "safi-bow-04_TsfC3dI.png",
+      "name": "Thunder elemental Light Bowgun — \"Soulfire Rasp Styx\" (Release/Health variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -37269,6 +37487,7 @@
     },
     {
       "id": "safi-insect-glaive-05_BeSpP6j.png",
+      "name": "Dragon Insect Glaive — \"Stygian Oblivia\"",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -37439,6 +37658,7 @@
     },
     {
       "id": "safi-dual-blades-06_BRTeZdV.png",
+      "name": "Dragon elemental Dual Blades — \"Death Row\"",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -37595,6 +37815,7 @@
     },
     {
       "id": "safi-lance-07_IyV4z8w.png",
+      "name": "Dragon Gunlance — \"Deathlance Vaal Spysa\"",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -37739,6 +37960,7 @@
     },
     {
       "id": "safi-long-sword-08_9EmevDW.png",
+      "name": "Raw Long Sword — \"Royal Venus Blade\" (Elementless)",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -37922,6 +38144,7 @@
     },
     {
       "id": "safi-hunting-horn-09_ZIQK6Vk.png",
+      "name": "Raw Hunting Horn — \"Royal Song Symphony\" (Elementless)",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -38110,6 +38333,7 @@
     },
     {
       "id": "safi-long-sword-11_LMG68z2.png",
+      "name": "Poison Long Sword — \"Wyvern Blade Luna\"",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -38286,6 +38510,7 @@
     },
     {
       "id": "safi-charge-blade-12_1Sf1YZ5.png",
+      "name": "Poison Charge Blade (Impact) — \"Luna Eostre\"",
       "weaponId": "charge-blade",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -38465,6 +38690,7 @@
     },
     {
       "id": "safi-hammer-13_9T6e1V1.png",
+      "name": "Raw Hammer — \"Royal Cross Mace\" (Elementless)",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -38649,6 +38875,7 @@
     },
     {
       "id": "safi-bow-14_piit409.png",
+      "name": "Normal/Attack Light Bowgun — \"Blackwing Bowgun II\"",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -38818,6 +39045,7 @@
     },
     {
       "id": "safi-bow-15_027RcUS.png",
+      "name": "Fire elemental Light Bowgun — \"Soulfire Roar Blaze\"",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -38997,6 +39225,7 @@
     },
     {
       "id": "safi-bow-16_oG6T3FF.png",
+      "name": "Raw/pierce Heavy Bowgun — \"Magda Gemitus Vulcan\"",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -39166,6 +39395,7 @@
     },
     {
       "id": "safi-bow-17_R1LTa5r.png",
+      "name": "Spread Heavy Bowgun — \"Loyal Thunder\"",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -39337,6 +39567,7 @@
     },
     {
       "id": "safi-bow-18_VQvMKh1.png",
+      "name": "Ice elemental Bow — \"Icicle Blizzard II\"",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -39506,6 +39737,7 @@
     },
     {
       "id": "safi-bow-19_n2hOVos.png",
+      "name": "Dragon elemental Bow — \"Dragonseal Aldbow II\" (uses Safi'jiiva armor)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -39694,6 +39926,7 @@
     },
     {
       "id": "safi-lance-20_1MLOT4M.png",
+      "name": "Dragon Lance — \"Ruinous Perdition\"",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -39860,6 +40093,7 @@
     },
     {
       "id": "safi-bow-02_c2jZ1iq.png",
+      "name": "Water HBG — Safi's Aquashot",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -40036,6 +40270,7 @@
     },
     {
       "id": "safi-bow-03_n4coCO0.png",
+      "name": "Blast Bow — Lightbreak Bow",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -40220,6 +40455,7 @@
     },
     {
       "id": "safi-bow-04_YyeVdYV.png",
+      "name": "Raw LBG — Rajang Destroyer",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -40413,6 +40649,7 @@
     },
     {
       "id": "safi-dual-blades-05_xsElVv0.png",
+      "name": "Dragon Dual Blades — Safi's Drakclaws",
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -40601,6 +40838,7 @@
     },
     {
       "id": "safi-bow-06_NZbzyii.png",
+      "name": "Fire Bow — Kjárr Bow \"King\"",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -40797,6 +41035,7 @@
     },
     {
       "id": "safi-bow-07_0BT6YcF.png",
+      "name": "Dragon Bow — Kjárr Bow \"Decay\"",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -40993,6 +41232,7 @@
     },
     {
       "id": "safi-great-sword-08_zru3NtD.png",
+      "name": "Great Sword — Safi's Draksplitter",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-safi"
@@ -41176,6 +41416,7 @@
     },
     {
       "id": "steam-sword-and-shield-02_sNbuPmc.png",
+      "name": "Lunatic Rose — raw/blast build",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -41331,6 +41572,7 @@
     },
     {
       "id": "steam-sword-and-shield-03_VJQrGdZ.png",
+      "name": "Shining Wyvern Blade — Fire build",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -41492,6 +41734,7 @@
     },
     {
       "id": "steam-sword-and-shield-04_l3sHGMI.png",
+      "name": "Nephilim Glacia — Ice build",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -41657,6 +41900,7 @@
     },
     {
       "id": "steam-sword-and-shield-05_FdDNOJ3.png",
+      "name": "Laguna Blossom II — Water build",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -41818,6 +42062,7 @@
     },
     {
       "id": "steam-sword-and-shield-06_fQXxDpM.png",
+      "name": "Legendary Bang — Thunder build",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -41984,6 +42229,7 @@
     },
     {
       "id": "steam-sword-and-shield-07_VOyoefa.png",
+      "name": "Dragonseal Aldsword II — Dragon build",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -42149,6 +42395,7 @@
     },
     {
       "id": "steam-hammer-02_svmarUY.png",
+      "name": "The Grinding Mallet — Paralysis (Handicraft-charm variant)",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -42319,6 +42566,7 @@
     },
     {
       "id": "steam-hammer-03_ETJ1iWB.png",
+      "name": "The Grinding Mallet — Paralysis (Crit Eye 7 / Tool Specialist variant)",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -42490,6 +42738,7 @@
     },
     {
       "id": "steam-hammer-04_JSntWFR.png",
+      "name": "Royal Cross Mace — Water (Peak Performance / Rajang Helm)",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -42674,6 +42923,7 @@
     },
     {
       "id": "steam-hammer-05_DZskjJi.png",
+      "name": "Dawning Tranquility — Dragon",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -42844,6 +43094,7 @@
     },
     {
       "id": "steam-hammer-06_LeBbLFo.png",
+      "name": "Mane Malice Rajang — Thunder (Peak Performance)",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -43015,6 +43266,7 @@
     },
     {
       "id": "steam-hammer-07_7gLvpiC.png",
+      "name": "Ruinous Obliteration — Dragon (Fellshroud/Ruiner mix)",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -43181,6 +43433,7 @@
     },
     {
       "id": "steam-hammer-08_xcAqZKB.png",
+      "name": "Ruinous Obliteration — Dragon (Super Recovery, Fellshroud 2pc)",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -43347,6 +43600,7 @@
     },
     {
       "id": "steam-hunting-horn-02_23GNJMP.png",
+      "name": "The Rasping Ballad — Paralysis",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -43525,6 +43779,7 @@
     },
     {
       "id": "steam-hunting-horn-03_kNnHrtj.png",
+      "name": "Sonorous Eisfyl — Ice",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -43694,6 +43949,7 @@
     },
     {
       "id": "steam-hunting-horn-04_OeVYm0z.png",
+      "name": "Royal Song Symphony — Water (raw/Non-elemental variant)",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -43867,6 +44123,7 @@
     },
     {
       "id": "steam-hunting-horn-05_rS1phHe.png",
+      "name": "Royal Song Symphony — Water (Peak Performance variant)",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -44059,6 +44316,7 @@
     },
     {
       "id": "steam-hunting-horn-06_6gXusJz.png",
+      "name": "Bazel Valdi Rooksearer — Blast",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -44237,6 +44495,7 @@
     },
     {
       "id": "steam-hunting-horn-07_cdGr1Dw.png",
+      "name": "Mad Bone Horn III — Ice (raw/Non-elemental variant)",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -44415,6 +44674,7 @@
     },
     {
       "id": "steam-hunting-horn-08_tm2bDb9.png",
+      "name": "Laguna Drum II — Water (elemental / Critical Element)",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -44596,6 +44856,7 @@
     },
     {
       "id": "steam-hunting-horn-09_mtiUcd5.png",
+      "name": "Denden Doomsounder — Thunder",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -44770,6 +45031,7 @@
     },
     {
       "id": "steam-lance-02_NnFJibo.png",
+      "name": "Royal Grace Pike — Elementless/Raw water lance",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -44954,6 +45216,7 @@
     },
     {
       "id": "steam-lance-03_uk4TPJ4.png",
+      "name": "Royal Grace Pike — Raw, Guard Up + Health Boost tank variant",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -45150,6 +45413,7 @@
     },
     {
       "id": "steam-lance-04_AOcSXEZ.png",
+      "name": "Ruinous Perdition — Dragon (Evasion+ / Temporal+ mantles)",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -45316,6 +45580,7 @@
     },
     {
       "id": "steam-lance-05_DKBFqrz.png",
+      "name": "Great Demon Lance — Thunder",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -45486,6 +45751,7 @@
     },
     {
       "id": "steam-lance-06_xiNapV2.png",
+      "name": "Silver Prominence — Fire",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -45666,6 +45932,7 @@
     },
     {
       "id": "steam-lance-07_ygCK8RE.png",
+      "name": "Royal Grace Pike — Water (Free Element)",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -45840,6 +46107,7 @@
     },
     {
       "id": "steam-lance-08_ANcjYBn.png",
+      "name": "Unblinking Gatekeeper — Dragon",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -46010,6 +46278,7 @@
     },
     {
       "id": "steam-lance-09_DJBob8S.png",
+      "name": "Unblinking Gatekeeper — Dragon, Guard Up variant",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -46194,6 +46463,7 @@
     },
     {
       "id": "steam-lance-10_OKLV3B8.png",
+      "name": "Knightly Ectis — Ice",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -46368,6 +46638,7 @@
     },
     {
       "id": "steam-lance-11_H6pWKUi.png",
+      "name": "Bazel Rocket Rooksearer — Blast",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -46538,6 +46809,7 @@
     },
     {
       "id": "steam-switch-axe-02_lChGp6m.png",
+      "name": "Golden Crescent — Kaiser/Rajang crit-poison set, Challenger Charm variant",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -46721,6 +46993,7 @@
     },
     {
       "id": "steam-switch-axe-03_AXTK4wj.png",
+      "name": "Golden Crescent — Kaiser/Rajang crit-poison set, Invigorate Charm variant",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -46905,6 +47178,7 @@
     },
     {
       "id": "steam-insect-glaive-04_lKMoMab.png",
+      "name": "Raw — Royal March Banner (Elementless)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -47078,6 +47352,7 @@
     },
     {
       "id": "steam-insect-glaive-05_mysGdg3.png",
+      "name": "Raw — Infinite Wisdom (Non-elemental Boost)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -47257,6 +47532,7 @@
     },
     {
       "id": "steam-insect-glaive-06_ikeF6eN.png",
+      "name": "Raw — Metalmangler",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -47422,6 +47698,7 @@
     },
     {
       "id": "steam-insect-glaive-07_A7YUBNi.png",
+      "name": "Raw — Ruinous Catastrophe",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -47583,6 +47860,7 @@
     },
     {
       "id": "steam-insect-glaive-09_tppNYVN.png",
+      "name": "Elemental — Blossomajesty (Fire)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -47757,6 +48035,7 @@
     },
     {
       "id": "steam-insect-glaive-10_sb7zxNs.png",
+      "name": "Elemental — Royal March Banner (Water, Free Element)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -47935,6 +48214,7 @@
     },
     {
       "id": "steam-insect-glaive-11_BFfIX0E.png",
+      "name": "Elemental — Wise Fylos (Ice)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -48093,6 +48373,7 @@
     },
     {
       "id": "steam-insect-glaive-12_MTZHCGx.png",
+      "name": "Elemental — Infinite Wisdom (Dragon, Free Element)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -48263,6 +48544,7 @@
     },
     {
       "id": "steam-insect-glaive-14_M7sKTKW.png",
+      "name": "Early MR (Airborne) — Empress Cane \"Blaze\" (Blast)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -48419,6 +48701,7 @@
     },
     {
       "id": "steam-insect-glaive-15_88ujW3D.png",
+      "name": "Early MR (Airborne) — Defender Glaive V (Blast, Crit variant)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -48558,6 +48841,7 @@
     },
     {
       "id": "steam-insect-glaive-16_dsz9k0B.png",
+      "name": "Early MR (Airborne) — Defender Glaive V (Blast, PP/Airborne variant)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -48710,6 +48994,7 @@
     },
     {
       "id": "steam-insect-glaive-17_JSmscFC.png",
+      "name": "Early MR (Airborne) — Kadachi Vipertail I (Paralysis)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -48844,6 +49129,7 @@
     },
     {
       "id": "steam-insect-glaive-18_KE20bD2.png",
+      "name": "Early MR — Kadachi Vipertail II (Paralysis, Nargacuga)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -48991,6 +49277,7 @@
     },
     {
       "id": "steam-insect-glaive-19_5QPqrOG.png",
+      "name": "Early MR — Icescepter (Ice)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -49151,6 +49438,7 @@
     },
     {
       "id": "steam-insect-glaive-20_MBU69DB.png",
+      "name": "Early MR — Hydros Arcana (Water)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -49325,6 +49613,7 @@
     },
     {
       "id": "steam-bow-02_WmC5Kva.png",
+      "name": "Fire — Glavenus Arrow II (Challenger/Agitator variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -49505,6 +49794,7 @@
     },
     {
       "id": "steam-bow-03_mNGByfo.png",
+      "name": "Fire — Glavenus Arrow II (Physique/Constitution comfort variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -49681,6 +49971,7 @@
     },
     {
       "id": "steam-bow-04_1OwXpM2.png",
+      "name": "Ice — Icicle Blizzard II (Critical Eye variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -49858,6 +50149,7 @@
     },
     {
       "id": "steam-bow-05_T7yMCBS.png",
+      "name": "Ice — Icicle Blizzard II (Agitator/Challenger variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -50039,6 +50331,7 @@
     },
     {
       "id": "steam-bow-06_qxlN3xO.png",
+      "name": "Thunder — Fulguring Bow II (Critical Eye/Dispersal variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -50221,6 +50514,7 @@
     },
     {
       "id": "steam-bow-07_Jtwnzj0.png",
+      "name": "Thunder — Fulguring Bow II (Agitator/Challenger Charm variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -50403,6 +50697,7 @@
     },
     {
       "id": "steam-bow-08_iEWfGN3.png",
+      "name": "Water — Royal North Wing (Critical Eye/Agitator variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -50580,6 +50875,7 @@
     },
     {
       "id": "steam-bow-09_axZ4JKg.png",
+      "name": "Water — Royal North Wing (Physique combo variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -50757,6 +51053,7 @@
     },
     {
       "id": "steam-bow-10_tH65SoM.png",
+      "name": "Water — Laguna Shot II (Spread-shot variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -50930,6 +51227,7 @@
     },
     {
       "id": "steam-bow-11_K7gmMkg.png",
+      "name": "Water — Laguna Shot II (Expert-combo variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -51099,6 +51397,7 @@
     },
     {
       "id": "steam-bow-12_jaQQGqZ.png",
+      "name": "Dragon — Deathbow Vaal Velos (Agitator/Challenger variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -51276,6 +51575,7 @@
     },
     {
       "id": "steam-bow-13_oMMI7KE.png",
+      "name": "Dragon — Deathbow Vaal Velos (Expert-combo variant)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -51445,6 +51745,7 @@
     },
     {
       "id": "steam-bow-02_wQtRye5.png",
+      "name": "Blackwing Bowgun II — Spread set",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -51600,6 +51901,7 @@
     },
     {
       "id": "steam-bow-03_80Tri8o.png",
+      "name": "Ten Thousand Volts — Spread set",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -51760,6 +52062,7 @@
     },
     {
       "id": "steam-bow-04_XVjWaQ0.png",
+      "name": "Black Actinula — Spread set",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -51915,6 +52218,7 @@
     },
     {
       "id": "steam-bow-05_9xFYMa1.png",
+      "name": "Soulfire Rasp \"Ruin\" — Spread set",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -52083,6 +52387,7 @@
     },
     {
       "id": "steam-bow-06_eJmVOft.png",
+      "name": "Blackwing Bowgun II — Normal-2 rapid fire",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -52233,6 +52538,7 @@
     },
     {
       "id": "steam-bow-07_aIB4dTC.png",
+      "name": "Blackwing Bowgun II — Normal-2 rapid fire, Rath Heart / Poison variant",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -52396,6 +52702,7 @@
     },
     {
       "id": "steam-bow-08_hUViIdl.png",
+      "name": "Ten Thousand Volts — Paralysis / KO support",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -52546,6 +52853,7 @@
     },
     {
       "id": "steam-bow-09_P7QC605.png",
+      "name": "Fading Blossom — Sleep + Paralysis support",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -52700,6 +53008,7 @@
     },
     {
       "id": "steam-bow-10_K9woQpa.png",
+      "name": "Royal Surefire Shot — Normal-2 set",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -52851,6 +53160,7 @@
     },
     {
       "id": "steam-bow-02_so84PY9.png",
+      "name": "Thunder LBG — Soulfire Rasp \"Styx\"",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -53021,6 +53331,7 @@
     },
     {
       "id": "steam-bow-03_nEgxQtu.png",
+      "name": "Thunder LBG — Black Actinula",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -53187,6 +53498,7 @@
     },
     {
       "id": "steam-bow-04_3PiUMGB.png",
+      "name": "Water LBG — Soulfire Rasp \"Styx\"",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -53361,6 +53673,7 @@
     },
     {
       "id": "steam-bow-05_zSCtGII.png",
+      "name": "Water LBG — Royal Surefire Shot",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -53531,6 +53844,7 @@
     },
     {
       "id": "steam-bow-06_6wBZfsp.png",
+      "name": "Ice LBG — Beo Shooter II",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -53701,6 +54015,7 @@
     },
     {
       "id": "steam-bow-07_OQtTUjk.png",
+      "name": "Fire LBG — Argent Ray",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -53857,6 +54172,7 @@
     },
     {
       "id": "steam-bow-08_2TmymWq.png",
+      "name": "Fire LBG — Fulgurshot II (piercing/Peak-Performance set)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -54009,6 +54325,7 @@
     },
     {
       "id": "steam-bow-02_eIha6yA.png",
+      "name": "Loyal Thunder — Spread",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -54169,6 +54486,7 @@
     },
     {
       "id": "steam-bow-03_P6YUQsy.png",
+      "name": "Loyal Thunder — Spread, Guard/Shield variant",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -54333,6 +54651,7 @@
     },
     {
       "id": "steam-bow-04_6DG38Ge.png",
+      "name": "Loyal Thunder — Spread, Guard/Ironwall variant",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -54497,6 +54816,7 @@
     },
     {
       "id": "steam-bow-05_ZWcBUVA.png",
+      "name": "Rajang Destroyer — Sticky/Cluster (Artillery)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -54649,6 +54969,7 @@
     },
     {
       "id": "steam-bow-06_3mnJEGq.png",
+      "name": "Rajang Destroyer — Sticky/Cluster, Nargacuga Peak Performance",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -54805,6 +55126,7 @@
     },
     {
       "id": "steam-bow-07_ZgciPVt.png",
+      "name": "Rajang Destroyer — Sticky/Cluster, Divine Blessing",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -54975,6 +55297,7 @@
     },
     {
       "id": "steam-bow-08_yXWm24L.png",
+      "name": "Rajang Destroyer — Sticky/Cluster, Nargacuga + Divine Blessing",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -55140,6 +55463,7 @@
     },
     {
       "id": "steam-bow-09_xlHmxtp.png",
+      "name": "Magda Gemitus Vulcan — Sticky/Cluster (Artillery)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -55309,6 +55633,7 @@
     },
     {
       "id": "steam-bow-10_HWozTnh.png",
+      "name": "Magda Gemitus Vulcan — Sticky/Cluster, Nargacuga Peak Performance",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -55474,6 +55799,7 @@
     },
     {
       "id": "steam-bow-11_pn5PmZ5.png",
+      "name": "Magda Gemitus Vulcan — Status (Paralysis + Sleep)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -55630,6 +55956,7 @@
     },
     {
       "id": "steam-bow-12_qcZhgZa.png",
+      "name": "Crimson Kadachi Lion II — Pierce",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -55790,6 +56117,7 @@
     },
     {
       "id": "steam-bow-13_6Frfy5a.png",
+      "name": "Crimson Kadachi Lion II — Pierce, budget/alternate",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -55941,6 +56269,7 @@
     },
     {
       "id": "steam-bow-14_ZOQGDx8.png",
+      "name": "Ruinous Destruction — Normal/Rapid",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -56101,6 +56430,7 @@
     },
     {
       "id": "steam-bow-15_ok2jD3n.png",
+      "name": "Soulfire Roar \"Styx\" — Normal/Rapid",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -56265,6 +56595,7 @@
     },
     {
       "id": "steam-bow-16_1mMUowU.png",
+      "name": "Rajang Destroyer — Spread + Wyvernheart",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -56427,6 +56758,7 @@
     },
     {
       "id": "steam-bow-17_xS2sIfy.png",
+      "name": "Magda Gemitus Vulcan — Frostcraft Wyvernsnipe",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam"
@@ -56596,6 +56928,7 @@
     },
     {
       "id": "prog-great-sword-gs_1",
+      "name": "1★/4★ — Defender Great Sword V",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-mr-1"
@@ -56714,6 +57047,7 @@
     },
     {
       "id": "prog-great-sword-gs_5-2",
+      "name": "5★ — Guild Palace Blade",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-mr-5"
@@ -56849,6 +57183,7 @@
     },
     {
       "id": "prog-great-sword-gs_6-2",
+      "name": "6★ — Royal Venus Blade",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-mr-6"
@@ -56984,6 +57319,7 @@
     },
     {
       "id": "prog-great-sword-gs_6b",
+      "name": "6★ — Jagras Deathclaw II (MR50)",
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-mr-50"
@@ -57131,6 +57467,7 @@
     },
     {
       "id": "prog-long-sword-ls_1a",
+      "name": "1★/3★ — Defender Katana V",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-mr-1"
@@ -57265,6 +57602,7 @@
     },
     {
       "id": "prog-long-sword-ls_1",
+      "name": "1★/3★ — Defender Katana V, Drachen",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-mr-1"
@@ -57390,6 +57728,7 @@
     },
     {
       "id": "prog-long-sword-ls_4",
+      "name": "4★ — Wyvern Blade \"Blossom\"+",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-mr-4"
@@ -57508,6 +57847,7 @@
     },
     {
       "id": "prog-long-sword-ls_5",
+      "name": "5★ — Wyvern Blade \"Blossom\"+",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-mr-5"
@@ -57656,6 +57996,7 @@
     },
     {
       "id": "prog-long-sword-ls_6",
+      "name": "6★ — Royal Captain Rapier",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-mr-6"
@@ -57816,6 +58157,7 @@
     },
     {
       "id": "prog-long-sword-ls_6b",
+      "name": "6★ — Blinding Blaze II (MR50)",
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-mr-50"
@@ -57980,6 +58322,7 @@
     },
     {
       "id": "prog-sword-and-shield-sns_1a",
+      "name": "1★/3★ — Defender Warhatchet V",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-mr-1"
@@ -58114,6 +58457,7 @@
     },
     {
       "id": "prog-sword-and-shield-sns_1",
+      "name": "1★/3★ — Defender Warhatchet V, Drachen",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-mr-1"
@@ -58239,6 +58583,7 @@
     },
     {
       "id": "prog-sword-and-shield-sns_5-1",
+      "name": "5★ — Rose Highness",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-mr-5"
@@ -58387,6 +58732,7 @@
     },
     {
       "id": "prog-sword-and-shield-sns_6",
+      "name": "6★ — Royal Nova Sword",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-mr-6"
@@ -58547,6 +58893,7 @@
     },
     {
       "id": "prog-sword-and-shield-sns_6b-1",
+      "name": "6★ — Saber's Gullet II (MR50)",
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-mr-50"
@@ -58711,6 +59058,7 @@
     },
     {
       "id": "prog-hammer-hm_1-2",
+      "name": "1★/3★ — Baan Gavel I",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-mr-1"
@@ -58833,6 +59181,7 @@
     },
     {
       "id": "prog-hammer-hm_3-1",
+      "name": "4★/5★ — Makhlab al-Nasr II",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-mr-4"
@@ -58956,6 +59305,7 @@
     },
     {
       "id": "prog-hammer-hm_6",
+      "name": "6★ — Royal Cross Mace",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-mr-6"
@@ -59116,6 +59466,7 @@
     },
     {
       "id": "prog-hammer-hm_6b",
+      "name": "6★ — Makhlab al-Nasr II (MR50)",
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-mr-50"
@@ -59276,6 +59627,7 @@
     },
     {
       "id": "prog-hunting-horn-hh_1a",
+      "name": "1★/2★ — Gama Chorus I",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-mr-1"
@@ -59414,6 +59766,7 @@
     },
     {
       "id": "prog-hunting-horn-hh_1",
+      "name": "1★/2★ — Gama Chorus I, Drachen",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-mr-1"
@@ -59547,6 +59900,7 @@
     },
     {
       "id": "prog-hunting-horn-hh_3-2",
+      "name": "4★ — Gama Chorus II",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-mr-4"
@@ -59669,6 +60023,7 @@
     },
     {
       "id": "prog-hunting-horn-hh_5",
+      "name": "5★ — Gama Chorus II",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-mr-5"
@@ -59821,6 +60176,7 @@
     },
     {
       "id": "prog-hunting-horn-hh_6",
+      "name": "6★ — Royal Song Symphony",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-mr-6"
@@ -59985,6 +60341,7 @@
     },
     {
       "id": "prog-hunting-horn-hh_6b",
+      "name": "6★ — Gama Chorus II (MR50)",
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-mr-50"
@@ -60149,6 +60506,7 @@
     },
     {
       "id": "prog-lance-lc_1-2",
+      "name": "1★/2★ — Minqar al-Nasr I",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-mr-1"
@@ -60275,6 +60633,7 @@
     },
     {
       "id": "prog-lance-lc_3-1",
+      "name": "3★/5★ — Minqar al-Nasr II",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-mr-3"
@@ -60401,6 +60760,7 @@
     },
     {
       "id": "prog-lance-lc_6-1",
+      "name": "6★ — Royal Grace Pike",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-mr-6"
@@ -60553,6 +60913,7 @@
     },
     {
       "id": "prog-lance-lc_6b-1",
+      "name": "6★ — Minqar al-Nasr II (MR50)",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-mr-50"
@@ -60709,6 +61070,7 @@
     },
     {
       "id": "prog-lance-gl_1-1",
+      "name": "1★/3★ — Defender Gunlance V, Wide",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-mr-1"
@@ -60840,6 +61202,7 @@
     },
     {
       "id": "prog-lance-gl_3-1",
+      "name": "4★/5★ — Highness's Fury, Normal",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-mr-4"
@@ -60970,6 +61333,7 @@
     },
     {
       "id": "prog-lance-gl_6",
+      "name": "6★ — Deathlance Vaal Spysa, Long",
       "weaponId": "lance",
       "checkpointIds": [
         "rank-mr-6"
@@ -61097,6 +61461,7 @@
     },
     {
       "id": "prog-switch-axe-sa_1a",
+      "name": "1★/3★ — Defender Switch Axe V",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-mr-1"
@@ -61231,6 +61596,7 @@
     },
     {
       "id": "prog-switch-axe-sa_1",
+      "name": "1★/3★ — Defender Switch Axe V, Drachen",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-mr-1"
@@ -61360,6 +61726,7 @@
     },
     {
       "id": "prog-switch-axe-sa_4",
+      "name": "4★ — Dragonmaiden Axe+",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-mr-4"
@@ -61478,6 +61845,7 @@
     },
     {
       "id": "prog-switch-axe-sa_5",
+      "name": "5★ — Dragonmaiden Axe+",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-mr-5"
@@ -61630,6 +61998,7 @@
     },
     {
       "id": "prog-switch-axe-sa_6",
+      "name": "6★ — Royal Titan Axe",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-mr-6"
@@ -61785,6 +62154,7 @@
     },
     {
       "id": "prog-switch-axe-sa_6b",
+      "name": "6★ — Saber's Bite II (MR50)",
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-mr-50"
@@ -61953,6 +62323,7 @@
     },
     {
       "id": "prog-insect-glaive-ig_1a",
+      "name": "1★/3★ — Defender Glaive V",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-mr-1"
@@ -62087,6 +62458,7 @@
     },
     {
       "id": "prog-insect-glaive-ig_1",
+      "name": "1★/3★ — Defender Glaive V, Drachen",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-mr-1"
@@ -62212,6 +62584,7 @@
     },
     {
       "id": "prog-insect-glaive-ig_4",
+      "name": "4★ — Kadachi Vipertail II",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-mr-4"
@@ -62334,6 +62707,7 @@
     },
     {
       "id": "prog-insect-glaive-ig_5",
+      "name": "5★ — Kadachi Vipertail II",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-mr-5"
@@ -62477,6 +62851,7 @@
     },
     {
       "id": "prog-insect-glaive-ig_6",
+      "name": "6★ — Royal March Banner",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-mr-6"
@@ -62637,6 +63012,7 @@
     },
     {
       "id": "prog-insect-glaive-ig_6b",
+      "name": "6★ — Diving Destroyer II (MR50)",
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-mr-50"
@@ -62801,6 +63177,7 @@
     },
     {
       "id": "prog-bow-lbg_1-2",
+      "name": "1★/2★ — Defender Light Bowgun V, RF Normal 2",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-1"
@@ -62915,6 +63292,7 @@
     },
     {
       "id": "prog-bow-lbg_3",
+      "name": "3★/5★ — Defender Light Bowgun V, RF Normal 2",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-3"
@@ -63045,6 +63423,7 @@
     },
     {
       "id": "prog-bow-lbg_6",
+      "name": "6★ — Blackwing Bowgun I, Sticky 3",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-6"
@@ -63167,6 +63546,7 @@
     },
     {
       "id": "prog-bow-hbg_1b-1",
+      "name": "1★/3★ — Gluttonous Fangcannon+, Spread 2",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-1"
@@ -63285,6 +63665,7 @@
     },
     {
       "id": "prog-bow-hbg_4b-1",
+      "name": "4★/5★ — Gluttonous Direcannon, Spread 2",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-4"
@@ -63407,6 +63788,7 @@
     },
     {
       "id": "prog-bow-hbg_4a",
+      "name": "4★/5★ — Crimson Kadachi Lion II, Pierce 3",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-4"
@@ -63537,6 +63919,7 @@
     },
     {
       "id": "prog-bow-hbg_6b-2",
+      "name": "6★ — Mightning+, Spread 3",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-6"
@@ -63689,6 +64072,7 @@
     },
     {
       "id": "trans-kj-rr-bow-set-element-bows-with-innate-c",
+      "name": "Kjárr bow set (element bows with innate Critical Element)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-transitional"
@@ -63832,6 +64216,7 @@
     },
     {
       "id": "trans-non-kj-rr-bow-set-hr-rathalos-armor-for-",
+      "name": "Non-Kjárr bow set (HR Rathalos armor for Critical Element)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-transitional"
@@ -63971,6 +64356,7 @@
     },
     {
       "id": "trans-nargacuga-all-purpose-set-all-melee-exce",
+      "name": "Nargacuga all-purpose set (all melee except bow)",
       "weaponId": "bow",
       "checkpointIds": [
         "rank-mr-transitional"

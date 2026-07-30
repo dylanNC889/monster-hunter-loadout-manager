@@ -9,6 +9,7 @@ import {
 function build(id: string, weaponId: string, checkpointIds: string[]): GuidesBundle['builds'][number] {
   return {
     id,
+    name: `build ${id}`,
     weaponId,
     checkpointIds,
     fidelity: 'full',

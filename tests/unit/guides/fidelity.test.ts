@@ -4,6 +4,7 @@ import { isFull, slotsWithoutDecorations, toBuilderSeed } from '../../../lib/dom
 
 const fullBuild: GuideBuild = {
   id: 'full',
+  name: 'Full test build',
   weaponId: 'great-sword',
   checkpointIds: ['r-fatalis'],
   fidelity: 'full',
@@ -19,6 +20,7 @@ const fullBuild: GuideBuild = {
 
 const partialBuild: GuideBuild = {
   id: 'partial',
+  name: 'Partial test build',
   weaponId: 'sword-and-shield',
   checkpointIds: ['c-alatreon'],
   fidelity: 'partial',

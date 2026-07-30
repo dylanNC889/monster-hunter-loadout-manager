@@ -93,9 +93,10 @@
     },
     "guideBuild": {
       "type": "object",
-      "required": ["id", "weaponId", "checkpointIds", "fidelity", "weapon", "armor", "skills", "attribution"],
+      "required": ["id", "name", "weaponId", "checkpointIds", "fidelity", "weapon", "armor", "skills", "attribution"],
       "properties": {
         "id": { "type": "string" },
+        "name": { "type": "string" },
         "weaponId": { "type": "string" },
         "checkpointIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "fidelity": { "enum": ["full", "partial"] },

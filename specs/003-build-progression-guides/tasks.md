@@ -47,10 +47,10 @@ story has an e2e test.
 **Goal**: Pick a weapon + axis and see its curated builds grouped and ordered by checkpoint, gaps shown.
 **Independent test**: For a weapon on the rank axis, builds appear grouped by checkpoint earliest→endgame; a checkpoint with no build shows "no curated build".
 
-- [ ] T016 [P] [US1] e2e test `tests/e2e/guides-browse.spec.ts` (weapon → checkpoints grouped + correctly ordered; gap rendered as "no curated build") [SC-005]
-- [ ] T017 [US1] Guides landing `app/guides/page.tsx` — title + weapon picker + axis toggle (rank/story/counter) [FR-001/002]
-- [ ] T018 [US1] Weapon page `app/guides/[weapon]/page.tsx` — builds grouped by checkpoint, ordered per chosen axis; gaps as explicit "no curated build" [FR-003/004]
-- [ ] T019 [P] [US1] Components `components/guides/` — checkpoint list, build summary card, gap marker (accessible)
+- [x] T016 [P] [US1] e2e test `tests/e2e/guides-browse.spec.ts` (weapon → checkpoints grouped + correctly ordered; gap rendered as "no curated build") [SC-005]
+- [x] T017 [US1] Guides landing `app/guides/page.tsx` — title + weapon picker + axis toggle (rank/story/counter) [FR-001/002]
+- [x] T018 [US1] Weapon page `app/guides/[weapon]/page.tsx` — builds grouped by checkpoint, ordered per chosen axis; gaps as explicit "no curated build" [FR-003/004]
+- [x] T019 [P] [US1] Components `components/guides/` — checkpoint list, build summary card, gap marker (accessible)
 
 **Checkpoint**: US1 is independently demoable — browsing works end-to-end.
 
@@ -61,9 +61,9 @@ story has an e2e test.
 **Goal**: Show a build's gear/decos/skills/set-bonuses, its checkpoint(s), fidelity, and source attribution.
 **Independent test**: A full build shows all gear + per-slot decos; a partial build shows set + skills with a "no per-slot decorations" badge; both show checkpoint, title/version, attribution; uncertain fields marked.
 
-- [ ] T020 [P] [US2] e2e test `tests/e2e/guides-build-detail.spec.ts` (full vs partial rendering; attribution + uncertainty markers) [SC-002]
-- [ ] T021 [US2] Build detail page `app/guides/build/[buildId]/page.tsx` [FR-005/007]
-- [ ] T022 [P] [US2] Components `components/guides/` — build detail (gear/deco/skill/set-bonus), fidelity badge, attribution + `(uncertain)` markers, unresolved-gear gap display [FR-006/007/015]
+- [x] T020 [P] [US2] e2e test `tests/e2e/guides-build-detail.spec.ts` (full vs partial rendering; attribution + uncertainty markers) [SC-002]
+- [x] T021 [US2] Build detail page `app/guides/build/[buildId]/page.tsx` [FR-005/007]
+- [x] T022 [P] [US2] Components `components/guides/` — build detail (gear/deco/skill/set-bonus), fidelity badge, attribution + `(uncertain)` markers, unresolved-gear gap display [FR-006/007/015]
 
 **Checkpoint**: US1 + US2 = the guides MVP (browse + read builds).
 

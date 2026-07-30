@@ -208,6 +208,7 @@ function makeBuild(
 
   return {
     id,
+    name: card.heading,
     weaponId: ctx.weaponId,
     checkpointIds: ctx.checkpointIds,
     fidelity: ctx.fidelity,

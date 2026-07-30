@@ -1,0 +1,116 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { DEFAULT_TITLE_ID } from '../../lib/data/registry';
+import { getGuides } from '../../lib/data/guides';
+import {
+  weaponBuildsByCheckpoint,
+  weaponsWithBuilds,
+  checkpointsForAxis,
+  buildsForMonster,
+} from '../../lib/domain/guides/checkpoints';
+import type { CheckpointAxis } from '../../lib/domain/guides/types';
+
+const AXES: { id: CheckpointAxis; label: string }[] = [
+  { id: 'rank', label: 'Rank / star' },
+  { id: 'story', label: 'Story milestone' },
+  { id: 'counter', label: 'Target monster' },
+];
+
+/** US1: browse a weapon's curated builds along a chosen checkpoint axis, gaps shown. */
+export function GuideBrowser() {
+  const bundle = getGuides(DEFAULT_TITLE_ID);
+  const withBuilds = useMemo(() => (bundle ? weaponsWithBuilds(bundle) : new Set<string>()), [bundle]);
+  const weapons = useMemo(
+    () => (bundle ? bundle.weapons.filter((w) => withBuilds.has(w.id)) : []),
+    [bundle, withBuilds],
+  );
+  const [weaponId, setWeaponId] = useState(() => weapons[0]?.id ?? '');
+  const [axis, setAxis] = useState<CheckpointAxis>('rank');
+
+  if (!bundle) return <p>No guides available for this title yet.</p>;
+
+  const groups = weaponId ? weaponBuildsByCheckpoint(bundle, weaponId, axis) : [];
+  const counterMonsters = axis === 'counter' ? checkpointsForAxis(bundle, 'counter') : [];
+
+  return (
+    <div className="guide-browser">
+      <div className="guide-controls">
+        <label>
+          Weapon{' '}
+          <select value={weaponId} onChange={(e) => setWeaponId(e.target.value)} aria-label="Weapon">
+            {weapons.map((w) => (
+              <option key={w.id} value={w.id}>
+                {w.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <fieldset className="axis-toggle">
+          <legend className="muted small">Progression axis</legend>
+          {AXES.map((a) => (
+            <label key={a.id}>
+              <input
+                type="radio"
+                name="axis"
+                value={a.id}
+                checked={axis === a.id}
+                onChange={() => setAxis(a.id)}
+              />{' '}
+              {a.label}
+            </label>
+          ))}
+        </fieldset>
+      </div>
+
+      {axis === 'counter' ? (
+        // Counter axis: builds are grouped per target monster; also link the monster page.
+        <ul className="guide-checkpoints">
+          {counterMonsters.map((cp) => {
+            const builds = buildsForMonster(bundle, cp.targetMonster ?? '').filter(
+              (b) => b.weaponId === weaponId,
+            );
+            return (
+              <li key={cp.id} className="guide-group">
+                <h3>{cp.label}</h3>
+                {builds.length === 0 ? (
+                  <p className="muted small gap">No curated build for this weapon.</p>
+                ) : (
+                  <BuildCards builds={builds} />
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <ul className="guide-checkpoints">
+          {groups.length === 0 && <li className="muted small">No curated builds on this axis yet.</li>}
+          {groups.map((g) => (
+            <li key={g.checkpoint.id} className="guide-group">
+              <h3>{g.checkpoint.label}</h3>
+              {g.builds.length === 0 ? (
+                <p className="muted small gap">No curated build at this checkpoint.</p>
+              ) : (
+                <BuildCards builds={g.builds} />
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function BuildCards({ builds }: { builds: { id: string; name: string; fidelity: string }[] }) {
+  return (
+    <ul className="build-cards">
+      {builds.map((b) => (
+        <li key={b.id} className="build-card">
+          <Link href={`/guides/build/${b.id}`}>{b.name}</Link>{' '}
+          {b.fidelity === 'partial' ? <span className="badge small">set + skills</span> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}

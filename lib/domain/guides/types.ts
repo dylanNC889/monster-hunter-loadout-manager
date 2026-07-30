@@ -65,6 +65,8 @@ export interface Attribution {
 /** A curated recommended build for a weapon in one title. Read-only reference data. */
 export interface GuideBuild {
   id: string;
+  /** Display title, from the curated build-card heading. */
+  name: string;
   weaponId: string;
   checkpointIds: string[];
   fidelity: Fidelity;
