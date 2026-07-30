@@ -95,9 +95,9 @@ story has an e2e test.
 **Goal**: Reach concrete counter builds + Counter Guidance for a hard monster.
 **Independent test**: A monster shows its concrete counter builds and, where guidance-only, a Counter Guidance panel clearly distinct from a build; element-swap indicated; full roster reachable.
 
-- [ ] T028 [P] [US5] e2e test `tests/e2e/guides-counter.spec.ts` (concrete builds + guidance panel distinct; element-swap; full roster Alatreon/Fatalis/Safi/Kulve/8 AT/4 specials reachable) [SC-003]
-- [ ] T029 [US5] Counter-by-monster page `app/guides/counter/[monster]/page.tsx` [FR-008]
-- [ ] T030 [P] [US5] Components `components/guides/` — Counter Guidance panel (element/resist/mantle/skills/mechanic) + element-swap indicator, visually distinct from a GuideBuild [FR-009/010]
+- [x] T028 [P] [US5] e2e test `tests/e2e/guides-counter.spec.ts` (concrete builds + guidance panel distinct; element-swap; full roster Alatreon/Fatalis/Safi/Kulve/8 AT/4 specials reachable) [SC-003]
+- [x] T029 [US5] Counter-by-monster page `app/guides/counter/[monster]/page.tsx` [FR-008]
+- [x] T030 [P] [US5] Components `components/guides/` — Counter Guidance panel (element/resist/mantle/skills/mechanic) + element-swap indicator, visually distinct from a GuideBuild [FR-009/010]
 
 ---
 

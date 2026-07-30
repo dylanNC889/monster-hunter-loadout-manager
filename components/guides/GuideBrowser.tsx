@@ -10,7 +10,8 @@ import {
   checkpointsForAxis,
   buildsForMonster,
 } from '../../lib/domain/guides/checkpoints';
-import type { CheckpointAxis, CounterGuidance } from '../../lib/domain/guides/types';
+import type { CheckpointAxis } from '../../lib/domain/guides/types';
+import { CounterGuidancePanel } from './CounterGuidancePanel';
 
 const AXES: { id: CheckpointAxis; label: string }[] = [
   { id: 'rank', label: 'Rank / star' },
@@ -75,7 +76,9 @@ export function GuideBrowser() {
             );
             return (
               <li key={cp.id} className="guide-group">
-                <h3>{cp.label}</h3>
+                <h3>
+                  <Link href={`/guides/counter/${cp.targetMonster}`}>{cp.label}</Link>
+                </h3>
                 {guidance ? <CounterGuidancePanel g={guidance} /> : null}
                 {builds.length > 0 ? <BuildCards builds={builds} /> : null}
                 {!guidance && builds.length === 0 ? (
@@ -100,43 +103,6 @@ export function GuideBrowser() {
           ))}
         </ul>
       )}
-    </div>
-  );
-}
-
-function CounterGuidancePanel({ g }: { g: CounterGuidance }) {
-  return (
-    <div className="counter-guidance">
-      <p className="badge small">counter guidance</p>
-      <dl className="counter-grid">
-        <dt>Bring</dt>
-        <dd>{g.bringElement.map((e) => e.element).join(' / ')}</dd>
-        {g.resist ? (
-          <>
-            <dt>Resist</dt>
-            <dd>{g.resist.notes ?? [...(g.resist.elements ?? []), ...(g.resist.blights ?? [])].join(', ')}</dd>
-          </>
-        ) : null}
-        {g.mantles && g.mantles.length ? (
-          <>
-            <dt>Mantles</dt>
-            <dd>{g.mantles.join(', ')}</dd>
-          </>
-        ) : null}
-        {g.keySkills && g.keySkills.length ? (
-          <>
-            <dt>Key skills</dt>
-            <dd>{g.keySkills.map((s) => (s.level ? `${s.name} ${s.level}` : s.name)).join(', ')}</dd>
-          </>
-        ) : null}
-        {g.mechanic ? (
-          <>
-            <dt>Must-do</dt>
-            <dd>{g.mechanic}</dd>
-          </>
-        ) : null}
-      </dl>
-      <p className="muted small">Source: {g.attribution.source}</p>
     </div>
   );
 }

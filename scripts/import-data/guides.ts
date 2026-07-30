@@ -413,7 +413,9 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
   //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
   //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays
   //    honest — most monsters carry Counter Guidance (guidance-only) per the spec (FR-009).
-  const counterGuidance = parseCounterGuidance();
+  const parsed = parseCounterGuidance();
+  const seen = new Set(MARQUEE_COUNTERS.map((c) => c.targetMonster));
+  const counterGuidance = [...MARQUEE_COUNTERS, ...parsed.filter((c) => !seen.has(c.targetMonster))];
   const counterCheckpoints: Checkpoint[] = counterGuidance.map((cg) => ({
     id: `counter-${cg.targetMonster}`,
     axis: 'counter',
@@ -455,6 +457,77 @@ function starCheckpoint(heading: string): string {
   const n = m ? Number(m[1]) : null;
   return n && n >= 1 && n <= 6 ? `rank-mr-${n}` : 'rank-mr-6';
 }
+
+// The marquee counters use long prose sections in hard-hunt-builds.md (unlike the compact
+// AT/special templates), so they're encoded here from that curated content rather than
+// fragile-parsed. Attribution points back at the curated file.
+const MARQUEE_COUNTERS: CounterGuidance[] = [
+  {
+    id: 'cg-alatreon',
+    targetMonster: 'alatreon',
+    bringElement: [
+      { element: 'Ice', swappable: true },
+      { element: 'Fire', swappable: true },
+    ],
+    resist: { elements: ['Dragon'], blights: ['iceblight', 'fireblight'], notes: 'Blight Resistance 3' },
+    mantles: ['Rocksteady', 'Temporal'],
+    keySkills: [
+      { name: 'Critical Element' },
+      { name: 'Weakness Exploit', level: 3 },
+      { name: 'Health Boost', level: 3 },
+      { name: 'Blight Resistance', level: 3 },
+      { name: 'Partbreaker' },
+    ],
+    mechanic:
+      'The one mandatory elemental check: bring the element opposite its active phase (Ice vs its Fire phase, Fire vs its Ice), deal enough elemental damage to weaken Escaton Judgement, and break the horn. Dedicated melee sets in anti-alatreon-builds.md.',
+    attribution: { source: 'hard-hunt-builds.md / anti-alatreon-builds.md (curated)' },
+  },
+  {
+    id: 'cg-fatalis',
+    targetMonster: 'fatalis',
+    bringElement: [{ element: 'Dragon' }],
+    resist: { elements: ['Fire'], notes: 'Fire Resistance ≥20 (or Blight Resistance)' },
+    mantles: ['Temporal', 'Rocksteady'],
+    keySkills: [
+      { name: 'Health Boost', level: 3 },
+      { name: 'Divine Blessing' },
+      { name: 'Partbreaker' },
+      { name: 'Heavy Artillery' },
+      { name: 'Tool Specialist' },
+    ],
+    mechanic:
+      'DPS + survival check: keep it enraged (into phase 2 by ~7 min, phase 3 by ~15 min), break the head to weaken the fire attacks. Dragon element (Alatreon weapons) where element matters. The per-weapon Fatalis meta files ARE the build.',
+    attribution: { source: 'hard-hunt-builds.md (curated)' },
+  },
+  {
+    id: 'cg-safi-jiiva',
+    targetMonster: 'safi-jiiva',
+    bringElement: [{ element: 'element / fastest-clearing ammo' }],
+    keySkills: [{ name: 'Partbreaker' }, { name: 'Health Boost', level: 3 }],
+    mechanic:
+      'Timed 3-room siege: consistent damage + part breaks per room. Anti-Safi "peasant" sets and optimized P1/R15 sets in safi-endgame.md.',
+    attribution: { source: 'hard-hunt-builds.md / safi-endgame.md (curated)' },
+  },
+  {
+    id: 'cg-kulve-taroth',
+    targetMonster: 'kulve-taroth',
+    bringElement: [
+      { element: 'Thunder', swappable: true },
+      { element: 'Ice' },
+    ],
+    resist: { elements: ['Fire'], notes: 'Fire Resistance ~20+' },
+    mantles: ['Temporal', 'Rocksteady'],
+    keySkills: [
+      { name: 'Partbreaker' },
+      { name: 'Health Boost', level: 3 },
+      { name: 'Fire Resistance' },
+      { name: 'Agitator' },
+    ],
+    mechanic:
+      'Break 15+ gold parts before enrage; Thunder while gold-plated, then swap to Ice for the exposed body. Soften the red-hot chest with bombs; dodge the ceiling-collapse ultimate.',
+    attribution: { source: 'hard-hunt-builds.md (curated)' },
+  },
+];
 
 function parseCounterGuidance(): CounterGuidance[] {
   const md = read('hard-hunt-builds.md');
