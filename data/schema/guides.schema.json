@@ -100,7 +100,21 @@
         "weaponId": { "type": "string" },
         "checkpointIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "fidelity": { "enum": ["full", "partial"] },
-        "weapon": { "$ref": "#/definitions/gearRef" },
+        "weapon": {
+          "allOf": [
+            { "$ref": "#/definitions/gearRef" },
+            {
+              "type": "object",
+              "properties": {
+                "element": { "type": "string" },
+                "attack": { "type": "number" },
+                "affinity": { "type": "number" },
+                "augments": { "type": "string" },
+                "decorations": { "type": "array", "items": { "$ref": "#/definitions/decoRef" } }
+              }
+            }
+          ]
+        },
         "armor": {
           "type": "array",
           "items": {
@@ -111,6 +125,7 @@
                 "required": ["slot"],
                 "properties": {
                   "slot": { "enum": ["head", "chest", "arms", "waist", "legs"] },
+                  "pieceSkills": { "type": "string" },
                   "decorations": { "type": "array", "items": { "$ref": "#/definitions/decoRef" } }
                 }
               }

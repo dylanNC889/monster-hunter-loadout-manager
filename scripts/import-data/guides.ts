@@ -140,12 +140,59 @@ function parseDecos(segment: string): { name: string; size: number }[] {
 function firstSegment(value: string): string {
   return value.split(' — ')[0]!.replace(/\*\(.*?\)\*/g, '').trim();
 }
+/** Weapon line: `<name> — <stats?> — <decos?> — <augments?>` (segments vary by file). */
+function parseWeaponLine(value: string): {
+  name: string;
+  element?: string;
+  attack?: number;
+  affinity?: number;
+  augments?: string;
+  decos: { name: string; size: number }[];
+} {
+  const segs = value.split(' — ').map((s) => s.trim());
+  const name = firstSegment(value);
+  let element: string | undefined;
+  let attack: number | undefined;
+  let affinity: number | undefined;
+  let augments: string | undefined;
+  const decos: { name: string; size: number }[] = [];
+  for (const seg of segs.slice(1)) {
+    if (/Jewel/.test(seg)) {
+      decos.push(...parseDecos(seg));
+    } else if (/augment|awaken/i.test(seg)) {
+      augments = (augments ? augments + '; ' : '') + seg.trim();
+    } else {
+      const el = /(Fire|Water|Thunder|Ice|Dragon|Blast|Poison|Paralysis|Para|Sleep)\s+\d+/i.exec(seg);
+      if (el) element = el[0];
+      const aff = /Affinity\s+(-?\d+)%/i.exec(seg);
+      if (aff) affinity = Number(aff[1]);
+      const raw = /(?:Raw|Attack)\s+(\d+)/i.exec(seg);
+      if (raw) attack = Number(raw[1]);
+    }
+  }
+  return { name, element, attack, affinity, augments, decos };
+}
+/** Armor line: `<name> (<piece skills>)? — <piece skills>? — <decos>?`. */
+function parseArmorLine(value: string): { name: string; pieceSkills?: string; decoSeg: string } {
+  const segs = value.split(' — ').map((s) => s.trim());
+  let name = segs[0]!;
+  const skillBits: string[] = [];
+  const paren = /\(([^)]*)\)\s*$/.exec(name);
+  if (paren) {
+    skillBits.push(paren[1]!.trim());
+    name = name.slice(0, paren.index).trim();
+  }
+  for (const s of segs.slice(1)) if (!/Jewel/.test(s)) skillBits.push(s);
+  const decoSeg = segs.slice(1).filter((s) => /Jewel/.test(s)).join(' — ');
+  return { name: firstSegment(name), pieceSkills: skillBits.filter(Boolean).join('; ') || undefined, decoSeg };
+}
 function parseSkills(value: string): SkillLine[] {
   if (!value) return [];
   return value
     .split(/,\s*/)
     .map((s) => s.trim())
     .filter(Boolean)
+    .filter((s) => !/\(active\)/i.test(s)) // "(Active)" entries are set bonuses, captured separately
     .map((s) => {
       const m = /^(.*?)[\s]+(\d+)$/.exec(s.replace(/\(.*?\)/g, '').trim());
       return m ? { name: m[1]!.trim(), level: Number(m[2]) } : { name: s.replace(/\(active\)/i, '').trim(), level: 1 };
@@ -168,33 +215,35 @@ function makeBuild(
   gaps: Gap[],
 ): GuideBuild | null {
   const id = `${ctx.idPrefix}-${card.imageId ?? slug(card.heading)}`;
-  const weaponVal = card.fields.get('Weapon')!;
-  const weaponName = firstSegment(weaponVal);
-  const wRef = resolver.weapon(weaponName);
-  if (!wRef && !/placeholder|any melee/i.test(weaponVal)) gaps.push({ build: id, kind: 'weapon', label: weaponName });
+  const resolveDecos = (seg: string): DecoRef[] =>
+    ctx.fidelity === 'full'
+      ? parseDecos(seg).map((d) => {
+          const dref = resolver.decoration(d.name) ?? undefined;
+          if (!dref) gaps.push({ build: id, kind: 'deco', label: d.name });
+          return { refId: dref, name: d.name, size: d.size, unresolved: dref ? undefined : true };
+        })
+      : [];
+
+  const w = parseWeaponLine(card.fields.get('Weapon')!);
+  const wRef = resolver.weapon(w.name);
+  if (!wRef && !/placeholder|any melee/i.test(w.name)) gaps.push({ build: id, kind: 'weapon', label: w.name });
+  const weaponDecos = resolveDecos(w.decos.map((d) => d.name).join(', '));
 
   const armor: ArmorRef[] = [];
   for (const slot of SLOTS) {
     const capped = slot[0]!.toUpperCase() + slot.slice(1);
     const val = card.fields.get(capped);
     if (!val) continue;
-    const name = firstSegment(val);
-    const refId = resolver.armor(name, slot) ?? undefined;
-    if (!refId) gaps.push({ build: id, kind: `armor:${slot}`, label: name });
-    const decoRefs: DecoRef[] =
-      ctx.fidelity === 'full'
-        ? parseDecos(val.split(' — ').slice(1).join(' — ')).map((d) => {
-            const dref = resolver.decoration(d.name) ?? undefined;
-            if (!dref) gaps.push({ build: id, kind: 'deco', label: d.name });
-            return { refId: dref, name: d.name, size: d.size, unresolved: dref ? undefined : true };
-          })
-        : [];
+    const parsed = parseArmorLine(val);
+    const refId = resolver.armor(parsed.name, slot) ?? undefined;
+    if (!refId) gaps.push({ build: id, kind: `armor:${slot}`, label: parsed.name });
     armor.push({
       slot,
       refId,
-      label: name,
+      label: parsed.name,
       unresolved: refId ? undefined : true,
-      ...(ctx.fidelity === 'full' ? { decorations: decoRefs } : {}),
+      pieceSkills: parsed.pieceSkills,
+      ...(ctx.fidelity === 'full' ? { decorations: resolveDecos(parsed.decoSeg) } : {}),
     });
   }
 
@@ -204,7 +253,16 @@ function makeBuild(
   const charmRef = charmName ? resolver.charm(charmName) ?? undefined : undefined;
   if (charmName && !charmRef) gaps.push({ build: id, kind: 'charm', label: charmName });
 
-  const setBonusVal = card.fields.get('Set bonus') ?? card.fields.get('Set bonuses');
+  // Set bonuses: the "Set bonus(es)" field plus any "X (Active)" entries in the Skills line.
+  const skillsRaw = card.fields.get('Skills') ?? '';
+  const setBonusVal = card.fields.get('Set bonus') ?? card.fields.get('Set bonuses') ?? '';
+  const bonusMap = new Map<string, boolean>();
+  for (const s of [...setBonusVal.split(/,\s*/), ...skillsRaw.split(/,\s*/)]) {
+    if (setBonusVal.includes(s) || /\(active\)/i.test(s)) {
+      const name = s.replace(/\(active\)/i, '').trim();
+      if (name) bonusMap.set(name, /\(active\)/i.test(s) || bonusMap.get(name) || false);
+    }
+  }
 
   return {
     id,
@@ -212,13 +270,20 @@ function makeBuild(
     weaponId: ctx.weaponId,
     checkpointIds: ctx.checkpointIds,
     fidelity: ctx.fidelity,
-    weapon: { refId: wRef ?? undefined, label: weaponName, unresolved: wRef ? undefined : true },
+    weapon: {
+      refId: wRef ?? undefined,
+      label: w.name,
+      unresolved: wRef ? undefined : true,
+      element: w.element,
+      attack: w.attack,
+      affinity: w.affinity,
+      augments: w.augments,
+      ...(weaponDecos.length ? { decorations: weaponDecos } : {}),
+    },
     armor,
     charm: charmName ? { refId: charmRef, label: charmName, unresolved: charmRef ? undefined : true } : undefined,
-    skills: parseSkills(card.fields.get('Skills') ?? ''),
-    setBonuses: setBonusVal
-      ? setBonusVal.split(/,\s*/).map((s) => ({ name: s.replace(/\(active\)/i, '').trim(), active: /\(active\)/i.test(s) }))
-      : undefined,
+    skills: parseSkills(skillsRaw),
+    setBonuses: bonusMap.size ? [...bonusMap].map(([name, active]) => ({ name, active })) : undefined,
     notes: card.fields.get('Notes') || undefined,
     attribution: { source: ctx.source, url: ctx.sourceUrl },
     provenanceTier: ctx.tier,

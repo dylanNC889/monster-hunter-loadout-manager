@@ -44,6 +44,19 @@ export interface ArmorRef extends GearRef {
   slot: ArmorSlot;
   /** Present only when the build is full fidelity (FR-006). */
   decorations?: DecoRef[];
+  /** The piece's own innate skills as shown on the card, e.g. "Critical Eye +2". */
+  pieceSkills?: string;
+}
+/** A weapon reference carrying the card's weapon-line detail. */
+export interface WeaponRef extends GearRef {
+  /** Element/status as shown, e.g. "Fire 390" or "Blast 150". */
+  element?: string;
+  attack?: number;
+  affinity?: number;
+  /** Augment/awakening text as shown, e.g. "Augments: Attack, Health". */
+  augments?: string;
+  /** Weapon decoration(s) from the weapon line (full fidelity). */
+  decorations?: DecoRef[];
 }
 export interface SkillLine {
   id?: string;
@@ -70,7 +83,7 @@ export interface GuideBuild {
   weaponId: string;
   checkpointIds: string[];
   fidelity: Fidelity;
-  weapon: GearRef;
+  weapon: WeaponRef;
   armor: ArmorRef[];
   charm?: GearRef;
   skills: SkillLine[];

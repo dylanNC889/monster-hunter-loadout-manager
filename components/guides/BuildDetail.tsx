@@ -58,10 +58,22 @@ export function BuildDetail({ buildId }: { buildId: string }) {
       <ul className="build-gear">
         <li>
           <strong>Weapon:</strong> {gearName('weapon', build.weapon)}
+          {build.weapon.element ? <span className="badge small"> {build.weapon.element}</span> : null}
           {build.weapon.unresolved ? <span className="badge small warn"> not in data</span> : null}
+          {typeof build.weapon.attack === 'number' || typeof build.weapon.affinity === 'number' ? (
+            <span className="muted small">
+              {' '}
+              ·{typeof build.weapon.attack === 'number' ? ` Raw ${build.weapon.attack}` : ''}
+              {typeof build.weapon.affinity === 'number' ? ` ${build.weapon.affinity}% affinity` : ''}
+            </span>
+          ) : null}
           {build.weapon.swappableElement ? (
             <span className="muted small"> · element swappable ({build.weapon.swappableElement})</span>
           ) : null}
+          {build.weapon.decorations && build.weapon.decorations.length > 0 ? (
+            <span className="muted small"> — {build.weapon.decorations.map((d) => decoName(d.refId, d.name)).join(', ')}</span>
+          ) : null}
+          {build.weapon.augments ? <div className="muted small">{build.weapon.augments}</div> : null}
         </li>
         {ARMOR_SLOTS.map((slot) => {
           const a = build.armor.find((x) => x.slot === slot);
@@ -70,6 +82,7 @@ export function BuildDetail({ buildId }: { buildId: string }) {
             <li key={slot}>
               <strong style={{ textTransform: 'capitalize' }}>{slot}:</strong> {gearName('armor', a)}
               {a.unresolved ? <span className="badge small warn"> not in data</span> : null}
+              {a.pieceSkills ? <span className="muted small"> ({a.pieceSkills})</span> : null}
               {a.decorations && a.decorations.length > 0 ? (
                 <span className="muted small">
                   {' '}
