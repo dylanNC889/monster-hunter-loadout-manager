@@ -74,7 +74,7 @@ story has an e2e test.
 **Goal**: Send a build into the builder as a pre-populated, editable copy.
 **Independent test**: Full build pre-populates exactly; partial pre-fills known gear/skills with empty deco slots; editing never changes the curated build.
 
-- [ ] T023 [P] [US3] e2e test `tests/e2e/guides-open-in-builder.spec.ts` (full exact; partial + empty deco slots; guide unchanged) [FR-011/012]
+- [ ] T023 [P] [US3] e2e test `tests/e2e/guides-open-in-builder.spec.ts` (single action; full exact; partial + empty deco slots; guide unchanged after editing) [FR-011/012/SC-004]
 - [ ] T024 [US3] Hand-off `lib/domain/guides/to-loadout.ts` — map a GuideBuild to a builder draft (reusing the existing share-decode / `loadouts/from-goal` seed shape); full→all, partial→known + empty deco slots; element-swap applies chosen element
 - [ ] T025 [US3] Wire "Open in builder" from the build detail page into `app/build` (operates on a copy) [FR-011]
 
@@ -85,7 +85,7 @@ story has an e2e test.
 **Goal**: Turn a build into a Feature 002 goal (snapshot), auth-gated.
 **Independent test**: Signed-in "set as goal" creates a goal capturing the build under `/plan`; a later guides-data change doesn't alter it; signed-out prompts sign-in.
 
-- [ ] T026 [P] [US4] e2e test `tests/e2e/guides-set-as-goal.spec.ts` (creates goal snapshot; signed-out → sign-in prompt; guide update doesn't mutate goal) [FR-013/017]
+- [ ] T026 [P] [US4] e2e test `tests/e2e/guides-set-as-goal.spec.ts` (single-action goal creation; signed-out → sign-in prompt; guide update doesn't mutate goal; **and set-as-goal leaves the source guide build unchanged**) [FR-013/017/SC-004]
 - [ ] T027 [US4] Hand-off: map GuideBuild → goal via `lib/server/goal-input.ts` + `POST /api/v1/goals`; wire "Set as goal" (auth-gated) from build detail [FR-013]
 
 ---
@@ -114,7 +114,7 @@ story has an e2e test.
 ## Phase 9: Polish & cross-cutting
 
 - [ ] T033 [P] Accessibility pass (Playwright + axe) across all guides flows — WCAG 2.1 AA (keyboard, labels, contrast)
-- [ ] T034 [P] Attribution: per-build source + title/version display and the © Capcom notice on guides content; update `NOTICE` if needed [FR-016]
+- [ ] T034 [P] Attribution: per-build source + title/version display and the © Capcom notice on guides content; update `NOTICE` if needed — **with an automated e2e assertion that the © Capcom/attribution notice renders on guides content** (satisfies FR-016 under Principle II) [FR-016]
 - [ ] T035 [P] Verify code-split (FR-017/SC-006): manager and planner pages do not fetch `guides.json` (network/bundle check)
 - [ ] T036 [P] Multi-title check (SC-007): adding a title needs only its `guides.json` (+ any supplement) — no schema or `lib/domain/guides` change
 - [ ] T037 Review the import gap report (FR-015): confirm 0 unresolved gear for MHW:IB (supplement covers Buff Chest α+ / Adept Stormslinger); document any genuinely-partial builds

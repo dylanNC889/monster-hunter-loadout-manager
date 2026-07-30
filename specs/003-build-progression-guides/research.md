@@ -164,7 +164,10 @@ the hand-sourced additions explicit and attributable (Principle III). Initial co
 α+` (Buff Body α+ event set) and `Adept Stormslinger` (Horizon collab LBG) — the two refs that were
 otherwise unresolvable; adding them takes gear resolution to a literal **100%**. **Alternative
 rejected**: hand-editing entries into `gamedata.json` — would break its "reproducible from import"
-property and muddy provenance.
+property and muddy provenance. Note: the supplement is merged into the shared game-data registry, so
+its (real) gear becomes visible app-wide (builder/planner), not only under `/guides` — this is
+intended and safe (additive real gear, new ids only; "code-split" applies to the *guides content*
+bundle `guides.json`, not to these gear entities).
 
 ## No remaining NEEDS CLARIFICATION
 The four spec-level ambiguities were resolved in `/speckit-clarify` (see spec Clarifications). The

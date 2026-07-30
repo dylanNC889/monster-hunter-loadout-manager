@@ -29,8 +29,9 @@ The whole per-title dataset (one file, `data/mh-world/<version>/guides.json`).
 - `weapons`, `checkpoints`, `builds`, `counterGuidance` — the collections above.
 
 ### Provenance
-- `source` — the curated source(s) a build/section came from (guide/author names + URLs), carried
-  per build (see `GuideBuild.attribution`) and summarized at bundle level.
+- `sources[]` — the curated source(s) a build/section came from (guide/author names + URLs), carried
+  per build (see `GuideBuild.attribution`) and summarized at bundle level. *(Array form is canonical
+  across data-model, contract, and `guides.schema.json`.)*
 - `gamedataVersion` — the MHWorldData commit the gear ids resolve against (e.g. `be73622`).
 - `generatedAt`, `license` — same discipline/NOTICE as gamedata/planner bundles (FR-016).
 

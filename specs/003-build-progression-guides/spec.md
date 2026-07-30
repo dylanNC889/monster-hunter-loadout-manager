@@ -200,7 +200,7 @@ presented as an ordered path from the earliest to the endgame, with a clear noti
 - **FR-001**: The system MUST provide a distinct guides area, organized primarily by weapon, that
   lists curated recommended builds for a chosen game title.
 - **FR-002**: The system MUST group and order a weapon's builds by checkpoint along a progression,
-  supporting at least three checkpoint dimensions: **rank/star level**, **story milestone**, and
+  supporting exactly three checkpoint dimensions: **rank/star level**, **story milestone**, and
   **target monster (counter)**.
 - **FR-003**: The system MUST present each weapon's checkpoints in a sensible progression order
   within a chosen axis (earliest to endgame for rank/star; story order for milestones). The

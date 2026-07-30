@@ -134,6 +134,7 @@ lib/
 │   ├── checkpoints.ts         #   axis modeling + ordering (rank/story/counter) (FR-002/003)
 │   ├── resolve.ts             #   guide gear refs → gamedata entities; gap detection (FR-004/015)
 │   ├── fidelity.ts            #   full vs partial handling; builder-seed shaping (FR-006/012)
+│   ├── to-loadout.ts          #   map a GuideBuild → builder draft for open-in-builder (US3)
 │   └── types.ts               #   GuideBuild / CounterGuidance / Checkpoint types
 └── data/guides.ts             # read-only loader for the code-split guides bundle (per title)
 

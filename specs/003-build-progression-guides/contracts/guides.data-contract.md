@@ -8,8 +8,9 @@ versioned `/api/v1/*` contracts. This document is the authoritative shape both t
 ## 1. Data contract — `data/mh-world/<version>/guides.json`
 
 Validated at build/release time against `data/schema/guides.schema.json` (Ajv) plus a
-referential-integrity pass (every `refId` resolves in the sibling `gamedata.json`, or the ref is
-explicitly `unresolved`). Shape (see [data-model.md](../data-model.md) for field semantics):
+referential-integrity pass (every `refId` resolves in `gamedata.json` **∪ `gamedata-supplement.json`**
+(D9), or the ref is explicitly `unresolved`). Shape (see [data-model.md](../data-model.md) for field
+semantics):
 
 ```jsonc
 {
@@ -80,7 +81,8 @@ explicitly `unresolved`). Shape (see [data-model.md](../data-model.md) for field
 ### Invariants (enforced by schema + integrity pass)
 - `checkpoints[].axis ∈ {rank, story, counter}`; `(axis, order)` unique for rank/story.
 - Every `builds[].checkpointIds[]` and `weaponId` resolve within the bundle.
-- Every `refId` resolves in the sibling gamedata bundle, or the ref has `unresolved: true` + `label`.
+- Every `refId` resolves in the sibling gamedata bundle **∪ `gamedata-supplement.json`** (D9), or the
+  ref has `unresolved: true` + `label`.
 - `fidelity = full` ⇒ armor slots carry `decorations`; all core refs resolved (else downgraded to
   `partial` by the transform, logged in the gap report).
 - `fidelity = partial` ⇒ no `decorations`; `skills[]` still present.
