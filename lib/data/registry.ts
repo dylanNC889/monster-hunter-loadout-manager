@@ -1,7 +1,21 @@
-import type { GameData, GameIndex } from '../domain/types';
+import type { GameData, GameIndex, ArmorPiece, Weapon } from '../domain/types';
 import { indexGameData } from '../domain/types';
 import { mhWorld } from '../../data/mh-world/current';
 import { sampleMHRise } from './rise';
+import supplement from '../../data/mh-world/mhwd-be73622/gamedata-supplement.json';
+
+/**
+ * Feature 003 (D9): event/collab gear that MHWorldData omits at every commit but that
+ * curated guide builds reference (e.g. Buff Chest α+, Adept Stormslinger). Merged
+ * additively onto the MHWorldData-produced bundle — new stable ids only, so nothing
+ * existing changes. The MHWorldData import (gamedata.json) stays reproducible; this
+ * hand-sourced data is separate and provenance-stamped.
+ */
+const mhWorldWithSupplement: GameData = {
+  ...mhWorld,
+  armor: [...mhWorld.armor, ...((supplement.armor ?? []) as unknown as ArmorPiece[])],
+  weapons: [...mhWorld.weapons, ...((supplement.weapons ?? []) as unknown as Weapon[])],
+};
 
 /**
  * The registry of supported titles. Each title is an isolated, self-contained data
@@ -9,9 +23,10 @@ import { sampleMHRise } from './rise';
  * changes to core logic (Principle V, SC-007).
  *
  * MH World is the imported, versioned bundle under `data/mh-world/` (regenerate
- * with `npm run import:mh-world`). MH Rise is still a hand-written sample.
+ * with `npm run import:mh-world`), plus the event/collab supplement. MH Rise is still
+ * a hand-written sample.
  */
-const TITLES: GameData[] = [mhWorld, sampleMHRise];
+const TITLES: GameData[] = [mhWorldWithSupplement, sampleMHRise];
 
 const BY_ID: Record<string, GameData> = Object.fromEntries(TITLES.map((t) => [t.title.id, t]));
 

@@ -17,10 +17,10 @@ story has an e2e test.
 
 ## Phase 1: Setup (shared infrastructure)
 
-- [ ] T001 [P] Add the guides bundle JSON schema at `data/schema/guides.schema.json` (GuidesBundle / GuideWeapon / Checkpoint{axis,order} / GuideBuild{fidelity,gear refs} / CounterGuidance per data-model.md and contracts/guides.data-contract.md)
+- [x] T001 [P] Add the guides bundle JSON schema at `data/schema/guides.schema.json` (GuidesBundle / GuideWeapon / Checkpoint{axis,order} / GuideBuild{fidelity,gear refs} / CounterGuidance per data-model.md and contracts/guides.data-contract.md)
 - [ ] T002 [P] Add per-title guides selector `data/mh-world/guides-current.ts` (mirrors `data/mh-world/planner-current.ts`)
-- [ ] T003 Extend the game-data registry `lib/data/registry.ts` to merge `data/mh-world/<version>/gamedata-supplement.json` onto `gamedata.json` (D9 — additive by id; used for guides gear resolution and open-in-builder)
-- [ ] T004 [P] Scaffold the code-split `/guides` route segment `app/guides/page.tsx` (empty shell) and confirm no guides import leaks into manager/planner routes
+- [x] T003 Extend the game-data registry `lib/data/registry.ts` to merge `data/mh-world/<version>/gamedata-supplement.json` onto `gamedata.json` (D9 — additive by id; used for guides gear resolution and open-in-builder)
+- [x] T004 [P] Scaffold the code-split `/guides` route segment `app/guides/page.tsx` (empty shell) and confirm no guides import leaks into manager/planner routes
 
 ---
 
@@ -28,13 +28,13 @@ story has an e2e test.
 
 **⚠️ No user-story work begins until this phase is done.**
 
-- [ ] T005 [P] Guides domain types `lib/domain/guides/types.ts` (GuideBuild, CounterGuidance, Checkpoint, Fidelity = full|partial, GearRef{refId?,label,unresolved?,swappableElement?})
-- [ ] T006 [P] Unit tests for the gear resolver `tests/unit/guides/resolve.test.ts` — normalization (whitespace/apostrophe/`+`/level), armor by display-name OR setName+slot+tier, alias table, rename/typo maps, unresolved-flagging (fixtures from research.md D7 appendix)
-- [ ] T007 Implement `lib/domain/guides/resolve.ts` to pass T006 (resolves gear names→ids against gamedata ∪ supplement; flags unresolved, never fabricates) [FR-014/FR-015]
-- [ ] T008 [P] Unit tests for checkpoint ordering `tests/unit/guides/checkpoints.test.ts` (rank full-granularity order LR→MR endgame; story order; counter keyed by monster; a build reachable from multiple axes, stored once) [FR-002/003]
-- [ ] T009 Implement `lib/domain/guides/checkpoints.ts` to pass T008
-- [ ] T010 [P] Unit tests for fidelity handling `tests/unit/guides/fidelity.test.ts` (full vs partial; partial builder-seed leaves deco slots empty; element-swap resolves chosen element) [FR-006/010/012]
-- [ ] T011 Implement `lib/domain/guides/fidelity.ts` to pass T010
+- [x] T005 [P] Guides domain types `lib/domain/guides/types.ts` (GuideBuild, CounterGuidance, Checkpoint, Fidelity = full|partial, GearRef{refId?,label,unresolved?,swappableElement?})
+- [x] T006 [P] Unit tests for the gear resolver `tests/unit/guides/resolve.test.ts` — normalization (whitespace/apostrophe/`+`/level), armor by display-name OR setName+slot+tier, alias table, rename/typo maps, unresolved-flagging (fixtures from research.md D7 appendix)
+- [x] T007 Implement `lib/domain/guides/resolve.ts` to pass T006 (resolves gear names→ids against gamedata ∪ supplement; flags unresolved, never fabricates) [FR-014/FR-015]
+- [x] T008 [P] Unit tests for checkpoint ordering `tests/unit/guides/checkpoints.test.ts` (rank full-granularity order LR→MR endgame; story order; counter keyed by monster; a build reachable from multiple axes, stored once) [FR-002/003]
+- [x] T009 Implement `lib/domain/guides/checkpoints.ts` to pass T008
+- [x] T010 [P] Unit tests for fidelity handling `tests/unit/guides/fidelity.test.ts` (full vs partial; partial builder-seed leaves deco slots empty; element-swap resolves chosen element) [FR-006/010/012]
+- [x] T011 Implement `lib/domain/guides/fidelity.ts` to pass T010
 - [ ] T012 [P] Unit tests for the import transform `tests/unit/guides/import.test.ts` (parse `docs/curated-builds/*.md` → builds; full-build skill-parity vs the existing `lib/domain` skill engine; gap report; asserts 100% gear resolution on the real corpus) [SC-002/005]
 - [ ] T013 Implement the guides import transform `scripts/import-data/guides.ts` (curated md → `guides.json`: resolver rules D7, checkpoint tagging, per-build attribution + uncertainty markers, gap report) and add `import:guides` to `package.json`
 - [ ] T014 Generate + validate the bundle: run `import:guides` → `data/mh-world/mhwd-be73622/guides.json`; add `validate:guides` (Ajv vs `guides.schema.json` + referential-integrity: every refId resolves in gamedata ∪ supplement or is flagged) [FR-014]

@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "guides.schema.json",
+  "title": "Build Progression Guides bundle",
+  "description": "Read-only, versioned, per-title guide data (Feature 003). Validated at build/release time; every gear refId must resolve in gamedata.json ∪ gamedata-supplement.json (D9) or carry unresolved:true.",
+  "type": "object",
+  "required": ["title", "provenance", "weapons", "checkpoints", "builds", "counterGuidance"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "object",
+      "required": ["id", "name", "dataVersion"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "dataVersion": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["gamedataVersion", "sources"],
+      "properties": {
+        "gamedataVersion": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": { "name": { "type": "string" }, "url": { "type": "string" } }
+          }
+        },
+        "generatedAt": { "type": "string" },
+        "license": { "type": "string" }
+      }
+    },
+    "weapons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": { "id": { "type": "string" }, "name": { "type": "string" } }
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "axis", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "axis": { "enum": ["rank", "story", "counter"] },
+          "order": { "type": "number" },
+          "label": { "type": "string" },
+          "rankTier": { "enum": ["LR", "HR", "MR"] },
+          "starLevel": { "type": "number", "minimum": 1, "maximum": 6 },
+          "mr50": { "type": "boolean" },
+          "endgameTier": { "enum": ["steam", "safi", "fatalis"] },
+          "milestone": { "type": "string" },
+          "targetMonster": { "type": "string" },
+          "archTempered": { "type": "boolean" }
+        }
+      }
+    },
+    "builds": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/guideBuild" }
+    },
+    "counterGuidance": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/counterGuidance" }
+    }
+  },
+  "definitions": {
+    "gearRef": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "refId": { "type": "string" },
+        "label": { "type": "string" },
+        "unresolved": { "type": "boolean" },
+        "swappableElement": { "type": "string" }
+      }
+    },
+    "decoRef": {
+      "type": "object",
+      "required": ["name", "size"],
+      "properties": {
+        "refId": { "type": "string" },
+        "name": { "type": "string" },
+        "size": { "type": "number" },
+        "unresolved": { "type": "boolean" }
+      }
+    },
+    "guideBuild": {
+      "type": "object",
+      "required": ["id", "weaponId", "checkpointIds", "fidelity", "weapon", "armor", "skills", "attribution"],
+      "properties": {
+        "id": { "type": "string" },
+        "weaponId": { "type": "string" },
+        "checkpointIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "fidelity": { "enum": ["full", "partial"] },
+        "weapon": { "$ref": "#/definitions/gearRef" },
+        "armor": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/definitions/gearRef" },
+              {
+                "type": "object",
+                "required": ["slot"],
+                "properties": {
+                  "slot": { "enum": ["head", "chest", "arms", "waist", "legs"] },
+                  "decorations": { "type": "array", "items": { "$ref": "#/definitions/decoRef" } }
+                }
+              }
+            ]
+          }
+        },
+        "charm": { "$ref": "#/definitions/gearRef" },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "level"],
+            "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "level": { "type": "number" } }
+          }
+        },
+        "setBonuses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "active"],
+            "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "active": { "type": "boolean" } }
+          }
+        },
+        "notes": { "type": "string" },
+        "attribution": {
+          "type": "object",
+          "required": ["source"],
+          "properties": {
+            "source": { "type": "string" },
+            "url": { "type": "string" },
+            "uncertainFields": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "provenanceTier": { "type": "string" }
+      }
+    },
+    "counterGuidance": {
+      "type": "object",
+      "required": ["id", "targetMonster", "bringElement", "attribution"],
+      "properties": {
+        "id": { "type": "string" },
+        "targetMonster": { "type": "string" },
+        "archTempered": { "type": "boolean" },
+        "bringElement": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["element"],
+            "properties": { "element": { "type": "string" }, "swappable": { "type": "boolean" } }
+          }
+        },
+        "resist": {
+          "type": "object",
+          "properties": {
+            "elements": { "type": "array", "items": { "type": "string" } },
+            "blights": { "type": "array", "items": { "type": "string" } },
+            "notes": { "type": "string" }
+          }
+        },
+        "mantles": { "type": "array", "items": { "type": "string" } },
+        "keySkills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": { "name": { "type": "string" }, "level": { "type": "number" } }
+          }
+        },
+        "mechanic": { "type": "string" },
+        "attribution": {
+          "type": "object",
+          "required": ["source"],
+          "properties": {
+            "source": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
