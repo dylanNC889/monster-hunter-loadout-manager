@@ -4,6 +4,24 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { readAll, removeOne, updateOne, importLoadouts, type StoredLoadout } from '../../lib/local/store';
 import { encodeBuild } from '../../lib/share/encode';
+import { getGameIndex } from '../../lib/data/registry';
+import { findMissingEntities, isStaleVersion } from '../../lib/data/stale';
+
+/**
+ * Flag loadouts saved against older game data (T056), so a build with gear that no
+ * longer exists announces itself in the list rather than at the moment you open it.
+ */
+function staleNotice(l: StoredLoadout): string | null {
+  const idx = getGameIndex(l.titleId);
+  if (!idx) return `Unsupported title (${l.titleId})`;
+
+  const missing = findMissingEntities(l.selection, idx);
+  if (missing.length) {
+    const one = missing.length === 1;
+    return `Older game data — ${missing.length} item${one ? '' : 's'} no longer exist${one ? 's' : ''}`;
+  }
+  return isStaleVersion(l.dataVersion, idx.data.title.dataVersion) ? 'Older game data' : null;
+}
 
 export default function LoadoutsPage() {
   const [rows, setRows] = useState<StoredLoadout[]>([]);
@@ -89,7 +107,11 @@ export default function LoadoutsPage() {
             <li key={l.id}>
               <span className="skill-name">
                 <Link href={`/build?load=${l.id}`}>{l.name}</Link>{' '}
-                <span className="muted small">{new Date(l.updatedAt).toLocaleDateString()}</span>
+                <span className="muted small">{new Date(l.updatedAt).toLocaleDateString()}</span>{' '}
+                {(() => {
+                  const stale = staleNotice(l);
+                  return stale ? <span className="badge warn small">{stale}</span> : null;
+                })()}
               </span>
               <span className="loadout-actions">
                 <Link className="btn" href={`/build?load=${l.id}`}>

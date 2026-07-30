@@ -1,6 +1,6 @@
 import { getServerClient, isSupabaseConfigured } from '../../../lib/db/server';
-import { indexGameData, type Selection } from '../../../lib/domain/types';
-import { sampleMHWorld } from '../../../lib/data/sample';
+import { type Selection } from '../../../lib/domain/types';
+import { getGameIndex } from '../../../lib/data/registry';
 import { computeBuild } from '../../../lib/domain/build';
 import { explainSkills } from '../../../lib/domain/explain';
 import { SkillsPanel } from '../../../components/build/SkillsPanel';
@@ -31,7 +31,18 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
     );
   }
 
-  const idx = indexGameData(sampleMHWorld);
+  // Resolve the shared build against ITS OWN title's data, not whatever the
+  // default happens to be.
+  const idx = getGameIndex(row.title_id);
+  if (!idx) {
+    return (
+      <section className="intro">
+        <h1>{row.name}</h1>
+        <p className="muted">This build is for an unsupported game title ({row.title_id}).</p>
+      </section>
+    );
+  }
+
   const selection = row.selection as unknown as Selection;
   const build = computeBuild(selection, idx);
   const sources = explainSkills(selection, idx);

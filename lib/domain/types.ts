@@ -24,6 +24,8 @@ export interface Decoration {
   /** Slot size occupied (1..4). Fits a slot of equal or greater size. */
   size: number;
   skills: SkillGrant[];
+  /** Rarity tier. Presentation only (sorting); domain logic ignores it. */
+  rarity?: number;
 }
 
 export interface Weapon {
@@ -33,6 +35,19 @@ export interface Weapon {
   /** Decoration slot sizes the weapon provides, e.g. [3, 1]. */
   slots: number[];
   skills: SkillGrant[];
+  /** Rarity tier. Presentation only (sorting); domain logic ignores it. */
+  rarity?: number;
+  /** Raw attack. Presentation only (sort/filter). */
+  attack?: number;
+  /** Affinity percent, may be negative. Presentation only. */
+  affinity?: number;
+  /** Element, e.g. 'Fire'. Presentation only (filter). Empty when none. */
+  element?: string;
+  /**
+   * Set bonus this weapon counts toward, if any. MH World's Kjarr weapons count
+   * as one piece toward Kulve Taroth Essence.
+   */
+  bonusId?: string;
 }
 
 export interface ArmorPiece {
@@ -42,8 +57,26 @@ export interface ArmorPiece {
   /** Decoration slot sizes this piece provides. */
   decorationSlots: number[];
   skills: SkillGrant[];
-  /** Set membership (drives set bonuses). */
+  /**
+   * Set bonus this piece counts toward (drives set bonuses).
+   *
+   * NOT the same as `setId`: one bonus spans several sets. Bazel Alpha and Bazel
+   * Beta are distinct sets that both feed "Bazelgeuse Protection", and mixing
+   * them activates it in game. Counting by `setId` would miss that.
+   */
+  bonusId?: string;
+  /** The specific set this piece belongs to. Display and grouping only. */
   setId?: string;
+  /** Display name of the owning set, for labels. Not used by domain logic. */
+  setName?: string;
+  /** Progression tier, e.g. 'low' | 'high' | 'master'. Title-specific; presentation only. */
+  rank?: string;
+  /** Monster the set is built from, when known. Search and grouping only. */
+  monster?: string;
+  /** Rarity tier. Presentation only (sorting); domain logic ignores it. */
+  rarity?: number;
+  /** Base defense. Presentation only (sort). */
+  defense?: number;
   /** Group membership (drives group bonuses). */
   groupId?: string;
 }
@@ -52,6 +85,8 @@ export interface Charm {
   id: string;
   name: string;
   skills: SkillGrant[];
+  /** Rarity tier. Presentation only (sorting); domain logic ignores it. */
+  rarity?: number;
 }
 
 export type BonusKind = 'set' | 'group';
@@ -61,7 +96,10 @@ export interface Bonus {
   id: string;
   name: string;
   kind: BonusKind;
-  /** The set/group id whose equipped pieces are counted. */
+  /**
+   * The membership key whose equipped pieces are counted. For `kind: 'set'` this
+   * matches a piece's `bonusId` (and a weapon's); for `kind: 'group'`, its `groupId`.
+   */
   memberId: string;
   ranks: BonusRank[];
 }

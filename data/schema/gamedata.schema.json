@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mhlm/schema/gamedata.schema.json",
+  "title": "Bundled game data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "provenance", "skills", "weapons", "armor", "decorations", "charms", "bonuses"],
+  "properties": {
+    "title": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "dataVersion"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "dataVersion": { "type": "string", "minLength": 1 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "importedAt"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "sourceVersion": { "type": "string" },
+        "importedAt": { "type": "string", "minLength": 1 },
+        "license": { "type": "string" }
+      }
+    },
+    "skills": { "type": "array", "items": { "$ref": "#/definitions/skill" } },
+    "weapons": { "type": "array", "items": { "$ref": "#/definitions/weapon" } },
+    "armor": { "type": "array", "items": { "$ref": "#/definitions/armor" } },
+    "decorations": { "type": "array", "items": { "$ref": "#/definitions/decoration" } },
+    "charms": { "type": "array", "items": { "$ref": "#/definitions/charm" } },
+    "bonuses": { "type": "array", "items": { "$ref": "#/definitions/bonus" } }
+  },
+  "definitions": {
+    "slotSizes": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 4 } },
+    "skillGrant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skillId", "level"],
+      "properties": {
+        "skillId": { "type": "string", "minLength": 1 },
+        "level": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "maxLevel"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "maxLevel": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "weapon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type", "slots", "skills"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "slots": { "$ref": "#/definitions/slotSizes" },
+        "skills": { "type": "array", "items": { "$ref": "#/definitions/skillGrant" } },
+        "rarity": { "type": "integer", "minimum": 0 },
+        "attack": { "type": "integer", "minimum": 0 },
+        "affinity": { "type": "integer" },
+        "element": { "type": "string" },
+        "bonusId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "armor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "slot", "decorationSlots", "skills"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "slot": { "enum": ["head", "chest", "arms", "waist", "legs"] },
+        "decorationSlots": { "$ref": "#/definitions/slotSizes" },
+        "skills": { "type": "array", "items": { "$ref": "#/definitions/skillGrant" } },
+        "bonusId": { "type": "string", "minLength": 1 },
+        "setId": { "type": "string" },
+        "setName": { "type": "string", "minLength": 1 },
+        "rank": { "type": "string", "minLength": 1 },
+        "monster": { "type": "string", "minLength": 1 },
+        "rarity": { "type": "integer", "minimum": 0 },
+        "defense": { "type": "integer", "minimum": 0 },
+        "groupId": { "type": "string" }
+      }
+    },
+    "decoration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "size", "skills"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "size": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "skills": { "type": "array", "items": { "$ref": "#/definitions/skillGrant" } },
+        "rarity": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "charm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "skills"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "skills": { "type": "array", "items": { "$ref": "#/definitions/skillGrant" } },
+        "rarity": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "bonus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "kind", "memberId", "ranks"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["set", "group"] },
+        "memberId": { "type": "string", "minLength": 1 },
+        "ranks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["piecesRequired", "skill"],
+            "properties": {
+              "piecesRequired": { "type": "integer", "minimum": 1 },
+              "skill": { "$ref": "#/definitions/skillGrant" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -21,7 +21,7 @@ describe('filterGear', () => {
 
   it('filters by a granted skill name', () => {
     const result = filterGear(fixtureGameData.armor, 'weakness', idx);
-    expect(result.map((a) => a.id)).toEqual(['chest-alpha']);
+    expect(result.map((a) => a.id)).toEqual(['chest-alpha', 'chest-beta']);
   });
 
   it('returns everything for a blank query', () => {

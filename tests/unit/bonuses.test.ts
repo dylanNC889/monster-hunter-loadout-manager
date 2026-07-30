@@ -26,6 +26,50 @@ describe('evaluateBonuses', () => {
     };
     expect(evaluateBonuses(twoPieces, idx)).toHaveLength(0);
   });
+
+  // Regression: bonuses were counted by setId, so mixing Alpha and Beta pieces of
+  // the same armour never activated the shared bonus -- though it does in game.
+  it('counts pieces from different sets that share one bonus', () => {
+    const mixed = {
+      weapon: null,
+      armor: {
+        head: { id: 'head-beta', decorations: [null] },
+        chest: { id: 'chest-beta', decorations: [null] },
+        arms: { id: 'arms-alpha', decorations: [null] },
+      },
+      charm: null,
+    };
+    const active = evaluateBonuses(mixed, idx);
+    expect(active).toHaveLength(1);
+    expect(active[0]).toMatchObject({ bonusId: 'alpha-set', piecesEquipped: 3 });
+  });
+
+  // MH World's Kjarr weapons count as a piece toward Kulve Taroth Essence.
+  it('lets a weapon count toward a set bonus', () => {
+    const withKjarr = {
+      weapon: { id: 'w-kjarr', decorations: [] },
+      armor: {
+        head: { id: 'head-alpha', decorations: [null] },
+        chest: { id: 'chest-alpha', decorations: [null] },
+      },
+      charm: null,
+    };
+    const active = evaluateBonuses(withKjarr, idx);
+    expect(active).toHaveLength(1);
+    expect(active[0]).toMatchObject({ piecesEquipped: 3 });
+  });
+
+  it('does not count a weapon that carries no bonus', () => {
+    const plainWeapon = {
+      weapon: { id: 'w1', decorations: [null, null] },
+      armor: {
+        head: { id: 'head-alpha', decorations: [null] },
+        chest: { id: 'chest-alpha', decorations: [null] },
+      },
+      charm: null,
+    };
+    expect(evaluateBonuses(plainWeapon, idx)).toHaveLength(0);
+  });
 });
 
 // FR-002 + FR-004 integration: bonuses fold into the final capped skills.

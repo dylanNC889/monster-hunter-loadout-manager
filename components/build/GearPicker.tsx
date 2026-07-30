@@ -1,15 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { matchesQuery } from '../../lib/data/filter';
+import { usePickerModel, type Option } from './picker-model';
 
-interface Option {
-  id: string;
-  name: string;
-  hint?: string;
-  /** Extra searchable text (e.g. granted skill names) not shown in the label. */
-  keywords?: string;
-}
+export type { Option };
 
 interface GearPickerProps {
   label: string;
@@ -18,46 +11,97 @@ interface GearPickerProps {
   onChange: (id: string | null) => void;
   /** Show a text filter above the dropdown (FR-010). */
   searchable?: boolean;
+  /**
+   * Noun for the category dropdown, e.g. 'type' or 'rank'. Supplying it turns the
+   * picker into a two-step one: choose a category, then an item within it. The
+   * category dropdown is hidden unless the options span more than one group, so a
+   * title whose data lacks the field (MH Rise) degrades to a single dropdown.
+   */
+  groupNoun?: string;
+  /** Categories to list first, in this order. The rest sort alphabetically. */
+  groupOrder?: readonly string[];
+  /** Text of the "nothing selected" option. */
+  emptyLabel?: string;
 }
 
-/** Accessible labeled dropdown for choosing a single gear piece (or none),
- *  with an optional search box that filters by name, hint, or granted skill. */
-export function GearPicker({ label, options, value, onChange, searchable = false }: GearPickerProps) {
-  const [query, setQuery] = useState('');
+const ALL = '__all__';
 
-  const filtered =
-    searchable && query.trim()
-      ? options.filter((o) => matchesQuery(`${o.name} ${o.hint ?? ''} ${o.keywords ?? ''}`, query))
-      : options;
-
-  // Keep the currently selected option available even if it's filtered out.
-  const shown =
-    value && !filtered.some((o) => o.id === value)
-      ? [...filtered, ...options.filter((o) => o.id === value)]
-      : filtered;
+/** Accessible labeled dropdown for choosing a single gear piece (or none), with an
+ *  optional category narrower and a search box that filters by name, hint, or
+ *  granted skill. Plain <select>s, so keyboard nav and screen-reader support come
+ *  from the platform. Used where space is tight (decoration slots); the main gear
+ *  slots use the richer GearListbox. */
+export function GearPicker({
+  label,
+  options,
+  value,
+  onChange,
+  searchable = false,
+  groupNoun,
+  groupOrder,
+  emptyLabel = '— none —',
+}: GearPickerProps) {
+  const model = usePickerModel(options, value, { searchable, groupNoun, groupOrder });
 
   return (
     <div className="picker">
       <span className="picker-label">{label}</span>
-      {searchable && (
-        <input
-          type="search"
-          className="gear-search"
-          placeholder={`Filter ${label.toLowerCase()}…`}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label={`Filter ${label} by name or skill`}
-        />
-      )}
+
+      <div className="picker-controls">
+        {model.showCategories && (
+          <select
+            className="picker-category"
+            value={model.category}
+            onChange={(e) => model.setCategory(e.target.value)}
+            aria-label={`${label} ${groupNoun}`}
+          >
+            <option value={ALL}>All {groupNoun}s</option>
+            {model.groups.map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </select>
+        )}
+        {model.hasRarity && (
+          <select
+            className="picker-sort"
+            value={model.sort}
+            onChange={(e) => model.setSort(e.target.value)}
+            aria-label={`Sort ${label}`}
+          >
+            {model.sorts.map((s) => (
+              <option key={s.key} value={s.key}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        )}
+        {searchable && (
+          <input
+            type="search"
+            className="gear-search"
+            placeholder={`Filter ${label.toLowerCase()}…`}
+            value={model.query}
+            onChange={(e) => model.setQuery(e.target.value)}
+            aria-label={`Filter ${label} by name or skill`}
+          />
+        )}
+      </div>
+
       <select value={value ?? ''} onChange={(e) => onChange(e.target.value || null)} aria-label={label}>
-        <option value="">— none —</option>
-        {shown.map((o) => (
+        <option value="">{emptyLabel}</option>
+        {model.shown.map((o) => (
           <option key={o.id} value={o.id}>
             {o.name}
             {o.hint ? ` — ${o.hint}` : ''}
           </option>
         ))}
       </select>
+
+      <span className="picker-count small muted">
+        {model.shown.length} {model.shown.length === 1 ? 'option' : 'options'}
+      </span>
     </div>
   );
 }

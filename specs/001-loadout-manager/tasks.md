@@ -28,9 +28,9 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 **Purpose**: Project initialization and tooling.
 
 - [X] T001 Initialize Next.js (App Router) + TypeScript project at repo root (`package.json`, `tsconfig.json`, `next.config.mjs`, base `app/layout.tsx` and `app/page.tsx`)
-- [ ] T002 [P] Configure ESLint + Prettier in `.eslintrc.cjs` and `.prettierrc`
+- [X] T002 [P] Configure ESLint + Prettier in `.eslintrc.cjs` and `.prettierrc`
 - [X] T003 [P] Configure Vitest (unit + integration projects) in `vitest.config.ts`
-- [ ] T004 [P] Configure Playwright + axe-core in `playwright.config.ts` and `tests/e2e/axe.ts`
+- [X] T004 [P] Configure Playwright + axe-core in `playwright.config.ts` and `tests/e2e/axe.ts`
 - [X] T005 [P] Add `.env.example` and confirm `.env*` is git-ignored (Supabase URL/anon/service-role keys)
 - [X] T006 Initialize Supabase local dev config in `supabase/config.toml` (CLI stack)
 - [X] T007 [P] Add npm scripts (`dev`, `test:unit`, `test:integration`, `test:e2e`, `test`, `import:mh-world`) to `package.json`
@@ -44,16 +44,21 @@ Single full-stack Next.js project at repo root (per plan.md): `app/`, `component
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
 - [X] T008 Define shared domain + game-model TypeScript types (SkillGrant, Selection, normalized GameData, entities) in `lib/domain/types.ts`
-- [ ] T009 [P] Author game-data JSON Schema (weapons, armor, decorations, charms, skills, set/group bonuses, provenance) in `data/schema/gamedata.schema.json`
+- [X] T009 [P] Author game-data JSON Schema (weapons, armor, decorations, charms, skills, set/group bonuses, provenance) in `data/schema/gamedata.schema.json`
 - [X] T010 [P] Add a small hand-written MH World fixture dataset for tests in `tests/fixtures/mh-world/` (schema-valid, known-correct builds)
-- [X] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` and `lib/data/loader.ts`
-- [ ] T012 [P] Test (write first — must FAIL): import pipeline output is schema-valid and records title, data version, and source/provenance in `tests/integration/import.test.ts` (FR-008; Principle III)
-- [ ] T013 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts` (FR-007, FR-008)
+- [X] T011 Implement read-only game-data loader + title registry in `lib/data/registry.ts` (loader folded into the registry rather than a separate `loader.ts`)
+- [X] T012 [P] Test (write first — must FAIL): import pipeline output is schema-valid and records title, data version, and source/provenance in `tests/integration/import.test.ts` (FR-008; Principle III)
+- [X] T013 Implement offline import pipeline (fetch → transform → Ajv-validate → write `data/mh-world/<version>/*.json` + `provenance.json`) in `scripts/import-data/mh-world.ts` (FR-007, FR-008)
+      - Imports **MHWorldData**, pinned to commit `be73622`: 178 skills, 3544 weapons (1767 Iceborne), 1595 armor, 404 decorations, 317 charms, 69 set bonuses. Joins are by English name and all resolve; validated by Ajv **and** a referential-integrity pass (no dangling skill/bonus refs, no duplicate ids, every bonus has gear that feeds it).
+      - Licensing verified: MHWorldData's build code is MIT, but the game data is Capcom's and is not covered by it. Recorded in `NOTICE` and stamped into `provenance.json`.
+      - `lib/data/registry.ts` serves this bundle (via the generated `data/mh-world/current.ts` pointer), so FR-007 holds for the running app. `lib/data/rise.ts` remains as the second title.
+      - Superseded mhw-db.com, whose weapons stop at the base game (max rarity 8, zero Iceborne) and which records no innate weapon skills at all. MHWorldData has 276 weapons with innate skills, so skill-based search (FR-010) works on weapons again.
+      - `data/mh-world/<version>/` is keyed on the upstream commit, so a re-import is reproducible rather than minting a new version per day.
 - [X] T014 Create Supabase migration for `profile`, `loadout`, `share_link` tables + indexes in `supabase/migrations/0001_core.sql`
 - [X] T015 Add RLS policies (owner-scoped) + `get_shared_loadout(token)` SECURITY DEFINER function + profile auto-insert trigger in `supabase/migrations/0002_rls.sql`
 - [X] T016 Generate typed DB types to `lib/db/types.ts` and add Supabase server/browser client helpers in `lib/db/client.ts`
 - [X] T017 [P] Add API v1 error helper + JSON response conventions (matches `contracts/openapi.yaml` Error schema) in `lib/api/respond.ts`
-- [ ] T018 [P] Build accessible app shell: root layout, nav, and active-title context provider in `app/layout.tsx` and `components/app-shell/`
+- [X] T018 [P] Build accessible app shell: root layout, nav, and active-title context provider in `app/layout.tsx`, `lib/data/title-context.tsx`, and `components/app-shell/`
 
 **Checkpoint**: Foundation ready — user stories can now proceed.
 
@@ -73,18 +78,24 @@ known-correct values and invalid decoration placement is rejected (no account ne
 - [X] T019 [P] [US1] Unit tests for skill aggregation + max-level capping/wasted points (fixtures) in `tests/unit/skills.test.ts` (FR-002, FR-003)
 - [X] T020 [P] [US1] Unit tests for set/group bonus threshold activation in `tests/unit/bonuses.test.ts` (FR-004)
 - [X] T021 [P] [US1] Unit tests for decoration slot-fit + build validation (incl. partial builds) in `tests/unit/validate.test.ts` (FR-005)
-- [ ] T022 [P] [US1] E2E + axe test for the build flow in `tests/e2e/build.spec.ts` (FR-001, FR-006, SC-006)
-- [ ] T023 [P] [US1] E2E test for gear search/filter by name/skill/slot in `tests/e2e/search.spec.ts` (FR-010)
+- [X] T022 [P] [US1] E2E + axe test for the build flow in `tests/e2e/build.spec.ts` (FR-001, FR-006, SC-006)
+- [X] T023 [P] [US1] E2E test for gear search/filter by name/skill/slot in `tests/e2e/search.spec.ts` (FR-010)
 
 ### Implementation for User Story 1
 
 - [X] T024 [P] [US1] Implement skill aggregation + capping in `lib/domain/skills.ts` (FR-002, FR-003)
 - [X] T025 [P] [US1] Implement set/group bonus evaluation in `lib/domain/bonuses.ts` (FR-004)
+      - Fixed: bonuses were counted by `setId`, but one bonus spans several sets (Bazel α and Bazel β both feed "Bazelgeuse Protection"), so mixing them never activated the bonus though it does in game. Pieces now carry a `bonusId` and are counted by that. Weapons may carry one too — MH World's Kjarr weapons count as a piece toward Kulve Taroth Essence.
 - [X] T026 [P] [US1] Implement slot-fit + build validation in `lib/domain/validate.ts` (FR-005)
 - [X] T027 [US1] Implement the compose/recompute entry point in `lib/domain/build.ts` (depends on T024–T026; FR-006)
 - [X] T028 [US1] Load game data on the client via TanStack Query in `lib/data/useGameData.ts`
-- [X] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearPicker.tsx` (FR-001, FR-010)
+      - Built without TanStack Query: the bundle is statically imported and indexed in a `useMemo`, so there is nothing async to cache. The data chunk is ~87 kB gzipped (1015 kB raw). Revisit if data ever moves behind a fetch.
+- [X] T029 [P] [US1] Build gear picker components (weapon/armor/charm) with search+filter in `components/build/GearListbox.tsx` (FR-001, FR-010)
+      - The main gear slots use `GearListbox`: a custom accessible listbox (role=listbox, arrow/Enter keyboard nav) with rich rows — name, rarity chip, slot pips, stats, granted skills. The full list is **virtualized** (only in-view rows are in the DOM, fixed 46px height), so the 3544-item weapon list scrolls smoothly and stays light for assistive tech. Filter/narrow/sort logic is shared with the decoration dropdowns via `usePickerModel` (components/build/picker-model.ts).
+      - Baseline controls (category, sort, search) sit above the list; a **"More filters"** toggle reveals advanced filters — grants-skill, min-rarity, min-slot, and (weapons) element. The toggle badges the active-filter count and offers Clear.
+      - Sort options are per gear type: weapons by rarity/attack/affinity/slots/slot-value/name; armor by rarity/defense/slots/slot-value/name; charms by rarity/name. Backed by weapon attack/affinity/element and armor defense, added to the imported bundle.
 - [X] T030 [P] [US1] Build decoration slot editor in `components/build/DecorationSlots.tsx` (FR-005)
+      - Each slot reuses `GearPicker`, so it narrows by decoration size (size-4 first), sorts by rarity, and searches by name or granted skill — a size-4 slot otherwise offers all 404 decorations, 299 of them size-4 combo jewels. Slots are labelled per owning piece (`Weapon slot 1`, `Head slot 2`) to stay unique.
 - [X] T031 [P] [US1] Build skills + set-bonus results panel in `components/build/SkillsPanel.tsx` (FR-002–004)
 - [X] T032 [US1] Assemble the builder page wiring instant recompute + validity display in `app/build/page.tsx` (depends on T027–T031; FR-006, SC-005)
 
@@ -103,7 +114,8 @@ credentials rejected with a non-revealing error.
 ### Tests for User Story 4 (write first — must FAIL) ⚠️
 
 - [ ] T033 [P] [US4] E2E test for register / sign-in / sign-out + bad-credential rejection in `tests/e2e/auth.spec.ts` (FR-011, FR-012)
-- [ ] T034 [P] [US4] Integration test for account export + delete cascade in `tests/integration/account.test.ts` (FR-014)
+      - Blocked: needs a live Supabase Auth (GoTrue), which needs Docker + the Supabase CLI, or hosted-project credentials in `.env.local`. None are present, so this cannot be written and verified yet.
+- [X] T034 [P] [US4] Integration test for account export + delete cascade in `tests/integration/account.test.ts` (FR-014)
 
 ### Implementation for User Story 4
 
@@ -126,14 +138,14 @@ account cannot see it.
 
 ### Tests for User Story 2 (write first — must FAIL) ⚠️
 
-- [ ] T039 [P] [US2] Integration tests for loadouts CRUD + RLS owner-scoping in `tests/integration/loadouts.test.ts` (FR-013, FR-015–017)
-- [ ] T040 [P] [US2] E2E test for save/edit/rename/duplicate/delete/persist in `tests/e2e/loadouts.spec.ts` (SC-003)
+- [X] T039 [P] [US2] Integration tests for loadouts CRUD + RLS owner-scoping in `tests/integration/loadouts.test.ts` (FR-013, FR-015–017)
+- [X] T040 [P] [US2] E2E test for save/edit/rename/duplicate/delete/persist in `tests/e2e/loadouts.spec.ts` (SC-003)
 
 ### Implementation for User Story 2
 
 - [X] T041 [US2] Loadouts API (list/create/get/put/delete) in `app/api/v1/loadouts/route.ts` and `app/api/v1/loadouts/[id]/route.ts` with server-side `lib/domain` validation before persist (FR-015, FR-005)
 - [X] T042 [P] [US2] Duplicate endpoint in `app/api/v1/loadouts/[id]/duplicate/route.ts` (FR-016)
-- [X] T043 [P] [US2] Loadouts collection UI (list/open/rename/delete) in `app/loadouts/page.tsx` and `components/loadouts/`
+- [X] T043 [P] [US2] Loadouts collection UI (list/open/rename/delete) in `app/loadouts/page.tsx` (built inline; no `components/loadouts/` extraction)
 - [X] T044 [US2] Add "Save"/"Save as" from the builder wired to the loadouts API in `app/build/page.tsx` (FR-015)
 
 **Checkpoint**: US1 + US2 + US4 work independently; loadouts persist privately.
@@ -150,8 +162,8 @@ viewers can copy a shared build into their own collection.
 
 ### Tests for User Story 3 (write first — must FAIL) ⚠️
 
-- [ ] T045 [P] [US3] Integration tests for share create/resolve/revoke + copy in `tests/integration/shares.test.ts` (FR-018–021)
-- [ ] T046 [P] [US3] E2E test for read-only shared view + revoke + copy-to-own in `tests/e2e/share.spec.ts` (SC-004)
+- [X] T045 [P] [US3] Integration tests for share create/resolve/revoke + copy in `tests/integration/shares.test.ts` (FR-018–021)
+- [X] T046 [P] [US3] E2E test for read-only shared view + revoke + copy-to-own in `tests/e2e/share.spec.ts` (SC-004)
 
 ### Implementation for User Story 3
 
@@ -159,7 +171,7 @@ viewers can copy a shared build into their own collection.
 - [X] T048 [US3] Public resolver `GET /api/v1/shares/[token]` via `get_shared_loadout` in `app/api/v1/shares/[token]/route.ts` (FR-019)
 - [X] T049 [P] [US3] Copy endpoint `POST /api/v1/shares/[token]/copy` in `app/api/v1/shares/[token]/copy/route.ts` (FR-021)
 - [X] T050 [P] [US3] Public read-only shared build page in `app/share/[token]/page.tsx` (FR-019)
-- [X] T051 [US3] Share/revoke controls + copy action in `components/loadouts/ShareControls.tsx` (FR-018, FR-020, FR-021)
+- [X] T051 [US3] Share/revoke controls + copy action, built inline in `app/loadouts/page.tsx` (no `ShareControls.tsx` extraction) (FR-018, FR-020, FR-021)
 
 **Checkpoint**: Sharing works end-to-end and is revocable; manager remains usable without it.
 
@@ -175,7 +187,7 @@ cross-title mixing is possible.
 
 ### Tests for User Story 5 (write first — must FAIL) ⚠️
 
-- [ ] T052 [P] [US5] E2E test for title switching + cross-title isolation in `tests/e2e/titles.spec.ts` (FR-009)
+- [X] T052 [P] [US5] E2E test for title switching + cross-title isolation in `tests/e2e/titles.spec.ts` (FR-009)
 - [X] T053 [P] [US5] Unit test asserting registry/loader isolation (adding a title = data only) in `tests/unit/registry.test.ts` (SC-007)
 
 ### Implementation for User Story 5
@@ -191,12 +203,19 @@ cross-title mixing is possible.
 
 **Purpose**: Quality, correctness, and release-readiness across stories.
 
-- [ ] T056 [P] Handle stale/removed gear when opening a loadout after a data-version change (graceful notice) in `lib/data/loader.ts` and `components/loadouts/`
-- [ ] T057 [P] Performance check: verify instant (<100 ms) recompute on typical edits (SC-005) in `tests/unit/perf.test.ts`
-- [ ] T058 [P] Accessibility sweep (keyboard + axe) across build/save/share flows (SC-006)
+- [X] T056 [P] Handle stale/removed gear when opening a loadout after a data-version change (graceful notice) in `lib/data/stale.ts`, `app/build/page.tsx`, and `app/loadouts/page.tsx`
+      - Pure detection/pruning in `lib/data/stale.ts`. Opening a build with vanished gear now clears just that gear, keeps the rest, and explains why; the loadouts list flags stale saves. Previously it rendered a blank picker beside an `UNKNOWN_ENTITY` validation error.
+      - Exercised for real by the MHWorldData migration, which re-derived every entity id.
+- [X] T057 [P] Performance check: verify instant (<100 ms) recompute on typical edits (SC-005) in `tests/unit/perf.test.ts`
+      - Times `computeBuild` + `explainSkills` on a fully-equipped build against the real imported dataset (worst case). ~0.07 ms per recompute — 200 runs + the validity check complete in ~14 ms, far under the 100 ms bound.
+- [X] T058 [P] Accessibility sweep (keyboard + axe) across build/save/share flows (SC-006)
 - [ ] T059 Security/RLS review: confirm no cross-account access and shares are read-only + revocable (Principle IV)
-- [ ] T060 [P] Documentation: update `README.md` with setup + `import:mh-world` usage
-- [ ] T061 Run `quickstart.md` validation scenarios end-to-end and confirm all suites green
+      - RLS half done: found and fixed a hole where any signed-in user could read another user's private loadout by forging a `share_link` row and resolving it through the SECURITY DEFINER resolver (`supabase/migrations/0003_share_link_integrity.sql`). Now asserted by `tests/integration/{loadouts,shares,account}.test.ts`, which run the real migrations against PGlite.
+      - Remaining: review of the auth flows themselves, which rides with T033.
+- [X] T060 [P] Documentation: update `README.md` with setup + `import:mh-world` usage
+      - New `README.md`: local-mode quick start, optional Supabase setup, `import:mh-world` (provenance/NOTICE), the PGlite RLS test harness, and project structure.
+- [X] T061 Run `quickstart.md` validation scenarios end-to-end and confirm all suites green
+      - All suites green: 106 Vitest (unit + integration) + 44 Playwright (incl. axe), tsc + lint clean. `quickstart.md` reconciled with the real tree (npm not pnpm, integration `.test.ts` filenames, local-mode-without-Supabase, T033 auth e2e flagged pending).
 
 ---
 

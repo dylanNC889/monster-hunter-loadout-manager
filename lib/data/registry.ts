@@ -1,18 +1,21 @@
 import type { GameData, GameIndex } from '../domain/types';
 import { indexGameData } from '../domain/types';
-import { sampleMHWorld } from './sample';
+import { mhWorld } from '../../data/mh-world/current';
 import { sampleMHRise } from './rise';
 
 /**
  * The registry of supported titles. Each title is an isolated, self-contained data
  * set (FR-007/FR-009). Adding a title = add its data module + one entry here — no
  * changes to core logic (Principle V, SC-007).
+ *
+ * MH World is the imported, versioned bundle under `data/mh-world/` (regenerate
+ * with `npm run import:mh-world`). MH Rise is still a hand-written sample.
  */
-const TITLES: GameData[] = [sampleMHWorld, sampleMHRise];
+const TITLES: GameData[] = [mhWorld, sampleMHRise];
 
 const BY_ID: Record<string, GameData> = Object.fromEntries(TITLES.map((t) => [t.title.id, t]));
 
-export const DEFAULT_TITLE_ID = sampleMHWorld.title.id;
+export const DEFAULT_TITLE_ID = mhWorld.title.id;
 
 export interface TitleSummary {
   id: string;

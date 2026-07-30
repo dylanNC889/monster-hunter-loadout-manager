@@ -15,6 +15,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -89,6 +93,146 @@ a {
   }
 }
 
+/* Planner: materials table + per-piece breakdown */
+.mats {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+}
+.mats th,
+.mats td {
+  text-align: left;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.mats-qty {
+  width: 4rem;
+  white-space: nowrap;
+}
+.planner-pieces {
+  list-style: none;
+  padding: 0;
+}
+.planner-piece {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.planner-piece-name {
+  font-weight: 600;
+}
+.planner-piece-mats {
+  margin: 0.25rem 0 0 1rem;
+  color: var(--muted);
+}
+.source-details summary {
+  cursor: pointer;
+}
+.source-list {
+  margin: 0.3rem 0 0 1rem;
+  color: var(--muted);
+}
+.gating {
+  margin: 0.5rem 0 1rem;
+}
+.gating-summary {
+  margin-top: 0.35rem;
+}
+.piece-rank {
+  color: var(--muted);
+}
+.piece-rank.locked {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+/* Progress checklist */
+.progress-meter {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.2s ease;
+}
+.checklist-mats,
+.checklist-pieces {
+  list-style: none;
+  padding: 0;
+}
+.checklist-mats li,
+.checklist-pieces li {
+  padding: 0.2rem 0;
+}
+.checklist-mats li.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.checklist-mats label,
+.checklist-pieces label {
+  cursor: pointer;
+}
+
+/* Progression path */
+.progression-steps {
+  list-style: none;
+  padding: 0;
+}
+.progression-steps li {
+  padding: 0.35rem 0.6rem;
+  border-left: 3px solid var(--border);
+  margin: 0.2rem 0;
+}
+.progression-steps li.reached {
+  border-left-color: var(--ok);
+}
+.progression-steps li.next {
+  border-left-color: var(--warn);
+  background: rgba(232, 178, 58, 0.08);
+}
+.progression-rank {
+  font-weight: 600;
+}
+
+/* Sticky quick-nav to each gear piece; the page is tall once every slot is a
+   rich list. */
+.gear-jump {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.gear-jump a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--text);
+  white-space: nowrap;
+}
+.gear-jump a:hover,
+.gear-jump a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Keep an anchored section clear of the sticky jump bar. */
+.group,
+.armor-row {
+  scroll-margin-top: 3.75rem;
+}
+
 .builder-topline {
   display: flex;
   align-items: center;
@@ -118,6 +262,253 @@ a {
 
 .picker-label {
   font-weight: 600;
+}
+
+/* Category narrower + search box sit on one row above the item dropdown; they
+   stack on narrow screens rather than squeezing. */
+.picker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.picker-controls:empty {
+  display: none;
+}
+.picker-category,
+.picker-sort {
+  flex: 0 1 11rem;
+}
+.picker-controls .gear-search {
+  flex: 1 1 10rem;
+  margin-bottom: 0;
+}
+
+.picker-count {
+  align-self: flex-end;
+}
+
+/* Rich gear list (main gear slots) --------------------------------------------- */
+.gear-listbox {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  max-height: 20rem;
+  overflow-y: auto;
+  margin-top: 0.35rem;
+}
+.gear-listbox:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.gear-option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  /* Fixed height so the list can virtualize without measuring each row. */
+  height: 46px;
+  padding: 0 0.6rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  overflow: hidden;
+}
+.gear-option.none-option {
+  /* Italic (not dim) de-emphasises this: muted text fails AA contrast once the
+     row is selected and gets the accent wash. */
+  color: var(--text);
+  font-style: italic;
+}
+/* Hover and keyboard-active share the same subtle wash... */
+.gear-option:hover,
+.gear-option.active {
+  background: rgba(232, 147, 58, 0.1);
+}
+/* ...while the committed selection gets an accent rail so it stays distinct. */
+.gear-option.selected {
+  background: rgba(232, 147, 58, 0.16);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.gear-option-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.gear-option-name {
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+.gear-option-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+.gear-option-hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.gear-option-detail {
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* On a selected row the accent wash lifts the background enough that muted text
+   drops below AA contrast, so brighten the secondary text there. */
+.gear-option.selected .gear-option-detail,
+.gear-option.selected .gear-option-hint {
+  color: var(--text);
+}
+
+.rarity-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.rarity-chip.tier-1 { background: #3a4048; color: #cbd2dc; }
+.rarity-chip.tier-2 { background: #2f4a3a; color: #8fe0b4; }
+.rarity-chip.tier-3 { background: #34406b; color: #a9bcff; }
+.rarity-chip.tier-4 { background: #503a66; color: #d7b0ff; }
+.rarity-chip.tier-5 { background: #5c3320; color: #ffb27a; border-color: var(--accent); }
+
+.slot-pips {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+.slot-pip {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 3px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--text);
+}
+
+.gear-listbox-empty {
+  padding: 0.6rem;
+  margin: 0;
+}
+
+/* "More filters" toggle + advanced panel */
+.more-filters {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.more-filters.has-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-end;
+  margin-top: 0.35rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1 1 9rem;
+}
+.clear-filters {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Two-handle rarity range: two native range inputs stacked over a shared rail,
+   with only the thumbs interactive so both handles stay grabbable. */
+.rarity-range {
+  flex: 1 1 12rem;
+}
+.range-track {
+  position: relative;
+  height: 1.6rem;
+}
+.range-rail,
+.range-fill {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
+  border-radius: 2px;
+}
+.range-rail {
+  left: 0;
+  right: 0;
+  background: var(--panel-2);
+}
+.range-fill {
+  background: var(--accent);
+}
+.range-track input[type='range'] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1.6rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.range-track input[type='range']:focus-visible {
+  outline: none;
+}
+.range-track input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--panel);
+  cursor: pointer;
+}
+.range-track input[type='range']::-moz-range-thumb {
+  pointer-events: auto;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+.range-track input[type='range']:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--text);
+}
+.range-track input[type='range']:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--text);
 }
 
 select,
@@ -278,10 +669,14 @@ input[type='search'] {
   margin: 0.35rem 0 0.25rem 0.5rem;
 }
 
+/* Each slot now carries its own size/sort/search controls, so give it room to
+   breathe rather than squeezing several onto one line. */
 .deco-slot {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  flex: 1 1 22rem;
+  min-width: 16rem;
 }
 
 /* Results panel */

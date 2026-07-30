@@ -1,11 +1,11 @@
-import { indexGameData, type Selection } from '../domain/types';
-import { sampleMHWorld } from '../data/sample';
+import { type Selection } from '../domain/types';
+import { getGameIndex } from '../data/registry';
 import { validateSelection } from '../domain/validate';
 
 // Server-side validation reuses the SAME pure domain logic as the client, so a
 // build that fails slot-fit/validation can never be persisted (FR-005, FR-015).
-// Uses the bundled sample dataset until the real per-title data is loaded.
-const idx = indexGameData(sampleMHWorld);
+// The index is resolved per title, so a build is never validated against another
+// title's data (FR-009, T055).
 
 export interface LoadoutInput {
   name: string;
@@ -28,6 +28,9 @@ export function parseLoadoutInput(body: unknown): ParseResult {
   if (!titleId) errors.push('titleId is required');
   if (!b.selection || typeof b.selection !== 'object') errors.push('selection is required');
   if (errors.length) return { ok: false, errors };
+
+  const idx = getGameIndex(titleId);
+  if (!idx) return { ok: false, errors: [`Unknown titleId: ${titleId}`] };
 
   const selection = b.selection as Selection;
   const validation = validateSelection(selection, idx);

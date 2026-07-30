@@ -65,6 +65,43 @@ export type Database = {
         Update: { is_active?: boolean };
         Relationships: [];
       };
+      goal: {
+        Row: {
+          id: string;
+          owner_id: string;
+          title_id: string;
+          data_version: string | null;
+          name: string;
+          selection: Json;
+          collected: Json;
+          crafted: Json;
+          hunter_rank: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_id: string;
+          title_id: string;
+          data_version?: string | null;
+          name: string;
+          selection: Json;
+          collected?: Json;
+          crafted?: Json;
+          hunter_rank?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          name?: string;
+          data_version?: string | null;
+          selection?: Json;
+          collected?: Json;
+          crafted?: Json;
+          hunter_rank?: string | null;
+        };
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: {
