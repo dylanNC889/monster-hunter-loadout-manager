@@ -97,30 +97,134 @@ bowguns), comfort (Health Boost). **Curated:** dedicated **anti-Safi "peasant" s
 P1/R15 siege sets** in [safi-endgame.md](safi-endgame.md) (Safi-farming sections), and
 **Anti-Safi** in [charge-blade.md](charge-blade.md).
 
-## Kulve Taroth (siege), Raging Brachydios, Furious Rajang, AT elders, Namielle
+## Kulve Taroth (Master Rank siege)
 
-**Why they're hard:** tempered/arch-tempered HP + aggressive AI; not elemental checks, so the
-**general meta build plus comfort/element matching** handles them.
-**Build focus:** normal meta set + situational comfort (Health Boost 3, Divine Blessing, Blight/
-Elemental Resistance for the relevant element), element matching where it helps (Ice vs Rajang,
-Thunder/Ice vs Namielle, etc.), Partbreaker for tempered part farming.
-**Curated:** Charge Blade has explicit **Anti-Rajang, Anti-Kulve, Anti-Raging Brachy,
-Anti-Namielle** builds ([charge-blade.md](charge-blade.md) → Anti-monster). For other weapons,
-use the endgame-tier meta set (Fatalis > Safi > Steam per [endgame-tiers-crosscheck.md](endgame-tiers-crosscheck.md))
-and swap to the countering element.
+**Why it's hard:** a giant gold-plated, fire-dealing monster; the team must break **15+ parts
+before enrage**, and her ultimate collapses the cave ceiling. The MR quest ("Fury of El Dorado")
+is soloable but keeps the break-fest + relic-weapon-farming identity.
+- **Bring:** **Thunder** while she's gold-plated (fastest part-break), then swap to **Ice** for the
+  exposed body; **Sleep/Blast** excel in the final area. *(Game8 consensus; GameWith's MR hitzone
+  table lists this reversed — treat as a misread.)*
+- **Resist:** **Fire** (keep Fire Res ~20+ for the enrage floor / lava).
+- **Mantles:** Temporal / Evasion / Rocksteady.
+- **Skills (on your meta set):** **Partbreaker**, Health Boost 3, Fire Resistance ~20+, Agitator
+  (enrage), Bombardier (bomb the red-hot chest), Slinger Capacity 1 (two wall-slams pre-enrage).
+- **Must-do:** break 15+ parts before enrage; soften the **red-hot chest** with Large Barrel Bombs;
+  wall/boulder-slam for burst; dodge the ceiling-collapse ultimate (watch falling-rock shadows).
+- **Curated:** Charge Blade has an explicit **Anti-Kulve** build ([charge-blade.md](charge-blade.md)).
+  Other weapons: normal meta set + the above.
 
 ---
 
-## Coverage read-out
+## Arch-Tempered elder dragons
 
-| Hunt | Needs a real counter build? | What we have |
-|------|-----------------------------|--------------|
-| **Alatreon** | **Yes** (elemental check) | Element/Kjárr sets across most weapon files + full Anti-Alatreon (CB); general focus above |
-| **Fatalis** | Partly (survival skills on the meta set) | The per-weapon Fatalis meta files *are* the build; Anti-Fatalis ×6 (CB) |
-| **Safi'jiiva** | Farming sets | Anti-Safi + P1/R15 (safi-endgame.md), Anti-Safi (CB) |
-| **Raging Brachy / Rajang / Kulve / Namielle / AT elders** | No — meta + comfort | Explicit anti-builds for CB; general meta + element matching for the rest |
+Not elemental *checks* like Alatreon — each is your weapon's **meta set + a comfort/resistance
+template**: bring the weakness element, resist its damage type/blight, run the right mantle, add
+Health Boost 3. (AT Kushala / Nergigante / Vaal Hazak / Kirin / Teostra / Lunastra are base-game AT,
+fought at HR/early-MR; AT Velkhana / Namielle are the Iceborne MR ones.) No weapon has dedicated
+per-weapon AT screenshot builds except Charge Blade (Anti-Namielle).
 
-**Gap note:** dedicated *per-weapon* anti-Alatreon / anti-Fatalis screenshot builds only exist in
-full for **Charge Blade** (its guide included them). For the other 13 weapons this file gives the
-general focus + points at the element sets that serve the fight; the underlying build is the
-weapon's endgame-tier meta set with the element and survival skills swapped in.
+### AT Velkhana *(Iceborne MR — hardest AT)*
+- **Bring** Fire (Blast alt; Dragon+Elderseal 2nd) · **Resist** Ice (Ice Res ≥20 + Nulberries) ·
+  **Mantle** Iceproof (primary) + Temporal · **Skills** Health Boost 3, Divine Blessing, Coalescence,
+  Tool Specialist 5, Earplugs · **Must-do** dodge *inside* the ice-pillar circle; **clutch the tail**
+  to ride the 360° one-shot laser; topple via slinger-to-face + breaking ice armour. 30-min DPS cap.
+
+### AT Namielle *(Iceborne MR)*
+- **Bring** Fire (Blast 2nd) · **Resist** Water **and** Thunder (both blights) · **Mantle** Temporal +
+  Waterproof (restores mobility on the flooded floor) / Thunderproof · **Skills** Health Boost 3,
+  Coalescence, Guard Up (blocking weapons — the dive can't be fully blocked) · **Must-do**
+  superman-dive the guard-breaking dive attack; expect the flooded-floor phase (no ranged on its
+  water-cloaked hide).
+
+### AT Teostra
+- **Bring** Ice (Water 2nd) · **Resist** Fire + Blast · **Mantle** Fireproof + Temporal/Vitality ·
+  **Skills** Health Boost 3, Stun Resistance 3, Guard Up · **Must-do** survive **Supernova**
+  (Guard-Up block / superman-dive / Flash Pod — save ~4 flashes); Cool Drinks; break horns; exploit
+  Turf War. *(Game8: Fire Res skippable at Iceborne gear; GameWith calls it mandatory.)*
+
+### AT Kushala Daora
+- **Bring** Thunder (Dragon+Elderseal 2nd) · **Resist** none elemental — beat the **wind pressure**
+  aura via **Wind Negate (Windproof 5) OR Rocksteady Mantle** (partial Wind Resist is a trap) ·
+  **Mantle** Rocksteady + Temporal (charged breath) · **Skills** Health Boost 3, Earplugs · **Must-do**
+  strip the enrage wind aura by hammering the **head** / Elderseal.
+
+### AT Nergigante
+- **Bring** Thunder (Dragon 2nd) · **Resist** none elemental (physical + wind) — favour Defense/Health ·
+  **Mantle** Temporal (auto-dodges the one-shot Dive Bomb) + Rocksteady · **Skills** Earplugs 5,
+  Quick Sheath 3, Health Boost 3, Evade Window · **Must-do** **break the white spikes fast** — the
+  Dive Bomb only fires once all spikes go black (Partbreaker doesn't work on spikes).
+
+### AT Vaal Hazak
+- **Bring** Fire (Dragon fails on unbroken parts) · **Resist** **Effluvium** via **Effluvia
+  Resistance 3** (negates the HP-halving miasma) — not an elemental blight · **Mantle** Temporal /
+  Health Booster — **never Rocksteady** (multi-hit combos + halved HP = death) · **Skills** Effluvia
+  Res 3, Health Boost, Earplugs 5 · **Must-do** hit head/tail (start uncovered); Area-14 collapsible
+  rocks; Nulberries; flash works only once.
+
+### AT Kirin
+- **Bring** Fire (or Elderseal/Dragon to strip its coat) · **Resist** Thunder (Thunder Res ≥20 or
+  Thunderblight) · **Mantle** Thunderproof (primary) + Temporal · **Skills** Health Boost 3, Thunder
+  Resistance, **Mind's Eye** (hits bounce off the enraged lightning coat) · **Must-do** break the
+  **horn**; sleep + Mega Barrel Bombs; small fast target, immune to traps.
+
+### AT Lunastra
+- **Bring** Ice (Dragon 2nd) — **never Fire** · **Resist** Fire (+ blastblight); Fire Res as high as
+  possible · **Mantle** Fireproof + Rocksteady (Hellflare wind) · **Skills** Health Boost 3, Fire
+  Resistance, Windproof 5, Divine Blessing · **Must-do** the persistent **blue-fire floor** chips HP
+  and blocks ammo — Cool Drink + Astera Jerky + Farcaster; the double-pulse Super Nova (esp. bonded
+  with Teostra) can one-shot the party (Dung Pods don't separate them).
+
+---
+
+## Other special hard Master-Rank hunts
+
+### Furious Rajang
+- **Bring** Ice · **Resist** Thunder/Thunderblight · **Mantle** Temporal + Evasion · **Skills** Health
+  Boost 3, Stun Resistance 3, Earplugs 5, Tremor Resistance, Mind's Eye (bounce in Rampage) ·
+  **Must-do** in **Rampage Mode** hit the **head** (not the tail) to end it; **Shock Traps don't work**
+  (Pitfall does); don't attempt without endgame armour.
+
+### Raging Brachydios
+- **Bring** Ice (Water 2nd) · **Resist** Blast + Fire (defence ~900+) · **Mantle** Fireproof + Temporal ·
+  **Skills** Health Boost 3, Blast Resistance 3, Stun Resistance 3, **Earplugs 5** (critical) ·
+  **Must-do** never touch reddened parts / ground slime; final phase traps you in **Area 15 (no
+  Farcaster/Traps)** — restock before it, and Earplugs survives the roar that detonates all slime.
+
+### Frostfang Barioth
+- **Bring** Fire (Thunder 2nd) · **Resist** Ice (Ice Res 20, or Blight Resistance 3) · **Mantle**
+  Iceproof + Rocksteady (neither stops the frozen ground) · **Skills** Health Boost, **Partbreaker**,
+  Earplugs 5, Stun Resistance 3 · **Must-do** break the **head/fangs twice** to shorten the icy
+  breath; Torch Pods melt ground ice, Nulberries cure Iceblight, Hot Drink for the cold.
+  *(Its own armour grants Frostcraft; the how-to-beat sources don't cover that interaction.)*
+
+### Ruiner Nergigante
+- **Bring** Dragon (Blast strong 2nd) · **Resist** physical + **Bleed** (Bleed Resistance 3 / Astera
+  Jerky) · **Mantle** Temporal + Rocksteady · **Skills** Health Boost, Bleed Resistance 3, Evade
+  Window, Earplugs 5 · **Must-do** the metal spikes **don't regrow** — break the white arm spikes to
+  cut damage/projectiles; attack from sides/rear (front is a spike AoE); dive the dive-bomb.
+
+---
+
+## Coverage read-out (all weapons)
+
+| Hunt | Counter type | Coverage |
+|------|-------------|----------|
+| **Alatreon** | Elemental DPS check — real counter build | 7 melee armour sets ([anti-alatreon-builds.md](anti-alatreon-builds.md)) + CB Anti-Alatreon ×4 + per-weapon element sets (ranged) |
+| **Fatalis** | DPS + survival check | All 14 weapons' Fatalis meta files *are* the build + survival template + strategy + CB Anti-Fatalis ×6 |
+| **Safi'jiiva** | Siege / farming | Anti-Safi + P1/R15 build cards (safi-endgame.md, ~13 weapons) + CB Anti-Safi |
+| **Kulve Taroth** | Siege / break-fest | Per-monster template (Thunder→Ice, Partbreaker, Fire Res) + CB Anti-Kulve |
+| **AT Velkhana/Namielle/Teostra/Kushala/Nergigante/Vaal Hazak/Kirin/Lunastra** | Comfort/resistance template on meta set | Per-monster templates above (all weapons) + CB Anti-Namielle |
+| **Furious Rajang / Raging Brachy / Frostfang Barioth / Ruiner Nerg** | Comfort/resistance template on meta set | Per-monster templates above (all weapons) + CB Anti-Rajang / Anti-Raging-Brachy |
+
+**How to read "all weapons":** Alatreon and Fatalis have genuine dedicated build data (armour sets /
+meta files) because they're hard *checks*. Kulve, the Arch-Tempered elders, and the special MR hunts
+are **not** elemental/DPS checks — the community (and this file) covers them as a **per-monster
+counter template** (bring element, resist blight, mantle, comfort skills, mechanic) layered on
+**each weapon's existing endgame meta set** ([endgame-tiers-crosscheck.md](endgame-tiers-crosscheck.md)
+for which set per weapon). That is the real, complete answer — there are no per-weapon anti-Kulve /
+anti-AT build albums to transcribe, so none are fabricated here. Charge Blade is the one weapon with
+explicit screenshot anti-builds for several of these ([charge-blade.md](charge-blade.md)).
+
+Sources for the templates: GameWith "How to Beat / Weakness & Tips" and Game8 "Weakness and Strategy"
+pages per monster (cross-checked; source disagreements flagged inline).

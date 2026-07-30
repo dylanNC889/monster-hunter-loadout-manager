@@ -50,12 +50,14 @@ weapon, but not per-slot decorations or damage read-outs like the screenshot-sou
 - **`progression.md`** is the backbone for the *rank* axis: craftable "poverty" builds
   gated by MR star level, 11 weapons (Bow/Charge Blade/Dual Blades were text-only on
   that source and are covered by their own files). Each build carries its star gate.
-- **`hard-hunt-builds.md`** indexes the toughest fights (Alatreon, Fatalis, Safi, tempered/AT
-  elders): per hunt, the build focus (counter skills / element) and which already-curated builds
-  serve it. Alatreon is the only true elemental counter-check; Fatalis needs survival skills on
-  the meta set + a DPS-check strategy; the rest are meta + comfort. Charge Blade is the only weapon
-  with a full per-weapon anti-monster screenshot matrix; other weapons get the general focus + set
-  pointers.
+- **`hard-hunt-builds.md`** is the master counter-build reference for every hard hunt — Alatreon,
+  Fatalis, Safi, Kulve Taroth, all 8 Arch-Tempered elders (Velkhana/Namielle/Teostra/Kushala/
+  Nergigante/Vaal Hazak/Kirin/Lunastra), and the special MR hunts (Furious Rajang, Raging Brachy,
+  Frostfang Barioth, Ruiner Nergigante). Each hunt gives a per-monster counter template (bring
+  element / resist blight / mantle / survival skills / mechanic) that applies to **all weapons** on
+  top of the weapon's meta set, plus pointers to dedicated builds where they exist. Alatreon/Fatalis
+  are real build-data checks; Kulve/AT/specials are template-on-meta-set (no per-weapon albums exist
+  to transcribe). Charge Blade is the only weapon with explicit screenshot anti-builds for several.
 - **`anti-alatreon-builds.md`** — 7 dedicated melee anti-Alatreon armour sets (Boodendorf/
   r/MonsterHunterMeta), across craftable / Safi / Kjárr gear tiers, element-swappable, with the
   skill-priority for clearing the elemental DPS check. Text-sourced (armour + skills + affinity,
