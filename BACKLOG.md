@@ -29,3 +29,35 @@ Sketch / open questions to flesh out:
   planner ("set as goal"). Checkpoints on two axes: rank/star level and story
   milestone (monster beaten). Source guides collected in
   [docs/build-progression-sources.md](docs/build-progression-sources.md).
+  *(Now specified/planned as Feature 003 — see `specs/003-build-progression-guides/`.)*
+
+## Planner (Feature 002) — fix + enhancement (reported 2026-07-30)
+
+### BUG: checking a material/piece doesn't mark it acquired
+Reported: ticking the checklist doesn't actually record acquisition.
+Triage (2026-07-30): the domain + local-mode handler read as correct —
+`app/plan/[goalId]/page.tsx` `toggleMaterial` sets `collected[itemId] = required`
+and `updateGoal(localStorage, …)` persists `progress` faithfully. **The concrete
+gap: the entire `/plan` UI is localStorage-only and NEVER calls the cloud progress
+endpoint `PATCH /api/v1/goals/[id]/progress`** (grep: no UI fetch to it). So for a
+**signed-in / cloud goal**, progress marking isn't wired at all (and the local-only
+detail page likely can't load a cloud goal). Most consistent with the report if the
+user is signed in.
+- **Fix (later):** start with a **regression test** (constitution II: bug fix →
+  failing test first). Reproduce in the actual mode used (local vs cloud). Wire the
+  cloud path: `persistProgress` should `PATCH /api/v1/goals/[id]/progress` when the
+  goal is cloud-owned (and the detail page should load cloud goals), mirroring how
+  loadouts handle dual local/cloud persistence. If it also fails in local mode,
+  debug the `setGoal`→`computeProgress` re-render there.
+
+### ENHANCEMENT: partial-material slider ("3 of 5")
+Show/record having *some* of a material, not just all-or-nothing.
+- **Good news:** the data model already supports it — `GoalProgress.collected` is
+  `Record<itemId, number>` (a quantity), and `computeProgress` already derives
+  `collected`/`remaining`/`percent` from it (`lib/domain/planner/progress.ts`). So
+  this is **mostly a UI change**: replace the binary checkbox in
+  `components/planner/Checklist.tsx` with a quantity control (slider/stepper, 0..required)
+  bound to `collected[itemId]`, showing `N/required`. Swap `onToggleMaterial(itemId,
+  done)` for `onSetMaterialQty(itemId, qty)` in `app/plan/[goalId]/page.tsx`. The
+  progress meter already sums `min(qty, collected)`, so it updates for free. Do this
+  together with the bug fix (both touch the same progress path).
