@@ -106,20 +106,20 @@ story has an e2e test.
 **Goal**: Ordered path along an axis with a clear "next".
 **Independent test**: Switching rank↔story reorders checkpoints into an unbroken path with the next step highlighted.
 
-- [ ] T031 [P] [US6] e2e test `tests/e2e/guides-progression-path.spec.ts` (axis switch reorders; unbroken LR→MR-endgame path; "next" highlighted) [SC-005]
-- [ ] T032 [US6] Progression-path view (axis switch + ordered path + current/next indicator) in `app/guides/[weapon]/page.tsx` + `components/guides/`
+- [X] T031 [P] [US6] e2e test `tests/e2e/guides-progression-path.spec.ts` (axis switch reorders; unbroken LR→MR-endgame path; "next" highlighted) [SC-005]
+- [X] T032 [US6] Progression-path view (axis switch + ordered path + current/next indicator) in `app/guides/[weapon]/page.tsx` + `components/guides/`
 
 ---
 
 ## Phase 9: Polish & cross-cutting
 
-- [ ] T033 [P] Accessibility pass (Playwright + axe) across all guides flows — WCAG 2.1 AA (keyboard, labels, contrast)
-- [ ] T034 [P] Attribution: per-build source + title/version display and the © Capcom notice on guides content; update `NOTICE` if needed — **with an automated e2e assertion that the © Capcom/attribution notice renders on guides content** (satisfies FR-016 under Principle II) [FR-016]
-- [ ] T035 [P] Verify code-split (FR-017/SC-006): manager and planner pages do not fetch `guides.json` (network/bundle check)
-- [ ] T036 [P] Multi-title check (SC-007): adding a title needs only its `guides.json` (+ any supplement) — no schema or `lib/domain/guides` change
-- [ ] T037 Review the import gap report (FR-015): confirm 0 unresolved gear for MHW:IB (supplement covers Buff Chest α+ / Adept Stormslinger); document any genuinely-partial builds
-- [ ] T038 [P] Performance (SC-001): browsing and opening a build render < 100 ms client-side from the bundle
-- [ ] T039 [P] Docs: point `docs/curated-builds/README.md` + `docs/build-progression-sources.md` at the shipped bundle; note the D9 supplement
+- [X] T033 [P] Accessibility pass (Playwright + axe) across all guides flows — WCAG 2.1 AA (keyboard, labels, contrast)
+- [X] T034 [P] Attribution: per-build source + title/version display and the © Capcom notice on guides content; update `NOTICE` if needed — **with an automated e2e assertion that the © Capcom/attribution notice renders on guides content** (satisfies FR-016 under Principle II) [FR-016]
+- [X] T035 [P] Verify code-split (FR-017/SC-006): manager and planner pages do not fetch `guides.json` (network/bundle check)
+- [X] T036 [P] Multi-title check (SC-007): adding a title needs only its `guides.json` (+ any supplement) — no schema or `lib/domain/guides` change
+- [X] T037 Review the import gap report (FR-015): confirm 0 unresolved gear for MHW:IB (supplement covers Buff Chest α+ / Adept Stormslinger); document any genuinely-partial builds
+- [X] T038 [P] Performance (SC-001): browsing and opening a build render < 100 ms client-side from the bundle
+- [X] T039 [P] Docs: point `docs/curated-builds/README.md` + `docs/build-progression-sources.md` at the shipped bundle; note the D9 supplement
 
 ---
 

@@ -1,11 +1,15 @@
 # Curated builds — extracted source data
 
 Raw build data transcribed from the guides in
-[../build-progression-sources.md](../build-progression-sources.md), for the future
-**Build Progression Guides** feature (see [../../BACKLOG.md](../../BACKLOG.md)). These
-are working transcriptions with attribution, **not** the final shipped dataset — Feature
-003's spec/data-model will restructure them into versioned, per-title reference JSON
-(same discipline as the gear/planner bundles). Everything here is Monster Hunter: World
+[../build-progression-sources.md](../build-progression-sources.md), the **source** for the
+**Build Progression Guides** feature (Feature 003, now shipped — see
+[../../specs/003-build-progression-guides/](../../specs/003-build-progression-guides/)). These
+are the working transcriptions with attribution; `scripts/import-data/guides.ts` transforms them
+into the versioned, per-title reference bundle shipped at
+`data/mh-world/mhwd-be73622/guides.json` (386 builds + 16 counter-guidance + 34 checkpoints,
+Ajv-validated against `data/schema/guides.schema.json`, **0 unresolved gear**). Event/collab gear
+MHWorldData omits (Buff Chest α+, Adept Stormslinger) is supplied additively by the D9 supplement
+`data/mh-world/mhwd-be73622/gamedata-supplement.json`. Everything here is Monster Hunter: World
 (Iceborne); the game data is © Capcom (see [../../NOTICE](../../NOTICE)).
 
 Transcribed via image analysis of set-builder screenshots (imgur albums enumerated

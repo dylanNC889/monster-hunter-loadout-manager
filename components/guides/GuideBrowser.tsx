@@ -89,19 +89,28 @@ export function GuideBrowser() {
           })}
         </ul>
       ) : (
-        <ul className="guide-checkpoints">
+        // US6: an ordered progression path — numbered steps, earliest → endgame, each
+        // pointing at what comes next.
+        <ol className="guide-checkpoints progression-path">
           {groups.length === 0 && <li className="muted small">No curated builds on this axis yet.</li>}
-          {groups.map((g) => (
+          {groups.map((g, i) => (
             <li key={g.checkpoint.id} className="guide-group">
-              <h3>{g.checkpoint.label}</h3>
+              <h3>
+                <span className="step-num">Step {i + 1}</span> {g.checkpoint.label}
+              </h3>
               {g.builds.length === 0 ? (
                 <p className="muted small gap">No curated build at this checkpoint.</p>
               ) : (
                 <BuildCards builds={g.builds} />
               )}
+              <p className="next-step muted small">
+                {i < groups.length - 1
+                  ? `next → ${groups[i + 1]!.checkpoint.label}`
+                  : 'endgame — the top of this path.'}
+              </p>
             </li>
           ))}
-        </ul>
+        </ol>
       )}
     </div>
   );

@@ -1,9 +1,12 @@
 # Build Progression Guide — Source Material
 
-Reference sources for the future **Build Progression Guides** feature (see
-[../BACKLOG.md](../BACKLOG.md)): a standalone, curated, per-weapon build-progression
-section that feeds the builder and the planner. Curated data will be transcribed
-from these guides (with attribution).
+Reference sources for the **Build Progression Guides** feature (Feature 003, now shipped —
+see [../specs/003-build-progression-guides/](../specs/003-build-progression-guides/)): a
+standalone, curated, per-weapon build-progression section that feeds the builder and the
+planner. The curated transcriptions (in [curated-builds/](curated-builds/), attribution
+preserved) are transformed by `scripts/import-data/guides.ts` into the shipped read-only bundle
+`data/mh-world/mhwd-be73622/guides.json`, with event/collab gaps covered additively by the D9
+supplement `data/mh-world/mhwd-be73622/gamedata-supplement.json`.
 
 > **Extraction status (complete):** every source below has been transcribed into
 > [curated-builds/](curated-builds/) (~250+ builds, all 14 weapons + base game +
