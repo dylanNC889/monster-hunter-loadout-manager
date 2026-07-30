@@ -53,8 +53,13 @@ weapon, but not per-slot decorations or damage read-outs like the screenshot-sou
 - **`hard-hunt-builds.md`** indexes the toughest fights (Alatreon, Fatalis, Safi, tempered/AT
   elders): per hunt, the build focus (counter skills / element) and which already-curated builds
   serve it. Alatreon is the only true elemental counter-check; Fatalis needs survival skills on
-  the meta set; the rest are meta + comfort. Charge Blade is the only weapon with a full per-weapon
-  anti-monster screenshot matrix; other weapons get the general focus + element-set pointers.
+  the meta set + a DPS-check strategy; the rest are meta + comfort. Charge Blade is the only weapon
+  with a full per-weapon anti-monster screenshot matrix; other weapons get the general focus + set
+  pointers.
+- **`anti-alatreon-builds.md`** — 7 dedicated melee anti-Alatreon armour sets (Boodendorf/
+  r/MonsterHunterMeta), across craftable / Safi / Kjárr gear tiers, element-swappable, with the
+  skill-priority for clearing the elemental DPS check. Text-sourced (armour + skills + affinity,
+  no per-slot decos). Ranged anti-Alatreon uses the per-weapon element sets already curated.
 - **`dual-blades.md`** and the **anti-monster** section of `charge-blade.md` are the
   richest *story-milestone* data (builds anchored to "post-Alatreon", "Anti-Fatalis
   post-clear", etc.).

@@ -32,6 +32,10 @@ you break the horn). A pure-raw build cannot reliably clear it.
 - Example armour core (Game8): Brachydium Helm β+ / Kaiser Mail β+ / Kaiser Vambraces β+ /
   Kaiser Coil β+ / Kulve Taroth's Wrath β+, with a Kjárr element weapon.
 
+**Dedicated anti-Alatreon build sets:** see [anti-alatreon-builds.md](anti-alatreon-builds.md) —
+7 melee armour sets (craftable / Safi / Kjárr tiers), element-swappable, built to clear the DPS
+check comfortably.
+
 **Curated builds that serve this hunt (element sets already transcribed):**
 - Bow — "Alatreon Commandment" Dragon set ([bow.md](bow.md)); Charge Blade — **Anti-Alatreon**
   Defensive/Offensive × Ice/Fire, 4 builds ([charge-blade.md](charge-blade.md) → Anti-monster).
@@ -60,6 +64,19 @@ enraged 100% of the time, the fight will highly likely end in failure."*
   Fatalis/meta weapon. Sword & Shield / GS / LS snipe the head; Switch Axe ZSD-spams the head;
   HBG wants Spread + a shield.
 - Mechanics: focus the **head** for horn breaks and free windows; keep it enraged.
+
+**Survival-skill template** (layer onto any weapon's meta set): Fire Resistance ≥ 20 *(or Blight
+Resistance if you can't reach it)*, Health Boost 3, Divine Blessing, Partbreaker (horn),
+Heavy Artillery (cannons / ballista / Dragonator support), Tool Specialist (Temporal Mantle),
+Clutch Claw Boost; Dragon element (Alatreon weapons) where element matters.
+
+**Fight is a hard DPS check** — pacing target: into **phase 2 by ~7 min**, **phase 3 by ~15 min**
+(of the 30). Break the **head/horn** to weaken the fire attacks. A reliable first-kill route
+(u/Hattemis, [Ol' Reliable soloing guide](https://www.reddit.com/r/MonsterHunterMeta/comments/j3xrz9/a_small_guide_to_soloing_fatalis_using_ol_reliable/)):
+**LBG Aquashot sticky spam** — cannon opener (both cannons + a wall-slam ≈ guaranteed topple, ~5k),
+Evade Extender 3 for the phase-3 AoEs, paralysis Palico + Vigorwasp, and the Dragonator (~6.6k) in
+phase 3. Ranged keeps you clear of the cone breath; melee (GS/LS snipe the head, Switch Axe ZSD the
+head) trades that for staying under his slow melee.
 
 **Curated builds that serve this hunt:** the **per-weapon Fatalis-tier files are literally the
 "beat Fatalis" meta** — [greatsword.md](greatsword.md), [longsword.md](longsword.md),

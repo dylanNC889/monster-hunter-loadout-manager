@@ -134,3 +134,21 @@ per-weapon albums. They form a natural checkpoint ladder for Feature 003:
 Shared reference resources these threads cite (data-pipeline aids, not builds): Mathalos
 Nest Discord, Weapon Attack Tables + General Data Sheet (Google Sheets), Kiranico, PoEDB,
 robomeche MHW-Database, wiki-db armor set search, mhwleaderboards.
+
+## Hard-hunt / counter builds (extracted 2026-07-30)
+
+For the toughest hunts. Index + guidance in [curated-builds/hard-hunt-builds.md](curated-builds/hard-hunt-builds.md);
+dedicated anti-Alatreon build sets in [curated-builds/anti-alatreon-builds.md](curated-builds/anti-alatreon-builds.md).
+- **Alatreon** (the one true elemental counter-check): [Various melee builds vs Alatreon — u/Boodendorf, r/MonsterHunterMeta](https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/)
+  → [Google Doc](https://docs.google.com/document/d/1Oi5kqf0TU9trhGVgUwkmNPtHlZY_r-D1wuOJOSPHw2o/edit)
+  (7 melee armour sets, craftable/Safi/Kjárr tiers, element-swappable). Mechanic reference:
+  Game8 [Alatreon Counterbuilds & Counter Skills](https://game8.co/games/Monster-Hunter-World/archives/314349).
+  Ranged anti-Alatreon = the per-weapon element sets already curated (LBG "Alatreon Dominator",
+  Bow "Alatreon Commandment", etc.).
+- **Fatalis** (DPS + survival check, not an elemental check): the per-weapon Fatalis-tier meta
+  files *are* the builds; add the survival template (Game8 [Fatalis Counterbuilds & Counter Skills](https://game8.co/games/Monster-Hunter-World/archives/314321):
+  Fire Res ≥20 / Blight Res, Health Boost, Divine Blessing, Partbreaker, Heavy Artillery, Tool
+  Specialist) + soloing strategy ([Ol' Reliable, u/Hattemis](https://www.reddit.com/r/MonsterHunterMeta/comments/j3xrz9/a_small_guide_to_soloing_fatalis_using_ol_reliable/)).
+  Charge Blade has explicit Anti-Fatalis builds in `charge-blade.md`.
+- Reddit browser path still works (chrome-devtools + DDG cookie hop); Google Doc pulled via
+  `export?format=txt`.
