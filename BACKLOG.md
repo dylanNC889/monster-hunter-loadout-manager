@@ -65,3 +65,18 @@ Show/record having *some* of a material, not just all-or-nothing.
 ## Guide section (future)
 
 Idea captured 2026-07-30: add a "guide section". To expand on later.
+
+## Feature 003 guides — follow-ups (2026-07-30)
+
+- **Parse the marquee counters** (Alatreon, Fatalis, Safi'jiiva, Kulve Taroth): the
+  target-monster axis currently covers only the 12 compact AT/special templates in
+  `hard-hunt-builds.md`. Alatreon/Fatalis/Safi/Kulve use longer prose sections there (and
+  Alatreon has dedicated melee sets in `anti-alatreon-builds.md`) — parse them into
+  CounterGuidance + concrete anti-builds. Alatreon is the #1 counter fight, so highest value.
+- **Story-axis + CB anti-monster in the import transform:** parse `dual-blades.md` (true
+  story-stage data) and the Charge-Blade anti-monster matrix in `charge-blade.md`; currently
+  the story axis is derived coarsely from rank tier and CB isn't parsed.
+
+## Improve builds (future)
+
+Idea captured 2026-07-30: "improve builds". To expand on later.
