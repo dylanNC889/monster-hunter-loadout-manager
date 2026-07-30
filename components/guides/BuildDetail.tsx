@@ -4,17 +4,20 @@ import Link from 'next/link';
 import { DEFAULT_TITLE_ID, getGameIndex } from '../../lib/data/registry';
 import { getGuides } from '../../lib/data/guides';
 import { ARMOR_SLOTS } from '../../lib/domain/types';
-import type { GuideBuild, GearRef } from '../../lib/domain/guides/types';
+import type { GameIndex, SkillGrant } from '../../lib/domain/types';
+import type { GearRef } from '../../lib/domain/guides/types';
 
-/** US2: full details of one recommended build — gear, decorations, skills, set
- *  bonuses, checkpoints, fidelity, and source attribution. Full vs partial is shown
- *  honestly (FR-006); unresolved gear is flagged, not hidden (FR-015). */
+/** US2: full details of one recommended build — gear, decorations (with the skills each
+ *  jewel grants), skills, set bonuses, checkpoints, fidelity, and source attribution.
+ *  Descriptive detail (weapon stats, per-piece innate skills, jewel→skill) is derived
+ *  from the resolved gamedata entity, so it's complete for all resolved gear. Full vs
+ *  partial is shown honestly (FR-006); unresolved gear is flagged, not hidden (FR-015). */
 export function BuildDetail({ buildId }: { buildId: string }) {
   const bundle = getGuides(DEFAULT_TITLE_ID);
   const idx = getGameIndex(DEFAULT_TITLE_ID);
   const build = bundle?.builds.find((b) => b.id === buildId);
 
-  if (!bundle || !build) {
+  if (!bundle || !build || !idx) {
     return (
       <p>
         Build not found. <Link href="/guides">← Back to guides</Link>
@@ -22,19 +25,26 @@ export function BuildDetail({ buildId }: { buildId: string }) {
     );
   }
 
-  const gearName = (kind: 'weapon' | 'armor' | 'charm', ref: GearRef): string => {
-    if (!ref.refId || !idx) return ref.label;
-    const m = kind === 'weapon' ? idx.weapon : kind === 'charm' ? idx.charm : idx.armor;
-    return m.get(ref.refId)?.name ?? ref.label;
+  const grantsText = (grants: SkillGrant[] | undefined, i: GameIndex): string =>
+    (grants ?? []).map((g) => `${i.skill.get(g.skillId)?.name ?? g.skillId} ${g.level}`).join(', ');
+  // A decoration shown with the skill(s) it grants, so jewel names aren't a mystery.
+  const decoText = (refId: string | undefined, fallback: string): string => {
+    const d = refId ? idx.decoration.get(refId) : undefined;
+    if (!d) return fallback;
+    const skills = d.skills.map((g) => idx.skill.get(g.skillId)?.name ?? g.skillId).join('/');
+    return skills ? `${d.name} → ${skills}` : d.name;
   };
-  const decoName = (refId: string | undefined, fallback: string): string =>
-    (refId && idx?.decoration.get(refId)?.name) || fallback;
+  const decoList = (decos: { refId?: string; name: string }[] | undefined) =>
+    decos && decos.length > 0 ? decos.map((dd) => decoText(dd.refId, dd.name)).join(', ') : '';
 
   const checkpoints = build.checkpointIds
     .map((id) => bundle.checkpoints.find((c) => c.id === id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const uncertain = new Set(build.attribution.uncertainFields ?? []);
   const flag = (field: string) => (uncertain.has(field) ? <span className="muted small"> (uncertain)</span> : null);
+
+  const w = build.weapon.refId ? idx.weapon.get(build.weapon.refId) : undefined;
+  const weaponName = (ref: GearRef) => (ref.refId && idx.weapon.get(ref.refId)?.name) || ref.label;
 
   return (
     <article className="build-detail">
@@ -57,44 +67,42 @@ export function BuildDetail({ buildId }: { buildId: string }) {
       <h2>Gear</h2>
       <ul className="build-gear">
         <li>
-          <strong>Weapon:</strong> {gearName('weapon', build.weapon)}
-          {build.weapon.element ? <span className="badge small"> {build.weapon.element}</span> : null}
+          <strong>Weapon:</strong> {weaponName(build.weapon)}
+          {w?.element ? <span className="badge small"> {w.element}</span> : null}
           {build.weapon.unresolved ? <span className="badge small warn"> not in data</span> : null}
-          {typeof build.weapon.attack === 'number' || typeof build.weapon.affinity === 'number' ? (
+          {w ? (
             <span className="muted small">
-              {' '}
-              ·{typeof build.weapon.attack === 'number' ? ` Raw ${build.weapon.attack}` : ''}
-              {typeof build.weapon.affinity === 'number' ? ` ${build.weapon.affinity}% affinity` : ''}
+              {typeof w.attack === 'number' ? ` · Raw ${w.attack}` : ''}
+              {typeof w.affinity === 'number' ? ` · ${w.affinity}% affinity` : ''}
             </span>
           ) : null}
           {build.weapon.swappableElement ? (
             <span className="muted small"> · element swappable ({build.weapon.swappableElement})</span>
           ) : null}
-          {build.weapon.decorations && build.weapon.decorations.length > 0 ? (
-            <span className="muted small"> — {build.weapon.decorations.map((d) => decoName(d.refId, d.name)).join(', ')}</span>
+          {decoList(build.weapon.decorations) ? (
+            <span className="muted small"> — {decoList(build.weapon.decorations)}</span>
           ) : null}
           {build.weapon.augments ? <div className="muted small">{build.weapon.augments}</div> : null}
         </li>
         {ARMOR_SLOTS.map((slot) => {
           const a = build.armor.find((x) => x.slot === slot);
           if (!a) return null;
+          const piece = a.refId ? idx.armor.get(a.refId) : undefined;
+          const innate = piece ? grantsText(piece.skills, idx) : a.pieceSkills;
           return (
             <li key={slot}>
-              <strong style={{ textTransform: 'capitalize' }}>{slot}:</strong> {gearName('armor', a)}
+              <strong style={{ textTransform: 'capitalize' }}>{slot}:</strong>{' '}
+              {piece?.name ?? a.label}
               {a.unresolved ? <span className="badge small warn"> not in data</span> : null}
-              {a.pieceSkills ? <span className="muted small"> ({a.pieceSkills})</span> : null}
-              {a.decorations && a.decorations.length > 0 ? (
-                <span className="muted small">
-                  {' '}
-                  — {a.decorations.map((d) => decoName(d.refId, d.name)).join(', ')}
-                </span>
-              ) : null}
+              {innate ? <span className="muted small"> ({innate})</span> : null}
+              {decoList(a.decorations) ? <span className="muted small"> — {decoList(a.decorations)}</span> : null}
             </li>
           );
         })}
         {build.charm ? (
           <li>
-            <strong>Charm:</strong> {gearName('charm', build.charm)}
+            <strong>Charm:</strong>{' '}
+            {(build.charm.refId && idx.charm.get(build.charm.refId)?.name) || build.charm.label}
             {build.charm.unresolved ? <span className="badge small warn"> not in data</span> : null}
           </li>
         ) : null}

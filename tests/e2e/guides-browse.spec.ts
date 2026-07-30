@@ -17,10 +17,16 @@ test('browse builds by weapon and checkpoint on the rank axis, with gaps shown',
   await expect(page.locator('.guide-group .gap').first()).toBeVisible();
 });
 
-test('empty axes are shown honestly, not faked', async ({ page }) => {
+test('story and target-monster axes are populated', async ({ page }) => {
   await page.goto('/guides');
   await page.getByLabel('Weapon').selectOption({ label: 'Great Sword' });
+
+  // Story milestone axis: builds grouped by story beat.
   await page.getByRole('radio', { name: 'Story milestone' }).check();
-  // Story axis has no curated builds in this bundle version — shown as such.
-  await expect(page.getByText(/No curated builds on this axis/i)).toBeVisible();
+  await expect(page.locator('.guide-group h3').first()).toBeVisible();
+  await expect(page.locator('.build-card a').first()).toBeVisible();
+
+  // Target monster axis: each hard hunt shows its counter guidance (how to fight it).
+  await page.getByRole('radio', { name: 'Target monster' }).check();
+  await expect(page.getByText('counter guidance').first()).toBeVisible();
 });

@@ -94,7 +94,24 @@ const CHECKPOINTS: Checkpoint[] = [
   { id: 'rank-endgame-safi', axis: 'rank', order: 120, label: "Safi'jiiva endgame", rankTier: 'MR', endgameTier: 'safi' },
   { id: 'rank-endgame-fatalis', axis: 'rank', order: 130, label: 'Fatalis endgame', rankTier: 'MR', endgameTier: 'fatalis' },
 ];
-const COUNTER_CHECKPOINTS: Checkpoint[] = []; // filled from hard-hunt-builds.md
+// Story-milestone axis: each curated tier maps to a story beat, so a build is reachable
+// by "where am I in the story" as well as by rank.
+const STORY_CHECKPOINTS: Checkpoint[] = [
+  { id: 'story-hr-clear', axis: 'story', order: 20, label: 'Cleared High Rank (Xeno’jiiva)', milestone: 'xenojiiva' },
+  { id: 'story-mr-early', axis: 'story', order: 40, label: 'Early Master Rank', milestone: 'mr-early' },
+  { id: 'story-mr-story', axis: 'story', order: 50, label: 'Master Rank story', milestone: 'mr-story' },
+  { id: 'story-ib-endgame', axis: 'story', order: 80, label: 'Iceborne endgame (Steam-launch)', milestone: 'ib-endgame' },
+  { id: 'story-post-alatreon', axis: 'story', order: 90, label: 'Post-Alatreon (Safi era)', milestone: 'alatreon' },
+  { id: 'story-post-fatalis', axis: 'story', order: 100, label: 'Post-Fatalis (final)', milestone: 'fatalis' },
+];
+const STORY_BY_TIER: Record<string, string> = {
+  'base-game': 'story-hr-clear',
+  transitional: 'story-mr-early',
+  progression: 'story-mr-story',
+  steam: 'story-ib-endgame',
+  safi: 'story-post-alatreon',
+  fatalis: 'story-post-fatalis',
+};
 
 // --- markdown build-card parsing ------------------------------------------------
 interface RawCard {
@@ -264,11 +281,12 @@ function makeBuild(
     }
   }
 
+  const story = STORY_BY_TIER[ctx.tier];
   return {
     id,
     name: card.heading,
     weaponId: ctx.weaponId,
-    checkpointIds: ctx.checkpointIds,
+    checkpointIds: story ? [...ctx.checkpointIds, story] : ctx.checkpointIds,
     fidelity: ctx.fidelity,
     weapon: {
       refId: wRef ?? undefined,
@@ -292,6 +310,12 @@ function makeBuild(
 
 function slug(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+}
+function monsterLabel(s: string): string {
+  return s
+    .split('-')
+    .map((w) => (w === 'at' ? 'AT' : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(' ');
 }
 function read(file: string): string {
   return readFileSync(join(CURATED, file), 'utf8');
@@ -385,8 +409,30 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
-  // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks)
+  // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks), and a
+  //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
+  //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays
+  //    honest — most monsters carry Counter Guidance (guidance-only) per the spec (FR-009).
   const counterGuidance = parseCounterGuidance();
+  const counterCheckpoints: Checkpoint[] = counterGuidance.map((cg) => ({
+    id: `counter-${cg.targetMonster}`,
+    axis: 'counter',
+    label: monsterLabel(cg.targetMonster),
+    targetMonster: cg.targetMonster,
+    archTempered: cg.archTempered,
+  }));
+  const counterBySlug = new Map(counterCheckpoints.map((c) => [c.targetMonster!, c.id]));
+  for (const b of builds) {
+    const m = /\banti[- ]?([a-z' ]+)/i.exec(b.name);
+    if (!m) continue;
+    const s = slug(m[1]!.trim());
+    for (const [mon, cpId] of counterBySlug) {
+      if (s && (s.includes(mon) || mon.includes(s))) {
+        if (!b.checkpointIds.includes(cpId)) b.checkpointIds.push(cpId);
+        break;
+      }
+    }
+  }
 
   const bundle: GuidesBundle = {
     title: { id: 'mh-world', name: 'Monster Hunter: World', dataVersion: GAMEDATA_VERSION },
@@ -396,7 +442,7 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
       license: 'Game data © Capcom; bundled for a non-commercial personal tool. See NOTICE.',
     },
     weapons: WEAPONS,
-    checkpoints: [...CHECKPOINTS, ...COUNTER_CHECKPOINTS],
+    checkpoints: [...CHECKPOINTS, ...STORY_CHECKPOINTS, ...counterCheckpoints],
     builds,
     counterGuidance,
   };

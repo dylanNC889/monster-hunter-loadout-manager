@@ -10,7 +10,7 @@ import {
   checkpointsForAxis,
   buildsForMonster,
 } from '../../lib/domain/guides/checkpoints';
-import type { CheckpointAxis } from '../../lib/domain/guides/types';
+import type { CheckpointAxis, CounterGuidance } from '../../lib/domain/guides/types';
 
 const AXES: { id: CheckpointAxis; label: string }[] = [
   { id: 'rank', label: 'Rank / star' },
@@ -65,20 +65,22 @@ export function GuideBrowser() {
       </div>
 
       {axis === 'counter' ? (
-        // Counter axis: builds are grouped per target monster; also link the monster page.
+        // Counter axis: per target monster, the counter guidance (how to fight it) plus any
+        // weapon-specific anti-builds. Most monsters carry guidance only (FR-009).
         <ul className="guide-checkpoints">
           {counterMonsters.map((cp) => {
+            const guidance = bundle.counterGuidance.find((g) => g.targetMonster === cp.targetMonster);
             const builds = buildsForMonster(bundle, cp.targetMonster ?? '').filter(
               (b) => b.weaponId === weaponId,
             );
             return (
               <li key={cp.id} className="guide-group">
                 <h3>{cp.label}</h3>
-                {builds.length === 0 ? (
-                  <p className="muted small gap">No curated build for this weapon.</p>
-                ) : (
-                  <BuildCards builds={builds} />
-                )}
+                {guidance ? <CounterGuidancePanel g={guidance} /> : null}
+                {builds.length > 0 ? <BuildCards builds={builds} /> : null}
+                {!guidance && builds.length === 0 ? (
+                  <p className="muted small gap">No counter data for this weapon.</p>
+                ) : null}
               </li>
             );
           })}
@@ -98,6 +100,43 @@ export function GuideBrowser() {
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+function CounterGuidancePanel({ g }: { g: CounterGuidance }) {
+  return (
+    <div className="counter-guidance">
+      <p className="badge small">counter guidance</p>
+      <dl className="counter-grid">
+        <dt>Bring</dt>
+        <dd>{g.bringElement.map((e) => e.element).join(' / ')}</dd>
+        {g.resist ? (
+          <>
+            <dt>Resist</dt>
+            <dd>{g.resist.notes ?? [...(g.resist.elements ?? []), ...(g.resist.blights ?? [])].join(', ')}</dd>
+          </>
+        ) : null}
+        {g.mantles && g.mantles.length ? (
+          <>
+            <dt>Mantles</dt>
+            <dd>{g.mantles.join(', ')}</dd>
+          </>
+        ) : null}
+        {g.keySkills && g.keySkills.length ? (
+          <>
+            <dt>Key skills</dt>
+            <dd>{g.keySkills.map((s) => (s.level ? `${s.name} ${s.level}` : s.name)).join(', ')}</dd>
+          </>
+        ) : null}
+        {g.mechanic ? (
+          <>
+            <dt>Must-do</dt>
+            <dd>{g.mechanic}</dd>
+          </>
+        ) : null}
+      </dl>
+      <p className="muted small">Source: {g.attribution.source}</p>
     </div>
   );
 }
