@@ -1,13 +1,15 @@
 <!-- SPECKIT START -->
 # Monster Hunter Loadout Manager — Agent Context
 
-**Active plan**: [specs/002-build-planner/plan.md](specs/002-build-planner/plan.md)
+**Active plan**: [specs/003-build-progression-guides/plan.md](specs/003-build-progression-guides/plan.md)
 (spec, research, data-model, contracts, and quickstart live alongside it in
-`specs/002-build-planner/`). Feature 001 (loadout manager) is built; its plan is at
-`specs/001-loadout-manager/plan.md`. Feature 002 (build planner) is an optional,
-code-split companion that reuses the 001 stack — planner reference data (recipes,
-items, sources, quests) is a separate per-title bundle; goals + progress are private
-(RLS / browser-local); the planner's correctness core lives in `lib/domain/planner/`.
+`specs/003-build-progression-guides/`). Features 001 (loadout manager) and 002 (build planner) are
+built; their plans are at `specs/001-loadout-manager/plan.md` and `specs/002-build-planner/plan.md`.
+Feature 003 (build progression guides) is an optional, code-split `/guides` section that reuses the
+001/002 stack — guide content is a separate read-only per-title `guides.json` bundle (builds +
+counter guidance + checkpoints), its correctness core lives in `lib/domain/guides/`, and its two
+hand-offs reuse existing paths ("open in builder" = builder draft seed; "set as goal" = a Feature
+002 goal). No new user-data tables. Curated source material is in `docs/curated-builds/`.
 
 ## Stack (see plan.md / research.md for rationale)
 - **App**: single full-stack Next.js (App Router, React + TypeScript); versioned REST API under `/api/v1`.
