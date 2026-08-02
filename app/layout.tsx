@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/build">Builder</Link>
               <Link href="/loadouts">My Loadouts</Link>
               <Link href="/plan">Planner</Link>
+              <Link href="/guides">Guides</Link>
             </nav>
           </header>
           <main className="site-main">{children}</main>

@@ -1,0 +1,40 @@
+{
+  "note": "Event/collab gear that is referenced by curated Feature-003 guide builds but is ABSENT from MHWorldData source_data at every commit (verified against be73622 and master: no Buff armor/set, no Stormslinger weapon). Kept as a separate, additive supplement so the MHWorldData import (gamedata.json) stays reproducible and this hand-sourced data is clearly attributable. Merged on top of gamedata.json (same schema) for guides gear resolution / open-in-builder. New stable ids only — no existing id is changed, so Features 001/002 are unaffected.",
+  "provenance": {
+    "source": "Community wikis (Fextralife) — https://monsterhunterworld.wiki.fextralife.com",
+    "sourceVersion": "manual-supplement-2026-07-30",
+    "reason": "MHWorldData omits event/collab/bonus gear; these entries are referenced by curated guide builds.",
+    "license": "Game data © Capcom, not covered by MHWorldData's MIT build-code license; bundled for a non-commercial personal tool. See NOTICE."
+  },
+  "armor": [
+    {
+      "id": "mhw-armor-supp-buff-chest-alpha-plus",
+      "name": "Buff Chest α+",
+      "slot": "chest",
+      "decorationSlots": [1, 1, 1],
+      "skills": [
+        { "skillId": "mhw-skill-agitator", "level": 3 },
+        { "skillId": "mhw-skill-fortify", "level": 1 }
+      ],
+      "setId": "mhw-set-supp-buff-body-alpha-plus",
+      "setName": "Buff Body α+",
+      "rarity": 11,
+      "defense": 154,
+      "rank": "master",
+      "supplement": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "mhw-weapon-supp-adept-stormslinger",
+      "name": "Adept Stormslinger",
+      "type": "light-bowgun",
+      "slots": [4],
+      "skills": [],
+      "rarity": 12,
+      "attack": 416,
+      "affinity": 0,
+      "supplement": true
+    }
+  ]
+}
