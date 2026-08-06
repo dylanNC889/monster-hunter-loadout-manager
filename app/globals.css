@@ -169,11 +169,28 @@ a {
 }
 .checklist-mats li.done {
   color: var(--muted);
+}
+.checklist-mats li.done .mat-name {
   text-decoration: line-through;
 }
-.checklist-mats label,
 .checklist-pieces label {
   cursor: pointer;
+}
+.checklist-mats label {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(5rem, 12rem) auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+.checklist-mats input[type='range'] {
+  width: 100%;
+  cursor: pointer;
+}
+.checklist-mats .mat-count {
+  min-width: 3.2rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* Progression path */

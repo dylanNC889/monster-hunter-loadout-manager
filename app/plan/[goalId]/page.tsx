@@ -10,7 +10,7 @@ import { describeMissing, findMissingEntities } from '../../../lib/data/stale';
 import { computeRequirements } from '../../../lib/domain/planner/requirements';
 import { resolveSources } from '../../../lib/domain/planner/sources';
 import { computeGating, computeProgression } from '../../../lib/domain/planner/gating';
-import { computeProgress } from '../../../lib/domain/planner/progress';
+import { computeProgress, setCollected } from '../../../lib/domain/planner/progress';
 import { MaterialsTable } from '../../../components/planner/MaterialsTable';
 import { GatingControls } from '../../../components/planner/GatingControls';
 import { ProgressionPath } from '../../../components/planner/ProgressionPath';
@@ -59,13 +59,10 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
     persistProgress({ ...goal.progress, hunterRank: rank });
   }
 
-  function toggleMaterial(itemId: string, done: boolean) {
+  function setMaterialQty(itemId: string, qty: number) {
     if (!goal || !req) return;
     const required = req.totals.find((t) => t.itemId === itemId)?.qty ?? 0;
-    persistProgress({
-      ...goal.progress,
-      collected: { ...goal.progress.collected, [itemId]: done ? required : 0 },
-    });
+    persistProgress(setCollected(goal.progress, itemId, qty, required));
   }
 
   function toggleCraft(gearId: string, crafted: boolean) {
@@ -147,7 +144,7 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
             <Checklist
               summary={summary}
               gearName={gearName}
-              onToggleMaterial={toggleMaterial}
+              onSetMaterialQty={setMaterialQty}
               onToggleCraft={toggleCraft}
             />
           )}

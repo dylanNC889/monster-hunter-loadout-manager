@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { indexPlannerData, type GoalProgress, type PlannerData } from '../../lib/domain/planner/types';
 import { computeRequirements } from '../../lib/domain/planner/requirements';
-import { computeProgress } from '../../lib/domain/planner/progress';
+import { computeProgress, setCollected } from '../../lib/domain/planner/progress';
 import type { Selection } from '../../lib/domain/types';
 
 // T030 / FR-012: remaining requirements and overall completion from collected
@@ -67,5 +67,39 @@ describe('computeProgress', () => {
   it('is 100% for a build with nothing to craft', () => {
     const empty = computeRequirements({ weapon: null, armor: {}, charm: null }, idx);
     expect(computeProgress(empty, progress({})).percent).toBe(100);
+  });
+});
+
+// Partial-material quantity (backlog enhancement — "3 of 5"): the checklist slider
+// records HAVING SOME of a material, not just all-or-nothing.
+describe('setCollected', () => {
+  it('records a partial quantity, immutably', () => {
+    const p0 = progress({ collected: { 'mhw-item-iron-ore': 1 } });
+    const p1 = setCollected(p0, 'mhw-item-iron-ore', 3, 10);
+    expect(p1.collected['mhw-item-iron-ore']).toBe(3);
+    // Input is not mutated.
+    expect(p0.collected['mhw-item-iron-ore']).toBe(1);
+    // Progress reflects the partial amount.
+    expect(computeProgress(req, p1).materials.find((m) => m.itemId === 'mhw-item-iron-ore'))
+      .toMatchObject({ collected: 3, remaining: 7, done: false });
+  });
+
+  it('clamps to 0..required and floors fractional input', () => {
+    const p = progress({});
+    expect(setCollected(p, 'mhw-item-iron-ore', -2, 10).collected['mhw-item-iron-ore']).toBe(0);
+    expect(setCollected(p, 'mhw-item-iron-ore', 99, 10).collected['mhw-item-iron-ore']).toBe(10);
+    expect(setCollected(p, 'mhw-item-iron-ore', 3.7, 10).collected['mhw-item-iron-ore']).toBe(3);
+  });
+
+  it('preserves other materials and crafted pieces', () => {
+    const p0 = progress({ collected: { 'mhw-item-machalite-ore': 2 }, crafted: ['mhw-armor-10'] });
+    const p1 = setCollected(p0, 'mhw-item-iron-ore', 5, 10);
+    expect(p1.collected['mhw-item-machalite-ore']).toBe(2);
+    expect(p1.crafted).toEqual(['mhw-armor-10']);
+  });
+
+  it('tolerates missing collected map', () => {
+    const p1 = setCollected({ crafted: [] } as unknown as GoalProgress, 'mhw-item-iron-ore', 4, 10);
+    expect(p1.collected['mhw-item-iron-ore']).toBe(4);
   });
 });

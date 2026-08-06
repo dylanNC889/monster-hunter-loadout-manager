@@ -34,6 +34,21 @@ export interface ProgressSummary {
   complete: boolean;
 }
 
+/**
+ * Record how many of `itemId` the hunter has, clamped to 0..required and floored
+ * (whole items). Pure: returns a new GoalProgress, leaving the input untouched —
+ * this backs the checklist's partial-quantity slider ("3 of 5").
+ */
+export function setCollected(
+  progress: GoalProgress,
+  itemId: string,
+  qty: number,
+  required: number,
+): GoalProgress {
+  const clamped = Math.max(0, Math.min(required, Math.floor(qty)));
+  return { ...progress, collected: { ...(progress.collected ?? {}), [itemId]: clamped } };
+}
+
 export function computeProgress(req: Requirements, progress: GoalProgress): ProgressSummary {
   const collected = progress.collected ?? {};
   const crafted = progress.crafted ?? [];

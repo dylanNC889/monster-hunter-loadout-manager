@@ -2,38 +2,83 @@ import { test, expect } from '@playwright/test';
 import { pickGear } from './gear';
 import { expectNoA11yViolations } from './axe';
 
-/** US5: mark materials collected, watch completion update, and confirm it persists. */
-test('mark materials collected and track completion', async ({ page }) => {
+async function makeGoal(page: import('@playwright/test').Page, name: string) {
   await page.goto('/build');
   await pickGear(page, 'Head', 'Bazel Helm α');
-  await page.getByLabel('Loadout name').fill('Progress Goal');
+  await page.getByLabel('Loadout name').fill(name);
   await page.getByRole('button', { name: 'Set as goal' }).click();
-
   await page.goto('/plan');
-  await page.getByRole('link', { name: 'Progress Goal (goal)' }).click();
+  await page.getByRole('link', { name: `${name} (goal)` }).click();
+}
+
+/** US5: mark materials collected via the quantity slider, watch completion update,
+ *  and confirm it persists. */
+test('mark materials collected and track completion', async ({ page }) => {
+  await makeGoal(page, 'Progress Goal');
 
   const meter = page.getByRole('progressbar', { name: 'Materials collected' });
   await expect(meter).toHaveAttribute('aria-valuenow', '0');
 
-  // Check off the first material in the checklist.
+  // Drag the first material's slider to full.
   const firstMat = page.locator('.checklist-mats li').first();
-  await firstMat.getByRole('checkbox').check();
+  const slider = firstMat.getByRole('slider');
+  const max = (await slider.getAttribute('max')) ?? '1';
+  await slider.fill(max);
   await expect(firstMat).toHaveClass(/done/);
   // Completion moves off zero.
   await expect(meter).not.toHaveAttribute('aria-valuenow', '0');
 
   // Persists on reload (browser-local).
   await page.reload();
-  await expect(page.locator('.checklist-mats li').first().getByRole('checkbox')).toBeChecked();
+  await expect(page.locator('.checklist-mats li').first().getByRole('slider')).toHaveValue(max);
+});
+
+/** Backlog enhancement: record PARTIAL quantities ("3 of 5"), not just all-or-nothing. */
+test('records a partial material quantity and persists it', async ({ page }) => {
+  await makeGoal(page, 'Partial Goal');
+
+  // Find a material that needs more than one, so a partial count is meaningful.
+  const rows = page.locator('.checklist-mats li');
+  const n = await rows.count();
+  let target = rows.first();
+  let max = '2';
+  for (let i = 0; i < n; i++) {
+    const m = (await rows.nth(i).getByRole('slider').getAttribute('max')) ?? '1';
+    if (Number(m) > 1) {
+      target = rows.nth(i);
+      max = m;
+      break;
+    }
+  }
+
+  await target.getByRole('slider').fill('1');
+  await expect(target.getByRole('slider')).toHaveValue('1');
+  await expect(target.locator('.mat-count')).toHaveText(/^1\//);
+  expect(Number(max)).toBeGreaterThan(1); // the count reads "1/<max>", max > 1
+  // Partial => not done, but the meter has moved off zero.
+  await expect(target).not.toHaveClass(/done/);
+  const meter = page.getByRole('progressbar', { name: 'Materials collected' });
+  await expect(meter).not.toHaveAttribute('aria-valuenow', '0');
+  await expect(meter).not.toHaveAttribute('aria-valuenow', '100');
+
+  await page.reload();
+  await expect(target.getByRole('slider')).toHaveValue('1');
+});
+
+/** Regression for the reported bug: checking a PIECE as crafted must stick (and persist). */
+test('checking a piece marks it crafted and persists', async ({ page }) => {
+  await makeGoal(page, 'Craft Goal');
+
+  const firstPiece = page.locator('.checklist-pieces li').first().getByRole('checkbox');
+  await firstPiece.check();
+  await expect(firstPiece).toBeChecked();
+
+  await page.reload();
+  await expect(page.locator('.checklist-pieces li').first().getByRole('checkbox')).toBeChecked();
 });
 
 test('the goal detail (materials, sources, gating, checklist) has no a11y violations', async ({ page }) => {
-  await page.goto('/build');
-  await pickGear(page, 'Head', 'Bazel Helm α');
-  await page.getByLabel('Loadout name').fill('A11y Goal');
-  await page.getByRole('button', { name: 'Set as goal' }).click();
-  await page.goto('/plan');
-  await page.getByRole('link', { name: 'A11y Goal (goal)' }).click();
+  await makeGoal(page, 'A11y Goal');
   await expect(page.getByRole('heading', { name: 'Total materials' })).toBeVisible();
   await expectNoA11yViolations(page);
 });

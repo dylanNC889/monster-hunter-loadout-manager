@@ -33,7 +33,14 @@ Sketch / open questions to flesh out:
 
 ## Planner (Feature 002) — fix + enhancement (reported 2026-07-30)
 
-### BUG: checking a material/piece doesn't mark it acquired
+### BUG: checking a material/piece doesn't mark it acquired — RIGHT-SIZED 2026-08-06
+**Resolution (2026-08-06):** browser-local persistence works and is now locked by
+regression e2e — materials, **partial** quantities, and the **piece-crafted** toggle all
+persist across reload (`tests/e2e/plan-progress.spec.ts`). The misleading `/plan` copy that
+promised account sync ("or your account when signed in") was corrected to browser-local
+truth. The genuine remaining gap — goals/progress never reach a signed-in user's account —
+is carved out as its own future feature (see **Cloud goal sync** below).
+
 Reported: ticking the checklist doesn't actually record acquisition.
 Triage (2026-07-30): the domain + local-mode handler read as correct —
 `app/plan/[goalId]/page.tsx` `toggleMaterial` sets `collected[itemId] = required`
@@ -50,8 +57,14 @@ user is signed in.
   loadouts handle dual local/cloud persistence. If it also fails in local mode,
   debug the `setGoal`→`computeProgress` re-render there.
 
-### ENHANCEMENT: partial-material slider ("3 of 5")
+### ENHANCEMENT: partial-material slider ("3 of 5") — DONE 2026-08-06
 Show/record having *some* of a material, not just all-or-nothing.
+**Done (2026-08-06):** `setCollected` pure helper (unit-tested in
+`tests/unit/planner-progress.test.ts`) + a 0..required range slider in
+`components/planner/Checklist.tsx` bound to `collected[itemId]` showing `N/required`, wired
+via an `onSetMaterialQty` handler in `app/plan/[goalId]/page.tsx`. The progress meter already
+summed `min(qty, required)`, so it reflects partial counts for free. e2e covers set-partial +
+persist-on-reload.
 - **Good news:** the data model already supports it — `GoalProgress.collected` is
   `Record<itemId, number>` (a quantity), and `computeProgress` already derives
   `collected`/`remaining`/`percent` from it (`lib/domain/planner/progress.ts`). So
@@ -61,6 +74,18 @@ Show/record having *some* of a material, not just all-or-nothing.
   done)` for `onSetMaterialQty(itemId, qty)` in `app/plan/[goalId]/page.tsx`. The
   progress meter already sums `min(qty, collected)`, so it updates for free. Do this
   together with the bug fix (both touch the same progress path).
+
+## Cloud goal sync (future feature) — carved out 2026-08-06
+
+Goals + acquisition progress are currently **browser-local only**. The server side already
+exists — `app/api/v1/goals/**` (create/list/get/update/**progress**) and the RLS-scoped
+`goal` table (`supabase/migrations/0004_goals.sql`) — but **no client code calls it**; every
+creation path uses `createGoal(window.localStorage, …)` and the detail page reads localStorage.
+
+To ship account-backed goals (cross-device, survives cleared storage), promote to a
+`specs/NNN-*` feature: make goal create/list/load/progress auth-aware (cloud when signed in,
+localStorage when signed out), mirroring how loadouts already do dual local/cloud persistence,
+plus a one-time local→cloud migration on sign-in. Start with a failing test per Principle II.
 
 ## Guide section (future)
 
