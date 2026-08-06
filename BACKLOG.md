@@ -76,6 +76,16 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
 - **Story-axis + CB anti-monster in the import transform:** parse `dual-blades.md` (true
   story-stage data) and the Charge-Blade anti-monster matrix in `charge-blade.md`; currently
   the story axis is derived coarsely from rank tier and CB isn't parsed.
+- **Missing decorations on some builds (reported 2026-08-06):** some build progression
+  builds are missing bits — certain decorations aren't being shown in the guide build detail.
+  Not yet triaged; investigate where decos drop out (parse in `scripts/import-data/guides.ts`
+  vs. render in `components/guides/BuildDetail.tsx`).
+
+### Coverage gaps in build data (reported 2026-08-06)
+Not yet triaged.
+- **Charge Blade / Dual Blades:** no builds (besides Safi'jiiva) show up on the rank/star filter.
+- **Light Bowgun / Heavy Bowgun / Gunlance:** no builds besides Fatalis.
+- **Alatreon:** a lot of Alatreon builds missing — big breakpoint fight, so high value.
 
 ## Improve builds (future)
 
