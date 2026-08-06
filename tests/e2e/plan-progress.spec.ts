@@ -71,15 +71,21 @@ test('checking a piece marks it crafted, ticks off its materials, and persists',
   const meter = page.getByRole('progressbar', { name: 'Materials collected' });
   await expect(meter).toHaveAttribute('aria-valuenow', '0');
 
+  // Baseline: the "materials still needed" list is present.
+  await expect(page.locator('table.mats')).toBeVisible();
+
   const firstPiece = page.locator('.checklist-pieces li').first().getByRole('checkbox');
   await firstPiece.check();
   await expect(firstPiece).toBeChecked();
-  // Crafting the piece auto-collects its materials → the meter moves off zero.
+  // Crafting the piece auto-collects its materials → the meter moves off zero AND the
+  // materials-still-needed list shrinks (here the sole piece empties it entirely).
   await expect(meter).not.toHaveAttribute('aria-valuenow', '0');
+  await expect(page.getByText(/Everything is gathered/)).toBeVisible();
 
-  // Un-crafting removes those materials again.
+  // Un-crafting removes those materials again → the list comes back.
   await firstPiece.uncheck();
   await expect(meter).toHaveAttribute('aria-valuenow', '0');
+  await expect(page.locator('table.mats')).toBeVisible();
 
   // Re-craft, and confirm both the tick and the materials persist across reload.
   await firstPiece.check();
@@ -90,6 +96,6 @@ test('checking a piece marks it crafted, ticks off its materials, and persists',
 
 test('the goal detail (materials, sources, gating, checklist) has no a11y violations', async ({ page }) => {
   await makeGoal(page, 'A11y Goal');
-  await expect(page.getByRole('heading', { name: 'Total materials' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Materials still needed' })).toBeVisible();
   await expectNoA11yViolations(page);
 });

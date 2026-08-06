@@ -47,6 +47,12 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
     () => (req && goal ? computeProgress(req, goal.progress) : null),
     [req, goal],
   );
+  // What's still needed per material (required − collected), so the materials list
+  // shrinks as pieces are crafted or materials gathered.
+  const remainingByItem = useMemo(
+    () => Object.fromEntries((summary?.materials ?? []).map((m) => [m.itemId, m.remaining])),
+    [summary],
+  );
 
   function persistProgress(progress: GoalProgress) {
     if (!goal) return;
@@ -153,7 +159,14 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
               onToggleCraft={toggleCraft}
             />
           )}
-          <MaterialsTable totals={totals} pieces={req.pieces} gating={gating ?? undefined} gearName={gearName} />
+          <MaterialsTable
+            totals={totals}
+            pieces={req.pieces}
+            gating={gating ?? undefined}
+            gearName={gearName}
+            remainingByItem={remainingByItem}
+            craftedGearIds={new Set(goal.progress.crafted)}
+          />
         </>
       ) : null}
     </section>

@@ -25,18 +25,29 @@ export function MaterialsTable({
   pieces,
   gating,
   gearName,
+  remainingByItem,
+  craftedGearIds,
 }: {
   totals: MaterialWithSources[];
   pieces: PieceRequirement[];
   gating?: GoalGating;
   gearName: (gearId: string) => string;
+  /** Still-needed qty per item (required − collected). When given, the list shows what's
+   *  left to gather and dynamically shrinks as pieces are crafted / materials gathered. */
+  remainingByItem?: Record<string, number>;
+  /** Pieces already crafted — struck through in the by-piece breakdown. */
+  craftedGearIds?: Set<string>;
 }) {
   const gatingByGear = new Map((gating?.pieces ?? []).map((p) => [p.gearId, p]));
+  const qtyOf = (m: MaterialWithSources) => remainingByItem?.[m.itemId] ?? m.qty;
+  const outstanding = totals.filter((m) => qtyOf(m) > 0).length;
   return (
     <div className="planner-requirements">
-      <h2>Total materials</h2>
+      <h2>Materials still needed</h2>
       {totals.length === 0 ? (
         <p className="muted">Nothing to craft — this build has no craftable materials.</p>
+      ) : outstanding === 0 && remainingByItem ? (
+        <p className="badge ok">Everything is gathered — ready to craft the rest!</p>
       ) : (
         <table className="mats">
           <thead>
@@ -47,9 +58,11 @@ export function MaterialsTable({
             </tr>
           </thead>
           <tbody>
-            {totals.map((m) => (
-              <tr key={m.itemId}>
-                <td className="mats-qty">{m.qty}×</td>
+            {totals.map((m) => {
+              const qty = qtyOf(m);
+              return (
+              <tr key={m.itemId} className={qty === 0 ? 'done' : ''}>
+                <td className="mats-qty">{qty === 0 ? '✓' : `${qty}×`}</td>
                 <td>{m.name}</td>
                 <td>
                   {!m.hasSource ? (
@@ -68,7 +81,8 @@ export function MaterialsTable({
                   )}
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       )}
@@ -76,7 +90,7 @@ export function MaterialsTable({
       <h2>By piece</h2>
       <ul className="planner-pieces">
         {pieces.map((p) => (
-          <li key={p.gearId} className="planner-piece">
+          <li key={p.gearId} className={`planner-piece${craftedGearIds?.has(p.gearId) ? ' done' : ''}`}>
             <span className="planner-piece-name">{gearName(p.gearId)}</span>
             {(() => {
               const g = gatingByGear.get(p.gearId);

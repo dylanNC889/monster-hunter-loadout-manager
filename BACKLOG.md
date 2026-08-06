@@ -79,7 +79,11 @@ persist-on-reload.
 Ticking a piece as crafted now auto-collects that piece's material quantities (and
 un-ticking removes them), since crafting a piece means you gathered its materials. Pure
 `applyCraftedMaterials` helper (additive/symmetric, clamped 0..required so a shared material
-fills as each piece is crafted), unit-tested + e2e; wired into `toggleCraft`.
+fills as each piece is crafted), unit-tested + e2e; wired into `toggleCraft`. The materials
+table was retitled **"Materials still needed"** and now shows **remaining** (required −
+collected) quantities that dynamically shrink as pieces are ticked/materials gathered —
+finished materials are struck through, crafted pieces struck in the by-piece list, and the
+list collapses to a "ready to craft" badge once nothing is outstanding.
 
 ## Cloud goal sync (future feature) — carved out 2026-08-06
 

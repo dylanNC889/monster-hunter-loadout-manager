@@ -13,7 +13,7 @@ test('a goal shows the materials needed to make it', async ({ page }) => {
   await page.getByRole('link', { name: 'Materials Goal (goal)' }).click();
 
   // Aggregated total table lists the material and its quantity.
-  await expect(page.getByRole('heading', { name: 'Total materials' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Materials still needed' })).toBeVisible();
   const totalRow = page.locator('.mats tr', { hasText: 'Bazelgeuse Carapace' });
   await expect(totalRow).toBeVisible();
   await expect(totalRow).toContainText('5×');

@@ -109,6 +109,15 @@ a {
   width: 4rem;
   white-space: nowrap;
 }
+/* A material fully gathered (or covered by a crafted piece) — struck from the "still needed" list. */
+.mats tr.done td {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.mats tr.done .mats-qty {
+  color: var(--ok);
+  text-decoration: none;
+}
 .planner-pieces {
   list-style: none;
   padding: 0;
@@ -119,6 +128,10 @@ a {
 }
 .planner-piece-name {
   font-weight: 600;
+}
+.planner-piece.done .planner-piece-name {
+  color: var(--muted);
+  text-decoration: line-through;
 }
 .planner-piece-mats {
   margin: 0.25rem 0 0 1rem;
