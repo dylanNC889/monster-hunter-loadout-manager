@@ -115,14 +115,21 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
   leaving each with only its (hardcoded-key) Fatalis builds. Switched to whole-word matching:
   Gunlance 8→14, LBG 12→47, HBG 11→47 (now across Steam/Safi/MR★), and Bow 118→47 / Lance 35→29
   corrected. Regression test locks it.
-- **Charge Blade / Dual Blades — still open:** genuinely absent from the MR★ rank axis. They're
-  excluded from `progression.md` (the MR-star backbone) and their dedicated sources
-  (`charge-blade.md` progression + anti-monster; `dual-blades.md` story stages) are **not read by
-  the transform at all**. Needs new parsers for those two files (ties into the story-axis + CB
-  anti-monster follow-up above).
-- **Alatreon — still open:** high value. Tied to "parse the marquee counters" above — parse
-  `anti-alatreon-builds.md` (7 dedicated melee sets) + the Alatreon prose in `hard-hunt-builds.md`
-  into concrete anti-builds on the counter axis.
+- **Charge Blade — DONE 2026-08-06:** parsed `charge-blade.md` (same card format) into the
+  transform — Progression → MR★ rank checkpoints, Impact/Elemental/Focusless → endgame tiers,
+  "(Alatreon)" element sets also tag the Alatreon counter. CB **6→63** builds spanning
+  MR★1/3/5/6 + Fatalis + Safi; 0 unresolved. Regression test added.
+- **Dual Blades — still open:** absent from the MR★ rank axis. `dual-blades.md` is organised by
+  STORY ACTS (base Act I–V, Iceborne Act I–IV, postgame) — a natural STORY-axis fit, though many
+  entries are image-less (no build data). Needs a story-stage checkpoint mapper (ties into the
+  story-axis follow-up above); some cards can also map to the rank axis.
+- **Alatreon — partially addressed; deeper parse blocked on a model decision.** CB now
+  contributes 1 explicit anti-Alatreon set. The bulk lives in `anti-alatreon-builds.md` (7 melee
+  sets), but those are text-sourced, weapon-AGNOSTIC armour sets (partial fidelity, no weapon).
+  The bundle currently requires every build to resolve a weapon (import test asserts 0 unresolved
+  refs including the weapon), so ingesting weapon-less partial builds needs a small model change
+  first: make `weapon` optional for partial builds and adjust the resolve-rate invariant to
+  exclude it. Then parse `anti-alatreon-builds.md` + the Alatreon prose in `hard-hunt-builds.md`.
 
 ## Improve builds (future)
 

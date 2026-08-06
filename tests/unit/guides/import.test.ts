@@ -107,4 +107,14 @@ describe('shipped guides.json bundle', () => {
       expect(cps.size).toBeGreaterThan(1);
     }
   });
+
+  // Regression: Charge Blade was absent from the MR-star rank axis (not in progression.md;
+  // its own guide was never parsed). Its dedicated guide now supplies rank coverage.
+  it('Charge Blade has MR-star rank coverage from its own guide', () => {
+    const rankCps = new Set(bundle.checkpoints.filter((c) => c.axis === 'rank').map((c) => c.id));
+    const cb = bundle.builds.filter((b) => b.weaponId === 'charge-blade');
+    const cbRank = new Set(cb.flatMap((b) => b.checkpointIds.filter((id) => rankCps.has(id))));
+    expect(cb.length).toBeGreaterThan(30);
+    expect([...cbRank].some((id) => /^rank-mr-\d/.test(id))).toBe(true);
+  });
 });

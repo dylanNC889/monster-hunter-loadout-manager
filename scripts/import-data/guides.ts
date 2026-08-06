@@ -425,6 +425,26 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
+  // 4b. charge-blade.md — CB's own guide (same card format). Progression section →
+  //     MR-star rank checkpoints; Impact/Elemental/Focusless → endgame tiers; "(Alatreon)"
+  //     element sets also tag the Alatreon counter. Meme builds are skipped.
+  {
+    const md = read('charge-blade.md');
+    const src = sourceLine(md);
+    for (const block of md.split(/\n(?=## )/)) {
+      const section = /^##\s+(.*)$/m.exec(block)?.[1] ?? '';
+      if (/\bmeme\b/i.test(section)) continue;
+      for (const card of parseCards(block)) {
+        const cps = cbCheckpoints(section, card.heading);
+        if (!cps.length) continue;
+        const wv = card.fields.get('Weapon');
+        if (wv) card.fields.set('Weapon', wv.replace(/\s*\[[^\]]*\]/g, '')); // drop "[… phial]" note
+        const b = makeBuild(card, { idPrefix: 'cb', weaponId: 'charge-blade', checkpointIds: cps, fidelity: 'full', source: src.source, sourceUrl: src.url, tier: 'charge-blade' }, resolver, gaps);
+        if (b) builds.push(b);
+      }
+    }
+  }
+
   // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks), and a
   //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
   //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays
@@ -472,6 +492,24 @@ function starCheckpoint(heading: string): string {
   const m = /(\d)\s*★/.exec(heading);
   const n = m ? Number(m[1]) : null;
   return n && n >= 1 && n <= 6 ? `rank-mr-${n}` : 'rank-mr-6';
+}
+
+/** Checkpoint(s) for a Charge Blade card, from its section + heading. CB is absent from
+ *  progression.md's MR-star backbone and the Safi/Steam tier files, so its dedicated guide
+ *  is the only rank-axis source for it. Returns [] for cards to skip. */
+function cbCheckpoints(section: string, heading: string): string[] {
+  const cps: string[] = [];
+  if (/progression/i.test(section)) {
+    const star = /mr\s*(\d)\s*star/i.exec(heading);
+    cps.push(star ? `rank-mr-${star[1]}` : 'rank-mr-6'); // Chrome Fort / Lightbreak poverty → late MR
+  } else if (/impact|elemental|focusless/i.test(section)) {
+    if (/fatalis/i.test(heading)) cps.push('rank-endgame-fatalis');
+    else if (/safi|kj[aá]rr|kulve/i.test(heading)) cps.push('rank-endgame-safi');
+    else cps.push('rank-endgame-fatalis');
+  }
+  // Element sets explicitly recommended for the Alatreon fight ("… (Alatreon)").
+  if (/\(alatreon\)/i.test(heading)) cps.push('counter-alatreon');
+  return cps;
 }
 
 // The marquee counters use long prose sections in hard-hunt-builds.md (unlike the compact
