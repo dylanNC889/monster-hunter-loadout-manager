@@ -101,16 +101,28 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
 - **Story-axis + CB anti-monster in the import transform:** parse `dual-blades.md` (true
   story-stage data) and the Charge-Blade anti-monster matrix in `charge-blade.md`; currently
   the story axis is derived coarsely from rank tier and CB isn't parsed.
-- **Missing decorations on some builds (reported 2026-08-06):** some build progression
-  builds are missing bits — certain decorations aren't being shown in the guide build detail.
-  Not yet triaged; investigate where decos drop out (parse in `scripts/import-data/guides.ts`
-  vs. render in `components/guides/BuildDetail.tsx`).
+- **Missing decorations on some builds (reported 2026-08-06) — DONE 2026-08-06:** the deco
+  parser required a trailing size digit, so size-less combo decos ("Critical/Protection Jewel",
+  always 4-slot) were silently dropped. Fixed `parseDecos` to accept them (default size 4,
+  canonicalise to "<name> 4") while still skipping "No Jewel" empties. Under-filled slots
+  202→85 (the rest are genuine empty slots); 0 unresolved decos. Regression test in
+  `tests/unit/guides/import.test.ts`.
 
 ### Coverage gaps in build data (reported 2026-08-06)
-Not yet triaged.
-- **Charge Blade / Dual Blades:** no builds (besides Safi'jiiva) show up on the rank/star filter.
-- **Light Bowgun / Heavy Bowgun / Gunlance:** no builds besides Fatalis.
-- **Alatreon:** a lot of Alatreon builds missing — big breakpoint fight, so high value.
+- **Light Bowgun / Heavy Bowgun / Gunlance — DONE 2026-08-06:** root cause was `weaponIdFromText`
+  doing a first-match substring scan — "Gunlance" contains "Lance", "Bowgun" contains "Bow" — so
+  those weapons' progression/Safi/Steam builds were mislabelled (Gunlance→Lance, Bowguns→Bow),
+  leaving each with only its (hardcoded-key) Fatalis builds. Switched to whole-word matching:
+  Gunlance 8→14, LBG 12→47, HBG 11→47 (now across Steam/Safi/MR★), and Bow 118→47 / Lance 35→29
+  corrected. Regression test locks it.
+- **Charge Blade / Dual Blades — still open:** genuinely absent from the MR★ rank axis. They're
+  excluded from `progression.md` (the MR-star backbone) and their dedicated sources
+  (`charge-blade.md` progression + anti-monster; `dual-blades.md` story stages) are **not read by
+  the transform at all**. Needs new parsers for those two files (ties into the story-axis + CB
+  anti-monster follow-up above).
+- **Alatreon — still open:** high value. Tied to "parse the marquee counters" above — parse
+  `anti-alatreon-builds.md` (7 dedicated melee sets) + the Alatreon prose in `hard-hunt-builds.md`
+  into concrete anti-builds on the counter axis.
 
 ## Improve builds (future)
 

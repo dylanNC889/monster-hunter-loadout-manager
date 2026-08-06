@@ -73,9 +73,16 @@ for (const w of WEAPONS) {
 }
 WEAPON_BY_NAME.set('sword & shield', 'sword-and-shield');
 WEAPON_BY_NAME.set('swordandshield', 'sword-and-shield');
+// Match whole words only, longest name first. A plain substring scan mislabels weapons
+// whose names nest inside others: "Gunlance" contains "Lance", and "Bow"/"Bowgun" collide
+// ("Blackwing Bowgun II" would match "Bow"). `\bbow\b` matches "Blackwing Bow" but not
+// "Bowgun"; `\blance\b` matches "Lance" but not "Gunlance".
+const WEAPON_NAME_RES: { re: RegExp; id: string }[] = [...WEAPON_BY_NAME.entries()]
+  .sort((a, b) => b[0].length - a[0].length)
+  .map(([name, id]) => ({ re: new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`), id }));
 function weaponIdFromText(text: string): string | null {
   const t = text.toLowerCase();
-  for (const [name, id] of WEAPON_BY_NAME) if (t.includes(name)) return id;
+  for (const { re, id } of WEAPON_NAME_RES) if (re.test(t)) return id;
   return null;
 }
 
@@ -144,13 +151,22 @@ function parseCards(md: string): RawCard[] {
   return cards;
 }
 
-const DECO_RE = /([A-Z][\w'’/+.\- ]*? Jewel\+? \d)/g;
+// The trailing size digit is OPTIONAL: transcribers often wrote combo decos without it
+// (e.g. "Critical/Protection Jewel"), which are always 4-slot. "No Jewel" marks an empty slot.
+const DECO_RE = /([A-Z][\w'’/+.\- ]*? Jewel\+?(?:\s+(\d))?)/g;
 function parseDecos(segment: string): { name: string; size: number }[] {
   const out: { name: string; size: number }[] = [];
-  const matches = segment.match(DECO_RE) ?? [];
-  for (const m of matches) {
-    const size = Number(m.trim().slice(-1)) || 1;
-    out.push({ name: m.trim(), size });
+  for (const m of segment.matchAll(DECO_RE)) {
+    const raw = m[1]!.trim();
+    if (/^no\s+jewel$/i.test(raw)) continue; // empty slot, not a decoration
+    const digit = m[2];
+    if (digit) {
+      out.push({ name: raw, size: Number(digit) });
+    } else {
+      // Size-less: combo ("X/Y Jewel") and "+" decos are 4-slot; otherwise level-1.
+      const size = raw.includes('/') || /Jewel\+$/.test(raw) ? 4 : 1;
+      out.push({ name: `${raw} ${size}`, size }); // canonicalise to "<name> <size>"
+    }
   }
   return out;
 }
