@@ -75,6 +75,12 @@ persist-on-reload.
   progress meter already sums `min(qty, collected)`, so it updates for free. Do this
   together with the bug fix (both touch the same progress path).
 
+### ENHANCEMENT: crafting a piece ticks off its materials — DONE 2026-08-06
+Ticking a piece as crafted now auto-collects that piece's material quantities (and
+un-ticking removes them), since crafting a piece means you gathered its materials. Pure
+`applyCraftedMaterials` helper (additive/symmetric, clamped 0..required so a shared material
+fills as each piece is crafted), unit-tested + e2e; wired into `toggleCraft`.
+
 ## Cloud goal sync (future feature) — carved out 2026-08-06
 
 Goals + acquisition progress are currently **browser-local only**. The server side already

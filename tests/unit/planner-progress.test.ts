@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { indexPlannerData, type GoalProgress, type PlannerData } from '../../lib/domain/planner/types';
 import { computeRequirements } from '../../lib/domain/planner/requirements';
-import { computeProgress, setCollected } from '../../lib/domain/planner/progress';
+import { computeProgress, setCollected, applyCraftedMaterials } from '../../lib/domain/planner/progress';
 import type { Selection } from '../../lib/domain/types';
 
 // T030 / FR-012: remaining requirements and overall completion from collected
@@ -101,5 +101,46 @@ describe('setCollected', () => {
   it('tolerates missing collected map', () => {
     const p1 = setCollected({ crafted: [] } as unknown as GoalProgress, 'mhw-item-iron-ore', 4, 10);
     expect(p1.collected['mhw-item-iron-ore']).toBe(4);
+  });
+});
+
+// Crafting a piece implies you gathered its materials — ticking a piece should tick off
+// that piece's material quantities (and un-ticking removes them).
+describe('applyCraftedMaterials', () => {
+  const requiredByItem = Object.fromEntries(req.totals.map((t) => [t.itemId, t.qty])); // iron 10, mach 2
+  const armorMats = req.pieces.find((p) => p.gearId === 'mhw-armor-10')!.materials; // [{iron,2}]
+  const weaponMats = req.pieces.find((p) => p.gearId === 'mhw-weapon-2')!.materials; // [{iron,8},{mach,2}]
+
+  it("adds a crafted piece's materials, capped at required", () => {
+    let p = applyCraftedMaterials(progress({}), weaponMats, true, requiredByItem);
+    expect(p.collected['mhw-item-iron-ore']).toBe(8);
+    expect(p.collected['mhw-item-machalite-ore']).toBe(2);
+    p = applyCraftedMaterials(p, armorMats, true, requiredByItem);
+    expect(p.collected['mhw-item-iron-ore']).toBe(10); // 8 + 2 capped at total required 10
+  });
+
+  it("removes a piece's materials when un-crafted, floored at 0", () => {
+    let p = applyCraftedMaterials(
+      progress({ collected: { 'mhw-item-iron-ore': 10, 'mhw-item-machalite-ore': 2 } }),
+      weaponMats,
+      false,
+      requiredByItem,
+    );
+    expect(p.collected['mhw-item-iron-ore']).toBe(2); // 10 − 8
+    expect(p.collected['mhw-item-machalite-ore']).toBe(0); // 2 − 2
+    p = applyCraftedMaterials(p, armorMats, false, requiredByItem);
+    expect(p.collected['mhw-item-iron-ore']).toBe(0); // 2 − 2
+  });
+
+  it('completes the meter when the only piece is crafted', () => {
+    const p = applyCraftedMaterials(progress({}), weaponMats.concat(armorMats), true, requiredByItem);
+    expect(computeProgress(req, p).percent).toBe(100);
+  });
+
+  it('is immutable and preserves the crafted list', () => {
+    const p0 = progress({ crafted: ['x'] });
+    const p1 = applyCraftedMaterials(p0, armorMats, true, requiredByItem);
+    expect(p0.collected['mhw-item-iron-ore']).toBeUndefined();
+    expect(p1.crafted).toEqual(['x']);
   });
 });

@@ -65,16 +65,27 @@ test('records a partial material quantity and persists it', async ({ page }) => 
   await expect(target.getByRole('slider')).toHaveValue('1');
 });
 
-/** Regression for the reported bug: checking a PIECE as crafted must stick (and persist). */
-test('checking a piece marks it crafted and persists', async ({ page }) => {
+/** Checking a PIECE as crafted must stick, persist, AND tick off that piece's materials. */
+test('checking a piece marks it crafted, ticks off its materials, and persists', async ({ page }) => {
   await makeGoal(page, 'Craft Goal');
+  const meter = page.getByRole('progressbar', { name: 'Materials collected' });
+  await expect(meter).toHaveAttribute('aria-valuenow', '0');
 
   const firstPiece = page.locator('.checklist-pieces li').first().getByRole('checkbox');
   await firstPiece.check();
   await expect(firstPiece).toBeChecked();
+  // Crafting the piece auto-collects its materials → the meter moves off zero.
+  await expect(meter).not.toHaveAttribute('aria-valuenow', '0');
 
+  // Un-crafting removes those materials again.
+  await firstPiece.uncheck();
+  await expect(meter).toHaveAttribute('aria-valuenow', '0');
+
+  // Re-craft, and confirm both the tick and the materials persist across reload.
+  await firstPiece.check();
   await page.reload();
   await expect(page.locator('.checklist-pieces li').first().getByRole('checkbox')).toBeChecked();
+  await expect(meter).not.toHaveAttribute('aria-valuenow', '0');
 });
 
 test('the goal detail (materials, sources, gating, checklist) has no a11y violations', async ({ page }) => {

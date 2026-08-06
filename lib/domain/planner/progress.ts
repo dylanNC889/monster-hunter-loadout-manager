@@ -49,6 +49,27 @@ export function setCollected(
   return { ...progress, collected: { ...(progress.collected ?? {}), [itemId]: clamped } };
 }
 
+/**
+ * Fold a piece's own materials into `collected` when it is crafted (and back out when it
+ * isn't): crafting a piece means you've gathered its materials, so ticking a piece ticks
+ * off that many of each material. Additive/symmetric and clamped to 0..required, so a
+ * material shared by two pieces fills as each is crafted. Pure — returns a new GoalProgress.
+ */
+export function applyCraftedMaterials(
+  progress: GoalProgress,
+  pieceMaterials: { itemId: string; qty: number }[],
+  crafted: boolean,
+  requiredByItem: Record<string, number>,
+): GoalProgress {
+  const collected = { ...(progress.collected ?? {}) };
+  for (const m of pieceMaterials) {
+    const required = requiredByItem[m.itemId] ?? Infinity;
+    const next = (collected[m.itemId] ?? 0) + (crafted ? m.qty : -m.qty);
+    collected[m.itemId] = Math.max(0, Math.min(required, next));
+  }
+  return { ...progress, collected };
+}
+
 export function computeProgress(req: Requirements, progress: GoalProgress): ProgressSummary {
   const collected = progress.collected ?? {};
   const crafted = progress.crafted ?? [];
