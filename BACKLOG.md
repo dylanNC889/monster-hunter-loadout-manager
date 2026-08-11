@@ -136,10 +136,25 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
   transform — Progression → MR★ rank checkpoints, Impact/Elemental/Focusless → endgame tiers,
   "(Alatreon)" element sets also tag the Alatreon counter. CB **6→63** builds spanning
   MR★1/3/5/6 + Fatalis + Safi; 0 unresolved. Regression test added.
-- **Dual Blades — still open:** absent from the MR★ rank axis. `dual-blades.md` is organised by
-  STORY ACTS (base Act I–V, Iceborne Act I–IV, postgame) — a natural STORY-axis fit, though many
-  entries are image-less (no build data). Needs a story-stage checkpoint mapper (ties into the
-  story-axis follow-up above); some cards can also map to the rank axis.
+- **Dual Blades — DONE 2026-08-11:** parsed `dual-blades.md` into the transform. Two format
+  quirks handled: fields are `**Key:**` (colon inside the bold — normalised before parsing) and
+  decorations are a single flat list, not slotted per piece — so these 28 cards are **partial**
+  fidelity with the deco list + damage readout preserved in `notes` (never fabricated per-slot).
+  A `dbCheckpoints` mapper reads the guide's story ACTS: base-game/HR endgame → HR-clear +
+  `rank-hr-endgame`; Iceborne Act I → `story-mr-early` + `rank-mr-1`; Acts II–III → `story-mr-story`
+  + `rank-mr-2/3`; Act IV splits its two variants — 4.4.1 Rathalos Mastery (accessible decos) →
+  `rank-mr-4`, 4.4.2 Velkhana Divinity (all-HR decos, Velkhana-gated) → `rank-mr-5` — so its 11
+  cards spread across two rungs. Postgame prose + Frostcraft damage-graph sections have no cards
+  and are skipped. DB now spans **hr-endgame → mr-1 → mr-2 → mr-3 → mr-4 → mr-5 → Safi** on the
+  rank axis (45 DB builds total: 3 base-game + 28 guide + 14 Safi) and the mid-MR story stages it
+  previously lacked (was base-game HR + Safi only). Total builds 443→471; 0 unresolved.
+  Regression test in `tests/unit/guides/import.test.ts`.
+  - **Genuinely absent (source-limited, not parsing gaps):** DB has no `rank-mr-transitional`
+    (transitional.md lists DB as a table row, not a gear card), no `rank-mr-6`/`rank-mr-50`
+    (the guide's last gear-carded stage is Act IV; postgame is prose/graphs), no
+    `rank-endgame-steam` (the DB imgur album was deleted, per steam-launch-endgame.md), and no
+    `rank-endgame-fatalis` (no DB Fatalis card — 6.2.6 "Fatalis Dual Skies" is a damage graph).
+    These render as honest "no curated build" gaps; gear is never invented.
 - **Alatreon — partially addressed; deeper parse blocked on a model decision.** CB now
   contributes 1 explicit anti-Alatreon set. The bulk lives in `anti-alatreon-builds.md` (7 melee
   sets), but those are text-sourced, weapon-AGNOSTIC armour sets (partial fidelity, no weapon).

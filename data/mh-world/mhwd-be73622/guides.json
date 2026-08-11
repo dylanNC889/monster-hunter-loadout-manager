@@ -82062,6 +82062,2634 @@
         "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
       },
       "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "db-image113.jpg",
+      "name": "Act V: Ever-growing Enigmas",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-hr-endgame",
+        "story-hr-clear"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2250",
+        "label": "Defender Chainsaws V"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-441",
+          "label": "Strategist Spectacles α"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-569",
+          "label": "Nergigante Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-575",
+          "label": "Kaiser Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-576",
+          "label": "Kaiser Coil α"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-577",
+          "label": "Kaiser Greaves α"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-6",
+        "label": "Attack Charm III"
+      },
+      "skills": [
+        {
+          "name": "Attack Boost",
+          "level": 4
+        },
+        {
+          "name": "Blast Attack",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Critical Eye",
+          "level": 2
+        },
+        {
+          "name": "Latent Power",
+          "level": 2
+        },
+        {
+          "name": "Stamina Surge",
+          "level": 2
+        },
+        {
+          "name": "Agitator",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Teostra Technique → Master's Touch 3",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Attack Jewel 1 · Sixfold → Blade Dance 742 (30 DPH); Raw 90.84% / Blast 9.16%; 192–530 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image125.jpg",
+      "name": "Defender Chainsaws V",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-hr-endgame",
+        "story-hr-clear"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2250",
+        "label": "Defender Chainsaws V"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-718",
+          "label": "Drachen Armlet α"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-719",
+          "label": "Drachen Mail α"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-721",
+          "label": "Drachen Coil α"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-782",
+          "label": "Nergigante Greaves γ"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Attack Boost",
+          "level": 6
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Power Prolonger",
+          "level": 1
+        },
+        {
+          "name": "Airborne",
+          "level": 1
+        },
+        {
+          "name": "Agitator",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Soul of the Dragoon → Elemental Airborne (2)",
+          "active": false
+        },
+        {
+          "name": "Master's Touch (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 3× Tenderizer Jewel 2, 1× Critical Jewel 2, 1× Challenger Jewel 2, 2× Attack Jewel 1, 1× Expert Jewel 1 · Sixfold → Blade Dance 874 (35 DPH); Raw 92.68% / Blast 7.32%; 290–9146 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image122.jpg",
+      "name": "Zireael",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-hr-endgame",
+        "story-hr-clear"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-1260",
+        "label": "Zireael"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-733",
+          "label": "Kaiser Crown γ"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-735",
+          "label": "Kaiser Vambraces γ"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-741",
+          "label": "Azure Starlord Tassets α"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-737",
+          "label": "Kaiser Greaves γ"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Dragon Attack",
+          "level": 3
+        },
+        {
+          "name": "Free Elem/Ammo Up",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 1
+        },
+        {
+          "name": "Handicraft",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Teostra Technique → Master's Touch 3; Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 3× Release Jewel 3, 1× Tenderizer Jewel 2, 1× Critical Jewel 2, 3× Dragon Jewel 1 · Sixfold → Blade Dance 851 (34 DPH); Raw 75.09% / Dragon 24.91%; 240–∞ hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image80.jpg",
+      "name": "Kjárr Daggers \"Spark\"",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-hr-endgame",
+        "story-hr-clear"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10384",
+        "label": "Kjárr Daggers \"Spark\""
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-718",
+          "label": "Drachen Armlet α"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-719",
+          "label": "Drachen Mail α"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-721",
+          "label": "Drachen Coil α"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-782",
+          "label": "Nergigante Greaves γ"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Attack Boost",
+          "level": 5
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Thunder Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Power Prolonger",
+          "level": 1
+        },
+        {
+          "name": "Airborne",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Soul of the Dragoon → Elemental Airborne (2)",
+          "active": false
+        },
+        {
+          "name": "Master's Touch (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 3× Tenderizer Jewel 2, 1× Critical Jewel 2, 1× Attack Jewel 1, 1× Expert Jewel 1, 3× Bolt Jewel 1 · Sixfold → Blade Dance 829 (33 DPH); Raw 77.93% / Thunder 22.07%; 150–∞ hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image162.jpg",
+      "name": "Kjárr Daggers \"Water\"",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-hr-endgame",
+        "story-hr-clear"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10388",
+        "label": "Kjárr Daggers \"Water\""
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-718",
+          "label": "Drachen Armlet α"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-719",
+          "label": "Drachen Mail α"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-756",
+          "label": "Kushala Cocoon γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-722",
+          "label": "Drachen Greaves α"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Attack Boost",
+          "level": 4
+        },
+        {
+          "name": "Critical Eye",
+          "level": 4
+        },
+        {
+          "name": "Handicraft",
+          "level": 4
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Water Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Airborne",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Soul of the Dragoon → Elemental Airborne (2)",
+          "active": false
+        },
+        {
+          "name": "Master's Touch (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 2× Handicraft Jewel 3, 3× Tenderizer Jewel 2, 1× Attack Jewel 1, 3× Stream Jewel 1 · Sixfold → Blade Dance 790 (32 DPH); Raw 76.84% / Water 23.16%; 138–600 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image5.jpg",
+      "name": "Kjárr Daggers \"Ice\"",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-hr-endgame",
+        "story-hr-clear"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10389",
+        "label": "Kjárr Daggers \"Ice\""
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-718",
+          "label": "Drachen Armlet α"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-719",
+          "label": "Drachen Mail α"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-756",
+          "label": "Kushala Cocoon γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-722",
+          "label": "Drachen Greaves α"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Attack Boost",
+          "level": 4
+        },
+        {
+          "name": "Critical Eye",
+          "level": 4
+        },
+        {
+          "name": "Handicraft",
+          "level": 4
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Ice Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Airborne",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Soul of the Dragoon → Elemental Airborne (2)",
+          "active": false
+        },
+        {
+          "name": "Master's Touch (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 2× Handicraft Jewel 3, 3× Tenderizer Jewel 2, 1× Attack Jewel 1, 3× Frost Jewel 1 · Sixfold → Blade Dance 802 (32 DPH); Raw 77.18% / Ice 22.82%; 150–900 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image78.jpg",
+      "name": "Defender Chainsaws V",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-1",
+        "story-mr-early"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2250",
+        "label": "Defender Chainsaws V"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1457",
+          "label": "Oolong Hair α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-719",
+          "label": "Drachen Mail α"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-760",
+          "label": "Empress Vambraces γ"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-722",
+          "label": "Drachen Greaves α"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-192",
+        "label": "Exploiter Charm II"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Attack Boost",
+          "level": 4
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Agitator",
+          "level": 2
+        },
+        {
+          "name": "Evade Extender",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "(none shown)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 1× Vitality Jewel 1, 1× Attack Jewel 1 · Sixfold → Blade Dance 890 (36 DPH); Raw 90% / Blast 10%; 150 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image75.jpg",
+      "name": "Beo Hatchets I",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-1",
+        "story-mr-early"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2297",
+        "label": "Beo Hatchets I"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1066",
+          "label": "Clockwork Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Ice Attack",
+          "level": 5
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Attack Boost",
+          "level": 1
+        },
+        {
+          "name": "Bombardier",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 5× Frost Jewel 1 · Sixfold → Blade Dance 934 (37 DPH); Raw 72.38% / Ice 27.62%; 210 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image130.jpg",
+      "name": "Kadachi Greathawks I",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-1",
+        "story-mr-early"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2308",
+        "label": "Kadachi Greathawks I"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1066",
+          "label": "Clockwork Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Thunder Attack",
+          "level": 4
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Attack Boost",
+          "level": 1
+        },
+        {
+          "name": "Bombardier",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 4× Bolt Jewel 1 · Sixfold → Blade Dance 907 (36 DPH); Raw 77.07% / Thunder 22.93%; 120 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image212.jpg",
+      "name": "Zireael",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-1",
+        "story-mr-early"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-1260",
+        "label": "Zireael"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1457",
+          "label": "Oolong Hair α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-662",
+          "label": "Kulve Taroth's Malice β"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-476",
+          "label": "Rathalos Greaves α"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-192",
+        "label": "Exploiter Charm II"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Dragon Attack",
+          "level": 3
+        },
+        {
+          "name": "Free Elem/Ammo Up",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Attack Boost",
+          "level": 1
+        },
+        {
+          "name": "Handicraft",
+          "level": 1
+        },
+        {
+          "name": "Jump Master",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Dragon Jewel 1 · Sixfold → Blade Dance 838 (34 DPH); Raw 74.7% / Dragon 25.3%; 120 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image110.jpg",
+      "name": "Whetfish Sabers",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-1",
+        "story-mr-early"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3134",
+        "label": "Whetfish Sabers"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1066",
+          "label": "Clockwork Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Water Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Attack Boost",
+          "level": 1
+        },
+        {
+          "name": "Bombardier",
+          "level": 1
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Stream Jewel 1 · Sixfold → Blade Dance 986 (39 DPH); Raw 70.89% / Water 29.11%; 30 hits of Purple Sharpness, use Protective Polish",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image139.jpg",
+      "name": "Jyura Keenblades II",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-2",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2294",
+        "label": "Jyura Keenblades II"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1457",
+          "label": "Oolong Hair α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-741",
+          "label": "Azure Starlord Tassets α"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-678",
+          "label": "Dante's Leather Boots α"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-177",
+        "label": "Handicraft Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Handicraft",
+          "level": 4
+        },
+        {
+          "name": "Attack Boost",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Water Attack",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 2× Attack Jewel 1, 3× Stream Jewel 1 · Sixfold → Blade Dance 1017 (41 DPH); Raw 74.63% / Water 25.37%; 120 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image180.jpg",
+      "name": "Shattering Flames I",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-2",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2299",
+        "label": "Shattering Flames I"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-473",
+          "label": "Rathalos Mail α"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-722",
+          "label": "Drachen Greaves α"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Attack Boost",
+          "level": 5
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Fire Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Soul of the Dragoon → Elemental Airborne (2)",
+          "active": false
+        },
+        {
+          "name": "Master's Touch (4); Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 2× Attack Jewel 1, 2× Blaze Jewel 1 · Sixfold → Blade Dance 930 (37 DPH); Raw 83.01% / Fire 16.99%; 240 hits of Blue Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image141.jpg",
+      "name": "Kadachi Greathawks II",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-2",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2309",
+        "label": "Kadachi Greathawks II"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1066",
+          "label": "Clockwork Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Thunder Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Attack Boost",
+          "level": 2
+        },
+        {
+          "name": "Bombardier",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 1× Attack Jewel 1, 3× Bolt Jewel 1 · Sixfold → Blade Dance 1053 (42 DPH); Raw 73.12% / Thunder 26.88%; 120 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image102.jpg",
+      "name": "Anja Twinrippers II",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-3",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2284",
+        "label": "Anja Twinrippers II"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1457",
+          "label": "Oolong Hair α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1088",
+          "label": "Rathalos Mail α+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-741",
+          "label": "Azure Starlord Tassets α"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-476",
+          "label": "Rathalos Greaves α"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-177",
+        "label": "Handicraft Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Handicraft",
+          "level": 4
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Fire Attack",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Attack Boost",
+          "level": 1
+        },
+        {
+          "name": "Jump Master",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 2× Blaze Jewel 1 · Sixfold → Blade Dance 1005 (40 DPH); Raw 73.93% / Fire 26.07%; 120 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image204.jpg",
+      "name": "Beo Hatchets II",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-3",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2298",
+        "label": "Beo Hatchets II"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1106",
+          "label": "Rath Soul Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Ice Attack",
+          "level": 5
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Windproof",
+          "level": 1
+        },
+        {
+          "name": "Attack Boost",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 5× Frost Jewel 1 · Sixfold → Blade Dance 1112 (44 DPH); Raw 71.94% / Ice 28.06%; 210 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image148.jpg",
+      "name": "Nether Chainblades",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-3",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2314",
+        "label": "Nether Chainblades"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1106",
+          "label": "Rath Soul Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Dragon Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Windproof",
+          "level": 1
+        },
+        {
+          "name": "Attack Boost",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Dragon Jewel 1 · Sixfold → Blade Dance 971 (39 DPH); Raw 78.17% / Dragon 21.83%; 270 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image6.jpg",
+      "name": "Smoldering Kingdoms",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-4",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2303",
+        "label": "Smoldering Kingdoms"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1106",
+          "label": "Rath Soul Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Fire Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Attack Boost",
+          "level": 2
+        },
+        {
+          "name": "Windproof",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 1× Attack Jewel 1, 3× Blaze Jewel 1 · Sixfold → Blade Dance 1039 (42 DPH); Raw 79.98% / Fire 20.02%; 240 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image199.jpg",
+      "name": "Enduring Surrender",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-4",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2317",
+        "label": "Enduring Surrender"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-733",
+          "label": "Kaiser Crown γ"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-735",
+          "label": "Kaiser Vambraces γ"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Kaiser Coil β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-476",
+          "label": "Rathalos Greaves α"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-177",
+        "label": "Handicraft Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Dragon Attack",
+          "level": 5
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Handicraft",
+          "level": 3
+        },
+        {
+          "name": "Jump Master",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4); Teostra Technique → Master's Touch 3",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 5× Dragon Jewel 1 · Sixfold → Blade Dance 1101 (44 DPH); Raw 62.22% / Dragon 37.78%; 100–600 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image35.jpg",
+      "name": "Wunderkirins",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-4",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2319",
+        "label": "Wunderkirins"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1106",
+          "label": "Rath Soul Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Thunder Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Windproof",
+          "level": 1
+        },
+        {
+          "name": "Attack Boost",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Bolt Jewel 1 · Sixfold → Blade Dance 1110 (44 DPH); Raw 69.28% / Thunder 30.72%; 270 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image161.jpg",
+      "name": "Blizzard and Blaze",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-4",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2321",
+        "label": "Blizzard and Blaze"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1106",
+          "label": "Rath Soul Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Ice Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Attack Boost",
+          "level": 2
+        },
+        {
+          "name": "Windproof",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 1× Attack Jewel 1, 3× Frost Jewel 1 · Sixfold → Blade Dance 1060 (42 DPH); Raw 81.32% / Ice 12.17% / Blast 6.51%; 120 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image13.jpg",
+      "name": "Whetfish Sabers+",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-4",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3135",
+        "label": "Whetfish Sabers+"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-487",
+          "label": "Rath Soul Helm β"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-478",
+          "label": "Rathalos Mail β"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-776",
+          "label": "Kulve Taroth's Malice γ"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1106",
+          "label": "Rath Soul Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-133",
+        "label": "Master's Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Water Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Windproof",
+          "level": 1
+        },
+        {
+          "name": "Attack Boost",
+          "level": 1
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Rathalos Mastery → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Mind's Eye/Ballistics (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Vitality Jewel 1, 3× Stream Jewel 1 · Sixfold → Blade Dance 1125 (45 DPH); Raw 70.04% / Water 29.96%; 90 hits of Purple Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image83.jpg",
+      "name": "Beo Hatchets II",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-5",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2298",
+        "label": "Beo Hatchets II"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1297",
+          "label": "Rimeguard Helm α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1338",
+          "label": "Kirin Jacket α+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1335",
+          "label": "Kushala Cocoon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1301",
+          "label": "Rimeguard Greaves α+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Ice Attack",
+          "level": 6
+        },
+        {
+          "name": "Attack Boost",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 3
+        },
+        {
+          "name": "Critical Draw",
+          "level": 2
+        },
+        {
+          "name": "Coalescence",
+          "level": 2
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Frostcraft (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 2× Attack Jewel 1, 3× Frost Jewel 1 · Sixfold → Blade Dance 1153–1224 (46–49 DPH); Raw 70.77% / Ice 29.23%; 210 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image17.jpg",
+      "name": "Smoldering Kingdoms",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-5",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2303",
+        "label": "Smoldering Kingdoms"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1087",
+          "label": "Rathalos Helm α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1338",
+          "label": "Kirin Jacket α+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1300",
+          "label": "Rimeguard Coil α+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Rimeguard Greaves β+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Attack Boost",
+          "level": 4
+        },
+        {
+          "name": "Fire Attack",
+          "level": 4
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Critical Draw",
+          "level": 2
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 1
+        },
+        {
+          "name": "Flinch Free",
+          "level": 1
+        },
+        {
+          "name": "Coalescence",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Frostcraft (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 1× Attack Jewel 1, 3× Blaze Jewel 1 · Sixfold → Blade Dance 1098–1136 (44–45 DPH); Raw 78.78% / Fire 21.22%; 240 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image72.jpg",
+      "name": "Enduring Surrender",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-5",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2317",
+        "label": "Enduring Surrender"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1297",
+          "label": "Rimeguard Helm α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1338",
+          "label": "Kirin Jacket α+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-715",
+          "label": "Vaal Hazak Braces γ"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Rimeguard Coil β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-782",
+          "label": "Nergigante Greaves γ"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Dragon Attack",
+          "level": 6
+        },
+        {
+          "name": "Attack Boost",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 3
+        },
+        {
+          "name": "Flinch Free",
+          "level": 1
+        },
+        {
+          "name": "Coalescence",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Frostcraft (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 2× Expert Jewel 1, 3× Dragon Jewel 1 · Sixfold → Blade Dance 1128–1166 (45–47 DPH); Raw 63.12% / Dragon 36.88%; 240 hits of Blue Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image29.jpg",
+      "name": "Wunderkirins",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-5",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2319",
+        "label": "Wunderkirins"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1297",
+          "label": "Rimeguard Helm α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1338",
+          "label": "Kirin Jacket α+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1344",
+          "label": "Kirin Longarms β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1300",
+          "label": "Rimeguard Coil α+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-782",
+          "label": "Nergigante Greaves γ"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Thunder Attack",
+          "level": 5
+        },
+        {
+          "name": "Attack Boost",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 3
+        },
+        {
+          "name": "Coalescence",
+          "level": 2
+        },
+        {
+          "name": "Flinch Free",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Frostcraft (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 2× Expert Jewel 1, 2× Bolt Jewel 1 · Sixfold → Blade Dance 1173–1247 (47–50 DPH); Raw 67.01% / Thunder 32.99%; 270 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image157.jpg",
+      "name": "Blizzard and Blaze",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-5",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-2321",
+        "label": "Blizzard and Blaze"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1297",
+          "label": "Rimeguard Helm α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1338",
+          "label": "Kirin Jacket α+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1335",
+          "label": "Kushala Cocoon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1301",
+          "label": "Rimeguard Greaves α+"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-6",
+        "label": "Attack Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Attack Boost",
+          "level": 5
+        },
+        {
+          "name": "Ice Attack",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 3
+        },
+        {
+          "name": "Critical Draw",
+          "level": 2
+        },
+        {
+          "name": "Coalescence",
+          "level": 2
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Frostcraft (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 3× Vitality Jewel 1, 1× Attack Jewel 1 · Sixfold → Blade Dance 1137 (45 DPH); Raw 82.15% / Ice 11.34% / Blast 6.51%; 120 hits of White Sharpness",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-image10.jpg",
+      "name": "Whetfish Sabers+",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-5",
+        "story-mr-story"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3135",
+        "label": "Whetfish Sabers+"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1297",
+          "label": "Rimeguard Helm α+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1338",
+          "label": "Kirin Jacket α+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-720",
+          "label": "Drachen Vambraces α"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Rimeguard Coil β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-782",
+          "label": "Nergigante Greaves γ"
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-24",
+        "label": "Health Charm III"
+      },
+      "skills": [
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Attack Boost",
+          "level": 4
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Water Attack",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 3
+        },
+        {
+          "name": "Flinch Free",
+          "level": 1
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        },
+        {
+          "name": "Coalescence",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity → Critical Element (2)",
+          "active": false
+        },
+        {
+          "name": "Frostcraft (4)",
+          "active": false
+        }
+      ],
+      "notes": "Decorations: 1× Expert Jewel+ 4, 3× Tenderizer Jewel 2, 3× Critical Jewel 2, 3× Stream Jewel 1 · Sixfold → Blade Dance 1168–1231 (47–49 DPH); Raw 71.15% / Water 28.85%; 90 hits of Purple Sharpness, use Protective Polish",
+      "attribution": {
+        "source": "Dual Blades builds — Google Doc",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
     }
   ],
   "counterGuidance": [

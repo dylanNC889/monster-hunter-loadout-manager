@@ -445,6 +445,34 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
+  // 4c. dual-blades.md — DB's Iceborne progression guide, organised by story ACTS. DB is
+  //     absent from progression.md's MR-star backbone (only base-game HR + Safi today), so
+  //     this is its rank-axis source for early/mid MR AND the primary source for the STORY
+  //     axis. Two format quirks vs other files: fields are `**Key:**` (colon inside the bold)
+  //     and decorations are a single flat list, not slotted per piece — so builds are PARTIAL
+  //     fidelity and the deco list + damage readout are preserved in `notes`.
+  {
+    const md = read('dual-blades.md').replace(/\*\*([A-Za-z /]+?):\*\*/g, '**$1**:');
+    const src = sourceLine(md);
+    for (const block of md.split(/\n(?=## )/)) {
+      const section = /^##\s+(.*)$/m.exec(block)?.[1] ?? '';
+      for (const card of parseCards(block)) {
+        // Compute checkpoints from the ORIGINAL heading (its stage number distinguishes the
+        // two Act IV variants) before stripping the number for display.
+        const cps = dbCheckpoints(section, card.heading);
+        if (!cps.length) continue; // philosophy / postgame prose / Frostcraft graphs: no cards
+        card.heading = card.heading.replace(/^\d[\d.]*\s*[—-]\s*/, ''); // drop guide stage number
+        const notes = [
+          card.fields.get('Decorations') ? `Decorations: ${card.fields.get('Decorations')}` : '',
+          card.fields.get('Damage') ?? '',
+        ].filter(Boolean).join(' · ');
+        if (notes && !card.fields.get('Notes')) card.fields.set('Notes', notes);
+        const b = makeBuild(card, { idPrefix: 'db', weaponId: 'dual-blades', checkpointIds: cps, fidelity: 'partial', source: src.source, sourceUrl: src.url, tier: 'dual-blades' }, resolver, gaps);
+        if (b) builds.push(b);
+      }
+    }
+  }
+
   // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks), and a
   //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
   //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays
@@ -510,6 +538,24 @@ function cbCheckpoints(section: string, heading: string): string[] {
   // Element sets explicitly recommended for the Alatreon fight ("… (Alatreon)").
   if (/\(alatreon\)/i.test(heading)) cps.push('counter-alatreon');
   return cps;
+}
+
+/** Checkpoint(s) for a Dual Blades card from its `## ` section + card heading. dual-blades.md
+ *  is organised by story ACTS, so each act maps to a STORY milestone and a monotonic MR-star
+ *  rank rung. Act IV carries two progression variants — 4.4.1 Rathalos Mastery ("accessible
+ *  decorations only") → mr-4, and 4.4.2 Velkhana Divinity ("all High Rank decorations", gated
+ *  behind Velkhana) → mr-5 — so its cards spread across two rungs instead of piling on one.
+ *  Sections with no build cards (guide philosophy, postgame prose, Frostcraft damage graphs)
+ *  return [] and are skipped. */
+function dbCheckpoints(section: string, heading: string): string[] {
+  if (/base game|world progression/i.test(section)) return ['rank-hr-endgame', 'story-hr-clear'];
+  if (/act i\b|rumblings/i.test(section)) return ['rank-mr-1', 'story-mr-early'];
+  if (/act ii\b|iceborne wyvern/i.test(section)) return ['rank-mr-2', 'story-mr-story'];
+  if (/act iii\b|wish inherited/i.test(section)) return ['rank-mr-3', 'story-mr-story'];
+  if (/act iv\b|unnatural disasters/i.test(section)) {
+    return [/\b4\.4\.2\b/.test(heading) ? 'rank-mr-5' : 'rank-mr-4', 'story-mr-story'];
+  }
+  return [];
 }
 
 // The marquee counters use long prose sections in hard-hunt-builds.md (unlike the compact

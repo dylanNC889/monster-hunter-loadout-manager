@@ -117,4 +117,29 @@ describe('shipped guides.json bundle', () => {
     expect(cb.length).toBeGreaterThan(30);
     expect([...cbRank].some((id) => /^rank-mr-\d/.test(id))).toBe(true);
   });
+
+  // Regression: Dual Blades was absent from the MR-star rank axis and the mid-MR story
+  // stages (only base-game HR + Safi came from the tier files). Its dedicated story-act
+  // guide (dual-blades.md) now supplies the MR-star rungs and the story-stage coverage.
+  it('Dual Blades has MR-star rank + mid-MR story coverage from its own guide', () => {
+    const rankCps = new Set(bundle.checkpoints.filter((c) => c.axis === 'rank').map((c) => c.id));
+    const storyCps = new Set(bundle.checkpoints.filter((c) => c.axis === 'story').map((c) => c.id));
+    const db = bundle.builds.filter((b) => b.weaponId === 'dual-blades');
+    const dbFromGuide = db.filter((b) => b.provenanceTier === 'dual-blades');
+    // The 28 Honey-Hunter-World set-builder cards in the guide.
+    expect(dbFromGuide.length).toBeGreaterThan(20);
+    // Spans multiple MR-star rungs (mr-1..mr-4), not just HR endgame / Safi.
+    const mrStars = new Set(
+      db.flatMap((b) => b.checkpointIds.filter((id) => rankCps.has(id) && /^rank-mr-\d/.test(id))),
+    );
+    expect(mrStars.size).toBeGreaterThan(2);
+    // Reaches the mid-MR story stages the tier files never supplied.
+    const dbStory = new Set(db.flatMap((b) => b.checkpointIds.filter((id) => storyCps.has(id))));
+    expect(dbStory.has('story-mr-early')).toBe(true);
+    expect(dbStory.has('story-mr-story')).toBe(true);
+    // These cards use a flat deco list (no per-piece slotting) → partial fidelity, with the
+    // deco list + damage readout preserved in notes rather than fabricated per-slot.
+    expect(dbFromGuide.every((b) => b.fidelity === 'partial')).toBe(true);
+    expect(dbFromGuide.some((b) => /Decorations:/.test(b.notes ?? ''))).toBe(true);
+  });
 });
