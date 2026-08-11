@@ -65,38 +65,66 @@ test('records a partial material quantity and persists it', async ({ page }) => 
   await expect(target.getByRole('slider')).toHaveValue('1');
 });
 
-/** Checking a PIECE as crafted must stick, persist, and credit that piece's materials toward
- *  completion — WITHOUT moving the material sliders (the reported bug). */
-test('checking a piece credits its materials without moving the sliders, and persists', async ({ page }) => {
+/** Checking a piece you have NOT gathered the materials for records it crafted and FILLS that
+ *  piece's material sliders (crafting means you obtained + used them), then persists. */
+test('checking an un-gathered piece fills its material sliders, and persists', async ({ page }) => {
   await makeGoal(page, 'Craft Goal');
   const meter = page.getByRole('progressbar', { name: 'Materials collected' });
   await expect(meter).toHaveAttribute('aria-valuenow', '0');
 
-  // Baseline: the "materials still needed" list is present and the first slider sits at 0.
+  // Baseline: nothing gathered — the first slider sits at 0 and the list is present.
   await expect(page.locator('table.mats')).toBeVisible();
   const firstSlider = page.locator('.checklist-mats li').first().getByRole('slider');
   await expect(firstSlider).toHaveValue('0');
+  const max = (await firstSlider.getAttribute('max')) ?? '1';
 
   const firstPiece = page.locator('.checklist-pieces li').first().getByRole('checkbox');
   await firstPiece.check();
   await expect(firstPiece).toBeChecked();
-  // Crafting credits the piece's materials → the meter moves off zero AND the
-  // materials-still-needed list shrinks (here the sole piece empties it entirely)…
+  // Crafting an un-gathered piece fills its sliders, moves the meter, and empties the
+  // materials-still-needed list (here the sole piece empties it entirely).
+  await expect(firstSlider).toHaveValue(max);
   await expect(meter).not.toHaveAttribute('aria-valuenow', '0');
   await expect(page.getByText(/Everything is gathered/)).toBeVisible();
-  // …but the slider must NOT move — crafting never touches hand-gathered counts.
-  await expect(firstSlider).toHaveValue('0');
 
-  // Un-crafting takes the credit back → the list and the zeroed meter return.
+  // Un-crafting takes the credit back → sliders drop to 0 and the list returns.
   await firstPiece.uncheck();
+  await expect(firstSlider).toHaveValue('0');
   await expect(meter).toHaveAttribute('aria-valuenow', '0');
   await expect(page.locator('table.mats')).toBeVisible();
 
-  // Re-craft, and confirm the tick persists across reload.
+  // Re-craft, and confirm the tick + filled sliders persist across reload.
   await firstPiece.check();
   await page.reload();
   await expect(page.locator('.checklist-pieces li').first().getByRole('checkbox')).toBeChecked();
-  await expect(meter).not.toHaveAttribute('aria-valuenow', '0');
+  await expect(page.locator('.checklist-mats li').first().getByRole('slider')).toHaveValue(max);
+});
+
+/** Checking a piece you HAVE already gathered the materials for must not move the sliders
+ *  (they're already full) — the originally reported "shouldn't move at all" case. */
+test('checking a ready-to-craft piece leaves the sliders untouched', async ({ page }) => {
+  await makeGoal(page, 'Ready Goal');
+  const meter = page.getByRole('progressbar', { name: 'Materials collected' });
+
+  // Gather every material fully by hand → the piece becomes ready to craft.
+  const sliders = page.locator('.checklist-mats li').getByRole('slider');
+  await expect(sliders.first()).toBeVisible(); // wait for the checklist to render
+  const n = await sliders.count();
+  for (let i = 0; i < n; i++) {
+    const s = sliders.nth(i);
+    await s.fill((await s.getAttribute('max')) ?? '1');
+  }
+  await expect(meter).toHaveAttribute('aria-valuenow', '100');
+  const firstSlider = sliders.first();
+  const firstMax = (await firstSlider.getAttribute('max')) ?? '1';
+  await expect(firstSlider).toHaveValue(firstMax);
+
+  // Checking the now-ready piece must not move the sliders or the (already full) meter.
+  const firstPiece = page.locator('.checklist-pieces li').first();
+  await expect(firstPiece.getByText('Ready to craft')).toBeVisible();
+  await firstPiece.getByRole('checkbox').check();
+  await expect(firstSlider).toHaveValue(firstMax);
+  await expect(meter).toHaveAttribute('aria-valuenow', '100');
 });
 
 test('the goal detail (materials, sources, gating, checklist) has no a11y violations', async ({ page }) => {

@@ -77,17 +77,20 @@ persist-on-reload.
 
 ### ENHANCEMENT: crafting a piece ticks off its materials — DONE 2026-08-06 (revised 2026-08-11)
 Ticking a piece as crafted credits that piece's materials toward completion, since crafting
-means you gathered them. **Revised (2026-08-11)** to decouple this from the sliders: crafting
-no longer mutates `collected` (the hand-gathered slider values). `computeProgress` now combines
-the two per material as `obtained = min(required, max(gathered, craftedContribution))`, where
-`craftedContribution` sums only the materials the crafted pieces actually use. So ticking a
-piece you'd already gathered the materials for moves neither the slider nor the meter (no
-double-count), and crafting only credits the materials that piece uses — the two bugs the user
-reported. The old additive `applyCraftedMaterials` helper was removed. The materials table was
-retitled **"Materials still needed"**, shows **remaining** (required − obtained) quantities that
-dynamically shrink as pieces are ticked/materials gathered, and **sorts fully-gathered materials
-to the bottom**; finished materials are struck through, crafted pieces struck in the by-piece
-list, and the list collapses to a "ready to craft" badge once nothing is outstanding.
+means you obtained (and used) them. **Revised (2026-08-11):** `computeProgress` combines
+hand-gathering and crafted pieces per material as
+`obtained = min(required, max(gathered, craftedContribution))`, where `craftedContribution`
+sums only the materials the crafted pieces actually use, and the checklist slider now shows
+`obtained` (not just the hand-gathered count). This gives the behaviour the user asked for:
+crafting a piece whose materials you **already have** moves neither the slider nor the meter
+(no double-count), crafting a piece you **haven't gathered** raises its material sliders to the
+piece's requirement, and crafting only ever credits the materials that piece uses. The old
+additive `applyCraftedMaterials` helper (which double-counted and clobbered manual values on
+un-craft) was removed. The materials table was retitled **"Materials still needed"**, shows
+**remaining** (required − obtained) quantities that dynamically shrink as pieces are
+ticked/materials gathered, and **sorts fully-gathered materials to the bottom**; finished
+materials are struck through, crafted pieces struck in the by-piece list, and the list
+collapses to a "ready to craft" badge once nothing is outstanding.
 
 ## Cloud goal sync (future feature) — carved out 2026-08-06
 

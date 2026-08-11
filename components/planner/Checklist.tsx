@@ -47,12 +47,12 @@ export function Checklist({
                 min={0}
                 max={m.required}
                 step={1}
-                value={m.collected}
+                value={m.obtained}
                 onChange={(e) => onSetMaterialQty(m.itemId, Number(e.target.value))}
-                aria-label={`${m.name} collected, ${m.collected} of ${m.required}`}
+                aria-label={`${m.name} collected, ${m.obtained} of ${m.required}`}
               />
               <span className="muted small mat-count">
-                {m.collected}/{m.required}
+                {m.obtained}/{m.required}
                 {m.done ? ' ✓' : ''}
               </span>
             </label>

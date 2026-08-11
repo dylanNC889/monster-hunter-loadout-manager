@@ -104,18 +104,20 @@ describe('setCollected', () => {
   });
 });
 
-// Crafting a piece credits that piece's materials toward "still needed" WITHOUT moving the
-// sliders (collected), and only for the materials that piece actually uses.
+// Crafting a piece credits that piece's materials via `obtained` (which drives the slider,
+// the meter and "still needed") WITHOUT changing the hand-gathered count (`collected`), and
+// only for the materials that piece actually uses.
 describe('computeProgress with crafted pieces', () => {
-  it("credits a crafted piece's materials without moving the sliders", () => {
+  it("credits a crafted piece's materials via obtained, leaving the hand-gathered count", () => {
     // Craft the weapon (iron 8 + mach 2); nothing gathered by hand.
     const p = computeProgress(req, progress({ crafted: ['mhw-weapon-2'] }));
     const iron = p.materials.find((m) => m.itemId === 'mhw-item-iron-ore')!;
     const mach = p.materials.find((m) => m.itemId === 'mhw-item-machalite-ore')!;
-    // Sliders stay at 0 — crafting doesn't touch hand-gathered counts.
+    // Hand-gathered counts stay at 0 — crafting is tracked separately.
     expect(iron.collected).toBe(0);
     expect(mach.collected).toBe(0);
-    // But the weapon's materials are accounted for, shrinking what's still needed.
+    // But the weapon's materials are accounted for (obtained drives the slider), shrinking
+    // what's still needed.
     expect(iron).toMatchObject({ obtained: 8, remaining: 2 }); // armor still needs 2 iron
     expect(mach).toMatchObject({ obtained: 2, remaining: 0, done: true });
   });
