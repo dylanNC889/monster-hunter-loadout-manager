@@ -65,29 +65,34 @@ test('records a partial material quantity and persists it', async ({ page }) => 
   await expect(target.getByRole('slider')).toHaveValue('1');
 });
 
-/** Checking a PIECE as crafted must stick, persist, AND tick off that piece's materials. */
-test('checking a piece marks it crafted, ticks off its materials, and persists', async ({ page }) => {
+/** Checking a PIECE as crafted must stick, persist, and credit that piece's materials toward
+ *  completion — WITHOUT moving the material sliders (the reported bug). */
+test('checking a piece credits its materials without moving the sliders, and persists', async ({ page }) => {
   await makeGoal(page, 'Craft Goal');
   const meter = page.getByRole('progressbar', { name: 'Materials collected' });
   await expect(meter).toHaveAttribute('aria-valuenow', '0');
 
-  // Baseline: the "materials still needed" list is present.
+  // Baseline: the "materials still needed" list is present and the first slider sits at 0.
   await expect(page.locator('table.mats')).toBeVisible();
+  const firstSlider = page.locator('.checklist-mats li').first().getByRole('slider');
+  await expect(firstSlider).toHaveValue('0');
 
   const firstPiece = page.locator('.checklist-pieces li').first().getByRole('checkbox');
   await firstPiece.check();
   await expect(firstPiece).toBeChecked();
-  // Crafting the piece auto-collects its materials → the meter moves off zero AND the
-  // materials-still-needed list shrinks (here the sole piece empties it entirely).
+  // Crafting credits the piece's materials → the meter moves off zero AND the
+  // materials-still-needed list shrinks (here the sole piece empties it entirely)…
   await expect(meter).not.toHaveAttribute('aria-valuenow', '0');
   await expect(page.getByText(/Everything is gathered/)).toBeVisible();
+  // …but the slider must NOT move — crafting never touches hand-gathered counts.
+  await expect(firstSlider).toHaveValue('0');
 
-  // Un-crafting removes those materials again → the list comes back.
+  // Un-crafting takes the credit back → the list and the zeroed meter return.
   await firstPiece.uncheck();
   await expect(meter).toHaveAttribute('aria-valuenow', '0');
   await expect(page.locator('table.mats')).toBeVisible();
 
-  // Re-craft, and confirm both the tick and the materials persist across reload.
+  // Re-craft, and confirm the tick persists across reload.
   await firstPiece.check();
   await page.reload();
   await expect(page.locator('.checklist-pieces li').first().getByRole('checkbox')).toBeChecked();

@@ -41,6 +41,10 @@ export function MaterialsTable({
   const gatingByGear = new Map((gating?.pieces ?? []).map((p) => [p.gearId, p]));
   const qtyOf = (m: MaterialWithSources) => remainingByItem?.[m.itemId] ?? m.qty;
   const outstanding = totals.filter((m) => qtyOf(m) > 0).length;
+  // Still-needed materials first; fully-gathered ones sink to the bottom (stable otherwise).
+  const orderedTotals = [...totals].sort(
+    (a, b) => (qtyOf(a) === 0 ? 1 : 0) - (qtyOf(b) === 0 ? 1 : 0),
+  );
   return (
     <div className="planner-requirements">
       <h2>Materials still needed</h2>
@@ -58,7 +62,7 @@ export function MaterialsTable({
             </tr>
           </thead>
           <tbody>
-            {totals.map((m) => {
+            {orderedTotals.map((m) => {
               const qty = qtyOf(m);
               return (
               <tr key={m.itemId} className={qty === 0 ? 'done' : ''}>

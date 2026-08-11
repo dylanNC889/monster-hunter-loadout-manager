@@ -10,7 +10,7 @@ import { describeMissing, findMissingEntities } from '../../../lib/data/stale';
 import { computeRequirements } from '../../../lib/domain/planner/requirements';
 import { resolveSources } from '../../../lib/domain/planner/sources';
 import { computeGating, computeProgression } from '../../../lib/domain/planner/gating';
-import { computeProgress, setCollected, applyCraftedMaterials } from '../../../lib/domain/planner/progress';
+import { computeProgress, setCollected } from '../../../lib/domain/planner/progress';
 import { MaterialsTable } from '../../../components/planner/MaterialsTable';
 import { GatingControls } from '../../../components/planner/GatingControls';
 import { ProgressionPath } from '../../../components/planner/ProgressionPath';
@@ -72,16 +72,14 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
   }
 
   function toggleCraft(gearId: string, crafted: boolean) {
-    if (!goal || !req) return;
+    if (!goal) return;
     const set = new Set(goal.progress.crafted);
     if (crafted) set.add(gearId);
     else set.delete(gearId);
-    // Crafting a piece ticks off its materials too (and un-crafting removes them).
-    const piece = req.pieces.find((p) => p.gearId === gearId);
-    const requiredByItem = Object.fromEntries(req.totals.map((t) => [t.itemId, t.qty]));
-    let next: GoalProgress = { ...goal.progress, crafted: [...set] };
-    if (piece) next = applyCraftedMaterials(next, piece.materials, crafted, requiredByItem);
-    persistProgress(next);
+    // Only record which pieces are crafted — the sliders (hand-gathered materials) are left
+    // untouched. computeProgress credits a crafted piece's materials toward "still needed"
+    // without moving the sliders.
+    persistProgress({ ...goal.progress, crafted: [...set] });
   }
 
   // Convert this goal into a saved loadout (FR-017).

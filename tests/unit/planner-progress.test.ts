@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { indexPlannerData, type GoalProgress, type PlannerData } from '../../lib/domain/planner/types';
 import { computeRequirements } from '../../lib/domain/planner/requirements';
-import { computeProgress, setCollected, applyCraftedMaterials } from '../../lib/domain/planner/progress';
+import { computeProgress, setCollected } from '../../lib/domain/planner/progress';
 import type { Selection } from '../../lib/domain/types';
 
 // T030 / FR-012: remaining requirements and overall completion from collected
@@ -104,43 +104,53 @@ describe('setCollected', () => {
   });
 });
 
-// Crafting a piece implies you gathered its materials — ticking a piece should tick off
-// that piece's material quantities (and un-ticking removes them).
-describe('applyCraftedMaterials', () => {
-  const requiredByItem = Object.fromEntries(req.totals.map((t) => [t.itemId, t.qty])); // iron 10, mach 2
-  const armorMats = req.pieces.find((p) => p.gearId === 'mhw-armor-10')!.materials; // [{iron,2}]
-  const weaponMats = req.pieces.find((p) => p.gearId === 'mhw-weapon-2')!.materials; // [{iron,8},{mach,2}]
-
-  it("adds a crafted piece's materials, capped at required", () => {
-    let p = applyCraftedMaterials(progress({}), weaponMats, true, requiredByItem);
-    expect(p.collected['mhw-item-iron-ore']).toBe(8);
-    expect(p.collected['mhw-item-machalite-ore']).toBe(2);
-    p = applyCraftedMaterials(p, armorMats, true, requiredByItem);
-    expect(p.collected['mhw-item-iron-ore']).toBe(10); // 8 + 2 capped at total required 10
+// Crafting a piece credits that piece's materials toward "still needed" WITHOUT moving the
+// sliders (collected), and only for the materials that piece actually uses.
+describe('computeProgress with crafted pieces', () => {
+  it("credits a crafted piece's materials without moving the sliders", () => {
+    // Craft the weapon (iron 8 + mach 2); nothing gathered by hand.
+    const p = computeProgress(req, progress({ crafted: ['mhw-weapon-2'] }));
+    const iron = p.materials.find((m) => m.itemId === 'mhw-item-iron-ore')!;
+    const mach = p.materials.find((m) => m.itemId === 'mhw-item-machalite-ore')!;
+    // Sliders stay at 0 — crafting doesn't touch hand-gathered counts.
+    expect(iron.collected).toBe(0);
+    expect(mach.collected).toBe(0);
+    // But the weapon's materials are accounted for, shrinking what's still needed.
+    expect(iron).toMatchObject({ obtained: 8, remaining: 2 }); // armor still needs 2 iron
+    expect(mach).toMatchObject({ obtained: 2, remaining: 0, done: true });
   });
 
-  it("removes a piece's materials when un-crafted, floored at 0", () => {
-    let p = applyCraftedMaterials(
-      progress({ collected: { 'mhw-item-iron-ore': 10, 'mhw-item-machalite-ore': 2 } }),
-      weaponMats,
-      false,
-      requiredByItem,
-    );
-    expect(p.collected['mhw-item-iron-ore']).toBe(2); // 10 − 8
-    expect(p.collected['mhw-item-machalite-ore']).toBe(0); // 2 − 2
-    p = applyCraftedMaterials(p, armorMats, false, requiredByItem);
-    expect(p.collected['mhw-item-iron-ore']).toBe(0); // 2 − 2
+  it('only credits the materials the crafted piece uses', () => {
+    // Craft the armor (iron 2 only) — machalite (weapon-only) is untouched.
+    const p = computeProgress(req, progress({ crafted: ['mhw-armor-10'] }));
+    expect(p.materials.find((m) => m.itemId === 'mhw-item-iron-ore')).toMatchObject({ obtained: 2, remaining: 8 });
+    expect(p.materials.find((m) => m.itemId === 'mhw-item-machalite-ore')).toMatchObject({ obtained: 0, remaining: 2 });
   });
 
-  it('completes the meter when the only piece is crafted', () => {
-    const p = applyCraftedMaterials(progress({}), weaponMats.concat(armorMats), true, requiredByItem);
-    expect(computeProgress(req, p).percent).toBe(100);
+  it('crafting a piece whose materials are already gathered changes nothing', () => {
+    // Hand-gather all of the weapon's materials, then craft it — no slider/meter movement.
+    const gathered = progress({ collected: { 'mhw-item-iron-ore': 8, 'mhw-item-machalite-ore': 2 } });
+    const before = computeProgress(req, gathered);
+    const after = computeProgress(req, { ...gathered, crafted: ['mhw-weapon-2'] });
+    expect(after.totalCollected).toBe(before.totalCollected); // no double-count
+    const ironBefore = before.materials.find((m) => m.itemId === 'mhw-item-iron-ore')!;
+    const ironAfter = after.materials.find((m) => m.itemId === 'mhw-item-iron-ore')!;
+    expect(ironAfter.collected).toBe(ironBefore.collected); // slider unchanged
+    expect(ironAfter.obtained).toBe(ironBefore.obtained);
   });
 
-  it('is immutable and preserves the crafted list', () => {
-    const p0 = progress({ crafted: ['x'] });
-    const p1 = applyCraftedMaterials(p0, armorMats, true, requiredByItem);
-    expect(p0.collected['mhw-item-iron-ore']).toBeUndefined();
-    expect(p1.crafted).toEqual(['x']);
+  it('does not double-count hand-gathering and a crafted piece for a shared material', () => {
+    // 5 iron gathered by hand AND the weapon crafted (uses 8): obtained is max(5, 8) = 8, not 13.
+    const p = computeProgress(req, progress({ collected: { 'mhw-item-iron-ore': 5 }, crafted: ['mhw-weapon-2'] }));
+    const iron = p.materials.find((m) => m.itemId === 'mhw-item-iron-ore')!;
+    expect(iron.collected).toBe(5); // slider stays where the user put it
+    expect(iron.obtained).toBe(8); // max(5, 8), capped at 10
+    expect(iron.remaining).toBe(2);
+  });
+
+  it('reaches 100% when every piece is crafted', () => {
+    const p = computeProgress(req, progress({ crafted: ['mhw-weapon-2', 'mhw-armor-10'] }));
+    expect(p.percent).toBe(100);
+    expect(p.complete).toBe(true);
   });
 });

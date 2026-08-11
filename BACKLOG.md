@@ -75,15 +75,19 @@ persist-on-reload.
   progress meter already sums `min(qty, collected)`, so it updates for free. Do this
   together with the bug fix (both touch the same progress path).
 
-### ENHANCEMENT: crafting a piece ticks off its materials — DONE 2026-08-06
-Ticking a piece as crafted now auto-collects that piece's material quantities (and
-un-ticking removes them), since crafting a piece means you gathered its materials. Pure
-`applyCraftedMaterials` helper (additive/symmetric, clamped 0..required so a shared material
-fills as each piece is crafted), unit-tested + e2e; wired into `toggleCraft`. The materials
-table was retitled **"Materials still needed"** and now shows **remaining** (required −
-collected) quantities that dynamically shrink as pieces are ticked/materials gathered —
-finished materials are struck through, crafted pieces struck in the by-piece list, and the
-list collapses to a "ready to craft" badge once nothing is outstanding.
+### ENHANCEMENT: crafting a piece ticks off its materials — DONE 2026-08-06 (revised 2026-08-11)
+Ticking a piece as crafted credits that piece's materials toward completion, since crafting
+means you gathered them. **Revised (2026-08-11)** to decouple this from the sliders: crafting
+no longer mutates `collected` (the hand-gathered slider values). `computeProgress` now combines
+the two per material as `obtained = min(required, max(gathered, craftedContribution))`, where
+`craftedContribution` sums only the materials the crafted pieces actually use. So ticking a
+piece you'd already gathered the materials for moves neither the slider nor the meter (no
+double-count), and crafting only credits the materials that piece uses — the two bugs the user
+reported. The old additive `applyCraftedMaterials` helper was removed. The materials table was
+retitled **"Materials still needed"**, shows **remaining** (required − obtained) quantities that
+dynamically shrink as pieces are ticked/materials gathered, and **sorts fully-gathered materials
+to the bottom**; finished materials are struck through, crafted pieces struck in the by-piece
+list, and the list collapses to a "ready to craft" badge once nothing is outstanding.
 
 ## Cloud goal sync (future feature) — carved out 2026-08-06
 
