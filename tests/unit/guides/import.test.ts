@@ -141,5 +141,17 @@ describe('shipped guides.json bundle', () => {
     // deco list + damage readout preserved in notes rather than fabricated per-slot.
     expect(dbFromGuide.every((b) => b.fidelity === 'partial')).toBe(true);
     expect(dbFromGuide.some((b) => /Decorations:/.test(b.notes ?? ''))).toBe(true);
+    // §6 endgame: the archetype × element matrix (Standard / Frostcraft / Dragonvein Awakening /
+    // Transcendence × 6 elements = 24 sets) is image-only in the guide, so each is a weapon-known
+    // / armour-unspecified PARTIAL build reaching the Fatalis endgame + final story stage — never
+    // fabricating the per-piece armour.
+    expect(dbStory.has('story-post-fatalis')).toBe(true);
+    const endgame = db.filter((b) => b.id.startsWith('db-endgame-'));
+    expect(endgame.length).toBe(24);
+    expect(endgame.every((b) => b.checkpointIds.includes('rank-endgame-fatalis'))).toBe(true);
+    expect(endgame.every((b) => b.fidelity === 'partial' && Boolean(b.weapon.refId) && b.armor.length === 0)).toBe(true);
+    // The Dragon II Fatalis pick and the many Kjárr sets §6 lists are all present.
+    expect(endgame.some((b) => /Fatalis Dual Skies/.test(b.weapon.label))).toBe(true);
+    expect(endgame.filter((b) => /Kj[aá]rr/.test(b.weapon.label)).length).toBeGreaterThan(8);
   });
 });

@@ -149,12 +149,18 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
   rank axis (45 DB builds total: 3 base-game + 28 guide + 14 Safi) and the mid-MR story stages it
   previously lacked (was base-game HR + Safi only). Total builds 443→471; 0 unresolved.
   Regression test in `tests/unit/guides/import.test.ts`.
-  - **Genuinely absent (source-limited, not parsing gaps):** DB has no `rank-mr-transitional`
+  - **§6 endgame matrix (added 2026-08-11):** §6 ("archetype × element tiers") is the full endgame
+    section — 4 playstyle archetypes (Standard, Frostcraft, Dragonvein Awakening, Transcendence) ×
+    6 elements = **24 sets** (many Kjárr, Taroth, Safi's Hellclaws, Alatreon Madness, and Fatalis
+    Dual Skies picks, on Velkhana/Fatalis/Safi armour). The per-piece gear cards are image-only in
+    the source doc (not transcribed), so each is a **partial** build: weapon resolved, armour kept
+    as the named set (→ set bonuses), archetype skills + per-element pick in notes; armour is never
+    fabricated. All 24 sit at `rank-endgame-fatalis` + `story-post-fatalis`. DB total 45→69 builds.
+  - **Genuinely absent (source-limited, not parsing gaps):** DB still has no `rank-mr-transitional`
     (transitional.md lists DB as a table row, not a gear card), no `rank-mr-6`/`rank-mr-50`
-    (the guide's last gear-carded stage is Act IV; postgame is prose/graphs), no
-    `rank-endgame-steam` (the DB imgur album was deleted, per steam-launch-endgame.md), and no
-    `rank-endgame-fatalis` (no DB Fatalis card — 6.2.6 "Fatalis Dual Skies" is a damage graph).
-    These render as honest "no curated build" gaps; gear is never invented.
+    (the guide's last gear-carded MR stage is Act IV; postgame is prose/graphs), and no
+    `rank-endgame-steam` (the DB imgur album was deleted, per steam-launch-endgame.md). These
+    render as honest "no curated build" gaps; gear is never invented.
 - **Alatreon — partially addressed; deeper parse blocked on a model decision.** CB now
   contributes 1 explicit anti-Alatreon set. The bulk lives in `anti-alatreon-builds.md` (7 melee
   sets), but those are text-sourced, weapon-AGNOSTIC armour sets (partial fidelity, no weapon).

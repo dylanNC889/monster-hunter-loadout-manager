@@ -84690,6 +84690,1110 @@
         "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
       },
       "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-standard-fire",
+      "name": "Standard endgame — Fire (Safi's Hellclaws)",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-20028",
+        "label": "Safi's Hellclaws"
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Standard archetype). Armour = Velkhana Divinity & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Fire element pick: Safi's Hellclaws.",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-standard-water",
+      "name": "Standard endgame — Water (Taroth Daggers \"Water\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10103",
+        "label": "Taroth Daggers \"Water\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Standard archetype). Armour = Velkhana Divinity & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Water element pick: Taroth Daggers \"Water\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-standard-thunder",
+      "name": "Standard endgame — Thunder (Kjárr Daggers \"Spark\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10384",
+        "label": "Kjárr Daggers \"Spark\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Standard archetype). Armour = Velkhana Divinity & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Thunder element pick: Kjárr Daggers \"Spark\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-standard-ice",
+      "name": "Standard endgame — Ice (Taroth Daggers \"Ice\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10104",
+        "label": "Taroth Daggers \"Ice\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Standard archetype). Armour = Velkhana Divinity & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Ice element pick: Taroth Daggers \"Ice\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-standard-dragon-1",
+      "name": "Standard endgame — Dragon I (Alatreon Madness)",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3201",
+        "label": "Alatreon Madness"
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Standard archetype). Armour = Velkhana Divinity & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Dragon I element pick: Alatreon Madness.",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-standard-dragon-2",
+      "name": "Standard endgame — Dragon II (Fatalis Dual Skies)",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3245",
+        "label": "Fatalis Dual Skies"
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Standard archetype). Armour = Velkhana Divinity & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Dragon II element pick: Fatalis Dual Skies.",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-frostcraft-fire",
+      "name": "Frostcraft endgame — Fire (Safi's Hellclaws)",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-20028",
+        "label": "Safi's Hellclaws"
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Recovery Up",
+          "level": 3
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Frostcraft",
+          "active": true
+        },
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Frostcraft archetype). Armour = Arch-tempered Velkhana (Frostcraft); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Fire element pick: Safi's Hellclaws.",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-frostcraft-water",
+      "name": "Frostcraft endgame — Water (Kjárr Daggers \"Water\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10388",
+        "label": "Kjárr Daggers \"Water\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Recovery Up",
+          "level": 3
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Frostcraft",
+          "active": true
+        },
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Frostcraft archetype). Armour = Arch-tempered Velkhana (Frostcraft); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Water element pick: Kjárr Daggers \"Water\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-frostcraft-thunder",
+      "name": "Frostcraft endgame — Thunder (Kjárr Daggers \"Spark\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10384",
+        "label": "Kjárr Daggers \"Spark\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Recovery Up",
+          "level": 3
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Frostcraft",
+          "active": true
+        },
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Frostcraft archetype). Armour = Arch-tempered Velkhana (Frostcraft); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Thunder element pick: Kjárr Daggers \"Spark\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-frostcraft-ice",
+      "name": "Frostcraft endgame — Ice (Taroth Daggers \"Ice\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10104",
+        "label": "Taroth Daggers \"Ice\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Recovery Up",
+          "level": 3
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Frostcraft",
+          "active": true
+        },
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Frostcraft archetype). Armour = Arch-tempered Velkhana (Frostcraft); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Ice element pick: Taroth Daggers \"Ice\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-frostcraft-dragon-1",
+      "name": "Frostcraft endgame — Dragon I (Alatreon Madness)",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3201",
+        "label": "Alatreon Madness"
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Recovery Up",
+          "level": 3
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Frostcraft",
+          "active": true
+        },
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Frostcraft archetype). Armour = Arch-tempered Velkhana (Frostcraft); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Dragon I element pick: Alatreon Madness.",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-frostcraft-dragon-2",
+      "name": "Frostcraft endgame — Dragon II (Fatalis Dual Skies)",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3245",
+        "label": "Fatalis Dual Skies"
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Quick Sheath",
+          "level": 2
+        },
+        {
+          "name": "Recovery Up",
+          "level": 3
+        },
+        {
+          "name": "Resuscitate",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Frostcraft",
+          "active": true
+        },
+        {
+          "name": "Velkhana Divinity",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Frostcraft archetype). Armour = Arch-tempered Velkhana (Frostcraft); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Dragon II element pick: Fatalis Dual Skies.",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-dragonvein-awakening-fire",
+      "name": "Dragonvein Awakening endgame — Fire (Kjárr Daggers \"Rage\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10385",
+        "label": "Kjárr Daggers \"Rage\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 2
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Safi'jiiva Seal",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Dragonvein Awakening archetype). Armour = Safi'jiiva Seal & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Fire element pick: Kjárr Daggers \"Rage\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-dragonvein-awakening-water",
+      "name": "Dragonvein Awakening endgame — Water (Kjárr Daggers \"Water\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10388",
+        "label": "Kjárr Daggers \"Water\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 2
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Safi'jiiva Seal",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Dragonvein Awakening archetype). Armour = Safi'jiiva Seal & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Water element pick: Kjárr Daggers \"Water\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-dragonvein-awakening-thunder",
+      "name": "Dragonvein Awakening endgame — Thunder (Kjárr Daggers \"Spark\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10384",
+        "label": "Kjárr Daggers \"Spark\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 2
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Safi'jiiva Seal",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Dragonvein Awakening archetype). Armour = Safi'jiiva Seal & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Thunder element pick: Kjárr Daggers \"Spark\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-dragonvein-awakening-ice",
+      "name": "Dragonvein Awakening endgame — Ice (Kjárr Daggers \"Ice\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10389",
+        "label": "Kjárr Daggers \"Ice\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 2
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Safi'jiiva Seal",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Dragonvein Awakening archetype). Armour = Safi'jiiva Seal & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Ice element pick: Kjárr Daggers \"Ice\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-dragonvein-awakening-dragon-1",
+      "name": "Dragonvein Awakening endgame — Dragon I (Alatreon Madness)",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3201",
+        "label": "Alatreon Madness"
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 2
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Safi'jiiva Seal",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Dragonvein Awakening archetype). Armour = Safi'jiiva Seal & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Dragon I element pick: Alatreon Madness.",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-dragonvein-awakening-dragon-2",
+      "name": "Dragonvein Awakening endgame — Dragon II (Fatalis Dual Skies)",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3245",
+        "label": "Fatalis Dual Skies"
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Evade Window",
+          "level": 2
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Safi'jiiva Seal",
+          "active": true
+        },
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Dragonvein Awakening archetype). Armour = Safi'jiiva Seal & Fatalis Legend; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Dragon II element pick: Fatalis Dual Skies.",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-transcendence-fire",
+      "name": "Transcendence endgame — Fire (Kjárr Daggers \"Rage\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10385",
+        "label": "Kjárr Daggers \"Rage\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Tool Specialist",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        },
+        {
+          "name": "Transcendence",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Transcendence archetype). Armour = Fatalis 4-piece (Transcendence); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Fire element pick: Kjárr Daggers \"Rage\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-transcendence-water",
+      "name": "Transcendence endgame — Water (Kjárr Daggers \"Water\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10388",
+        "label": "Kjárr Daggers \"Water\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Tool Specialist",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        },
+        {
+          "name": "Transcendence",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Transcendence archetype). Armour = Fatalis 4-piece (Transcendence); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Water element pick: Kjárr Daggers \"Water\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-transcendence-thunder",
+      "name": "Transcendence endgame — Thunder (Kjárr Daggers \"Spark\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10384",
+        "label": "Kjárr Daggers \"Spark\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Tool Specialist",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        },
+        {
+          "name": "Transcendence",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Transcendence archetype). Armour = Fatalis 4-piece (Transcendence); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Thunder element pick: Kjárr Daggers \"Spark\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-transcendence-ice",
+      "name": "Transcendence endgame — Ice (Kjárr Daggers \"Ice\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10389",
+        "label": "Kjárr Daggers \"Ice\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Tool Specialist",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        },
+        {
+          "name": "Transcendence",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Transcendence archetype). Armour = Fatalis 4-piece (Transcendence); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Ice element pick: Kjárr Daggers \"Ice\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-transcendence-dragon-1",
+      "name": "Transcendence endgame — Dragon I (Kjárr Daggers \"Dragon\")",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-10390",
+        "label": "Kjárr Daggers \"Dragon\""
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Tool Specialist",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        },
+        {
+          "name": "Transcendence",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Transcendence archetype). Armour = Fatalis 4-piece (Transcendence); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Dragon I element pick: Kjárr Daggers \"Dragon\".",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "db-endgame-transcendence-dragon-2",
+      "name": "Transcendence endgame — Dragon II (Fatalis Dual Skies)",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "story-post-fatalis"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "refId": "mhw-weapon-3245",
+        "label": "Fatalis Dual Skies"
+      },
+      "armor": [],
+      "skills": [
+        {
+          "name": "Evade Window",
+          "level": 1
+        },
+        {
+          "name": "Tool Specialist",
+          "level": 1
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Fatalis Legend",
+          "active": true
+        },
+        {
+          "name": "Transcendence",
+          "active": true
+        }
+      ],
+      "notes": "Iceborne endgame (dual-blades.md §6, Transcendence archetype). Armour = Fatalis 4-piece (Transcendence); the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. Dragon II element pick: Fatalis Dual Skies.",
+      "attribution": {
+        "source": "dual-blades.md §6 (curated)",
+        "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
+      },
+      "provenanceTier": "dual-blades"
     }
   ],
   "counterGuidance": [

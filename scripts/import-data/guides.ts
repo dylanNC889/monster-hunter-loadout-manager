@@ -473,6 +473,64 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
+  // 4d. Dual Blades Iceborne endgame — dual-blades.md §6 "archetype × element tiers" (full matrix
+  //     from the source Google Doc §6.1–6.4). Four playstyle archetypes, each with a shared armour
+  //     SET and one weapon per element = 24 endgame sets. The per-piece gear cards are image-only
+  //     in the guide (not transcribed), so these are PARTIAL builds: weapon resolved, armour kept
+  //     as the named set (→ set bonuses), archetype skills + the per-element pick in notes. All sit
+  //     at the Fatalis endgame checkpoint (the guide's final section).
+  {
+    const url = 'https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk';
+    const ELEMENTS: [string, string][] = [
+      ['Fire', 'fire'], ['Water', 'water'], ['Thunder', 'thunder'],
+      ['Ice', 'ice'], ['Dragon I', 'dragon-1'], ['Dragon II', 'dragon-2'],
+    ];
+    interface DbArchetype {
+      key: string; label: string; armorSet: string;
+      setBonuses: string[]; skills: SkillLine[]; weapons: string[];
+    }
+    const ARCHETYPES: DbArchetype[] = [
+      { key: 'standard', label: 'Standard', armorSet: 'Velkhana Divinity & Fatalis Legend',
+        setBonuses: ['Velkhana Divinity', 'Fatalis Legend'],
+        skills: [{ name: 'Critical Element', level: 1 }, { name: 'Evade Window', level: 1 }, { name: 'Quick Sheath', level: 2 }, { name: 'Resuscitate', level: 1 }],
+        weapons: ["Safi's Hellclaws", 'Taroth Daggers "Water"', 'Kjárr Daggers "Spark"', 'Taroth Daggers "Ice"', 'Alatreon Madness', 'Fatalis Dual Skies'] },
+      { key: 'frostcraft', label: 'Frostcraft', armorSet: 'Arch-tempered Velkhana (Frostcraft)',
+        setBonuses: ['Frostcraft', 'Velkhana Divinity'],
+        skills: [{ name: 'Quick Sheath', level: 2 }, { name: 'Recovery Up', level: 3 }, { name: 'Resuscitate', level: 1 }],
+        weapons: ["Safi's Hellclaws", 'Kjárr Daggers "Water"', 'Kjárr Daggers "Spark"', 'Taroth Daggers "Ice"', 'Alatreon Madness', 'Fatalis Dual Skies'] },
+      { key: 'dragonvein-awakening', label: 'Dragonvein Awakening', armorSet: "Safi'jiiva Seal & Fatalis Legend",
+        setBonuses: ["Safi'jiiva Seal", 'Fatalis Legend'],
+        skills: [{ name: 'Critical Element', level: 1 }, { name: 'Dragonvein Awakening', level: 1 }, { name: 'Evade Window', level: 2 }, { name: 'Blight Resistance', level: 1 }],
+        weapons: ['Kjárr Daggers "Rage"', 'Kjárr Daggers "Water"', 'Kjárr Daggers "Spark"', 'Kjárr Daggers "Ice"', 'Alatreon Madness', 'Fatalis Dual Skies'] },
+      { key: 'transcendence', label: 'Transcendence', armorSet: 'Fatalis 4-piece (Transcendence)',
+        setBonuses: ['Fatalis Legend', 'Transcendence'],
+        skills: [{ name: 'Evade Window', level: 1 }, { name: 'Tool Specialist', level: 1 }],
+        weapons: ['Kjárr Daggers "Rage"', 'Kjárr Daggers "Water"', 'Kjárr Daggers "Spark"', 'Kjárr Daggers "Ice"', 'Kjárr Daggers "Dragon"', 'Fatalis Dual Skies'] },
+    ];
+    for (const a of ARCHETYPES) {
+      a.weapons.forEach((wName, i) => {
+        const [elLabel, elSlug] = ELEMENTS[i]!;
+        const id = `db-endgame-${a.key}-${elSlug}`;
+        const wRef = resolver.weapon(wName) ?? undefined;
+        if (!wRef) gaps.push({ build: id, kind: 'weapon', label: wName });
+        builds.push({
+          id,
+          name: `${a.label} endgame — ${elLabel} (${wName})`,
+          weaponId: 'dual-blades',
+          checkpointIds: ['rank-endgame-fatalis', 'story-post-fatalis'],
+          fidelity: 'partial',
+          weapon: { refId: wRef, label: wName, unresolved: wRef ? undefined : true },
+          armor: [], // §6 names the armour SET, not per-piece gear — never fabricated
+          skills: a.skills,
+          setBonuses: a.setBonuses.map((name) => ({ name, active: true })),
+          notes: `Iceborne endgame (dual-blades.md §6, ${a.label} archetype). Armour = ${a.armorSet}; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. ${elLabel} element pick: ${wName}.`,
+          attribution: { source: 'dual-blades.md §6 (curated)', url },
+          provenanceTier: 'dual-blades',
+        });
+      });
+    }
+  }
+
   // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks), and a
   //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
   //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays
