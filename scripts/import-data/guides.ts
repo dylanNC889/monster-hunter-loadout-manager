@@ -73,9 +73,16 @@ for (const w of WEAPONS) {
 }
 WEAPON_BY_NAME.set('sword & shield', 'sword-and-shield');
 WEAPON_BY_NAME.set('swordandshield', 'sword-and-shield');
+// Match whole words only, longest name first. A plain substring scan mislabels weapons
+// whose names nest inside others: "Gunlance" contains "Lance", and "Bow"/"Bowgun" collide
+// ("Blackwing Bowgun II" would match "Bow"). `\bbow\b` matches "Blackwing Bow" but not
+// "Bowgun"; `\blance\b` matches "Lance" but not "Gunlance".
+const WEAPON_NAME_RES: { re: RegExp; id: string }[] = [...WEAPON_BY_NAME.entries()]
+  .sort((a, b) => b[0].length - a[0].length)
+  .map(([name, id]) => ({ re: new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`), id }));
 function weaponIdFromText(text: string): string | null {
   const t = text.toLowerCase();
-  for (const [name, id] of WEAPON_BY_NAME) if (t.includes(name)) return id;
+  for (const { re, id } of WEAPON_NAME_RES) if (re.test(t)) return id;
   return null;
 }
 
@@ -144,13 +151,22 @@ function parseCards(md: string): RawCard[] {
   return cards;
 }
 
-const DECO_RE = /([A-Z][\w'’/+.\- ]*? Jewel\+? \d)/g;
+// The trailing size digit is OPTIONAL: transcribers often wrote combo decos without it
+// (e.g. "Critical/Protection Jewel"), which are always 4-slot. "No Jewel" marks an empty slot.
+const DECO_RE = /([A-Z][\w'’/+.\- ]*? Jewel\+?(?:\s+(\d))?)/g;
 function parseDecos(segment: string): { name: string; size: number }[] {
   const out: { name: string; size: number }[] = [];
-  const matches = segment.match(DECO_RE) ?? [];
-  for (const m of matches) {
-    const size = Number(m.trim().slice(-1)) || 1;
-    out.push({ name: m.trim(), size });
+  for (const m of segment.matchAll(DECO_RE)) {
+    const raw = m[1]!.trim();
+    if (/^no\s+jewel$/i.test(raw)) continue; // empty slot, not a decoration
+    const digit = m[2];
+    if (digit) {
+      out.push({ name: raw, size: Number(digit) });
+    } else {
+      // Size-less: combo ("X/Y Jewel") and "+" decos are 4-slot; otherwise level-1.
+      const size = raw.includes('/') || /Jewel\+$/.test(raw) ? 4 : 1;
+      out.push({ name: `${raw} ${size}`, size }); // canonicalise to "<name> <size>"
+    }
   }
   return out;
 }
@@ -409,6 +425,26 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
+  // 4b. charge-blade.md — CB's own guide (same card format). Progression section →
+  //     MR-star rank checkpoints; Impact/Elemental/Focusless → endgame tiers; "(Alatreon)"
+  //     element sets also tag the Alatreon counter. Meme builds are skipped.
+  {
+    const md = read('charge-blade.md');
+    const src = sourceLine(md);
+    for (const block of md.split(/\n(?=## )/)) {
+      const section = /^##\s+(.*)$/m.exec(block)?.[1] ?? '';
+      if (/\bmeme\b/i.test(section)) continue;
+      for (const card of parseCards(block)) {
+        const cps = cbCheckpoints(section, card.heading);
+        if (!cps.length) continue;
+        const wv = card.fields.get('Weapon');
+        if (wv) card.fields.set('Weapon', wv.replace(/\s*\[[^\]]*\]/g, '')); // drop "[… phial]" note
+        const b = makeBuild(card, { idPrefix: 'cb', weaponId: 'charge-blade', checkpointIds: cps, fidelity: 'full', source: src.source, sourceUrl: src.url, tier: 'charge-blade' }, resolver, gaps);
+        if (b) builds.push(b);
+      }
+    }
+  }
+
   // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks), and a
   //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
   //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays
@@ -456,6 +492,24 @@ function starCheckpoint(heading: string): string {
   const m = /(\d)\s*★/.exec(heading);
   const n = m ? Number(m[1]) : null;
   return n && n >= 1 && n <= 6 ? `rank-mr-${n}` : 'rank-mr-6';
+}
+
+/** Checkpoint(s) for a Charge Blade card, from its section + heading. CB is absent from
+ *  progression.md's MR-star backbone and the Safi/Steam tier files, so its dedicated guide
+ *  is the only rank-axis source for it. Returns [] for cards to skip. */
+function cbCheckpoints(section: string, heading: string): string[] {
+  const cps: string[] = [];
+  if (/progression/i.test(section)) {
+    const star = /mr\s*(\d)\s*star/i.exec(heading);
+    cps.push(star ? `rank-mr-${star[1]}` : 'rank-mr-6'); // Chrome Fort / Lightbreak poverty → late MR
+  } else if (/impact|elemental|focusless/i.test(section)) {
+    if (/fatalis/i.test(heading)) cps.push('rank-endgame-fatalis');
+    else if (/safi|kj[aá]rr|kulve/i.test(heading)) cps.push('rank-endgame-safi');
+    else cps.push('rank-endgame-fatalis');
+  }
+  // Element sets explicitly recommended for the Alatreon fight ("… (Alatreon)").
+  if (/\(alatreon\)/i.test(heading)) cps.push('counter-alatreon');
+  return cps;
 }
 
 // The marquee counters use long prose sections in hard-hunt-builds.md (unlike the compact

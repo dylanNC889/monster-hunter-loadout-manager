@@ -7,12 +7,12 @@ import type { ProgressSummary } from '../../lib/domain/planner/progress';
 export function Checklist({
   summary,
   gearName,
-  onToggleMaterial,
+  onSetMaterialQty,
   onToggleCraft,
 }: {
   summary: ProgressSummary;
   gearName: (gearId: string) => string;
-  onToggleMaterial: (itemId: string, done: boolean) => void;
+  onSetMaterialQty: (itemId: string, qty: number) => void;
   onToggleCraft: (gearId: string, crafted: boolean) => void;
 }) {
   if (summary.totalRequired === 0) return null;
@@ -36,16 +36,25 @@ export function Checklist({
       </p>
 
       <h3>Materials</h3>
+      <p className="muted small">Drag to record how many you have — partial counts are fine.</p>
       <ul className="checklist-mats">
         {summary.materials.map((m) => (
           <li key={m.itemId} className={m.done ? 'done' : ''}>
             <label>
+              <span className="mat-name">{m.name}</span>
               <input
-                type="checkbox"
-                checked={m.done}
-                onChange={(e) => onToggleMaterial(m.itemId, e.target.checked)}
-              />{' '}
-              {m.name} <span className="muted small">{m.collected}/{m.required}</span>
+                type="range"
+                min={0}
+                max={m.required}
+                step={1}
+                value={m.obtained}
+                onChange={(e) => onSetMaterialQty(m.itemId, Number(e.target.value))}
+                aria-label={`${m.name} collected, ${m.obtained} of ${m.required}`}
+              />
+              <span className="muted small mat-count">
+                {m.obtained}/{m.required}
+                {m.done ? ' ✓' : ''}
+              </span>
             </label>
           </li>
         ))}

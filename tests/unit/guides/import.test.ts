@@ -68,4 +68,53 @@ describe('shipped guides.json bundle', () => {
       }
     }
   });
+
+  // Regression: size-less combo decorations ("Critical/Protection Jewel") were dropped
+  // because the parser required a trailing digit. They should now be parsed (as 4-slot).
+  it('parses size-less combo decorations instead of dropping them', () => {
+    const allDecos = bundle.builds.flatMap((b) => [
+      ...(b.weapon.decorations ?? []),
+      ...b.armor.flatMap((a) => a.decorations ?? []),
+    ]);
+    const combos = allDecos.filter((d) => /\/.*Jewel/.test(d.name));
+    expect(combos.length).toBeGreaterThan(50);
+    // Every combo deco is canonicalised with a size and resolves.
+    for (const d of combos.slice(0, 100)) {
+      expect(d.name).toMatch(/Jewel(\+)? \d$/);
+      expect(d.unresolved).toBeUndefined();
+    }
+  });
+
+  // Regression: "Gunlance" contains "Lance" and "Light/Heavy Bowgun" contain "Bow", so a
+  // first-match weapon scan mislabelled them. Confirm they land on their OWN weapon and
+  // spread beyond the single Fatalis checkpoint.
+  it('does not mislabel Gunlance as Lance or Bowguns as Bow', () => {
+    const gearLabel = (b: (typeof bundle.builds)[number]) =>
+      `${b.weapon.label} ${b.name}`.toLowerCase();
+    // No 'bow' build actually carries a bowgun; no 'lance' build a gunlance.
+    const bowMisfits = bundle.builds.filter((b) => b.weaponId === 'bow' && /bowgun/.test(gearLabel(b)));
+    const lanceMisfits = bundle.builds.filter((b) => b.weaponId === 'lance' && /gunlance/.test(gearLabel(b)));
+    expect(bowMisfits.map((b) => b.id)).toEqual([]);
+    expect(lanceMisfits.map((b) => b.id)).toEqual([]);
+    // And these weapons now appear on more than one rank checkpoint.
+    const rankCps = new Set(bundle.checkpoints.filter((c) => c.axis === 'rank').map((c) => c.id));
+    for (const w of ['gunlance', 'light-bowgun', 'heavy-bowgun']) {
+      const cps = new Set(
+        bundle.builds
+          .filter((b) => b.weaponId === w)
+          .flatMap((b) => b.checkpointIds.filter((id) => rankCps.has(id))),
+      );
+      expect(cps.size).toBeGreaterThan(1);
+    }
+  });
+
+  // Regression: Charge Blade was absent from the MR-star rank axis (not in progression.md;
+  // its own guide was never parsed). Its dedicated guide now supplies rank coverage.
+  it('Charge Blade has MR-star rank coverage from its own guide', () => {
+    const rankCps = new Set(bundle.checkpoints.filter((c) => c.axis === 'rank').map((c) => c.id));
+    const cb = bundle.builds.filter((b) => b.weaponId === 'charge-blade');
+    const cbRank = new Set(cb.flatMap((b) => b.checkpointIds.filter((id) => rankCps.has(id))));
+    expect(cb.length).toBeGreaterThan(30);
+    expect([...cbRank].some((id) => /^rank-mr-\d/.test(id))).toBe(true);
+  });
 });

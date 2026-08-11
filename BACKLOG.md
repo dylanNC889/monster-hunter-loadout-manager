@@ -33,7 +33,14 @@ Sketch / open questions to flesh out:
 
 ## Planner (Feature 002) — fix + enhancement (reported 2026-07-30)
 
-### BUG: checking a material/piece doesn't mark it acquired
+### BUG: checking a material/piece doesn't mark it acquired — RIGHT-SIZED 2026-08-06
+**Resolution (2026-08-06):** browser-local persistence works and is now locked by
+regression e2e — materials, **partial** quantities, and the **piece-crafted** toggle all
+persist across reload (`tests/e2e/plan-progress.spec.ts`). The misleading `/plan` copy that
+promised account sync ("or your account when signed in") was corrected to browser-local
+truth. The genuine remaining gap — goals/progress never reach a signed-in user's account —
+is carved out as its own future feature (see **Cloud goal sync** below).
+
 Reported: ticking the checklist doesn't actually record acquisition.
 Triage (2026-07-30): the domain + local-mode handler read as correct —
 `app/plan/[goalId]/page.tsx` `toggleMaterial` sets `collected[itemId] = required`
@@ -50,8 +57,14 @@ user is signed in.
   loadouts handle dual local/cloud persistence. If it also fails in local mode,
   debug the `setGoal`→`computeProgress` re-render there.
 
-### ENHANCEMENT: partial-material slider ("3 of 5")
+### ENHANCEMENT: partial-material slider ("3 of 5") — DONE 2026-08-06
 Show/record having *some* of a material, not just all-or-nothing.
+**Done (2026-08-06):** `setCollected` pure helper (unit-tested in
+`tests/unit/planner-progress.test.ts`) + a 0..required range slider in
+`components/planner/Checklist.tsx` bound to `collected[itemId]` showing `N/required`, wired
+via an `onSetMaterialQty` handler in `app/plan/[goalId]/page.tsx`. The progress meter already
+summed `min(qty, required)`, so it reflects partial counts for free. e2e covers set-partial +
+persist-on-reload.
 - **Good news:** the data model already supports it — `GoalProgress.collected` is
   `Record<itemId, number>` (a quantity), and `computeProgress` already derives
   `collected`/`remaining`/`percent` from it (`lib/domain/planner/progress.ts`). So
@@ -61,6 +74,35 @@ Show/record having *some* of a material, not just all-or-nothing.
   done)` for `onSetMaterialQty(itemId, qty)` in `app/plan/[goalId]/page.tsx`. The
   progress meter already sums `min(qty, collected)`, so it updates for free. Do this
   together with the bug fix (both touch the same progress path).
+
+### ENHANCEMENT: crafting a piece ticks off its materials — DONE 2026-08-06 (revised 2026-08-11)
+Ticking a piece as crafted credits that piece's materials toward completion, since crafting
+means you obtained (and used) them. **Revised (2026-08-11):** `computeProgress` combines
+hand-gathering and crafted pieces per material as
+`obtained = min(required, max(gathered, craftedContribution))`, where `craftedContribution`
+sums only the materials the crafted pieces actually use, and the checklist slider now shows
+`obtained` (not just the hand-gathered count). This gives the behaviour the user asked for:
+crafting a piece whose materials you **already have** moves neither the slider nor the meter
+(no double-count), crafting a piece you **haven't gathered** raises its material sliders to the
+piece's requirement, and crafting only ever credits the materials that piece uses. The old
+additive `applyCraftedMaterials` helper (which double-counted and clobbered manual values on
+un-craft) was removed. The materials table was retitled **"Materials still needed"**, shows
+**remaining** (required − obtained) quantities that dynamically shrink as pieces are
+ticked/materials gathered, and **sorts fully-gathered materials to the bottom**; finished
+materials are struck through, crafted pieces struck in the by-piece list, and the list
+collapses to a "ready to craft" badge once nothing is outstanding.
+
+## Cloud goal sync (future feature) — carved out 2026-08-06
+
+Goals + acquisition progress are currently **browser-local only**. The server side already
+exists — `app/api/v1/goals/**` (create/list/get/update/**progress**) and the RLS-scoped
+`goal` table (`supabase/migrations/0004_goals.sql`) — but **no client code calls it**; every
+creation path uses `createGoal(window.localStorage, …)` and the detail page reads localStorage.
+
+To ship account-backed goals (cross-device, survives cleared storage), promote to a
+`specs/NNN-*` feature: make goal create/list/load/progress auth-aware (cloud when signed in,
+localStorage when signed out), mirroring how loadouts already do dual local/cloud persistence,
+plus a one-time local→cloud migration on sign-in. Start with a failing test per Principle II.
 
 ## Guide section (future)
 
@@ -76,6 +118,35 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
 - **Story-axis + CB anti-monster in the import transform:** parse `dual-blades.md` (true
   story-stage data) and the Charge-Blade anti-monster matrix in `charge-blade.md`; currently
   the story axis is derived coarsely from rank tier and CB isn't parsed.
+- **Missing decorations on some builds (reported 2026-08-06) — DONE 2026-08-06:** the deco
+  parser required a trailing size digit, so size-less combo decos ("Critical/Protection Jewel",
+  always 4-slot) were silently dropped. Fixed `parseDecos` to accept them (default size 4,
+  canonicalise to "<name> 4") while still skipping "No Jewel" empties. Under-filled slots
+  202→85 (the rest are genuine empty slots); 0 unresolved decos. Regression test in
+  `tests/unit/guides/import.test.ts`.
+
+### Coverage gaps in build data (reported 2026-08-06)
+- **Light Bowgun / Heavy Bowgun / Gunlance — DONE 2026-08-06:** root cause was `weaponIdFromText`
+  doing a first-match substring scan — "Gunlance" contains "Lance", "Bowgun" contains "Bow" — so
+  those weapons' progression/Safi/Steam builds were mislabelled (Gunlance→Lance, Bowguns→Bow),
+  leaving each with only its (hardcoded-key) Fatalis builds. Switched to whole-word matching:
+  Gunlance 8→14, LBG 12→47, HBG 11→47 (now across Steam/Safi/MR★), and Bow 118→47 / Lance 35→29
+  corrected. Regression test locks it.
+- **Charge Blade — DONE 2026-08-06:** parsed `charge-blade.md` (same card format) into the
+  transform — Progression → MR★ rank checkpoints, Impact/Elemental/Focusless → endgame tiers,
+  "(Alatreon)" element sets also tag the Alatreon counter. CB **6→63** builds spanning
+  MR★1/3/5/6 + Fatalis + Safi; 0 unresolved. Regression test added.
+- **Dual Blades — still open:** absent from the MR★ rank axis. `dual-blades.md` is organised by
+  STORY ACTS (base Act I–V, Iceborne Act I–IV, postgame) — a natural STORY-axis fit, though many
+  entries are image-less (no build data). Needs a story-stage checkpoint mapper (ties into the
+  story-axis follow-up above); some cards can also map to the rank axis.
+- **Alatreon — partially addressed; deeper parse blocked on a model decision.** CB now
+  contributes 1 explicit anti-Alatreon set. The bulk lives in `anti-alatreon-builds.md` (7 melee
+  sets), but those are text-sourced, weapon-AGNOSTIC armour sets (partial fidelity, no weapon).
+  The bundle currently requires every build to resolve a weapon (import test asserts 0 unresolved
+  refs including the weapon), so ingesting weapon-less partial builds needs a small model change
+  first: make `weapon` optional for partial builds and adjust the resolve-rate invariant to
+  exclude it. Then parse `anti-alatreon-builds.md` + the Alatreon prose in `hard-hunt-builds.md`.
 
 ## Improve builds (future)
 

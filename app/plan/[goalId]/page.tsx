@@ -10,7 +10,7 @@ import { describeMissing, findMissingEntities } from '../../../lib/data/stale';
 import { computeRequirements } from '../../../lib/domain/planner/requirements';
 import { resolveSources } from '../../../lib/domain/planner/sources';
 import { computeGating, computeProgression } from '../../../lib/domain/planner/gating';
-import { computeProgress } from '../../../lib/domain/planner/progress';
+import { computeProgress, setCollected } from '../../../lib/domain/planner/progress';
 import { MaterialsTable } from '../../../components/planner/MaterialsTable';
 import { GatingControls } from '../../../components/planner/GatingControls';
 import { ProgressionPath } from '../../../components/planner/ProgressionPath';
@@ -47,6 +47,12 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
     () => (req && goal ? computeProgress(req, goal.progress) : null),
     [req, goal],
   );
+  // What's still needed per material (required − collected), so the materials list
+  // shrinks as pieces are crafted or materials gathered.
+  const remainingByItem = useMemo(
+    () => Object.fromEntries((summary?.materials ?? []).map((m) => [m.itemId, m.remaining])),
+    [summary],
+  );
 
   function persistProgress(progress: GoalProgress) {
     if (!goal) return;
@@ -59,13 +65,10 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
     persistProgress({ ...goal.progress, hunterRank: rank });
   }
 
-  function toggleMaterial(itemId: string, done: boolean) {
+  function setMaterialQty(itemId: string, qty: number) {
     if (!goal || !req) return;
     const required = req.totals.find((t) => t.itemId === itemId)?.qty ?? 0;
-    persistProgress({
-      ...goal.progress,
-      collected: { ...goal.progress.collected, [itemId]: done ? required : 0 },
-    });
+    persistProgress(setCollected(goal.progress, itemId, qty, required));
   }
 
   function toggleCraft(gearId: string, crafted: boolean) {
@@ -73,6 +76,9 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
     const set = new Set(goal.progress.crafted);
     if (crafted) set.add(gearId);
     else set.delete(gearId);
+    // Only record which pieces are crafted — the sliders (hand-gathered materials) are left
+    // untouched. computeProgress credits a crafted piece's materials toward "still needed"
+    // without moving the sliders.
     persistProgress({ ...goal.progress, crafted: [...set] });
   }
 
@@ -147,11 +153,18 @@ export default function GoalDetailPage({ params }: { params: Promise<{ goalId: s
             <Checklist
               summary={summary}
               gearName={gearName}
-              onToggleMaterial={toggleMaterial}
+              onSetMaterialQty={setMaterialQty}
               onToggleCraft={toggleCraft}
             />
           )}
-          <MaterialsTable totals={totals} pieces={req.pieces} gating={gating ?? undefined} gearName={gearName} />
+          <MaterialsTable
+            totals={totals}
+            pieces={req.pieces}
+            gating={gating ?? undefined}
+            gearName={gearName}
+            remainingByItem={remainingByItem}
+            craftedGearIds={new Set(goal.progress.crafted)}
+          />
         </>
       ) : null}
     </section>
