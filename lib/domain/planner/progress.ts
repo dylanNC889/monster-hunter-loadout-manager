@@ -23,7 +23,8 @@ export interface MaterialProgress {
 export interface PieceProgress {
   gearId: string;
   crafted: boolean;
-  /** All of this piece's materials are collected. */
+  /** Enough of this piece's materials remain — after already-crafted pieces take theirs —
+   *  to craft it now. */
   ready: boolean;
 }
 
@@ -82,7 +83,13 @@ export function computeProgress(req: Requirements, progress: GoalProgress): Prog
   const pieces: PieceProgress[] = req.pieces.map((p) => ({
     gearId: p.gearId,
     crafted: crafted.includes(p.gearId),
-    ready: p.craftable && p.materials.length > 0 && p.materials.every((m) => (collected[m.itemId] ?? 0) >= m.qty),
+    // Ready = enough of every material LEFT after already-crafted pieces consumed theirs
+    // (craftedContribution). So crafting one piece can drop a sibling out of "ready to craft"
+    // when they share a material and there isn't enough gathered for both.
+    ready:
+      p.craftable &&
+      p.materials.length > 0 &&
+      p.materials.every((m) => (collected[m.itemId] ?? 0) - (craftedContribution[m.itemId] ?? 0) >= m.qty),
   }));
 
   const totalRequired = req.totals.reduce((sum, t) => sum + t.qty, 0);

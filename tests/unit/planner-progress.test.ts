@@ -155,4 +155,15 @@ describe('computeProgress with crafted pieces', () => {
     expect(p.percent).toBe(100);
     expect(p.complete).toBe(true);
   });
+
+  it('recomputes ready-to-craft against what is LEFT after a sibling is crafted', () => {
+    // Gather just enough iron for the armor (needs 2). The armor is ready; the weapon (needs 8) isn't.
+    const before = computeProgress(req, progress({ collected: { 'mhw-item-iron-ore': 2 } }));
+    expect(before.pieces.find((x) => x.gearId === 'mhw-armor-10')?.ready).toBe(true);
+    expect(before.pieces.find((x) => x.gearId === 'mhw-weapon-2')?.ready).toBe(false);
+    // Craft the WEAPON instead — it consumes 8 iron, leaving nothing for the armor, so the
+    // armor is no longer ready to craft even though its own 2 iron were gathered.
+    const after = computeProgress(req, progress({ collected: { 'mhw-item-iron-ore': 2 }, crafted: ['mhw-weapon-2'] }));
+    expect(after.pieces.find((x) => x.gearId === 'mhw-armor-10')?.ready).toBe(false);
+  });
 });
