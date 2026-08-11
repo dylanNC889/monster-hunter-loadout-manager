@@ -153,5 +153,13 @@ describe('shipped guides.json bundle', () => {
     // The Dragon II Fatalis pick and the many Kjárr sets §6 lists are all present.
     expect(endgame.some((b) => /Fatalis Dual Skies/.test(b.weapon.label))).toBe(true);
     expect(endgame.filter((b) => /Kj[aá]rr/.test(b.weapon.label)).length).toBeGreaterThan(8);
+
+    // §5 postgame: the Guiding-Lands weapons (which fill the mr-6 rung) and the elemental Safi
+    // claws the tier files didn't carry — image-only gear, so partial + weapon-resolved.
+    const labels = new Set(db.map((b) => b.weapon.label));
+    for (const w of ['Bergel Vetra', 'Demonlord Hellfists', 'Lightbreak Twins', 'Safi’s Aquaclaws', 'Safi’s Boltclaws', 'Safi’s Frostclaws']) {
+      expect(labels.has(w)).toBe(true);
+    }
+    expect(db.some((b) => b.checkpointIds.includes('rank-mr-6'))).toBe(true);
   });
 });

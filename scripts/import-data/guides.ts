@@ -531,6 +531,48 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
+  // 4e. Postgame weapons the guide recommends (dual-blades.md §5 / source doc §5) whose gear
+  //     cards are image-only: the Guiding-Lands element weapons and the elemental Safi claws not
+  //     already covered by safi-endgame.md, plus the Act II Water weapon skipped as "no card".
+  //     PARTIAL builds — weapon resolved, armour unspecified (never fabricated), the guide-wide
+  //     baseline skills + stage context in notes. Guiding Lands fills the mr-6 rung.
+  {
+    const url = 'https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk';
+    // The guide's stated "applies to all stages" baseline (Weakness Exploit, Critical Element,
+    // Health Boost Lv3) — not fabricated per-piece gear.
+    const BASE: SkillLine[] = [
+      { name: 'Weakness Exploit', level: 3 },
+      { name: 'Critical Element', level: 1 },
+      { name: 'Health Boost', level: 3 },
+    ];
+    const POSTGAME: { id: string; name: string; weapon: string; cps: string[]; notes: string }[] = [
+      { id: 'db-gl-bergel-vetra', name: 'Bergel Vetra — Guiding Lands (Ice)', weapon: 'Bergel Vetra', cps: ['rank-mr-6', 'story-post-alatreon'], notes: 'Guiding Lands Ice set — Frostfang Barioth weapon (Event-quest only, from MR24). Strong Ice pick carried into Act V. Per-piece gear card is image-only in the guide.' },
+      { id: 'db-gl-demonlord-hellfists', name: 'Demonlord Hellfists — Guiding Lands', weapon: 'Demonlord Hellfists', cps: ['rank-mr-6', 'story-post-alatreon'], notes: 'Guiding Lands set — Furious Rajang weapon. Better for Alatreon’s Ice form than Anja Twinrippers II. Per-piece gear card is image-only.' },
+      { id: 'db-gl-lightbreak-twins', name: 'Lightbreak Twins — Guiding Lands', weapon: 'Lightbreak Twins', cps: ['rank-mr-6', 'story-post-alatreon'], notes: 'Guiding Lands raw set — Raging Brachydios weapon, the "Defender Chainsaw of Master Rank"; also runs a Dragonvein Awakening variant. Per-piece gear card is image-only.' },
+      { id: 'db-safi-aquaclaws', name: 'Safi’s Aquaclaws — Safi (Water)', weapon: 'Safi’s Aquaclaws', cps: ['rank-endgame-safi', 'story-post-alatreon'], notes: 'Safi’jiiva Water Dual Blades — element-maxed with the matching Safi armour. Per-piece gear card is image-only.' },
+      { id: 'db-safi-boltclaws', name: 'Safi’s Boltclaws — Safi (Thunder)', weapon: 'Safi’s Boltclaws', cps: ['rank-endgame-safi', 'story-post-alatreon'], notes: 'Safi’jiiva Thunder Dual Blades. Per-piece gear card is image-only.' },
+      { id: 'db-safi-frostclaws', name: 'Safi’s Frostclaws — Safi (Ice)', weapon: 'Safi’s Frostclaws', cps: ['rank-endgame-safi', 'story-post-alatreon'], notes: 'Safi’jiiva Ice Dual Blades. Per-piece gear card is image-only.' },
+      { id: 'db-act2-asefar-al-nasr', name: 'Asefar al-Nasr II — Act II (Water)', weapon: 'Asefar al-Nasr II', cps: ['rank-mr-2', 'story-mr-story'], notes: 'Act II Water Dual Blades (Jyuratodus line) — a step build listed without a transcribed gear card.' },
+    ];
+    for (const p of POSTGAME) {
+      const wRef = resolver.weapon(p.weapon) ?? undefined;
+      if (!wRef) gaps.push({ build: p.id, kind: 'weapon', label: p.weapon });
+      builds.push({
+        id: p.id,
+        name: p.name,
+        weaponId: 'dual-blades',
+        checkpointIds: p.cps,
+        fidelity: 'partial',
+        weapon: { refId: wRef, label: p.weapon, unresolved: wRef ? undefined : true },
+        armor: [],
+        skills: BASE,
+        notes: p.notes,
+        attribution: { source: 'dual-blades.md §5 (curated)', url },
+        provenanceTier: 'dual-blades',
+      });
+    }
+  }
+
   // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks), and a
   //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
   //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays
