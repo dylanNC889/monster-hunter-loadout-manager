@@ -47,17 +47,39 @@ describe('shipped guides.json bundle', () => {
     expect(dangling).toEqual([]);
   });
 
+  // Every gear ref that CAN name a specific piece must resolve. The one admitted exception is
+  // a deliberately weapon-agnostic build: some curated sets are armour sets that work with any
+  // weapon of the right element (the anti-Alatreon element-swap sets), so their weapon is a
+  // flagged placeholder carrying `swappableElement` rather than a specific item. Those are
+  // identified structurally — never by an id or name allowlist — and armour/charm on those
+  // builds is still held to the same 100% bar.
   it('resolves 100% of parsed build gear on the real corpus (research.md target)', () => {
+    const agnostic = (b: (typeof bundle.builds)[number]) =>
+      Boolean(b.weapon.swappableElement) && !b.weapon.refId;
     let refs = 0;
     let unresolved = 0;
     for (const b of bundle.builds) {
-      for (const r of [b.weapon, ...b.armor, ...(b.charm ? [b.charm] : [])]) {
+      const gear = [...(agnostic(b) ? [] : [b.weapon]), ...b.armor, ...(b.charm ? [b.charm] : [])];
+      for (const r of gear) {
         refs++;
         if (!r.refId) unresolved++;
       }
     }
     expect(refs).toBeGreaterThan(1000);
     expect(unresolved).toBe(0);
+  });
+
+  // The exception above must stay narrow: a weapon may only go unresolved when the build is
+  // explicitly weapon-agnostic (flagged AND element-swappable), never through a parse miss.
+  it('the only unresolved weapons are explicitly weapon-agnostic element-swap builds', () => {
+    const noWeapon = bundle.builds.filter((b) => !b.weapon.refId);
+    expect(noWeapon.length).toBeGreaterThan(0);
+    for (const b of noWeapon) {
+      expect(b.weapon.unresolved).toBe(true);
+      expect(b.weapon.swappableElement).toBeTruthy();
+      // Armour is still fully resolved on these — only the weapon is left open.
+      expect(b.armor.every((a) => Boolean(a.refId))).toBe(true);
+    }
   });
 
   it('full-fidelity builds carry per-slot decoration arrays; partial do not (FR-006)', () => {
@@ -169,8 +191,13 @@ describe('shipped guides.json bundle', () => {
   // transcribed (per-piece gear + decorations), so they import at FULL fidelity, and the
   // existing "Anti-<Monster>" name back-tagging puts them on the counter axis for free.
   it('Charge Blade anti-monster sets import and land on the counter axis', () => {
+    // Scoped by provenance, not just the name: the weapon-agnostic anti-Alatreon sets also fan
+    // out onto Charge Blade and are also named "Anti-…".
     const anti = bundle.builds.filter(
-      (b) => b.weaponId === 'charge-blade' && /^Anti-/i.test(b.name),
+      (b) =>
+        b.weaponId === 'charge-blade' &&
+        b.provenanceTier === 'charge-blade' &&
+        /^Anti-/i.test(b.name),
     );
     expect(anti.length).toBe(15);
     // Fully transcribed in the source → full fidelity with real per-slot gear, not partial.
@@ -207,5 +234,55 @@ describe('shipped guides.json bundle', () => {
         .filter((b) => !/post-clear/i.test(b.name))
         .every((b) => b.checkpointIds.includes('rank-endgame-safi')),
     ).toBe(true);
+  });
+
+  // Regression: anti-alatreon-builds.md was never read — its cards carry no **Weapon** field,
+  // so parseCards() (which gates on that field) skipped the file entirely. These are
+  // weapon-AGNOSTIC melee armour sets for Alatreon's elemental DPS check, so each is emitted
+  // once per melee weapon with an element-swap placeholder weapon.
+  it('anti-Alatreon element-swap sets import across every melee weapon', () => {
+    const ala = bundle.builds.filter((b) => b.provenanceTier === 'anti-alatreon');
+    const RANGED = ['bow', 'light-bowgun', 'heavy-bowgun'];
+    const weaponIds = new Set(ala.map((b) => b.weaponId));
+    const setNames = new Set(ala.map((b) => b.name));
+
+    // 7 curated sets × 11 melee weapons; the source covers melee only.
+    expect(setNames.size).toBe(7);
+    expect(weaponIds.size).toBe(11);
+    expect(ala.length).toBe(77);
+    for (const r of RANGED) expect(weaponIds.has(r)).toBe(false);
+
+    // Every one is an Alatreon counter build at partial fidelity (decos never invented).
+    expect(ala.every((b) => b.checkpointIds.includes('counter-alatreon'))).toBe(true);
+    expect(ala.every((b) => b.fidelity === 'partial')).toBe(true);
+    expect(ala.every((b) => b.armor.every((a) => a.decorations === undefined))).toBe(true);
+
+    // The weapon is a deliberate element-swap placeholder, never a fabricated pick.
+    expect(ala.every((b) => b.weapon.swappableElement === 'ice|fire')).toBe(true);
+    expect(ala.every((b) => b.weapon.refId === undefined && b.weapon.unresolved === true)).toBe(true);
+
+    // Armour IS known per slot: the source names a set per slot, resolved at β+ (recorded as an
+    // inference in notes, since the source states no α/β/γ tier).
+    expect(ala.every((b) => b.armor.length === 5)).toBe(true);
+    expect(ala.every((b) => b.armor.every((a) => Boolean(a.refId)))).toBe(true);
+    expect(ala.every((b) => b.armor.every((a) => /β\+$/.test(a.label)))).toBe(true);
+    expect(ala.every((b) => /β\+ is used here/.test(b.notes ?? ''))).toBe(true);
+
+    // Gear tiers split across the rank axis: Tier 1 is fully craftable, Tiers 2-4 need Safi/Kjárr.
+    const rungs = new Set(ala.flatMap((b) => b.checkpointIds.filter((c) => c.startsWith('rank-'))));
+    expect([...rungs].sort()).toEqual(['rank-endgame-safi', 'rank-mr-6']);
+
+    // The "Escadora" set is the one the source says can skip Blight Resistance 3 — so it must
+    // NOT carry that skill, while every other set does.
+    const escadora = ala.filter((b) => /Escadora/.test(b.name));
+    expect(escadora.length).toBe(11);
+    const hasBlight = (b: (typeof ala)[number]) => b.skills.some((s) => s.name === 'Blight Resistance');
+    expect(escadora.some(hasBlight)).toBe(false);
+    expect(ala.filter((b) => !/Escadora/.test(b.name)).every(hasBlight)).toBe(true);
+
+    // Set bonuses are lifted from the prose that names them, not invented from the armour.
+    const bonusNames = new Set(ala.flatMap((b) => (b.setBonuses ?? []).map((s) => s.name)));
+    expect(bonusNames.has('True Critical Element')).toBe(true);
+    expect(bonusNames.has('Element Conversion')).toBe(true);
   });
 });

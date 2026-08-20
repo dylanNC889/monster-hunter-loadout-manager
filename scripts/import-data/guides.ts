@@ -576,6 +576,118 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
+  // 4f. anti-alatreon-builds.md — 7 weapon-AGNOSTIC melee armour sets for Alatreon's elemental
+  //     DPS check. This source is shaped unlike every other file: its cards carry NO **Weapon**
+  //     field (so parseCards() skips them outright — which is why they were never imported) and
+  //     no per-slot decorations. The guide states it records "armour + skills + affinity
+  //     faithfully" and links HoneyHunter for deco layouts. Consequences, all deliberate:
+  //       * fidelity 'partial' — decorations are never invented.
+  //       * The weapon is an element-swap PLACEHOLDER, flagged + tagged swappableElement. The
+  //         entire premise of the guide is to bring the element OPPOSITE Alatreon's active
+  //         state (Ice vs its Fire phase, Fire vs its Ice phase), so no single weapon is
+  //         correct. "Hector Glacia" appears in the source only as a deliberately weak
+  //         baseline for comparison — never a recommendation — so it is not used here.
+  //       * Armour is named by SET with no α/β/γ tier ("Velkhana / Teostra / …"). β+ is used
+  //         because the guide reasons throughout about level-4 decoration slots ("relies on
+  //         lvl-4 slots for Health Boost", "Brachy helm preferred (extra lvl-4 slot)"), which
+  //         only the β+ pieces provide. That inference is recorded in each build's notes.
+  //     The source covers melee only ("the author doesn't cover guns/bows"), so each set is
+  //     emitted once per melee weapon rather than pinned to an arbitrary one.
+  {
+    const md = read('anti-alatreon-builds.md');
+    const src = sourceLine(md);
+    const RANGED = new Set(['bow', 'light-bowgun', 'heavy-bowgun']);
+    const MELEE = WEAPONS.filter((w) => !RANGED.has(w.id));
+    // Set bonuses the prose names explicitly. Longest first so "True Critical Element" wins
+    // over the "Critical Element" substring.
+    const BONUSES = ['True Critical Element', 'Element Conversion', 'Master’s Touch', "Master's Touch", 'Critical Element'];
+    for (const section of md.split(/\n(?=## )/)) {
+      const sh = (/^##\s+(.*)$/m.exec(section)?.[1] ?? '').trim();
+      const tier = /^tier\s*(\d)/i.exec(sh);
+      if (!tier) continue; // "How to read these" / "Skill priority" / "Notes" carry no sets
+      // Tier 1 is fully craftable MR-endgame gear; tiers 2-4 require Safi / Kjárr weapons.
+      const rank = tier[1] === '1' ? 'rank-mr-6' : 'rank-endgame-safi';
+      for (const block of section.split(/\n(?=### )/)) {
+        const heading = /^###\s+(.*)$/m.exec(block)?.[1]?.trim();
+        if (!heading) continue;
+        const lines = block.split('\n');
+        const ai = lines.findIndex((l) => /^\s*-\s*\*\*Armour\*\*:/.test(l));
+        if (ai < 0) continue; // the Tier-2 "Essence" bullets modify other sets; not sets themselves
+        const armourVal = /^\s*-\s*\*\*Armour\*\*:\s*(.*)$/.exec(lines[ai]!)![1]!;
+        const [piecesRaw, ...tail] = armourVal.split(/\s+—\s+/);
+        const affinity = /(\d+)%\s*affinity/.exec(tail.join(' '))?.[1];
+        // "A / B / C / D / E" in Head/Chest/Arms/Waist/Legs order, with "X ×N" shorthand for a
+        // piece repeated across consecutive slots.
+        const pieces: string[] = [];
+        for (const seg of piecesRaw!.split(/\s*\/\s*/)) {
+          const m = /^(.*?)\s*×\s*(\d+)$/.exec(seg.trim());
+          const name = (m ? m[1]! : seg).trim().replace(/\s*\([^)]*\)\s*$/, ''); // drop ("Goldthian") / (Escadora)
+          for (let i = 0; i < (m ? Number(m[2]) : 1); i++) pieces.push(name);
+        }
+        if (pieces.length !== SLOTS.length) continue; // shorthand we don't understand — skip, never guess
+        const prose = lines
+          .slice(ai + 1)
+          .join(' ')
+          .replace(/^\s*-\s*/, '')
+          .replace(/\*\*/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const setName = heading.split(/\s+—\s+/)[0]!.trim();
+
+        // The guide's file-wide "Skill priority (all sets)" chain. Blight Resistance 3 is in it
+        // except for the one set the source says has enough dragon resistance to skip it.
+        const skills: SkillLine[] = [{ name: 'Critical Element', level: 1 }];
+        if (!/skip Blight Resistance/i.test(prose)) skills.push({ name: 'Blight Resistance', level: 3 });
+        skills.push({ name: 'Weakness Exploit', level: 3 }, { name: 'Health Boost', level: 3 });
+
+        const bonuses: string[] = [];
+        for (const b of BONUSES) {
+          if (!prose.includes(b)) continue;
+          if (bonuses.some((f) => f.includes(b))) continue; // "Critical Element" ⊂ "True Critical Element"
+          bonuses.push(b);
+        }
+
+        const notes = [
+          heading,
+          affinity ? `Target affinity ${affinity}%.` : '',
+          prose,
+          'Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides.',
+          'Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+
+        for (const w of MELEE) {
+          const id = `ala-${w.id}-${slug(setName)}`;
+          const armor: ArmorRef[] = pieces.map((name, i) => {
+            const slot = SLOTS[i]!;
+            const refId = resolver.armor(`${name} β+`, slot) ?? undefined;
+            if (!refId) gaps.push({ build: id, kind: `armor:${slot}`, label: name });
+            return { slot, refId, label: `${name} β+`, unresolved: refId ? undefined : true };
+          });
+          builds.push({
+            id,
+            name: `Anti-Alatreon — ${setName}`,
+            weaponId: w.id,
+            checkpointIds: [rank, 'story-ib-endgame', 'counter-alatreon'],
+            fidelity: 'partial',
+            weapon: {
+              label: `Any ${w.name} — Ice for Alatreon’s Fire phase, Fire for its Ice phase`,
+              unresolved: true,
+              swappableElement: 'ice|fire',
+            },
+            armor,
+            skills,
+            setBonuses: bonuses.length ? bonuses.map((name) => ({ name, active: true })) : undefined,
+            notes,
+            attribution: { source: src.source, url: src.url },
+            provenanceTier: 'anti-alatreon',
+          });
+        }
+      }
+    }
+  }
+
   // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks), and a
   //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
   //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays

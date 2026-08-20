@@ -101,7 +101,9 @@ export function BuildDetail({ buildId }: { buildId: string }) {
         <li>
           <strong>Weapon:</strong> {weaponName(build.weapon)}
           {w?.element ? <span className="badge small"> {w.element}</span> : null}
-          {build.weapon.unresolved ? <span className="badge small warn"> not in data</span> : null}
+          {build.weapon.unresolved && !build.weapon.swappableElement ? (
+            <span className="badge small warn"> not in data</span>
+          ) : null}
           {w ? (
             <span className="muted small">
               {typeof w.attack === 'number' ? ` · Raw ${w.attack}` : ''}

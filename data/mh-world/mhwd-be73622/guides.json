@@ -88927,6 +88927,5473 @@
         "url": "https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk"
       },
       "provenanceTier": "dual-blades"
+    },
+    {
+      "id": "ala-great-sword-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "great-sword",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Great Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-long-sword-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "long-sword",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Long Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-sword-and-shield-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "sword-and-shield",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Sword and Shield — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-dual-blades-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Dual Blades — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hammer-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "hammer",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hammer — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hunting-horn-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "hunting-horn",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hunting Horn — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-lance-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "lance",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Lance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-gunlance-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "gunlance",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Gunlance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-switch-axe-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "switch-axe",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Switch Axe — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-charge-blade-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Charge Blade — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-insect-glaive-the-ol-reliable",
+      "name": "Anti-Alatreon — The Ol' Reliable",
+      "weaponId": "insect-glaive",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Insect Glaive — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1323",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Master's Touch",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Ol' Reliable — Critical Element + Master's Touch · Target affinity 80%. · Master's Touch (from 3pc Teostra) + Critical Element (2pc Velkhana). Ice/Fire Attack 4 clears the check; run an Expert Jewel+ over a 3rd Frost Jewel+ since MT + Crit Element both want affinity. Comes with Divine Blessing 2 (so Health Boost 1–2 is fine), Critical Draw 2, Latent Power 1. Best for players reusing Teostra pieces / lacking a Sharp + Enduring Jewel+. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-great-sword-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "great-sword",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Great Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-long-sword-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "long-sword",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Long Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-sword-and-shield-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "sword-and-shield",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Sword and Shield — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-dual-blades-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Dual Blades — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hammer-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "hammer",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hammer — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hunting-horn-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "hunting-horn",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hunting Horn — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-lance-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "lance",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Lance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-gunlance-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "gunlance",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Gunlance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-switch-axe-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "switch-axe",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Switch Axe — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-charge-blade-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Charge Blade — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-insect-glaive-the-tanky",
+      "name": "Anti-Alatreon — The Tanky",
+      "weaponId": "insect-glaive",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Insect Glaive — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1413",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1415",
+          "label": "Golden Rathian β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1306",
+          "label": "Velkhana β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Tanky — Critical Element + Divine Blessing 5 · Target affinity 70%. · Tankiest craftable set; free Flinch Free 1 + Quick Sheath 1. Needs level-4 Critical/Vitality + Tenderizer/Vitality decos to hit Health Boost 3 without losing the Protective Polish + Item Prolonger 3 combo. −9 thunder res (avoid lightning). Brachy helm preferred (extra lvl-4 slot); Rajang Helm substitutes at −1 Health Boost. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-great-sword-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "great-sword",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Great Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-long-sword-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "long-sword",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Long Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-sword-and-shield-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "sword-and-shield",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Sword and Shield — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-dual-blades-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Dual Blades — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hammer-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "hammer",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hammer — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hunting-horn-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "hunting-horn",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hunting Horn — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-lance-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "lance",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Lance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-gunlance-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "gunlance",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Gunlance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-switch-axe-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "switch-axe",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Switch Axe — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-charge-blade-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Charge Blade — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-insect-glaive-the-wall-slam-master",
+      "name": "Anti-Alatreon — The Wall Slam Master",
+      "weaponId": "insect-glaive",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Insect Glaive — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1423",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1424",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1425",
+          "label": "Silver Rathalos β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1426",
+          "label": "Silver Rathalos β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "True Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The Wall Slam Master — True Critical Element + Slinger Ammo Secret · Target affinity 80%. · Highest Critical Element multiplier (×1.55 vs ×1.35) via 4pc Silver Rathalos (True Critical Element). Slinger Capacity 5 → endless clutch-claw wall-slams / dunks and pin escapes; group \"dunk duty\" set. Relies on lvl-4 slots for Health Boost; comes with Critical Boost 3 innately so use Tenderizer/Vitality (not Critical/Vitality) decos. Harder to craft, less defence. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-great-sword-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "great-sword",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Great Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-long-sword-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "long-sword",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Long Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-sword-and-shield-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "sword-and-shield",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Sword and Shield — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-dual-blades-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Dual Blades — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hammer-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "hammer",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hammer — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hunting-horn-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "hunting-horn",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hunting Horn — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-lance-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "lance",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Lance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-gunlance-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "gunlance",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Gunlance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-switch-axe-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "switch-axe",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Switch Axe — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-charge-blade-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Charge Blade — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-insect-glaive-the-escadora-build",
+      "name": "Anti-Alatreon — The \"Escadora\" build",
+      "weaponId": "insect-glaive",
+      "checkpointIds": [
+        "rank-mr-6",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Insect Glaive — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1542",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1304",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1544",
+          "label": "Alatreon β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Element Conversion",
+          "active": true
+        },
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Escadora\" build — Critical Element + Element Conversion · Target affinity 95%. · Easiest to build (no rare lvl-4 decos needed) and the only set with enough dragon resistance to skip Blight Resistance 3. Element Conversion (2pc Escadora/Alatreon) + Critical Element (2pc Velkhana). Tankier and easier than the Velk/Goldthian route. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-great-sword-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "great-sword",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Great Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-long-sword-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "long-sword",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Long Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-sword-and-shield-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "sword-and-shield",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Sword and Shield — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-dual-blades-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Dual Blades — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hammer-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "hammer",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hammer — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hunting-horn-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "hunting-horn",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hunting Horn — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-lance-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "lance",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Lance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-gunlance-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "gunlance",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Gunlance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-switch-axe-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "switch-axe",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Switch Axe — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-charge-blade-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Charge Blade — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-insect-glaive-safi-s-bread-and-butter",
+      "name": "Anti-Alatreon — Safi's Bread and Butter",
+      "weaponId": "insect-glaive",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Insect Glaive — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1302",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1305",
+          "label": "Velkhana β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "Safi's Bread and Butter — full Safi armour · Target affinity 100%. · Huge deco freedom from the many lvl-2 Safi slots; put Partbreaker in the spare slot. Avoid Peak Performance / Resentment (you want an HP augment vs Alatreon). Only if you'll tolerate Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-great-sword-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "great-sword",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Great Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-long-sword-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "long-sword",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Long Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-sword-and-shield-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "sword-and-shield",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Sword and Shield — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-dual-blades-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Dual Blades — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hammer-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "hammer",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hammer — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hunting-horn-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "hunting-horn",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hunting Horn — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-lance-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "lance",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Lance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-gunlance-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "gunlance",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Gunlance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-switch-axe-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "switch-axe",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Switch Axe — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-charge-blade-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Charge Blade — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-insect-glaive-the-everyone-s-favorite",
+      "name": "Anti-Alatreon — The \"Everyone's Favorite\"",
+      "weaponId": "insect-glaive",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Insect Glaive — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Raging Brachydios β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Teostra β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Raging Brachydios β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "setBonuses": [
+        {
+          "name": "Critical Element",
+          "active": true
+        }
+      ],
+      "notes": "The \"Everyone's Favorite\" — the standard Raging Brachy/Teo combo · Target affinity 100%. · The familiar raging-brachy/teo meta set — just replace Attack Boost with Ice/Fire Attack. Kjárr weapon's innate Critical Element means Critical Eye 3 reaches 100% on wounded parts (15% base affinity). With a Kjárr weapon you can run almost any set — just don't stack 2pc Velkhana or 4pc Silver Rathalos (redundant with the innate Critical Element). · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-great-sword-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "great-sword",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Great Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-long-sword-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "long-sword",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Long Sword — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-sword-and-shield-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "sword-and-shield",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Sword and Shield — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-dual-blades-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "dual-blades",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Dual Blades — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hammer-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "hammer",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hammer — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-hunting-horn-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "hunting-horn",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Hunting Horn — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-lance-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "lance",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Lance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-gunlance-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "gunlance",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Gunlance — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-switch-axe-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "switch-axe",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Switch Axe — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-charge-blade-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Charge Blade — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
+    },
+    {
+      "id": "ala-insect-glaive-the-big-boy",
+      "name": "Anti-Alatreon — The Big Boy",
+      "weaponId": "insect-glaive",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "story-ib-endgame",
+        "counter-alatreon"
+      ],
+      "fidelity": "partial",
+      "weapon": {
+        "label": "Any Insect Glaive — Ice for Alatreon’s Fire phase, Fire for its Ice phase",
+        "unresolved": true,
+        "swappableElement": "ice|fire"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi β+"
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi β+"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        }
+      ],
+      "notes": "The Big Boy — full Safi + Kjárr weapon · Target affinity 100%. · Full Safi set; no rare decos needed. HB3 + Ice/Fire Attack 4, or HB2 + Ice/Fire Attack 6. Only Weakness Exploit 2 needed for 100% affinity if the weapon has ≥10% base/augment affinity. Deal with Safi's health drain. · Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides. · Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.",
+      "attribution": {
+        "source": "Various melee builds you can use against Alatreon — r/MonsterHunterMeta, u/Boode",
+        "url": "https://www.reddit.com/r/MonsterHunterMeta/comments/htz3ks/various_melee_builds_you_can_use_against_alatreon/"
+      },
+      "provenanceTier": "anti-alatreon"
     }
   ],
   "counterGuidance": [
