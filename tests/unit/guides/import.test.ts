@@ -162,4 +162,50 @@ describe('shipped guides.json bundle', () => {
     }
     expect(db.some((b) => b.checkpointIds.includes('rank-mr-6'))).toBe(true);
   });
+
+  // Regression: charge-blade.md's "Anti-monster Builds" section (cb_58–cb_72) was silently
+  // dropped — cbCheckpoints() only recognised the progression/impact/elemental/focusless
+  // sections, so these cards returned no checkpoint and were skipped. They are fully
+  // transcribed (per-piece gear + decorations), so they import at FULL fidelity, and the
+  // existing "Anti-<Monster>" name back-tagging puts them on the counter axis for free.
+  it('Charge Blade anti-monster sets import and land on the counter axis', () => {
+    const anti = bundle.builds.filter(
+      (b) => b.weaponId === 'charge-blade' && /^Anti-/i.test(b.name),
+    );
+    expect(anti.length).toBe(15);
+    // Fully transcribed in the source → full fidelity with real per-slot gear, not partial.
+    expect(anti.every((b) => b.fidelity === 'full')).toBe(true);
+    expect(anti.every((b) => b.armor.length === 5 && Boolean(b.weapon.refId))).toBe(true);
+
+    // Alatreon is the headline: 4 sets (Defensive/Offensive × Ice/Fire), all counter-tagged.
+    const alatreon = anti.filter((b) => b.checkpointIds.includes('counter-alatreon'));
+    expect(alatreon.length).toBe(4);
+    expect(alatreon.filter((b) => /Ice/.test(b.name)).length).toBe(2);
+    expect(alatreon.filter((b) => /Fire/.test(b.name)).length).toBe(2);
+    expect(alatreon.filter((b) => /Defensive/i.test(b.name)).length).toBe(2);
+    expect(alatreon.filter((b) => /Offensive/i.test(b.name)).length).toBe(2);
+
+    // The other targets the section covers all reach their counter checkpoint.
+    for (const cp of [
+      'counter-fatalis',
+      'counter-safi-jiiva',
+      'counter-kulve-taroth',
+      'counter-raging-brachydios',
+      'counter-furious-rajang',
+      'counter-at-namielle',
+    ]) {
+      expect(anti.some((b) => b.checkpointIds.includes(cp))).toBe(true);
+    }
+
+    // Rank axis: "post-clear" Fatalis variants use Fatalis armour (Inheritance /
+    // Transcendence); everything else is Safi/Kjárr-era gear.
+    const postClear = anti.filter((b) => /post-clear/i.test(b.name));
+    expect(postClear.length).toBe(4);
+    expect(postClear.every((b) => b.checkpointIds.includes('rank-endgame-fatalis'))).toBe(true);
+    expect(
+      anti
+        .filter((b) => !/post-clear/i.test(b.name))
+        .every((b) => b.checkpointIds.includes('rank-endgame-safi')),
+    ).toBe(true);
+  });
 });

@@ -82064,6 +82064,2894 @@
       "provenanceTier": "charge-blade"
     },
     {
+      "id": "cb-cb_58.png",
+      "name": "Anti-Rajang",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-furious-rajang"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-10430",
+        "label": "Kjárr Strongarm \"Ice\"",
+        "decorations": [
+          {
+            "refId": "mhw-deco-60",
+            "name": "Expert Jewel 1",
+            "size": 1
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi Crested Crown β+ [Evade Window +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-107",
+              "name": "Frost Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi Crested Chest β+ [Blight Resistance +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-336",
+              "name": "Tenderizer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-93",
+              "name": "Charger Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi Crested Vambraces β+ [Blight Resistance +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-336",
+              "name": "Tenderizer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-93",
+              "name": "Charger Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-67",
+              "name": "Shield Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi Crested Belt β+ [Evade Window +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-336",
+              "name": "Tenderizer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi Crested Boots β+ [Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-380",
+              "name": "Charger/Evasion Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-249",
+        "label": "Ironside Charm V (Guard +5)"
+      },
+      "skills": [
+        {
+          "name": "True Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Ice Attack",
+          "level": 6
+        },
+        {
+          "name": "Guard",
+          "level": 5
+        },
+        {
+          "name": "Evade Window",
+          "level": 4
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 2
+        },
+        {
+          "name": "Critical Eye",
+          "level": 1
+        },
+        {
+          "name": "Guard Up",
+          "level": 1
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_59.png",
+      "name": "Anti-Safi",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-safi-jiiva"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-3171",
+        "label": "Lightbreak Charge Blade",
+        "decorations": [
+          {
+            "refId": "mhw-deco-240",
+            "name": "Guardian/Expert Jewel 4",
+            "size": 4
+          },
+          {
+            "refId": "mhw-deco-85",
+            "name": "Magazine Jewel 2",
+            "size": 2
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1511",
+          "label": "Brachydium Helm α+ [Weakness Exploit +1, Guard +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-93",
+              "name": "Charger Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-93",
+              "name": "Charger Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-76",
+              "name": "Ironwall Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1482",
+          "label": "Grand God's Peer Garb [Maximum Might +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-240",
+              "name": "Guardian/Expert Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-62",
+              "name": "Destroyer Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1513",
+          "label": "Brachydium Braces α+ [Agitator +2, Artillery +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-66",
+              "name": "Sharp Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-62",
+              "name": "Destroyer Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1489",
+          "label": "Grand God's Peer Belt β+ [Maximum Might +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-88",
+              "name": "Critical Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-50",
+              "name": "Vitality Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1396",
+          "label": "Garuga Greaves β+ [Critical Eye +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-322",
+              "name": "Destroyer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-88",
+              "name": "Critical Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-88",
+              "name": "Critical Jewel 2",
+              "size": 2
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-300",
+        "label": "Challenger Charm V (Agitator +5)"
+      },
+      "skills": [
+        {
+          "name": "Agitator Secret",
+          "level": 1
+        },
+        {
+          "name": "Maximum Might Secret",
+          "level": 1
+        },
+        {
+          "name": "Agitator",
+          "level": 7
+        },
+        {
+          "name": "Maximum Might",
+          "level": 5
+        },
+        {
+          "name": "Critical Eye",
+          "level": 4
+        },
+        {
+          "name": "Guard",
+          "level": 3
+        },
+        {
+          "name": "Artillery",
+          "level": 3
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Partbreaker",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Offensive Guard",
+          "level": 2
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 1
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_60.png",
+      "name": "Anti-Kulve",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-kulve-taroth"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-20089",
+        "label": "Safi's Shattershield",
+        "decorations": [
+          {
+            "refId": "mhw-deco-240",
+            "name": "Guardian/Expert Jewel 4",
+            "size": 4
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1511",
+          "label": "Brachydium Helm α+ [Weakness Exploit +1, Guard +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-88",
+              "name": "Critical Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-400",
+              "name": "Guardian Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-60",
+              "name": "Expert Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1273",
+          "label": "Damascus Mail β+ [Focus +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-158",
+              "name": "Challenger Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-88",
+              "name": "Critical Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-76",
+              "name": "Ironwall Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1513",
+          "label": "Brachydium Braces α+ [Agitator +2, Artillery +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-93",
+              "name": "Charger Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1514",
+          "label": "Brachydium Faulds α+ [Agitator +3, Artillery +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-88",
+              "name": "Critical Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Brachydium Greaves β+ [Weakness Exploit +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-240",
+              "name": "Guardian/Expert Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-50",
+              "name": "Vitality Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-50",
+              "name": "Vitality Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-294",
+        "label": "Razor Sharp Charm I (Razor Sharp/Spare Shot +1)"
+      },
+      "skills": [
+        {
+          "name": "Artillery Secret",
+          "level": 1
+        },
+        {
+          "name": "Agitator Secret",
+          "level": 1
+        },
+        {
+          "name": "Razor Sharp/Spare Shot",
+          "level": 1
+        },
+        {
+          "name": "Agitator",
+          "level": 7
+        },
+        {
+          "name": "Artillery",
+          "level": 5
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Guard",
+          "level": 3
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Offensive Guard",
+          "level": 3
+        },
+        {
+          "name": "Critical Eye",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 2
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_61.png",
+      "name": "Anti-Raging Brachy",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-raging-brachydios"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-10430",
+        "label": "Kjárr Strongarm \"Ice\"",
+        "decorations": [
+          {
+            "refId": "mhw-deco-28",
+            "name": "Antiblast Jewel 1",
+            "size": 1
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1322",
+          "label": "Kaiser Crown β+ [Latent Power +1, Critical Eye +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-123",
+              "name": "Antiblast Jewel+ 4",
+              "size": 4
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1273",
+          "label": "Damascus Mail β+ [Focus +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-163",
+              "name": "Ironwall Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-88",
+              "name": "Critical Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-76",
+              "name": "Ironwall Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1324",
+          "label": "Kaiser Vambraces β+ [Weakness Exploit +1, Heat Guard +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1325",
+          "label": "Kaiser Coil β+ [Blast Attack +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-225",
+              "name": "Ironwall/Expert Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-88",
+              "name": "Critical Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Brachydium Greaves β+ [Weakness Exploit +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-155",
+              "name": "Expert Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-50",
+              "name": "Vitality Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-76",
+              "name": "Ironwall Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-257",
+        "label": "Frost Charm V (Ice Attack +5)"
+      },
+      "skills": [
+        {
+          "name": "Master's Touch",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Ice Attack",
+          "level": 6
+        },
+        {
+          "name": "Critical Eye",
+          "level": 5
+        },
+        {
+          "name": "Guard",
+          "level": 5
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Blast Resistance",
+          "level": 3
+        },
+        {
+          "name": "Blast Attack",
+          "level": 2
+        },
+        {
+          "name": "Critical Boost",
+          "level": 2
+        },
+        {
+          "name": "Health Boost",
+          "level": 2
+        },
+        {
+          "name": "Latent Power",
+          "level": 1
+        },
+        {
+          "name": "Heat Guard",
+          "level": 1
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_62.png",
+      "name": "Anti-Namielle",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-at-namielle"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-10429",
+        "label": "Kjárr Strongarm \"King\"",
+        "augments": "(no decoration) · Awakened: Attack VI, Affinity VII, Element I–V"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi Crested Crown β+ [Evade Window +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-105",
+              "name": "Blaze Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi Crested Chest β+ [Blight Resistance +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-300",
+              "name": "Charger/Medicine Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi Crested Vambraces β+ [Blight Resistance +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-333",
+              "name": "Phoenix/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-66",
+              "name": "Sharp Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi Crested Belt β+ [Evade Window +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi Crested Boots β+ [Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-249",
+        "label": "Ironside Charm V (Guard +5)"
+      },
+      "skills": [
+        {
+          "name": "True Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Fire Attack",
+          "level": 6
+        },
+        {
+          "name": "Guard",
+          "level": 5
+        },
+        {
+          "name": "Evade Window",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 2
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 2
+        },
+        {
+          "name": "Recovery Up",
+          "level": 1
+        },
+        {
+          "name": "Coalescence",
+          "level": 1
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_63.png",
+      "name": "Anti-Alatreon (Defensive) — Ice",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-alatreon"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-10430",
+        "label": "Kjárr Strongarm \"Ice\"",
+        "decorations": [
+          {
+            "refId": "mhw-deco-55",
+            "name": "Frost Jewel 1",
+            "size": 1
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi Crested Crown β+ [Evade Window +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-107",
+              "name": "Frost Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1502",
+          "label": "Safi Crested Chest α+ [Blight Resistance +2, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi Crested Vambraces β+ [Blight Resistance +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-66",
+              "name": "Sharp Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi Crested Belt β+ [Evade Window +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi Crested Boots β+ [Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-60",
+              "name": "Expert Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-249",
+        "label": "Ironside Charm V (Guard +5)"
+      },
+      "skills": [
+        {
+          "name": "True Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Ice Attack",
+          "level": 6
+        },
+        {
+          "name": "Guard",
+          "level": 5
+        },
+        {
+          "name": "Evade Window",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        },
+        {
+          "name": "Critical Eye",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_64.png",
+      "name": "Anti-Alatreon (Defensive) — Fire",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-alatreon"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-10429",
+        "label": "Kjárr Strongarm \"King\"",
+        "augments": "(no decoration) · Awakened: Attack VI, Affinity VII, Element I–V"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi Crested Crown β+ [Evade Window +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-105",
+              "name": "Blaze Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1502",
+          "label": "Safi Crested Chest α+ [Blight Resistance +2, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi Crested Vambraces β+ [Blight Resistance +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-66",
+              "name": "Sharp Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi Crested Belt β+ [Evade Window +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi Crested Boots β+ [Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-249",
+        "label": "Ironside Charm V (Guard +5)"
+      },
+      "skills": [
+        {
+          "name": "True Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Fire Attack",
+          "level": 6
+        },
+        {
+          "name": "Guard",
+          "level": 5
+        },
+        {
+          "name": "Evade Window",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_65.png",
+      "name": "Anti-Alatreon (Offensive) — Ice",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-alatreon"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-10430",
+        "label": "Kjárr Strongarm \"Ice\"",
+        "decorations": [
+          {
+            "refId": "mhw-deco-55",
+            "name": "Frost Jewel 1",
+            "size": 1
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi Crested Crown β+ [Evade Window +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-107",
+              "name": "Frost Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi Crested Chest β+ [Blight Resistance +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-313",
+              "name": "Phoenix/Medicine Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi Crested Vambraces β+ [Blight Resistance +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-333",
+              "name": "Phoenix/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-66",
+              "name": "Sharp Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi Crested Belt β+ [Evade Window +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-333",
+              "name": "Phoenix/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-55",
+              "name": "Frost Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi Crested Boots β+ [Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-336",
+              "name": "Tenderizer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-60",
+              "name": "Expert Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-249",
+        "label": "Ironside Charm V (Guard +5)"
+      },
+      "skills": [
+        {
+          "name": "True Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Ice Attack",
+          "level": 6
+        },
+        {
+          "name": "Guard",
+          "level": 5
+        },
+        {
+          "name": "Evade Window",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Coalescence",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 2
+        },
+        {
+          "name": "Recovery Up",
+          "level": 1
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        },
+        {
+          "name": "Critical Eye",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_66.png",
+      "name": "Anti-Alatreon (Offensive) — Fire",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-alatreon"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-10429",
+        "label": "Kjárr Strongarm \"King\"",
+        "augments": "(no decoration) · Awakened: Attack VI, Affinity VII, Element I–V"
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1506",
+          "label": "Safi Crested Crown β+ [Evade Window +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-105",
+              "name": "Blaze Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1507",
+          "label": "Safi Crested Chest β+ [Blight Resistance +1, Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-333",
+              "name": "Phoenix/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-66",
+              "name": "Sharp Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1508",
+          "label": "Safi Crested Vambraces β+ [Blight Resistance +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-333",
+              "name": "Phoenix/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1509",
+          "label": "Safi Crested Belt β+ [Evade Window +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-333",
+              "name": "Phoenix/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1510",
+          "label": "Safi Crested Boots β+ [Critical Boost +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-316",
+              "name": "Tenderizer/Medicine Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-32",
+              "name": "Blaze Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-249",
+        "label": "Ironside Charm V (Guard +5)"
+      },
+      "skills": [
+        {
+          "name": "True Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Dragonvein Awakening",
+          "level": 1
+        },
+        {
+          "name": "Critical Element",
+          "level": 1
+        },
+        {
+          "name": "Fire Attack",
+          "level": 6
+        },
+        {
+          "name": "Guard",
+          "level": 5
+        },
+        {
+          "name": "Evade Window",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Coalescence",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Blight Resistance",
+          "level": 2
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        },
+        {
+          "name": "Recovery Up",
+          "level": 1
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_67.png",
+      "name": "Anti-Fatalis (pre-clear) — variant 1",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-fatalis"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-20087",
+        "label": "Safi's Bindshield",
+        "decorations": [
+          {
+            "refId": "mhw-deco-114",
+            "name": "Hard Fire Res Jewel 4",
+            "size": 4
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Brachydium Helm β+ [Weakness Exploit +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-322",
+              "name": "Destroyer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-322",
+              "name": "Destroyer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-6",
+              "name": "Protection Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1273",
+          "label": "Damascus Mail β+ [Focus +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-320",
+              "name": "Charger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-67",
+              "name": "Shield Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-6",
+              "name": "Protection Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1513",
+          "label": "Brachydium Braces α+ [Agitator +2, Artillery +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-82",
+              "name": "Challenger Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-82",
+              "name": "Challenger Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1514",
+          "label": "Brachydium Faulds α+ [Agitator +3, Artillery +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Brachydium Greaves β+ [Weakness Exploit +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-282",
+              "name": "Destroyer/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-19",
+              "name": "Fortitude Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-5",
+              "name": "Satiated Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-266",
+        "label": "Leaping Charm III (Evade Extender +3)"
+      },
+      "skills": [
+        {
+          "name": "Artillery Secret",
+          "level": 1
+        },
+        {
+          "name": "Agitator Secret",
+          "level": 1
+        },
+        {
+          "name": "Agitator",
+          "level": 7
+        },
+        {
+          "name": "Artillery",
+          "level": 5
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Evade Extender",
+          "level": 3
+        },
+        {
+          "name": "Fire Resistance",
+          "level": 3
+        },
+        {
+          "name": "Partbreaker",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 3
+        },
+        {
+          "name": "Guard Up",
+          "level": 1
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        },
+        {
+          "name": "Fortify",
+          "level": 1
+        },
+        {
+          "name": "Free Meal",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_68.png",
+      "name": "Anti-Fatalis (pre-clear) — variant 2",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-safi",
+        "counter-fatalis"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-20087",
+        "label": "Safi's Bindshield",
+        "decorations": [
+          {
+            "refId": "mhw-deco-158",
+            "name": "Challenger Jewel+ 4",
+            "size": 4
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1516",
+          "label": "Brachydium Helm β+ [Weakness Exploit +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-322",
+              "name": "Destroyer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-322",
+              "name": "Destroyer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-19",
+              "name": "Fortitude Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Brachydium Mail β+ [Agitator +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-322",
+              "name": "Destroyer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-5",
+              "name": "Satiated Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1538",
+          "label": "Escadora Armguards α+ [Attack Boost +3, Power Prolonger +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-88",
+              "name": "Critical Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-6",
+              "name": "Protection Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1519",
+          "label": "Brachydium Faulds β+ [Agitator +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-295",
+              "name": "Critical/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-83",
+              "name": "Attack Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Brachydium Greaves β+ [Weakness Exploit +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-295",
+              "name": "Critical/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-60",
+              "name": "Expert Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-60",
+              "name": "Expert Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-266",
+        "label": "Leaping Charm III (Evade Extender +3)"
+      },
+      "skills": [
+        {
+          "name": "Artillery Secret",
+          "level": 1
+        },
+        {
+          "name": "Agitator Secret",
+          "level": 1
+        },
+        {
+          "name": "Agitator",
+          "level": 7
+        },
+        {
+          "name": "Attack Boost",
+          "level": 4
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Power Prolonger",
+          "level": 3
+        },
+        {
+          "name": "Evade Extender",
+          "level": 3
+        },
+        {
+          "name": "Partbreaker",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 3
+        },
+        {
+          "name": "Critical Eye",
+          "level": 2
+        },
+        {
+          "name": "Fortify",
+          "level": 1
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        },
+        {
+          "name": "Free Meal",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_69.png",
+      "name": "Anti-Fatalis (post-clear) — variant 1",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "counter-fatalis"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-20087",
+        "label": "Safi's Bindshield",
+        "decorations": [
+          {
+            "refId": "mhw-deco-282",
+            "name": "Destroyer/Protection Jewel 4",
+            "size": 4
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1576",
+          "label": "Dragonhead β+ [Stun Resistance +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-282",
+              "name": "Destroyer/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-282",
+              "name": "Destroyer/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-280",
+              "name": "Charger/Protection Jewel 4",
+              "size": 4
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1273",
+          "label": "Damascus Mail β+ [Focus +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-328",
+              "name": "Challenger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-67",
+              "name": "Shield Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-50",
+              "name": "Vitality Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1578",
+          "label": "Dragonclaws β+ [Weakness Exploit +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-328",
+              "name": "Challenger/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-158",
+              "name": "Challenger Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-114",
+              "name": "Hard Fire Res Jewel 4",
+              "size": 4
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1514",
+          "label": "Brachydium Faulds α+ [Agitator +3, Artillery +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Brachydium Greaves β+ [Weakness Exploit +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-151",
+              "name": "Artillery Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-89",
+              "name": "Artillery Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-6",
+              "name": "Protection Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-266",
+        "label": "Leaping Charm III (Evade Extender +3)"
+      },
+      "skills": [
+        {
+          "name": "Inheritance",
+          "level": 1
+        },
+        {
+          "name": "Agitator Secret",
+          "level": 1
+        },
+        {
+          "name": "Agitator",
+          "level": 7
+        },
+        {
+          "name": "Artillery",
+          "level": 5
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 5
+        },
+        {
+          "name": "Stun Resistance",
+          "level": 3
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Evade Extender",
+          "level": 3
+        },
+        {
+          "name": "Partbreaker",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Fire Resistance",
+          "level": 3
+        },
+        {
+          "name": "Guard Up",
+          "level": 1
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_70.png",
+      "name": "Anti-Fatalis (post-clear) — variant 2",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "counter-fatalis"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-20087",
+        "label": "Safi's Bindshield",
+        "decorations": [
+          {
+            "refId": "mhw-deco-214",
+            "name": "Jumping/Attack Jewel 4",
+            "size": 4
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1576",
+          "label": "Dragonhead β+ [Stun Resistance +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-295",
+              "name": "Critical/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-322",
+              "name": "Destroyer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-322",
+              "name": "Destroyer/Vitality Jewel 4",
+              "size": 4
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1517",
+          "label": "Brachydium Mail β+ [Agitator +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-322",
+              "name": "Destroyer/Vitality Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-5",
+              "name": "Satiated Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1538",
+          "label": "Escadora Armguards α+ [Attack Boost +3, Power Prolonger +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-34",
+              "name": "Jumping Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-19",
+              "name": "Fortitude Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1574",
+          "label": "Dragonbarbs α+ [Critical Eye +3, Weakness Exploit +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-295",
+              "name": "Critical/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-34",
+              "name": "Jumping Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-66",
+              "name": "Sharp Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1520",
+          "label": "Brachydium Greaves β+ [Weakness Exploit +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-295",
+              "name": "Critical/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-6",
+              "name": "Protection Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-6",
+              "name": "Protection Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-300",
+        "label": "Challenger Charm V (Agitator +5)"
+      },
+      "skills": [
+        {
+          "name": "Inheritance",
+          "level": 1
+        },
+        {
+          "name": "Agitator Secret",
+          "level": 1
+        },
+        {
+          "name": "Agitator",
+          "level": 7
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 5
+        },
+        {
+          "name": "Attack Boost",
+          "level": 4
+        },
+        {
+          "name": "Stun Resistance",
+          "level": 3
+        },
+        {
+          "name": "Power Prolonger",
+          "level": 3
+        },
+        {
+          "name": "Critical Eye",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Evade Extender",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Partbreaker",
+          "level": 3
+        },
+        {
+          "name": "Health Boost",
+          "level": 3
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        },
+        {
+          "name": "Free Meal",
+          "level": 1
+        },
+        {
+          "name": "Fortify",
+          "level": 1
+        },
+        {
+          "name": "Protective Polish",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_71.png",
+      "name": "Anti-Fatalis (post-clear) — variant 3",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "counter-fatalis"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-3257",
+        "label": "True Fatalis Charger",
+        "decorations": [
+          {
+            "refId": "mhw-deco-380",
+            "name": "Charger/Evasion Jewel 4",
+            "size": 4
+          },
+          {
+            "refId": "mhw-deco-280",
+            "name": "Charger/Protection Jewel 4",
+            "size": 4
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1576",
+          "label": "Dragonhead β+ [Stun Resistance +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-382",
+              "name": "Destroyer/Evasion Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-382",
+              "name": "Destroyer/Evasion Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-233",
+              "name": "Jumping/Expert Jewel 4",
+              "size": 4
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1577",
+          "label": "Dragonhide β+ [Weakness Exploit +1, Evade Window +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-233",
+              "name": "Jumping/Expert Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-288",
+              "name": "Challenger/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-288",
+              "name": "Challenger/Protection Jewel 4",
+              "size": 4
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1578",
+          "label": "Dragonclaws β+ [Weakness Exploit +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-151",
+              "name": "Artillery Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-151",
+              "name": "Artillery Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-155",
+              "name": "Expert Jewel+ 4",
+              "size": 4
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1574",
+          "label": "Dragonbarbs α+ [Critical Eye +3, Weakness Exploit +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-295",
+              "name": "Critical/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-34",
+              "name": "Jumping Jewel 2",
+              "size": 2
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1535",
+          "label": "Kulve Taroth's Wrath β+ [Critical Boost +2]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-380",
+              "name": "Charger/Evasion Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-89",
+              "name": "Artillery Jewel 1",
+              "size": 1
+            },
+            {
+              "refId": "mhw-deco-6",
+              "name": "Protection Jewel 1",
+              "size": 1
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-300",
+        "label": "Challenger Charm V (Agitator +5)"
+      },
+      "skills": [
+        {
+          "name": "Transcendence",
+          "level": 1
+        },
+        {
+          "name": "Inheritance",
+          "level": 1
+        },
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Agitator",
+          "level": 7
+        },
+        {
+          "name": "Evade Window",
+          "level": 5
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 5
+        },
+        {
+          "name": "Artillery",
+          "level": 5
+        },
+        {
+          "name": "Stun Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Focus",
+          "level": 3
+        },
+        {
+          "name": "Evade Extender",
+          "level": 3
+        },
+        {
+          "name": "Partbreaker",
+          "level": 2
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
+      "id": "cb-cb_72.png",
+      "name": "Anti-Fatalis (post-clear) — variant 4",
+      "weaponId": "charge-blade",
+      "checkpointIds": [
+        "rank-endgame-fatalis",
+        "counter-fatalis"
+      ],
+      "fidelity": "full",
+      "weapon": {
+        "refId": "mhw-weapon-3257",
+        "label": "True Fatalis Charger",
+        "decorations": [
+          {
+            "refId": "mhw-deco-282",
+            "name": "Destroyer/Protection Jewel 4",
+            "size": 4
+          },
+          {
+            "refId": "mhw-deco-271",
+            "name": "Jumping/Handicraft Jewel 4",
+            "size": 4
+          }
+        ]
+      },
+      "armor": [
+        {
+          "slot": "head",
+          "refId": "mhw-armor-1576",
+          "label": "Dragonhead β+ [Stun Resistance +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-155",
+              "name": "Expert Jewel+ 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-382",
+              "name": "Destroyer/Evasion Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-233",
+              "name": "Jumping/Expert Jewel 4",
+              "size": 4
+            }
+          ]
+        },
+        {
+          "slot": "chest",
+          "refId": "mhw-armor-1577",
+          "label": "Dragonhide β+ [Weakness Exploit +1, Evade Window +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-233",
+              "name": "Jumping/Expert Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-288",
+              "name": "Challenger/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-288",
+              "name": "Challenger/Protection Jewel 4",
+              "size": 4
+            }
+          ]
+        },
+        {
+          "slot": "arms",
+          "refId": "mhw-armor-1538",
+          "label": "Escadora Armguards α+ [Attack Boost +3, Power Prolonger +3]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-61",
+              "name": "Tenderizer Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-83",
+              "name": "Attack Jewel 1",
+              "size": 1
+            }
+          ]
+        },
+        {
+          "slot": "waist",
+          "refId": "mhw-armor-1574",
+          "label": "Dragonbarbs α+ [Critical Eye +3, Weakness Exploit +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-295",
+              "name": "Critical/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-85",
+              "name": "Magazine Jewel 2",
+              "size": 2
+            },
+            {
+              "refId": "mhw-deco-94",
+              "name": "Handicraft Jewel 3",
+              "size": 3
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "refId": "mhw-armor-1580",
+          "label": "Dragonfeet β+ [Evade Window +1]",
+          "decorations": [
+            {
+              "refId": "mhw-deco-282",
+              "name": "Destroyer/Protection Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-395",
+              "name": "Critical/Evasion Jewel 4",
+              "size": 4
+            },
+            {
+              "refId": "mhw-deco-395",
+              "name": "Critical/Evasion Jewel 4",
+              "size": 4
+            }
+          ]
+        }
+      ],
+      "charm": {
+        "refId": "mhw-charm-300",
+        "label": "Challenger Charm V (Agitator +5)"
+      },
+      "skills": [
+        {
+          "name": "Transcendence",
+          "level": 1
+        },
+        {
+          "name": "Inheritance",
+          "level": 1
+        },
+        {
+          "name": "Critical Eye",
+          "level": 7
+        },
+        {
+          "name": "Agitator",
+          "level": 7
+        },
+        {
+          "name": "Evade Window",
+          "level": 5
+        },
+        {
+          "name": "Divine Blessing",
+          "level": 5
+        },
+        {
+          "name": "Attack Boost",
+          "level": 4
+        },
+        {
+          "name": "Stun Resistance",
+          "level": 3
+        },
+        {
+          "name": "Weakness Exploit",
+          "level": 3
+        },
+        {
+          "name": "Power Prolonger",
+          "level": 3
+        },
+        {
+          "name": "Partbreaker",
+          "level": 3
+        },
+        {
+          "name": "Evade Extender",
+          "level": 3
+        },
+        {
+          "name": "Critical Boost",
+          "level": 3
+        },
+        {
+          "name": "Handicraft",
+          "level": 2
+        },
+        {
+          "name": "Capacity Boost",
+          "level": 1
+        }
+      ],
+      "attribution": {
+        "source": "Charge Blade Iceborne builds — mhchargeblade.net",
+        "url": "https://mhchargeblade.net/mhw/iceborne-builds/"
+      },
+      "provenanceTier": "charge-blade"
+    },
+    {
       "id": "db-image113.jpg",
       "name": "Act V: Ever-growing Enigmas",
       "weaponId": "dual-blades",

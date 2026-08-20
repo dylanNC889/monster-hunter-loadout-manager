@@ -427,7 +427,10 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
 
   // 4b. charge-blade.md — CB's own guide (same card format). Progression section →
   //     MR-star rank checkpoints; Impact/Elemental/Focusless → endgame tiers; "(Alatreon)"
-  //     element sets also tag the Alatreon counter. Meme builds are skipped.
+  //     element sets also tag the Alatreon counter. The Anti-monster section supplies the
+  //     dedicated counter sets (fully transcribed, so full fidelity) — their target monster
+  //     is picked up from the "Anti-<Monster>" heading by the back-tagging in block 5.
+  //     Meme builds are skipped.
   {
     const md = read('charge-blade.md');
     const src = sourceLine(md);
@@ -634,6 +637,14 @@ function cbCheckpoints(section: string, heading: string): string[] {
     if (/fatalis/i.test(heading)) cps.push('rank-endgame-fatalis');
     else if (/safi|kj[aá]rr|kulve/i.test(heading)) cps.push('rank-endgame-safi');
     else cps.push('rank-endgame-fatalis');
+  } else if (/anti-monster/i.test(section)) {
+    // Dedicated counter sets (cb_58–cb_72). Their target monster comes from the
+    // "Anti-<Monster>" heading via the counter back-tagging in buildGuides(), so only the
+    // RANK rung is decided here: the "post-clear" Fatalis variants are built on Fatalis
+    // armour (Inheritance / Transcendence set bonuses), while everything else — including
+    // the "pre-clear" Fatalis sets, which by definition predate that armour — is
+    // Safi/Kjárr-era gear.
+    cps.push(/post-clear/i.test(heading) ? 'rank-endgame-fatalis' : 'rank-endgame-safi');
   }
   // Element sets explicitly recommended for the Alatreon fight ("… (Alatreon)").
   if (/\(alatreon\)/i.test(heading)) cps.push('counter-alatreon');
