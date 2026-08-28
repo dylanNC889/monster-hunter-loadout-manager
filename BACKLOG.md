@@ -207,6 +207,34 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
   - **Invariant:** "100% of gear resolves" is now *narrowed, not weakened* — it exempts only a
     weapon structurally flagged weapon-agnostic, and a companion test pins that exemption shut so
     a parse miss can't hide behind it. Armour/charm on those builds still meet the full bar.
+  - **Progression-derived per-weapon shortlists (added 2026-08-28).** Only Charge Blade shipped
+    hand-written Anti-X cards, so every other weapon had an empty counter axis — Fatalis had
+    **zero** coverage outside CB. Those builds don't need inventing, because progression
+    determines them: **to beat a monster for the first time you cannot be wearing its own gear**,
+    so the anti-X build is the best curated build that uses none of it. Block 6 SELECTS from
+    existing full-fidelity builds and adds a checkpoint — it creates no build and fabricates no
+    gear (bundle stays at 594).
+    - *Alatreon* excludes Alatreon **and** Fatalis gear (Fatalis is gated behind Alatreon, so it
+      can't be available for a first clear) and requires Ice or Fire, since `cg-alatreon` makes
+      the elemental check mandatory. This deliberately rules out **Alatreon Commandment /
+      Alatreon Dominator** — the source recommends them, but for *re-farming* once you already
+      own Alatreon gear, not a first kill.
+    - *Fatalis* excludes Fatalis gear only; Alatreon gear is legitimately available by then. No
+      element filter — it's a raw DPS check.
+    - Gear ownership is attributed by gamedata **`setName`**, not guessed piece names.
+    - **Ranking comes from the curated `CounterGuidance`**, not hand-written game knowledge: a
+      point per `keySkill` carried (respecting required levels) plus one for the `resist` line,
+      with rank tier only breaking ties. Ranking by tier alone surfaced a Poison Long Sword and a
+      Thunder Bow for a fight the guidance describes as a fire-damage survival check.
+    - Three bugs caught while validating: element read from build names matched **"Normal-2 rapid
+      fire"** and **"Loyal Thunder"** (a raw weapon's proper name) — element now requires a
+      designator position; a build named **"Anti-Safi"** was auto-tagged anti-Fatalis — sets
+      written for another hunt are never relabelled; and score-0 builds were selected on tier
+      alone, which is "high tier", not a recommendation.
+    - Capped at 3/weapon with the cut logged. Fatalis now spans **13 weapon types**.
+  - **Genuinely absent:** Hammer and Gunlance have no anti-Alatreon entry — their curated sets are
+    all raw/blast, so nothing passes the mandatory elemental check. Fix by curating an elemental
+    Hammer/GL set, never by relaxing the filter.
   - **Still open (smaller):** the Alatreon "Example armour core (Game8)" line in
     `hard-hunt-builds.md:32-33` is 5 real β+ pieces and could become one more partial build.
 

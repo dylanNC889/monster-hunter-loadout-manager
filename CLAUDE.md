@@ -30,11 +30,11 @@ Next spec-kit step: `/speckit-tasks`.
 
 ---
 
-# Session handoff — guides coverage: Dual Blades + Alatreon (updated 2026-08-20)
+# Session handoff — guides coverage: Dual Blades + Alatreon (updated 2026-08-28)
 
 ## Where we are
-Three streams. Stream 1 is **merged**; stream 2 is **open as PR #6**; stream 3 is an **unpushed
-branch stacked on stream 2**.
+Three streams. Streams 1 and 2 are **merged to `main`**; stream 3 is on `feat/guides-alatreon`,
+rebased onto the merged main.
 
 1. **Planner acquisition fixes + guides follow-ups** — merged to `main` via **PR #5**
    (`feat/planner-and-guides-followups`). Covered the partial-material slider, crafting-credits-
@@ -43,21 +43,22 @@ branch stacked on stream 2**.
    ready-to-craft recompute against what's left after crafted pieces, and guides fixes (combo-deco
    parsing, whole-word weapon relabeling, Charge Blade parse).
 
-2. **Dual Blades guides coverage** — branch **`feat/guides-dual-blades`**, pushed, open as **PR #6**:
-   - `f666550` parse `dual-blades.md` into the transform (MR-star + story coverage; Act IV variant
-     split 4.4.1→mr-4 / 4.4.2→mr-5).
-   - `749963d` §6 endgame **archetype × element matrix** — 24 partial builds.
-   - `b7f3f08` §5 postgame weapons from a full source-doc re-crawl — 7 partial builds.
+2. **Dual Blades guides coverage** — **merged** to `main` via **PR #6**
+   (`feat/guides-dual-blades`, merge commit `319a03e`, 2026-08-28): `dual-blades.md` parsed
+   (MR-star + story coverage; Act IV variant split 4.4.1→mr-4 / 4.4.2→mr-5), the §6 endgame
+   archetype × element matrix (24 partial builds), and the §5 postgame weapons from a full
+   source-doc re-crawl (7 partial builds).
 
-3. **Alatreon counter coverage** — branch **`feat/guides-alatreon`**, **stacked on top of
-   `feat/guides-dual-blades`** (both touch the transform + the generated bundle, so it must merge
-   after PR #6). 2 commits, **NOT pushed, no PR yet**:
-   - `6879146` CB anti-monster section — 15 **full**-fidelity builds (4 anti-Alatreon, 6
-     anti-Fatalis, + Rajang/Safi/Kulve/Raging Brachy/Namielle).
-   - `35add6f` `anti-alatreon-builds.md` — 7 weapon-agnostic sets × 11 melee weapons = 77 partial
-     builds.
-   Bundle 502 → **594** builds; Alatreon's counter axis 1 → **82**. See BACKLOG.md for the full
-   rationale.
+3. **Alatreon + Fatalis counter coverage** — branch **`feat/guides-alatreon`**, rebased onto the
+   merged `main`, 4 commits:
+   - CB anti-monster section — 15 **full**-fidelity builds (4 anti-Alatreon, 6 anti-Fatalis, +
+     Rajang/Safi/Kulve/Raging Brachy/Namielle).
+   - `anti-alatreon-builds.md` — 7 weapon-agnostic sets × 11 melee weapons = 77 partial builds.
+   - **Progression-derived counter shortlists** (block 6) — the anti-X build for a gear-gated
+     monster is the best curated build using NONE of its gear, so this SELECTS existing builds
+     and tags them; it adds no builds. Fatalis went from CB-only to **13 weapon types**.
+   Bundle 502 → **594** builds; Alatreon's counter axis 1 → **~100**.
+   See BACKLOG.md for the full rationale.
 
 ## DB coverage state (after stream 2)
 - **76 DB builds** (of **502** total in the bundle); **0 unresolved** gear refs.
@@ -90,6 +91,14 @@ branch stacked on stream 2**.
   - **4f** parses `docs/curated-builds/anti-alatreon-builds.md`. Handles the `A / B / C / D / E`
     slot shorthand incl. the `X ×N` repeat form, strips `("Goldthian")`/`(Escadora)`
     parentheticals, reads `— **NN% affinity**`, and fans each set across the 11 melee weapons.
+  - **6** derives the per-weapon anti-Alatreon / anti-Fatalis shortlists. Key invariants if you
+    touch it: it must only ADD `counter-*` checkpoints to existing full-fidelity builds (never
+    create/alter one); gear ownership is attributed by gamedata **`setName`** (Alatreon armour is
+    the `Alatreon α+/β+` set = Escadora pieces; Fatalis is `Dragon α+/β+`), never by guessing at
+    piece names; ranking comes from the monster's own `CounterGuidance.keySkills` + `resist`, with
+    rank tier only breaking ties. Element is read from a DESIGNATOR position only — a bare
+    `\bfire\b` matches "Normal-2 rapid fire" and `\bthunder\b` matches the raw weapon "Loyal
+    Thunder". Shortlists cap at 3/weapon and the cut is logged (never silently truncated).
 - `components/guides/BuildDetail.tsx` — an element-swap weapon no longer shows the "not in data"
   warning badge; it's deliberately unspecified, not missing.
 - Useful trick: to check how a gear label resolves, build the resolver from
@@ -123,9 +132,12 @@ branch stacked on stream 2**.
 `npx playwright test tests/e2e/guides-*.spec.ts`.
 
 ## Suggested next steps
-- Merge **PR #6** (`feat/guides-dual-blades`), then push + open a PR for `feat/guides-alatreon`,
-  which is stacked on it.
 - Remaining guides backlog (see BACKLOG.md for detail):
+  - **Hammer and Gunlance have no anti-Alatreon entry** — their curated sets are all raw/blast, so
+    nothing passes the mandatory elemental check. A genuine source gap; fill it by curating an
+    elemental Hammer/GL set, not by relaxing the filter.
+  - Safi'jiiva and Kulve Taroth counter axes are still thin (the progression rule only runs for
+    the two gear-gated fights, Alatreon and Fatalis).
   - The 12 *parsed* counter templates silently drop `**Mantle**` and `**Skills**` —
     `parseCounterGuidance()` uses `[^·\n]+`, which stops at the `·` separator. Cheap, real fix
     affecting 8 AT elders + 4 specials.
