@@ -47,17 +47,39 @@ describe('shipped guides.json bundle', () => {
     expect(dangling).toEqual([]);
   });
 
+  // Every gear ref that CAN name a specific piece must resolve. The one admitted exception is
+  // a deliberately weapon-agnostic build: some curated sets are armour sets that work with any
+  // weapon of the right element (the anti-Alatreon element-swap sets), so their weapon is a
+  // flagged placeholder carrying `swappableElement` rather than a specific item. Those are
+  // identified structurally — never by an id or name allowlist — and armour/charm on those
+  // builds is still held to the same 100% bar.
   it('resolves 100% of parsed build gear on the real corpus (research.md target)', () => {
+    const agnostic = (b: (typeof bundle.builds)[number]) =>
+      Boolean(b.weapon.swappableElement) && !b.weapon.refId;
     let refs = 0;
     let unresolved = 0;
     for (const b of bundle.builds) {
-      for (const r of [b.weapon, ...b.armor, ...(b.charm ? [b.charm] : [])]) {
+      const gear = [...(agnostic(b) ? [] : [b.weapon]), ...b.armor, ...(b.charm ? [b.charm] : [])];
+      for (const r of gear) {
         refs++;
         if (!r.refId) unresolved++;
       }
     }
     expect(refs).toBeGreaterThan(1000);
     expect(unresolved).toBe(0);
+  });
+
+  // The exception above must stay narrow: a weapon may only go unresolved when the build is
+  // explicitly weapon-agnostic (flagged AND element-swappable), never through a parse miss.
+  it('the only unresolved weapons are explicitly weapon-agnostic element-swap builds', () => {
+    const noWeapon = bundle.builds.filter((b) => !b.weapon.refId);
+    expect(noWeapon.length).toBeGreaterThan(0);
+    for (const b of noWeapon) {
+      expect(b.weapon.unresolved).toBe(true);
+      expect(b.weapon.swappableElement).toBeTruthy();
+      // Armour is still fully resolved on these — only the weapon is left open.
+      expect(b.armor.every((a) => Boolean(a.refId))).toBe(true);
+    }
   });
 
   it('full-fidelity builds carry per-slot decoration arrays; partial do not (FR-006)', () => {
@@ -161,5 +183,198 @@ describe('shipped guides.json bundle', () => {
       expect(labels.has(w)).toBe(true);
     }
     expect(db.some((b) => b.checkpointIds.includes('rank-mr-6'))).toBe(true);
+  });
+
+  // Regression: charge-blade.md's "Anti-monster Builds" section (cb_58–cb_72) was silently
+  // dropped — cbCheckpoints() only recognised the progression/impact/elemental/focusless
+  // sections, so these cards returned no checkpoint and were skipped. They are fully
+  // transcribed (per-piece gear + decorations), so they import at FULL fidelity, and the
+  // existing "Anti-<Monster>" name back-tagging puts them on the counter axis for free.
+  it('Charge Blade anti-monster sets import and land on the counter axis', () => {
+    // Scoped by provenance, not just the name: the weapon-agnostic anti-Alatreon sets also fan
+    // out onto Charge Blade and are also named "Anti-…".
+    const anti = bundle.builds.filter(
+      (b) =>
+        b.weaponId === 'charge-blade' &&
+        b.provenanceTier === 'charge-blade' &&
+        /^Anti-/i.test(b.name),
+    );
+    expect(anti.length).toBe(15);
+    // Fully transcribed in the source → full fidelity with real per-slot gear, not partial.
+    expect(anti.every((b) => b.fidelity === 'full')).toBe(true);
+    expect(anti.every((b) => b.armor.length === 5 && Boolean(b.weapon.refId))).toBe(true);
+
+    // Alatreon is the headline: 4 sets (Defensive/Offensive × Ice/Fire), all counter-tagged.
+    const alatreon = anti.filter((b) => b.checkpointIds.includes('counter-alatreon'));
+    expect(alatreon.length).toBe(4);
+    expect(alatreon.filter((b) => /Ice/.test(b.name)).length).toBe(2);
+    expect(alatreon.filter((b) => /Fire/.test(b.name)).length).toBe(2);
+    expect(alatreon.filter((b) => /Defensive/i.test(b.name)).length).toBe(2);
+    expect(alatreon.filter((b) => /Offensive/i.test(b.name)).length).toBe(2);
+
+    // The other targets the section covers all reach their counter checkpoint.
+    for (const cp of [
+      'counter-fatalis',
+      'counter-safi-jiiva',
+      'counter-kulve-taroth',
+      'counter-raging-brachydios',
+      'counter-furious-rajang',
+      'counter-at-namielle',
+    ]) {
+      expect(anti.some((b) => b.checkpointIds.includes(cp))).toBe(true);
+    }
+
+    // Rank axis: "post-clear" Fatalis variants use Fatalis armour (Inheritance /
+    // Transcendence); everything else is Safi/Kjárr-era gear.
+    const postClear = anti.filter((b) => /post-clear/i.test(b.name));
+    expect(postClear.length).toBe(4);
+    expect(postClear.every((b) => b.checkpointIds.includes('rank-endgame-fatalis'))).toBe(true);
+    expect(
+      anti
+        .filter((b) => !/post-clear/i.test(b.name))
+        .every((b) => b.checkpointIds.includes('rank-endgame-safi')),
+    ).toBe(true);
+  });
+
+  // Regression: anti-alatreon-builds.md was never read — its cards carry no **Weapon** field,
+  // so parseCards() (which gates on that field) skipped the file entirely. These are
+  // weapon-AGNOSTIC melee armour sets for Alatreon's elemental DPS check, so each is emitted
+  // once per melee weapon with an element-swap placeholder weapon.
+  it('anti-Alatreon element-swap sets import across every melee weapon', () => {
+    const ala = bundle.builds.filter((b) => b.provenanceTier === 'anti-alatreon');
+    const RANGED = ['bow', 'light-bowgun', 'heavy-bowgun'];
+    const weaponIds = new Set(ala.map((b) => b.weaponId));
+    const setNames = new Set(ala.map((b) => b.name));
+
+    // 7 curated sets × 11 melee weapons; the source covers melee only.
+    expect(setNames.size).toBe(7);
+    expect(weaponIds.size).toBe(11);
+    expect(ala.length).toBe(77);
+    for (const r of RANGED) expect(weaponIds.has(r)).toBe(false);
+
+    // Every one is an Alatreon counter build at partial fidelity (decos never invented).
+    expect(ala.every((b) => b.checkpointIds.includes('counter-alatreon'))).toBe(true);
+    expect(ala.every((b) => b.fidelity === 'partial')).toBe(true);
+    expect(ala.every((b) => b.armor.every((a) => a.decorations === undefined))).toBe(true);
+
+    // The weapon is a deliberate element-swap placeholder, never a fabricated pick.
+    expect(ala.every((b) => b.weapon.swappableElement === 'ice|fire')).toBe(true);
+    expect(ala.every((b) => b.weapon.refId === undefined && b.weapon.unresolved === true)).toBe(true);
+
+    // Armour IS known per slot: the source names a set per slot, resolved at β+ (recorded as an
+    // inference in notes, since the source states no α/β/γ tier).
+    expect(ala.every((b) => b.armor.length === 5)).toBe(true);
+    expect(ala.every((b) => b.armor.every((a) => Boolean(a.refId)))).toBe(true);
+    expect(ala.every((b) => b.armor.every((a) => /β\+$/.test(a.label)))).toBe(true);
+    expect(ala.every((b) => /β\+ is used here/.test(b.notes ?? ''))).toBe(true);
+
+    // Gear tiers split across the rank axis: Tier 1 is fully craftable, Tiers 2-4 need Safi/Kjárr.
+    const rungs = new Set(ala.flatMap((b) => b.checkpointIds.filter((c) => c.startsWith('rank-'))));
+    expect([...rungs].sort()).toEqual(['rank-endgame-safi', 'rank-mr-6']);
+
+    // The "Escadora" set is the one the source says can skip Blight Resistance 3 — so it must
+    // NOT carry that skill, while every other set does.
+    const escadora = ala.filter((b) => /Escadora/.test(b.name));
+    expect(escadora.length).toBe(11);
+    const hasBlight = (b: (typeof ala)[number]) => b.skills.some((s) => s.name === 'Blight Resistance');
+    expect(escadora.some(hasBlight)).toBe(false);
+    expect(ala.filter((b) => !/Escadora/.test(b.name)).every(hasBlight)).toBe(true);
+
+    // Set bonuses are lifted from the prose that names them, not invented from the armour.
+    const bonusNames = new Set(ala.flatMap((b) => (b.setBonuses ?? []).map((s) => s.name)));
+    expect(bonusNames.has('True Critical Element')).toBe(true);
+    expect(bonusNames.has('Element Conversion')).toBe(true);
+  });
+
+  // Progression-derived counter tagging: to beat a gear-gated monster for the first time you
+  // cannot be wearing its own gear, so the anti-X shortlist is the best curated build that uses
+  // none of it. This SELECTS existing builds and adds a checkpoint — it must never create,
+  // alter, or fabricate one.
+  describe('progression-derived counter shortlists', () => {
+    const setOf = new Map(gd.armor.map((a) => [a.id, a.setName ?? '']));
+    const weaponName = new Map(gd.weapons.map((w) => [w.id, w.name]));
+    const GEAR = {
+      alatreon: { armorSet: /^Alatreon\b/i, weapon: /^Alatreon\b/i },
+      fatalis: { armorSet: /^Dragon\b/i, weapon: /Fatalis/i },
+    };
+    const usesGearOf = (b: (typeof bundle.builds)[number], m: keyof typeof GEAR) => {
+      const g = GEAR[m];
+      const wn = (b.weapon.refId ? weaponName.get(b.weapon.refId) : null) ?? b.weapon.label;
+      if (g.weapon.test(wn ?? '')) return true;
+      return b.armor.some(
+        (a) =>
+          (a.refId && g.armorSet.test(setOf.get(a.refId) ?? '')) || g.armorSet.test(a.label ?? ''),
+      );
+    };
+    // The hand-written cards and the curated weapon-agnostic sets are not auto-selected, so they
+    // are excluded when checking what the selector itself chose.
+    const autoTagged = (monster: string) =>
+      bundle.builds.filter(
+        (b) =>
+          b.checkpointIds.includes(`counter-${monster}`) &&
+          b.fidelity === 'full' &&
+          b.provenanceTier !== 'anti-alatreon' &&
+          !/\banti[- ]/i.test(b.name),
+      );
+
+    it('adds no builds — it only tags existing ones', () => {
+      // Selection must not change the corpus: still exactly the 7 curated sets × 11 melee.
+      expect(bundle.builds.filter((b) => b.provenanceTier === 'anti-alatreon').length).toBe(77);
+      expect(bundle.builds.every((b) => b.armor.every((a) => a.slot))).toBe(true);
+    });
+
+    it('never recommends gear from the monster you have not beaten yet', () => {
+      for (const b of autoTagged('alatreon')) {
+        // Fatalis is gated behind Alatreon, so neither is available for a first clear.
+        expect(usesGearOf(b, 'alatreon')).toBe(false);
+        expect(usesGearOf(b, 'fatalis')).toBe(false);
+      }
+      // Alatreon gear IS legitimately available by the time you fight Fatalis.
+      for (const b of autoTagged('fatalis')) expect(usesGearOf(b, 'fatalis')).toBe(false);
+    });
+
+    it('anti-Alatreon selections are elemental — a raw build cannot clear the elemental check', () => {
+      const picks = autoTagged('alatreon');
+      expect(picks.length).toBeGreaterThan(10);
+      for (const b of picks) {
+        const hay = `${b.weapon.element ?? ''} ${b.name}`;
+        expect(hay).toMatch(/\b(ice|fire)\b/i);
+      }
+      // The guidance makes element mandatory for Alatreon but not for Fatalis, so the Fatalis
+      // shortlist is allowed to be raw/blast — assert it genuinely isn't element-filtered.
+      expect(autoTagged('fatalis').some((b) => !/\b(ice|fire|water|thunder|dragon)\b/i.test(`${b.weapon.element ?? ''} ${b.name}`))).toBe(true);
+    });
+
+    it('never relabels a set written for a different hunt', () => {
+      for (const m of ['alatreon', 'fatalis']) {
+        const wrong = bundle.builds.filter(
+          (b) =>
+            b.checkpointIds.includes(`counter-${m}`) &&
+            /\banti[- ]/i.test(b.name) &&
+            !new RegExp(`anti[- ]${m}`, 'i').test(b.name),
+        );
+        expect(wrong.map((b) => b.name)).toEqual([]);
+      }
+    });
+
+    it('caps each weapon at a shortlist rather than dumping every qualifying build', () => {
+      for (const m of ['alatreon', 'fatalis']) {
+        for (const w of bundle.weapons) {
+          const n = autoTagged(m).filter((b) => b.weaponId === w.id).length;
+          expect(n).toBeLessThanOrEqual(3);
+        }
+      }
+    });
+
+    it('gives Fatalis per-weapon coverage it previously lacked outside Charge Blade', () => {
+      const covered = new Set(
+        bundle.builds
+          .filter((b) => b.checkpointIds.includes('counter-fatalis'))
+          .map((b) => b.weaponId),
+      );
+      // Was Charge Blade only; now spans the roster.
+      expect(covered.size).toBeGreaterThanOrEqual(13);
+      for (const w of ['great-sword', 'bow', 'heavy-bowgun', 'hammer']) expect(covered.has(w)).toBe(true);
+    });
   });
 });

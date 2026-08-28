@@ -110,14 +110,23 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
 
 ## Feature 003 guides — follow-ups (2026-07-30)
 
-- **Parse the marquee counters** (Alatreon, Fatalis, Safi'jiiva, Kulve Taroth): the
-  target-monster axis currently covers only the 12 compact AT/special templates in
-  `hard-hunt-builds.md`. Alatreon/Fatalis/Safi/Kulve use longer prose sections there (and
-  Alatreon has dedicated melee sets in `anti-alatreon-builds.md`) — parse them into
-  CounterGuidance + concrete anti-builds. Alatreon is the #1 counter fight, so highest value.
-- **Story-axis + CB anti-monster in the import transform:** parse `dual-blades.md` (true
-  story-stage data) and the Charge-Blade anti-monster matrix in `charge-blade.md`; currently
-  the story axis is derived coarsely from rank tier and CB isn't parsed.
+- **Parse the marquee counters** (Alatreon, Fatalis, Safi'jiiva, Kulve Taroth) — *partly
+  superseded 2026-08-20; re-scoped.* Two thirds of this is already done or unnecessary:
+  - **CounterGuidance is NOT missing.** All four marquee monsters are hand-encoded in
+    `MARQUEE_COUNTERS` (`guides.ts:664-730`) at higher fidelity than the parsed 12 (structured
+    `bringElement` with `swappable`, `resist.elements`/`.blights`, `mantles`, `keySkills` with
+    levels, `mechanic`). Parsing the prose would *lose* information, not gain it.
+  - **Concrete anti-builds** are now done for Alatreon (82) and Fatalis (6) — see the Alatreon
+    item below. Safi'jiiva and Kulve Taroth still sit at 1 build each.
+  - **What's actually left:** (a) the 12 *parsed* templates silently drop their `**Mantle**` and
+    `**Skills**` fields — `parseCounterGuidance()` uses `[^·\n]+`, which stops at the `·`
+    separator, so 8 AT elders + 4 specials carry no mantles/keySkills at all. Cheap, real fix.
+    (b) Kulve's block is nearly parseable already — same Bring/Resist/Mantles/Skills/Must-do
+    vocabulary, just `**Bring:**` (colon inside the bold) and one label per bullet; the
+    dual-blades colon-normalisation trick plus allowing `##` blocks would cover it.
+- **Story-axis + CB anti-monster in the import transform — DONE.** `dual-blades.md` (true
+  story-stage data) was parsed 2026-08-11; the Charge-Blade anti-monster matrix 2026-08-20
+  (see the Alatreon item below). The story axis is no longer derived only from rank tier.
 - **Missing decorations on some builds (reported 2026-08-06) — DONE 2026-08-06:** the deco
   parser required a trailing size digit, so size-less combo decos ("Critical/Protection Jewel",
   always 4-slot) were silently dropped. Fixed `parseDecos` to accept them (default size 4,
@@ -167,13 +176,67 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
     (transitional.md lists DB as a table row, not a gear card), no `rank-mr-50` (no card at that
     exact rung), and no `rank-endgame-steam` (the DB imgur album was deleted, per
     steam-launch-endgame.md). These render as honest "no curated build" gaps; gear is never invented.
-- **Alatreon — partially addressed; deeper parse blocked on a model decision.** CB now
-  contributes 1 explicit anti-Alatreon set. The bulk lives in `anti-alatreon-builds.md` (7 melee
-  sets), but those are text-sourced, weapon-AGNOSTIC armour sets (partial fidelity, no weapon).
-  The bundle currently requires every build to resolve a weapon (import test asserts 0 unresolved
-  refs including the weapon), so ingesting weapon-less partial builds needs a small model change
-  first: make `weapon` optional for partial builds and adjust the resolve-rate invariant to
-  exclude it. Then parse `anti-alatreon-builds.md` + the Alatreon prose in `hard-hunt-builds.md`.
+- **Alatreon — DONE 2026-08-20.** Alatreon's counter axis went from **1 build to 82**; the bundle
+  went 502 → 594. Two separate root causes, neither of which was the one this item predicted:
+  - **CB anti-monster section (15 builds, 4 anti-Alatreon).** `charge-blade.md`'s "Anti-monster
+    Builds" (cb_58–cb_72) was being dropped because `cbCheckpoints()` only recognised the
+    progression / impact / elemental / focusless sections, so the cards returned no checkpoint and
+    hit the `if (!cps.length) continue` skip. The cards parse fine and are fully transcribed, so
+    they import at **full** fidelity with no model change. Target monsters come free from the
+    existing "Anti-\<Monster\>" back-tagging. Rank split: "post-clear" Fatalis variants are on
+    Fatalis armour → `rank-endgame-fatalis`; everything else (incl. the "pre-clear" Fatalis sets)
+    → `rank-endgame-safi`. Also recovers 6 anti-Fatalis + Rajang / Safi / Kulve / Raging Brachy /
+    Namielle.
+  - **`anti-alatreon-builds.md` (7 sets × 11 melee weapons = 77 builds).** The file had never been
+    read: its cards carry no `**Weapon**` field and `parseCards()` gates on exactly that field, so
+    it was skipped silently. **The model change this item called for was not needed** — `GearRef`
+    already has `swappableElement` ("for matchup builds whose element is swappable, e.g.
+    `ice|fire`" — FR-010), `BuildDetail` already renders it, and every consumer already guards
+    `refId`. So: no `weapon`-optional change, no schema change, no contract change.
+    - **Weapon** = flagged element-swap placeholder (`ice|fire`). The guide's whole premise is
+      bringing the element opposite Alatreon's active state, so no single weapon is correct;
+      "Hector Glacia" appears only as a deliberately weak comparison baseline and is not used.
+    - **Armour** = the source names a set per slot but no α/β/γ tier. Resolved at **β+**, because
+      the guide reasons throughout about level-4 deco slots, which only β+ provides — the
+      resolver's α+ default would produce a set the described skills cannot fit. All 35 pieces
+      resolve; the inference is stated in each build's notes rather than hidden.
+    - **Decorations** never invented (source omits deco layouts) → partial fidelity.
+    - **Skills** = the file-wide priority chain, minus Blight Resistance 3 for the Escadora set,
+      which the source singles out as the one set able to skip it.
+    - Emitted once per **melee** weapon only; the source explicitly doesn't cover guns/bows.
+  - **Invariant:** "100% of gear resolves" is now *narrowed, not weakened* — it exempts only a
+    weapon structurally flagged weapon-agnostic, and a companion test pins that exemption shut so
+    a parse miss can't hide behind it. Armour/charm on those builds still meet the full bar.
+  - **Progression-derived per-weapon shortlists (added 2026-08-28).** Only Charge Blade shipped
+    hand-written Anti-X cards, so every other weapon had an empty counter axis — Fatalis had
+    **zero** coverage outside CB. Those builds don't need inventing, because progression
+    determines them: **to beat a monster for the first time you cannot be wearing its own gear**,
+    so the anti-X build is the best curated build that uses none of it. Block 6 SELECTS from
+    existing full-fidelity builds and adds a checkpoint — it creates no build and fabricates no
+    gear (bundle stays at 594).
+    - *Alatreon* excludes Alatreon **and** Fatalis gear (Fatalis is gated behind Alatreon, so it
+      can't be available for a first clear) and requires Ice or Fire, since `cg-alatreon` makes
+      the elemental check mandatory. This deliberately rules out **Alatreon Commandment /
+      Alatreon Dominator** — the source recommends them, but for *re-farming* once you already
+      own Alatreon gear, not a first kill.
+    - *Fatalis* excludes Fatalis gear only; Alatreon gear is legitimately available by then. No
+      element filter — it's a raw DPS check.
+    - Gear ownership is attributed by gamedata **`setName`**, not guessed piece names.
+    - **Ranking comes from the curated `CounterGuidance`**, not hand-written game knowledge: a
+      point per `keySkill` carried (respecting required levels) plus one for the `resist` line,
+      with rank tier only breaking ties. Ranking by tier alone surfaced a Poison Long Sword and a
+      Thunder Bow for a fight the guidance describes as a fire-damage survival check.
+    - Three bugs caught while validating: element read from build names matched **"Normal-2 rapid
+      fire"** and **"Loyal Thunder"** (a raw weapon's proper name) — element now requires a
+      designator position; a build named **"Anti-Safi"** was auto-tagged anti-Fatalis — sets
+      written for another hunt are never relabelled; and score-0 builds were selected on tier
+      alone, which is "high tier", not a recommendation.
+    - Capped at 3/weapon with the cut logged. Fatalis now spans **13 weapon types**.
+  - **Genuinely absent:** Hammer and Gunlance have no anti-Alatreon entry — their curated sets are
+    all raw/blast, so nothing passes the mandatory elemental check. Fix by curating an elemental
+    Hammer/GL set, never by relaxing the filter.
+  - **Still open (smaller):** the Alatreon "Example armour core (Game8)" line in
+    `hard-hunt-builds.md:32-33` is 5 real β+ pieces and could become one more partial build.
 
 ## Improve builds (future)
 

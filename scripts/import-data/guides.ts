@@ -427,7 +427,10 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
 
   // 4b. charge-blade.md — CB's own guide (same card format). Progression section →
   //     MR-star rank checkpoints; Impact/Elemental/Focusless → endgame tiers; "(Alatreon)"
-  //     element sets also tag the Alatreon counter. Meme builds are skipped.
+  //     element sets also tag the Alatreon counter. The Anti-monster section supplies the
+  //     dedicated counter sets (fully transcribed, so full fidelity) — their target monster
+  //     is picked up from the "Anti-<Monster>" heading by the back-tagging in block 5.
+  //     Meme builds are skipped.
   {
     const md = read('charge-blade.md');
     const src = sourceLine(md);
@@ -573,6 +576,118 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
+  // 4f. anti-alatreon-builds.md — 7 weapon-AGNOSTIC melee armour sets for Alatreon's elemental
+  //     DPS check. This source is shaped unlike every other file: its cards carry NO **Weapon**
+  //     field (so parseCards() skips them outright — which is why they were never imported) and
+  //     no per-slot decorations. The guide states it records "armour + skills + affinity
+  //     faithfully" and links HoneyHunter for deco layouts. Consequences, all deliberate:
+  //       * fidelity 'partial' — decorations are never invented.
+  //       * The weapon is an element-swap PLACEHOLDER, flagged + tagged swappableElement. The
+  //         entire premise of the guide is to bring the element OPPOSITE Alatreon's active
+  //         state (Ice vs its Fire phase, Fire vs its Ice phase), so no single weapon is
+  //         correct. "Hector Glacia" appears in the source only as a deliberately weak
+  //         baseline for comparison — never a recommendation — so it is not used here.
+  //       * Armour is named by SET with no α/β/γ tier ("Velkhana / Teostra / …"). β+ is used
+  //         because the guide reasons throughout about level-4 decoration slots ("relies on
+  //         lvl-4 slots for Health Boost", "Brachy helm preferred (extra lvl-4 slot)"), which
+  //         only the β+ pieces provide. That inference is recorded in each build's notes.
+  //     The source covers melee only ("the author doesn't cover guns/bows"), so each set is
+  //     emitted once per melee weapon rather than pinned to an arbitrary one.
+  {
+    const md = read('anti-alatreon-builds.md');
+    const src = sourceLine(md);
+    const RANGED = new Set(['bow', 'light-bowgun', 'heavy-bowgun']);
+    const MELEE = WEAPONS.filter((w) => !RANGED.has(w.id));
+    // Set bonuses the prose names explicitly. Longest first so "True Critical Element" wins
+    // over the "Critical Element" substring.
+    const BONUSES = ['True Critical Element', 'Element Conversion', 'Master’s Touch', "Master's Touch", 'Critical Element'];
+    for (const section of md.split(/\n(?=## )/)) {
+      const sh = (/^##\s+(.*)$/m.exec(section)?.[1] ?? '').trim();
+      const tier = /^tier\s*(\d)/i.exec(sh);
+      if (!tier) continue; // "How to read these" / "Skill priority" / "Notes" carry no sets
+      // Tier 1 is fully craftable MR-endgame gear; tiers 2-4 require Safi / Kjárr weapons.
+      const rank = tier[1] === '1' ? 'rank-mr-6' : 'rank-endgame-safi';
+      for (const block of section.split(/\n(?=### )/)) {
+        const heading = /^###\s+(.*)$/m.exec(block)?.[1]?.trim();
+        if (!heading) continue;
+        const lines = block.split('\n');
+        const ai = lines.findIndex((l) => /^\s*-\s*\*\*Armour\*\*:/.test(l));
+        if (ai < 0) continue; // the Tier-2 "Essence" bullets modify other sets; not sets themselves
+        const armourVal = /^\s*-\s*\*\*Armour\*\*:\s*(.*)$/.exec(lines[ai]!)![1]!;
+        const [piecesRaw, ...tail] = armourVal.split(/\s+—\s+/);
+        const affinity = /(\d+)%\s*affinity/.exec(tail.join(' '))?.[1];
+        // "A / B / C / D / E" in Head/Chest/Arms/Waist/Legs order, with "X ×N" shorthand for a
+        // piece repeated across consecutive slots.
+        const pieces: string[] = [];
+        for (const seg of piecesRaw!.split(/\s*\/\s*/)) {
+          const m = /^(.*?)\s*×\s*(\d+)$/.exec(seg.trim());
+          const name = (m ? m[1]! : seg).trim().replace(/\s*\([^)]*\)\s*$/, ''); // drop ("Goldthian") / (Escadora)
+          for (let i = 0; i < (m ? Number(m[2]) : 1); i++) pieces.push(name);
+        }
+        if (pieces.length !== SLOTS.length) continue; // shorthand we don't understand — skip, never guess
+        const prose = lines
+          .slice(ai + 1)
+          .join(' ')
+          .replace(/^\s*-\s*/, '')
+          .replace(/\*\*/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const setName = heading.split(/\s+—\s+/)[0]!.trim();
+
+        // The guide's file-wide "Skill priority (all sets)" chain. Blight Resistance 3 is in it
+        // except for the one set the source says has enough dragon resistance to skip it.
+        const skills: SkillLine[] = [{ name: 'Critical Element', level: 1 }];
+        if (!/skip Blight Resistance/i.test(prose)) skills.push({ name: 'Blight Resistance', level: 3 });
+        skills.push({ name: 'Weakness Exploit', level: 3 }, { name: 'Health Boost', level: 3 });
+
+        const bonuses: string[] = [];
+        for (const b of BONUSES) {
+          if (!prose.includes(b)) continue;
+          if (bonuses.some((f) => f.includes(b))) continue; // "Critical Element" ⊂ "True Critical Element"
+          bonuses.push(b);
+        }
+
+        const notes = [
+          heading,
+          affinity ? `Target affinity ${affinity}%.` : '',
+          prose,
+          'Armour is named by set in the source with no α/β/γ tier; β+ is used here because the guide reasons throughout about level-4 decoration slots, which only β+ provides.',
+          'Per-slot decorations are deliberately not recorded — the source links HoneyHunter builds rather than listing deco layouts.',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+
+        for (const w of MELEE) {
+          const id = `ala-${w.id}-${slug(setName)}`;
+          const armor: ArmorRef[] = pieces.map((name, i) => {
+            const slot = SLOTS[i]!;
+            const refId = resolver.armor(`${name} β+`, slot) ?? undefined;
+            if (!refId) gaps.push({ build: id, kind: `armor:${slot}`, label: name });
+            return { slot, refId, label: `${name} β+`, unresolved: refId ? undefined : true };
+          });
+          builds.push({
+            id,
+            name: `Anti-Alatreon — ${setName}`,
+            weaponId: w.id,
+            checkpointIds: [rank, 'story-ib-endgame', 'counter-alatreon'],
+            fidelity: 'partial',
+            weapon: {
+              label: `Any ${w.name} — Ice for Alatreon’s Fire phase, Fire for its Ice phase`,
+              unresolved: true,
+              swappableElement: 'ice|fire',
+            },
+            armor,
+            skills,
+            setBonuses: bonuses.length ? bonuses.map((name) => ({ name, active: true })) : undefined,
+            notes,
+            attribution: { source: src.source, url: src.url },
+            provenanceTier: 'anti-alatreon',
+          });
+        }
+      }
+    }
+  }
+
   // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks), and a
   //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
   //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays
@@ -597,6 +712,124 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
         if (!b.checkpointIds.includes(cpId)) b.checkpointIds.push(cpId);
         break;
       }
+    }
+  }
+
+  // 6. Progression-derived counter tagging for the two gear-gated marquee fights.
+  //    Only Charge Blade ships hand-written "Anti-Alatreon"/"Anti-Fatalis" cards, which left
+  //    every other weapon with an empty counter axis for the two fights that need it most.
+  //    The missing builds don't have to be invented, because progression already determines
+  //    them: to beat a monster for the FIRST time you cannot be wearing its own gear, so the
+  //    right loadout is simply the best curated build that uses none of it. This SELECTS from
+  //    existing full-fidelity curated builds and adds a checkpoint — it never creates a build,
+  //    fabricates gear, or alters one. Rules:
+  //      * Alatreon — exclude Alatreon gear AND Fatalis gear (Fatalis is gated behind Alatreon,
+  //        so it cannot be available for a first clear), and require an Ice or Fire weapon:
+  //        cg-alatreon's whole premise is bringing the element opposite its active state, and
+  //        the source states a pure-raw build cannot reliably clear the elemental check. This
+  //        deliberately rules out Alatreon Commandment / Alatreon Dominator — the source does
+  //        recommend those, but for RE-FARMING once you own Alatreon gear, not a first kill.
+  //      * Fatalis — exclude Fatalis gear only; Alatreon gear is legitimately available by then.
+  //        No element filter: it's a raw DPS check ("Dragon element where element matters").
+  //    "Best" = the highest-ordered rank checkpoint with qualifying builds, capped per weapon so
+  //    the counter page stays a shortlist rather than a dump. Anything cut is reported.
+  {
+    const armorById = new Map(data.armor.map((a) => [a.id, a]));
+    const weaponById = new Map(data.weapons.map((w) => [w.id, w]));
+    const rankOrder = new Map(CHECKPOINTS.map((c) => [c.id, c.order ?? -1]));
+    const PER_WEAPON_CAP = 3;
+    // Gear is attributed by gamedata setName, not by guessing at piece names: Alatreon's armour
+    // set is "Alatreon α+/β+" (the Escadora pieces) and Fatalis's is "Dragon α+/β+".
+    const GEAR: Record<string, { armorSet: RegExp; weapon: RegExp }> = {
+      alatreon: { armorSet: /^Alatreon\b/i, weapon: /^Alatreon\b/i },
+      fatalis: { armorSet: /^Dragon\b/i, weapon: /Fatalis/i },
+    };
+    const usesGearOf = (b: GuideBuild, monster: string): boolean => {
+      const g = GEAR[monster]!;
+      const wName = (b.weapon.refId ? weaponById.get(b.weapon.refId)?.name : null) ?? b.weapon.label;
+      if (g.weapon.test(wName ?? '')) return true;
+      for (const a of b.armor) {
+        const setName = a.refId ? armorById.get(a.refId)?.setName : null;
+        if (setName && g.armorSet.test(setName)) return true;
+        if (g.armorSet.test(a.label ?? '')) return true; // set-named armour that carries no refId
+      }
+      return false;
+    };
+    // Element comes from the parsed weapon line ("Ice 540") when present. Otherwise it's read off
+    // the curated build name, which labels element explicitly — but only in a DESIGNATOR
+    // position: leading, after a dash/slash/paren/quote, or followed by element/elemental/build/
+    // set/crit. A bare word match is not safe here: "Normal-2 rapid fire" is a firing mode on a
+    // raw bowgun and "Loyal Thunder" is a raw weapon's proper name, and both would otherwise read
+    // as elemental. (\b already keeps "Dragonvein Awakening" from reading as Dragon.)
+    const EL = 'ice|fire|water|thunder|dragon';
+    const ELEMENTS = new RegExp(`\\b(${EL})\\b`, 'i');
+    const ELEMENT_LABEL = new RegExp(
+      `(?:^|[—\\-(/"“]\\s*)(${EL})\\b|\\b(${EL})\\s+(?:element|elemental|build|set|crit)\\b`,
+      'i',
+    );
+    const elementOf = (b: GuideBuild): string | null => {
+      const fromLine = ELEMENTS.exec(b.weapon.element ?? '')?.[1];
+      if (fromLine) return fromLine.toLowerCase();
+      const m = ELEMENT_LABEL.exec(b.name);
+      return (m?.[1] ?? m?.[2])?.toLowerCase() ?? null;
+    };
+
+    // Ranking is driven by the curated CounterGuidance for the monster, not by hand-written game
+    // knowledge: a candidate scores a point per keySkill it actually carries (respecting the
+    // required level) and a point for covering the guidance's `resist` line. Tier breaks ties.
+    // That's what stops "highest tier wins" from surfacing, say, a Poison Long Sword for a fight
+    // the guidance describes as a fire-damage survival check.
+    const rankBy = (b: GuideBuild, cg: CounterGuidance): number => {
+      const has = (name: string, level?: number) =>
+        b.skills.some(
+          (s) => s.name.toLowerCase() === name.toLowerCase() && (level == null || (s.level ?? 0) >= level),
+        );
+      let score = 0;
+      for (const k of cg.keySkills ?? []) if (has(k.name, k.level)) score++;
+      const resists = [...(cg.resist?.elements ?? []).map((e) => `${e} Resistance`), 'Blight Resistance'];
+      if (resists.some((r) => has(r))) score++;
+      return score;
+    };
+    const dropped: string[] = [];
+    // `elementRequired` marks the fights where the guidance makes element mandatory rather than
+    // merely preferred — Alatreon's elemental check ("A pure-raw build cannot reliably clear it")
+    // vs Fatalis, whose mechanic line says the per-weapon meta files ARE the build.
+    for (const { monster, blocked, elementRequired } of [
+      { monster: 'alatreon', blocked: ['alatreon', 'fatalis'], elementRequired: true },
+      { monster: 'fatalis', blocked: ['fatalis'], elementRequired: false },
+    ]) {
+      const cpId = counterBySlug.get(monster);
+      const cg = counterGuidance.find((c) => c.targetMonster === monster);
+      if (!cpId || !cg) continue;
+      // The element list comes from the guidance itself, so the two stay in step.
+      const wanted = cg.bringElement.map((e) => e.element.toLowerCase());
+      for (const w of WEAPONS) {
+        const eligible = builds.filter(
+          (b) =>
+            b.weaponId === w.id &&
+            b.fidelity === 'full' && // a shortlist must show real gear, so partials are excluded
+            !b.checkpointIds.includes(cpId) && // already hand-tagged (the CB cards)
+            !/\banti[- ]/i.test(b.name) && // a set written for a DIFFERENT hunt; don't relabel it
+            blocked.every((m) => !usesGearOf(b, m)) &&
+            (!elementRequired || wanted.includes(elementOf(b) ?? '')) &&
+            // Must actually answer the fight: carrying none of the guidance's key skills and no
+            // resistance makes it merely "high tier", which is not a recommendation.
+            rankBy(b, cg) > 0,
+        );
+        if (!eligible.length) continue;
+        const tier = (b: GuideBuild) =>
+          Math.max(-1, ...b.checkpointIds.map((c) => rankOrder.get(c) ?? -1));
+        const ranked = [...eligible].sort(
+          (x, y) => rankBy(y, cg) - rankBy(x, cg) || tier(y) - tier(x) || x.id.localeCompare(y.id),
+        );
+        for (const b of ranked.slice(0, PER_WEAPON_CAP)) b.checkpointIds.push(cpId);
+        if (ranked.length > PER_WEAPON_CAP) {
+          dropped.push(`${monster}/${w.id} ${PER_WEAPON_CAP}/${ranked.length}`);
+        }
+      }
+    }
+    if (dropped.length) {
+      console.log(`   counter shortlist capped at ${PER_WEAPON_CAP}/weapon: ${dropped.join(', ')}`);
     }
   }
 
@@ -634,6 +867,14 @@ function cbCheckpoints(section: string, heading: string): string[] {
     if (/fatalis/i.test(heading)) cps.push('rank-endgame-fatalis');
     else if (/safi|kj[aá]rr|kulve/i.test(heading)) cps.push('rank-endgame-safi');
     else cps.push('rank-endgame-fatalis');
+  } else if (/anti-monster/i.test(section)) {
+    // Dedicated counter sets (cb_58–cb_72). Their target monster comes from the
+    // "Anti-<Monster>" heading via the counter back-tagging in buildGuides(), so only the
+    // RANK rung is decided here: the "post-clear" Fatalis variants are built on Fatalis
+    // armour (Inheritance / Transcendence set bonuses), while everything else — including
+    // the "pre-clear" Fatalis sets, which by definition predate that armour — is
+    // Safi/Kjárr-era gear.
+    cps.push(/post-clear/i.test(heading) ? 'rank-endgame-fatalis' : 'rank-endgame-safi');
   }
   // Element sets explicitly recommended for the Alatreon fight ("… (Alatreon)").
   if (/\(alatreon\)/i.test(heading)) cps.push('counter-alatreon');
