@@ -136,10 +136,37 @@ Idea captured 2026-07-30: add a "guide section". To expand on later.
   transform — Progression → MR★ rank checkpoints, Impact/Elemental/Focusless → endgame tiers,
   "(Alatreon)" element sets also tag the Alatreon counter. CB **6→63** builds spanning
   MR★1/3/5/6 + Fatalis + Safi; 0 unresolved. Regression test added.
-- **Dual Blades — still open:** absent from the MR★ rank axis. `dual-blades.md` is organised by
-  STORY ACTS (base Act I–V, Iceborne Act I–IV, postgame) — a natural STORY-axis fit, though many
-  entries are image-less (no build data). Needs a story-stage checkpoint mapper (ties into the
-  story-axis follow-up above); some cards can also map to the rank axis.
+- **Dual Blades — DONE 2026-08-11:** parsed `dual-blades.md` into the transform. Two format
+  quirks handled: fields are `**Key:**` (colon inside the bold — normalised before parsing) and
+  decorations are a single flat list, not slotted per piece — so these 28 cards are **partial**
+  fidelity with the deco list + damage readout preserved in `notes` (never fabricated per-slot).
+  A `dbCheckpoints` mapper reads the guide's story ACTS: base-game/HR endgame → HR-clear +
+  `rank-hr-endgame`; Iceborne Act I → `story-mr-early` + `rank-mr-1`; Acts II–III → `story-mr-story`
+  + `rank-mr-2/3`; Act IV splits its two variants — 4.4.1 Rathalos Mastery (accessible decos) →
+  `rank-mr-4`, 4.4.2 Velkhana Divinity (all-HR decos, Velkhana-gated) → `rank-mr-5` — so its 11
+  cards spread across two rungs. Postgame prose + Frostcraft damage-graph sections have no cards
+  and are skipped. DB now spans **hr-endgame → mr-1 → mr-2 → mr-3 → mr-4 → mr-5 → Safi** on the
+  rank axis (45 DB builds total: 3 base-game + 28 guide + 14 Safi) and the mid-MR story stages it
+  previously lacked (was base-game HR + Safi only). Total builds 443→471; 0 unresolved.
+  Regression test in `tests/unit/guides/import.test.ts`.
+  - **§6 endgame matrix (added 2026-08-11):** §6 ("archetype × element tiers") is the full endgame
+    section — 4 playstyle archetypes (Standard, Frostcraft, Dragonvein Awakening, Transcendence) ×
+    6 elements = **24 sets** (many Kjárr, Taroth, Safi's Hellclaws, Alatreon Madness, and Fatalis
+    Dual Skies picks, on Velkhana/Fatalis/Safi armour). The per-piece gear cards are image-only in
+    the source doc (not transcribed), so each is a **partial** build: weapon resolved, armour kept
+    as the named set (→ set bonuses), archetype skills + per-element pick in notes; armour is never
+    fabricated. All 24 sit at `rank-endgame-fatalis` + `story-post-fatalis`. DB total 45→69 builds.
+  - **§5 postgame weapons (added 2026-08-11):** a full re-crawl of the source doc found 7 weapons
+    the curated markdown had skipped (§5 "no build card images"): the Guiding-Lands weapons
+    **Bergel Vetra**, **Demonlord Hellfists**, **Lightbreak Twins** (which fill the `rank-mr-6` rung),
+    the elemental Safi claws **Safi's Aquaclaws / Boltclaws / Frostclaws**, and the Act II
+    **Asefar al-Nasr II**. Gear cards are image-only, so these are partial builds (weapon resolved,
+    guide-wide baseline skills, armour unspecified). DB now spans an unbroken rank ladder
+    hr-endgame → mr-1…mr-6 → Safi → Fatalis. DB total 69→76.
+  - **Genuinely absent (source-limited, not parsing gaps):** DB still has no `rank-mr-transitional`
+    (transitional.md lists DB as a table row, not a gear card), no `rank-mr-50` (no card at that
+    exact rung), and no `rank-endgame-steam` (the DB imgur album was deleted, per
+    steam-launch-endgame.md). These render as honest "no curated build" gaps; gear is never invented.
 - **Alatreon — partially addressed; deeper parse blocked on a model decision.** CB now
   contributes 1 explicit anti-Alatreon set. The bulk lives in `anti-alatreon-builds.md` (7 melee
   sets), but those are text-sourced, weapon-AGNOSTIC armour sets (partial fidelity, no weapon).

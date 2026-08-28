@@ -117,4 +117,49 @@ describe('shipped guides.json bundle', () => {
     expect(cb.length).toBeGreaterThan(30);
     expect([...cbRank].some((id) => /^rank-mr-\d/.test(id))).toBe(true);
   });
+
+  // Regression: Dual Blades was absent from the MR-star rank axis and the mid-MR story
+  // stages (only base-game HR + Safi came from the tier files). Its dedicated story-act
+  // guide (dual-blades.md) now supplies the MR-star rungs and the story-stage coverage.
+  it('Dual Blades has MR-star rank + mid-MR story coverage from its own guide', () => {
+    const rankCps = new Set(bundle.checkpoints.filter((c) => c.axis === 'rank').map((c) => c.id));
+    const storyCps = new Set(bundle.checkpoints.filter((c) => c.axis === 'story').map((c) => c.id));
+    const db = bundle.builds.filter((b) => b.weaponId === 'dual-blades');
+    const dbFromGuide = db.filter((b) => b.provenanceTier === 'dual-blades');
+    // The 28 Honey-Hunter-World set-builder cards in the guide.
+    expect(dbFromGuide.length).toBeGreaterThan(20);
+    // Spans multiple MR-star rungs (mr-1..mr-4), not just HR endgame / Safi.
+    const mrStars = new Set(
+      db.flatMap((b) => b.checkpointIds.filter((id) => rankCps.has(id) && /^rank-mr-\d/.test(id))),
+    );
+    expect(mrStars.size).toBeGreaterThan(2);
+    // Reaches the mid-MR story stages the tier files never supplied.
+    const dbStory = new Set(db.flatMap((b) => b.checkpointIds.filter((id) => storyCps.has(id))));
+    expect(dbStory.has('story-mr-early')).toBe(true);
+    expect(dbStory.has('story-mr-story')).toBe(true);
+    // These cards use a flat deco list (no per-piece slotting) → partial fidelity, with the
+    // deco list + damage readout preserved in notes rather than fabricated per-slot.
+    expect(dbFromGuide.every((b) => b.fidelity === 'partial')).toBe(true);
+    expect(dbFromGuide.some((b) => /Decorations:/.test(b.notes ?? ''))).toBe(true);
+    // §6 endgame: the archetype × element matrix (Standard / Frostcraft / Dragonvein Awakening /
+    // Transcendence × 6 elements = 24 sets) is image-only in the guide, so each is a weapon-known
+    // / armour-unspecified PARTIAL build reaching the Fatalis endgame + final story stage — never
+    // fabricating the per-piece armour.
+    expect(dbStory.has('story-post-fatalis')).toBe(true);
+    const endgame = db.filter((b) => b.id.startsWith('db-endgame-'));
+    expect(endgame.length).toBe(24);
+    expect(endgame.every((b) => b.checkpointIds.includes('rank-endgame-fatalis'))).toBe(true);
+    expect(endgame.every((b) => b.fidelity === 'partial' && Boolean(b.weapon.refId) && b.armor.length === 0)).toBe(true);
+    // The Dragon II Fatalis pick and the many Kjárr sets §6 lists are all present.
+    expect(endgame.some((b) => /Fatalis Dual Skies/.test(b.weapon.label))).toBe(true);
+    expect(endgame.filter((b) => /Kj[aá]rr/.test(b.weapon.label)).length).toBeGreaterThan(8);
+
+    // §5 postgame: the Guiding-Lands weapons (which fill the mr-6 rung) and the elemental Safi
+    // claws the tier files didn't carry — image-only gear, so partial + weapon-resolved.
+    const labels = new Set(db.map((b) => b.weapon.label));
+    for (const w of ['Bergel Vetra', 'Demonlord Hellfists', 'Lightbreak Twins', 'Safi’s Aquaclaws', 'Safi’s Boltclaws', 'Safi’s Frostclaws']) {
+      expect(labels.has(w)).toBe(true);
+    }
+    expect(db.some((b) => b.checkpointIds.includes('rank-mr-6'))).toBe(true);
+  });
 });

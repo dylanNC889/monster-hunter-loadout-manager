@@ -445,6 +445,134 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
+  // 4c. dual-blades.md — DB's Iceborne progression guide, organised by story ACTS. DB is
+  //     absent from progression.md's MR-star backbone (only base-game HR + Safi today), so
+  //     this is its rank-axis source for early/mid MR AND the primary source for the STORY
+  //     axis. Two format quirks vs other files: fields are `**Key:**` (colon inside the bold)
+  //     and decorations are a single flat list, not slotted per piece — so builds are PARTIAL
+  //     fidelity and the deco list + damage readout are preserved in `notes`.
+  {
+    const md = read('dual-blades.md').replace(/\*\*([A-Za-z /]+?):\*\*/g, '**$1**:');
+    const src = sourceLine(md);
+    for (const block of md.split(/\n(?=## )/)) {
+      const section = /^##\s+(.*)$/m.exec(block)?.[1] ?? '';
+      for (const card of parseCards(block)) {
+        // Compute checkpoints from the ORIGINAL heading (its stage number distinguishes the
+        // two Act IV variants) before stripping the number for display.
+        const cps = dbCheckpoints(section, card.heading);
+        if (!cps.length) continue; // philosophy / postgame prose / Frostcraft graphs: no cards
+        card.heading = card.heading.replace(/^\d[\d.]*\s*[—-]\s*/, ''); // drop guide stage number
+        const notes = [
+          card.fields.get('Decorations') ? `Decorations: ${card.fields.get('Decorations')}` : '',
+          card.fields.get('Damage') ?? '',
+        ].filter(Boolean).join(' · ');
+        if (notes && !card.fields.get('Notes')) card.fields.set('Notes', notes);
+        const b = makeBuild(card, { idPrefix: 'db', weaponId: 'dual-blades', checkpointIds: cps, fidelity: 'partial', source: src.source, sourceUrl: src.url, tier: 'dual-blades' }, resolver, gaps);
+        if (b) builds.push(b);
+      }
+    }
+  }
+
+  // 4d. Dual Blades Iceborne endgame — dual-blades.md §6 "archetype × element tiers" (full matrix
+  //     from the source Google Doc §6.1–6.4). Four playstyle archetypes, each with a shared armour
+  //     SET and one weapon per element = 24 endgame sets. The per-piece gear cards are image-only
+  //     in the guide (not transcribed), so these are PARTIAL builds: weapon resolved, armour kept
+  //     as the named set (→ set bonuses), archetype skills + the per-element pick in notes. All sit
+  //     at the Fatalis endgame checkpoint (the guide's final section).
+  {
+    const url = 'https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk';
+    const ELEMENTS: [string, string][] = [
+      ['Fire', 'fire'], ['Water', 'water'], ['Thunder', 'thunder'],
+      ['Ice', 'ice'], ['Dragon I', 'dragon-1'], ['Dragon II', 'dragon-2'],
+    ];
+    interface DbArchetype {
+      key: string; label: string; armorSet: string;
+      setBonuses: string[]; skills: SkillLine[]; weapons: string[];
+    }
+    const ARCHETYPES: DbArchetype[] = [
+      { key: 'standard', label: 'Standard', armorSet: 'Velkhana Divinity & Fatalis Legend',
+        setBonuses: ['Velkhana Divinity', 'Fatalis Legend'],
+        skills: [{ name: 'Critical Element', level: 1 }, { name: 'Evade Window', level: 1 }, { name: 'Quick Sheath', level: 2 }, { name: 'Resuscitate', level: 1 }],
+        weapons: ["Safi's Hellclaws", 'Taroth Daggers "Water"', 'Kjárr Daggers "Spark"', 'Taroth Daggers "Ice"', 'Alatreon Madness', 'Fatalis Dual Skies'] },
+      { key: 'frostcraft', label: 'Frostcraft', armorSet: 'Arch-tempered Velkhana (Frostcraft)',
+        setBonuses: ['Frostcraft', 'Velkhana Divinity'],
+        skills: [{ name: 'Quick Sheath', level: 2 }, { name: 'Recovery Up', level: 3 }, { name: 'Resuscitate', level: 1 }],
+        weapons: ["Safi's Hellclaws", 'Kjárr Daggers "Water"', 'Kjárr Daggers "Spark"', 'Taroth Daggers "Ice"', 'Alatreon Madness', 'Fatalis Dual Skies'] },
+      { key: 'dragonvein-awakening', label: 'Dragonvein Awakening', armorSet: "Safi'jiiva Seal & Fatalis Legend",
+        setBonuses: ["Safi'jiiva Seal", 'Fatalis Legend'],
+        skills: [{ name: 'Critical Element', level: 1 }, { name: 'Dragonvein Awakening', level: 1 }, { name: 'Evade Window', level: 2 }, { name: 'Blight Resistance', level: 1 }],
+        weapons: ['Kjárr Daggers "Rage"', 'Kjárr Daggers "Water"', 'Kjárr Daggers "Spark"', 'Kjárr Daggers "Ice"', 'Alatreon Madness', 'Fatalis Dual Skies'] },
+      { key: 'transcendence', label: 'Transcendence', armorSet: 'Fatalis 4-piece (Transcendence)',
+        setBonuses: ['Fatalis Legend', 'Transcendence'],
+        skills: [{ name: 'Evade Window', level: 1 }, { name: 'Tool Specialist', level: 1 }],
+        weapons: ['Kjárr Daggers "Rage"', 'Kjárr Daggers "Water"', 'Kjárr Daggers "Spark"', 'Kjárr Daggers "Ice"', 'Kjárr Daggers "Dragon"', 'Fatalis Dual Skies'] },
+    ];
+    for (const a of ARCHETYPES) {
+      a.weapons.forEach((wName, i) => {
+        const [elLabel, elSlug] = ELEMENTS[i]!;
+        const id = `db-endgame-${a.key}-${elSlug}`;
+        const wRef = resolver.weapon(wName) ?? undefined;
+        if (!wRef) gaps.push({ build: id, kind: 'weapon', label: wName });
+        builds.push({
+          id,
+          name: `${a.label} endgame — ${elLabel} (${wName})`,
+          weaponId: 'dual-blades',
+          checkpointIds: ['rank-endgame-fatalis', 'story-post-fatalis'],
+          fidelity: 'partial',
+          weapon: { refId: wRef, label: wName, unresolved: wRef ? undefined : true },
+          armor: [], // §6 names the armour SET, not per-piece gear — never fabricated
+          skills: a.skills,
+          setBonuses: a.setBonuses.map((name) => ({ name, active: true })),
+          notes: `Iceborne endgame (dual-blades.md §6, ${a.label} archetype). Armour = ${a.armorSet}; the per-piece gear card is image-only in the guide (not transcribed), so this is a partial set. ${elLabel} element pick: ${wName}.`,
+          attribution: { source: 'dual-blades.md §6 (curated)', url },
+          provenanceTier: 'dual-blades',
+        });
+      });
+    }
+  }
+
+  // 4e. Postgame weapons the guide recommends (dual-blades.md §5 / source doc §5) whose gear
+  //     cards are image-only: the Guiding-Lands element weapons and the elemental Safi claws not
+  //     already covered by safi-endgame.md, plus the Act II Water weapon skipped as "no card".
+  //     PARTIAL builds — weapon resolved, armour unspecified (never fabricated), the guide-wide
+  //     baseline skills + stage context in notes. Guiding Lands fills the mr-6 rung.
+  {
+    const url = 'https://docs.google.com/document/d/1QTFX600LTo9Cipaz_473O2yl4EvAhyW1kfwX5uGDohk';
+    // The guide's stated "applies to all stages" baseline (Weakness Exploit, Critical Element,
+    // Health Boost Lv3) — not fabricated per-piece gear.
+    const BASE: SkillLine[] = [
+      { name: 'Weakness Exploit', level: 3 },
+      { name: 'Critical Element', level: 1 },
+      { name: 'Health Boost', level: 3 },
+    ];
+    const POSTGAME: { id: string; name: string; weapon: string; cps: string[]; notes: string }[] = [
+      { id: 'db-gl-bergel-vetra', name: 'Bergel Vetra — Guiding Lands (Ice)', weapon: 'Bergel Vetra', cps: ['rank-mr-6', 'story-post-alatreon'], notes: 'Guiding Lands Ice set — Frostfang Barioth weapon (Event-quest only, from MR24). Strong Ice pick carried into Act V. Per-piece gear card is image-only in the guide.' },
+      { id: 'db-gl-demonlord-hellfists', name: 'Demonlord Hellfists — Guiding Lands', weapon: 'Demonlord Hellfists', cps: ['rank-mr-6', 'story-post-alatreon'], notes: 'Guiding Lands set — Furious Rajang weapon. Better for Alatreon’s Ice form than Anja Twinrippers II. Per-piece gear card is image-only.' },
+      { id: 'db-gl-lightbreak-twins', name: 'Lightbreak Twins — Guiding Lands', weapon: 'Lightbreak Twins', cps: ['rank-mr-6', 'story-post-alatreon'], notes: 'Guiding Lands raw set — Raging Brachydios weapon, the "Defender Chainsaw of Master Rank"; also runs a Dragonvein Awakening variant. Per-piece gear card is image-only.' },
+      { id: 'db-safi-aquaclaws', name: 'Safi’s Aquaclaws — Safi (Water)', weapon: 'Safi’s Aquaclaws', cps: ['rank-endgame-safi', 'story-post-alatreon'], notes: 'Safi’jiiva Water Dual Blades — element-maxed with the matching Safi armour. Per-piece gear card is image-only.' },
+      { id: 'db-safi-boltclaws', name: 'Safi’s Boltclaws — Safi (Thunder)', weapon: 'Safi’s Boltclaws', cps: ['rank-endgame-safi', 'story-post-alatreon'], notes: 'Safi’jiiva Thunder Dual Blades. Per-piece gear card is image-only.' },
+      { id: 'db-safi-frostclaws', name: 'Safi’s Frostclaws — Safi (Ice)', weapon: 'Safi’s Frostclaws', cps: ['rank-endgame-safi', 'story-post-alatreon'], notes: 'Safi’jiiva Ice Dual Blades. Per-piece gear card is image-only.' },
+      { id: 'db-act2-asefar-al-nasr', name: 'Asefar al-Nasr II — Act II (Water)', weapon: 'Asefar al-Nasr II', cps: ['rank-mr-2', 'story-mr-story'], notes: 'Act II Water Dual Blades (Jyuratodus line) — a step build listed without a transcribed gear card.' },
+    ];
+    for (const p of POSTGAME) {
+      const wRef = resolver.weapon(p.weapon) ?? undefined;
+      if (!wRef) gaps.push({ build: p.id, kind: 'weapon', label: p.weapon });
+      builds.push({
+        id: p.id,
+        name: p.name,
+        weaponId: 'dual-blades',
+        checkpointIds: p.cps,
+        fidelity: 'partial',
+        weapon: { refId: wRef, label: p.weapon, unresolved: wRef ? undefined : true },
+        armor: [],
+        skills: BASE,
+        notes: p.notes,
+        attribution: { source: 'dual-blades.md §5 (curated)', url },
+        provenanceTier: 'dual-blades',
+      });
+    }
+  }
+
   // 5. CounterGuidance from hard-hunt-builds.md (per-monster template blocks), and a
   //    counter checkpoint per monster. Concrete builds are tagged to a monster only when
   //    their name explicitly signals counter intent ("Anti-<Monster>"), so the axis stays
@@ -510,6 +638,24 @@ function cbCheckpoints(section: string, heading: string): string[] {
   // Element sets explicitly recommended for the Alatreon fight ("… (Alatreon)").
   if (/\(alatreon\)/i.test(heading)) cps.push('counter-alatreon');
   return cps;
+}
+
+/** Checkpoint(s) for a Dual Blades card from its `## ` section + card heading. dual-blades.md
+ *  is organised by story ACTS, so each act maps to a STORY milestone and a monotonic MR-star
+ *  rank rung. Act IV carries two progression variants — 4.4.1 Rathalos Mastery ("accessible
+ *  decorations only") → mr-4, and 4.4.2 Velkhana Divinity ("all High Rank decorations", gated
+ *  behind Velkhana) → mr-5 — so its cards spread across two rungs instead of piling on one.
+ *  Sections with no build cards (guide philosophy, postgame prose, Frostcraft damage graphs)
+ *  return [] and are skipped. */
+function dbCheckpoints(section: string, heading: string): string[] {
+  if (/base game|world progression/i.test(section)) return ['rank-hr-endgame', 'story-hr-clear'];
+  if (/act i\b|rumblings/i.test(section)) return ['rank-mr-1', 'story-mr-early'];
+  if (/act ii\b|iceborne wyvern/i.test(section)) return ['rank-mr-2', 'story-mr-story'];
+  if (/act iii\b|wish inherited/i.test(section)) return ['rank-mr-3', 'story-mr-story'];
+  if (/act iv\b|unnatural disasters/i.test(section)) {
+    return [/\b4\.4\.2\b/.test(heading) ? 'rank-mr-5' : 'rank-mr-4', 'story-mr-story'];
+  }
+  return [];
 }
 
 // The marquee counters use long prose sections in hard-hunt-builds.md (unlike the compact
