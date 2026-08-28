@@ -285,4 +285,96 @@ describe('shipped guides.json bundle', () => {
     expect(bonusNames.has('True Critical Element')).toBe(true);
     expect(bonusNames.has('Element Conversion')).toBe(true);
   });
+
+  // Progression-derived counter tagging: to beat a gear-gated monster for the first time you
+  // cannot be wearing its own gear, so the anti-X shortlist is the best curated build that uses
+  // none of it. This SELECTS existing builds and adds a checkpoint — it must never create,
+  // alter, or fabricate one.
+  describe('progression-derived counter shortlists', () => {
+    const setOf = new Map(gd.armor.map((a) => [a.id, a.setName ?? '']));
+    const weaponName = new Map(gd.weapons.map((w) => [w.id, w.name]));
+    const GEAR = {
+      alatreon: { armorSet: /^Alatreon\b/i, weapon: /^Alatreon\b/i },
+      fatalis: { armorSet: /^Dragon\b/i, weapon: /Fatalis/i },
+    };
+    const usesGearOf = (b: (typeof bundle.builds)[number], m: keyof typeof GEAR) => {
+      const g = GEAR[m];
+      const wn = (b.weapon.refId ? weaponName.get(b.weapon.refId) : null) ?? b.weapon.label;
+      if (g.weapon.test(wn ?? '')) return true;
+      return b.armor.some(
+        (a) =>
+          (a.refId && g.armorSet.test(setOf.get(a.refId) ?? '')) || g.armorSet.test(a.label ?? ''),
+      );
+    };
+    // The hand-written cards and the curated weapon-agnostic sets are not auto-selected, so they
+    // are excluded when checking what the selector itself chose.
+    const autoTagged = (monster: string) =>
+      bundle.builds.filter(
+        (b) =>
+          b.checkpointIds.includes(`counter-${monster}`) &&
+          b.fidelity === 'full' &&
+          b.provenanceTier !== 'anti-alatreon' &&
+          !/\banti[- ]/i.test(b.name),
+      );
+
+    it('adds no builds — it only tags existing ones', () => {
+      // Selection must not change the corpus: still exactly the 7 curated sets × 11 melee.
+      expect(bundle.builds.filter((b) => b.provenanceTier === 'anti-alatreon').length).toBe(77);
+      expect(bundle.builds.every((b) => b.armor.every((a) => a.slot))).toBe(true);
+    });
+
+    it('never recommends gear from the monster you have not beaten yet', () => {
+      for (const b of autoTagged('alatreon')) {
+        // Fatalis is gated behind Alatreon, so neither is available for a first clear.
+        expect(usesGearOf(b, 'alatreon')).toBe(false);
+        expect(usesGearOf(b, 'fatalis')).toBe(false);
+      }
+      // Alatreon gear IS legitimately available by the time you fight Fatalis.
+      for (const b of autoTagged('fatalis')) expect(usesGearOf(b, 'fatalis')).toBe(false);
+    });
+
+    it('anti-Alatreon selections are elemental — a raw build cannot clear the elemental check', () => {
+      const picks = autoTagged('alatreon');
+      expect(picks.length).toBeGreaterThan(10);
+      for (const b of picks) {
+        const hay = `${b.weapon.element ?? ''} ${b.name}`;
+        expect(hay).toMatch(/\b(ice|fire)\b/i);
+      }
+      // The guidance makes element mandatory for Alatreon but not for Fatalis, so the Fatalis
+      // shortlist is allowed to be raw/blast — assert it genuinely isn't element-filtered.
+      expect(autoTagged('fatalis').some((b) => !/\b(ice|fire|water|thunder|dragon)\b/i.test(`${b.weapon.element ?? ''} ${b.name}`))).toBe(true);
+    });
+
+    it('never relabels a set written for a different hunt', () => {
+      for (const m of ['alatreon', 'fatalis']) {
+        const wrong = bundle.builds.filter(
+          (b) =>
+            b.checkpointIds.includes(`counter-${m}`) &&
+            /\banti[- ]/i.test(b.name) &&
+            !new RegExp(`anti[- ]${m}`, 'i').test(b.name),
+        );
+        expect(wrong.map((b) => b.name)).toEqual([]);
+      }
+    });
+
+    it('caps each weapon at a shortlist rather than dumping every qualifying build', () => {
+      for (const m of ['alatreon', 'fatalis']) {
+        for (const w of bundle.weapons) {
+          const n = autoTagged(m).filter((b) => b.weaponId === w.id).length;
+          expect(n).toBeLessThanOrEqual(3);
+        }
+      }
+    });
+
+    it('gives Fatalis per-weapon coverage it previously lacked outside Charge Blade', () => {
+      const covered = new Set(
+        bundle.builds
+          .filter((b) => b.checkpointIds.includes('counter-fatalis'))
+          .map((b) => b.weaponId),
+      );
+      // Was Charge Blade only; now spans the roster.
+      expect(covered.size).toBeGreaterThanOrEqual(13);
+      for (const w of ['great-sword', 'bow', 'heavy-bowgun', 'hammer']) expect(covered.has(w)).toBe(true);
+    });
+  });
 });

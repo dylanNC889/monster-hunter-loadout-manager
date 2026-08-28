@@ -715,6 +715,124 @@ function buildGuides(): { bundle: GuidesBundle; gaps: Gap[] } {
     }
   }
 
+  // 6. Progression-derived counter tagging for the two gear-gated marquee fights.
+  //    Only Charge Blade ships hand-written "Anti-Alatreon"/"Anti-Fatalis" cards, which left
+  //    every other weapon with an empty counter axis for the two fights that need it most.
+  //    The missing builds don't have to be invented, because progression already determines
+  //    them: to beat a monster for the FIRST time you cannot be wearing its own gear, so the
+  //    right loadout is simply the best curated build that uses none of it. This SELECTS from
+  //    existing full-fidelity curated builds and adds a checkpoint — it never creates a build,
+  //    fabricates gear, or alters one. Rules:
+  //      * Alatreon — exclude Alatreon gear AND Fatalis gear (Fatalis is gated behind Alatreon,
+  //        so it cannot be available for a first clear), and require an Ice or Fire weapon:
+  //        cg-alatreon's whole premise is bringing the element opposite its active state, and
+  //        the source states a pure-raw build cannot reliably clear the elemental check. This
+  //        deliberately rules out Alatreon Commandment / Alatreon Dominator — the source does
+  //        recommend those, but for RE-FARMING once you own Alatreon gear, not a first kill.
+  //      * Fatalis — exclude Fatalis gear only; Alatreon gear is legitimately available by then.
+  //        No element filter: it's a raw DPS check ("Dragon element where element matters").
+  //    "Best" = the highest-ordered rank checkpoint with qualifying builds, capped per weapon so
+  //    the counter page stays a shortlist rather than a dump. Anything cut is reported.
+  {
+    const armorById = new Map(data.armor.map((a) => [a.id, a]));
+    const weaponById = new Map(data.weapons.map((w) => [w.id, w]));
+    const rankOrder = new Map(CHECKPOINTS.map((c) => [c.id, c.order ?? -1]));
+    const PER_WEAPON_CAP = 3;
+    // Gear is attributed by gamedata setName, not by guessing at piece names: Alatreon's armour
+    // set is "Alatreon α+/β+" (the Escadora pieces) and Fatalis's is "Dragon α+/β+".
+    const GEAR: Record<string, { armorSet: RegExp; weapon: RegExp }> = {
+      alatreon: { armorSet: /^Alatreon\b/i, weapon: /^Alatreon\b/i },
+      fatalis: { armorSet: /^Dragon\b/i, weapon: /Fatalis/i },
+    };
+    const usesGearOf = (b: GuideBuild, monster: string): boolean => {
+      const g = GEAR[monster]!;
+      const wName = (b.weapon.refId ? weaponById.get(b.weapon.refId)?.name : null) ?? b.weapon.label;
+      if (g.weapon.test(wName ?? '')) return true;
+      for (const a of b.armor) {
+        const setName = a.refId ? armorById.get(a.refId)?.setName : null;
+        if (setName && g.armorSet.test(setName)) return true;
+        if (g.armorSet.test(a.label ?? '')) return true; // set-named armour that carries no refId
+      }
+      return false;
+    };
+    // Element comes from the parsed weapon line ("Ice 540") when present. Otherwise it's read off
+    // the curated build name, which labels element explicitly — but only in a DESIGNATOR
+    // position: leading, after a dash/slash/paren/quote, or followed by element/elemental/build/
+    // set/crit. A bare word match is not safe here: "Normal-2 rapid fire" is a firing mode on a
+    // raw bowgun and "Loyal Thunder" is a raw weapon's proper name, and both would otherwise read
+    // as elemental. (\b already keeps "Dragonvein Awakening" from reading as Dragon.)
+    const EL = 'ice|fire|water|thunder|dragon';
+    const ELEMENTS = new RegExp(`\\b(${EL})\\b`, 'i');
+    const ELEMENT_LABEL = new RegExp(
+      `(?:^|[—\\-(/"“]\\s*)(${EL})\\b|\\b(${EL})\\s+(?:element|elemental|build|set|crit)\\b`,
+      'i',
+    );
+    const elementOf = (b: GuideBuild): string | null => {
+      const fromLine = ELEMENTS.exec(b.weapon.element ?? '')?.[1];
+      if (fromLine) return fromLine.toLowerCase();
+      const m = ELEMENT_LABEL.exec(b.name);
+      return (m?.[1] ?? m?.[2])?.toLowerCase() ?? null;
+    };
+
+    // Ranking is driven by the curated CounterGuidance for the monster, not by hand-written game
+    // knowledge: a candidate scores a point per keySkill it actually carries (respecting the
+    // required level) and a point for covering the guidance's `resist` line. Tier breaks ties.
+    // That's what stops "highest tier wins" from surfacing, say, a Poison Long Sword for a fight
+    // the guidance describes as a fire-damage survival check.
+    const rankBy = (b: GuideBuild, cg: CounterGuidance): number => {
+      const has = (name: string, level?: number) =>
+        b.skills.some(
+          (s) => s.name.toLowerCase() === name.toLowerCase() && (level == null || (s.level ?? 0) >= level),
+        );
+      let score = 0;
+      for (const k of cg.keySkills ?? []) if (has(k.name, k.level)) score++;
+      const resists = [...(cg.resist?.elements ?? []).map((e) => `${e} Resistance`), 'Blight Resistance'];
+      if (resists.some((r) => has(r))) score++;
+      return score;
+    };
+    const dropped: string[] = [];
+    // `elementRequired` marks the fights where the guidance makes element mandatory rather than
+    // merely preferred — Alatreon's elemental check ("A pure-raw build cannot reliably clear it")
+    // vs Fatalis, whose mechanic line says the per-weapon meta files ARE the build.
+    for (const { monster, blocked, elementRequired } of [
+      { monster: 'alatreon', blocked: ['alatreon', 'fatalis'], elementRequired: true },
+      { monster: 'fatalis', blocked: ['fatalis'], elementRequired: false },
+    ]) {
+      const cpId = counterBySlug.get(monster);
+      const cg = counterGuidance.find((c) => c.targetMonster === monster);
+      if (!cpId || !cg) continue;
+      // The element list comes from the guidance itself, so the two stay in step.
+      const wanted = cg.bringElement.map((e) => e.element.toLowerCase());
+      for (const w of WEAPONS) {
+        const eligible = builds.filter(
+          (b) =>
+            b.weaponId === w.id &&
+            b.fidelity === 'full' && // a shortlist must show real gear, so partials are excluded
+            !b.checkpointIds.includes(cpId) && // already hand-tagged (the CB cards)
+            !/\banti[- ]/i.test(b.name) && // a set written for a DIFFERENT hunt; don't relabel it
+            blocked.every((m) => !usesGearOf(b, m)) &&
+            (!elementRequired || wanted.includes(elementOf(b) ?? '')) &&
+            // Must actually answer the fight: carrying none of the guidance's key skills and no
+            // resistance makes it merely "high tier", which is not a recommendation.
+            rankBy(b, cg) > 0,
+        );
+        if (!eligible.length) continue;
+        const tier = (b: GuideBuild) =>
+          Math.max(-1, ...b.checkpointIds.map((c) => rankOrder.get(c) ?? -1));
+        const ranked = [...eligible].sort(
+          (x, y) => rankBy(y, cg) - rankBy(x, cg) || tier(y) - tier(x) || x.id.localeCompare(y.id),
+        );
+        for (const b of ranked.slice(0, PER_WEAPON_CAP)) b.checkpointIds.push(cpId);
+        if (ranked.length > PER_WEAPON_CAP) {
+          dropped.push(`${monster}/${w.id} ${PER_WEAPON_CAP}/${ranked.length}`);
+        }
+      }
+    }
+    if (dropped.length) {
+      console.log(`   counter shortlist capped at ${PER_WEAPON_CAP}/weapon: ${dropped.join(', ')}`);
+    }
+  }
+
   const bundle: GuidesBundle = {
     title: { id: 'mh-world', name: 'Monster Hunter: World', dataVersion: GAMEDATA_VERSION },
     provenance: {

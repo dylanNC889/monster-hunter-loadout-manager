@@ -8085,7 +8085,8 @@
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-fatalis",
-        "story-post-fatalis"
+        "story-post-fatalis",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -18186,7 +18187,8 @@
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis",
-        "story-post-fatalis"
+        "story-post-fatalis",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -18377,7 +18379,8 @@
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-fatalis",
-        "story-post-fatalis"
+        "story-post-fatalis",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -22482,7 +22485,8 @@
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-hr-endgame",
-        "story-hr-clear"
+        "story-hr-clear",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -23003,7 +23007,8 @@
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -23210,7 +23215,8 @@
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -23799,7 +23805,8 @@
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -23980,7 +23987,8 @@
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -24374,7 +24382,8 @@
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -24575,7 +24584,8 @@
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -24767,7 +24777,8 @@
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -25184,7 +25195,9 @@
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -25798,7 +25811,8 @@
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -25989,7 +26003,8 @@
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -27372,7 +27387,8 @@
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -29570,7 +29586,9 @@
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -29763,7 +29781,9 @@
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -30547,7 +30567,8 @@
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -30756,7 +30777,8 @@
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -30958,7 +30980,8 @@
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -31342,7 +31365,8 @@
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -31735,7 +31759,8 @@
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -32748,7 +32773,8 @@
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -32963,7 +32989,8 @@
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -33157,7 +33184,8 @@
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -33363,7 +33391,8 @@
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -33572,7 +33601,8 @@
       "weaponId": "switch-axe",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -35207,7 +35237,8 @@
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -36414,7 +36445,8 @@
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -36616,7 +36648,8 @@
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -37820,7 +37853,8 @@
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -39780,7 +39814,8 @@
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -40918,7 +40953,8 @@
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -41679,7 +41715,8 @@
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -41866,7 +41903,8 @@
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -42219,7 +42257,8 @@
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -42385,7 +42424,8 @@
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -42790,7 +42830,8 @@
       "weaponId": "long-sword",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -43184,7 +43225,8 @@
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -43570,7 +43612,9 @@
       "weaponId": "light-bowgun",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -44142,7 +44186,8 @@
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -44538,7 +44583,8 @@
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -44721,7 +44767,8 @@
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -44914,7 +44961,8 @@
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -45120,7 +45168,8 @@
       "weaponId": "heavy-bowgun",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -45329,7 +45378,8 @@
       "weaponId": "dual-blades",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -45535,7 +45585,9 @@
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -45748,7 +45800,8 @@
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -45961,7 +46014,8 @@
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-endgame-safi",
-        "story-post-alatreon"
+        "story-post-alatreon",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -46346,7 +46400,8 @@
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-steam",
-        "story-ib-endgame"
+        "story-ib-endgame",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -46525,7 +46580,8 @@
       "weaponId": "sword-and-shield",
       "checkpointIds": [
         "rank-endgame-steam",
-        "story-ib-endgame"
+        "story-ib-endgame",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -48220,7 +48276,8 @@
       "weaponId": "hammer",
       "checkpointIds": [
         "rank-endgame-steam",
-        "story-ib-endgame"
+        "story-ib-endgame",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -48777,7 +48834,8 @@
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-endgame-steam",
-        "story-ib-endgame"
+        "story-ib-endgame",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -50911,7 +50969,8 @@
       "weaponId": "lance",
       "checkpointIds": [
         "rank-endgame-steam",
-        "story-ib-endgame"
+        "story-ib-endgame",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -53296,7 +53355,8 @@
       "weaponId": "insect-glaive",
       "checkpointIds": [
         "rank-endgame-steam",
-        "story-ib-endgame"
+        "story-ib-endgame",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -55261,7 +55321,8 @@
       "weaponId": "bow",
       "checkpointIds": [
         "rank-endgame-steam",
-        "story-ib-endgame"
+        "story-ib-endgame",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -63426,7 +63487,8 @@
       "weaponId": "great-sword",
       "checkpointIds": [
         "rank-mr-5",
-        "story-mr-story"
+        "story-mr-story",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -66952,7 +67014,8 @@
       "weaponId": "hunting-horn",
       "checkpointIds": [
         "rank-mr-50",
-        "story-mr-story"
+        "story-mr-story",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -67858,7 +67921,8 @@
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-mr-4",
-        "story-mr-story"
+        "story-mr-story",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -68000,7 +68064,8 @@
       "weaponId": "gunlance",
       "checkpointIds": [
         "rank-mr-6",
-        "story-mr-story"
+        "story-mr-story",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -73156,7 +73221,8 @@
       "name": "Lightbreak Master's Touch",
       "weaponId": "charge-blade",
       "checkpointIds": [
-        "rank-endgame-fatalis"
+        "rank-endgame-fatalis",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -77857,7 +77923,8 @@
       "name": "No Event Equipment Cookie Cutter — 4 Namielle",
       "weaponId": "charge-blade",
       "checkpointIds": [
-        "rank-endgame-fatalis"
+        "rank-endgame-fatalis",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -78599,7 +78666,8 @@
       "name": "Lightbreak Focusless",
       "weaponId": "charge-blade",
       "checkpointIds": [
-        "rank-endgame-fatalis"
+        "rank-endgame-fatalis",
+        "counter-fatalis"
       ],
       "fidelity": "full",
       "weapon": {
@@ -79633,7 +79701,8 @@
       "name": "Kjarr Element Safi 5 Focusless — Ice",
       "weaponId": "charge-blade",
       "checkpointIds": [
-        "rank-endgame-safi"
+        "rank-endgame-safi",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -81692,7 +81761,8 @@
       "name": "Safi Element Safi + Velkhana Hybrid — Fire",
       "weaponId": "charge-blade",
       "checkpointIds": [
-        "rank-endgame-safi"
+        "rank-endgame-safi",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
@@ -81880,7 +81950,8 @@
       "name": "Safi Element Safi + Velkhana Hybrid — Ice",
       "weaponId": "charge-blade",
       "checkpointIds": [
-        "rank-endgame-safi"
+        "rank-endgame-safi",
+        "counter-alatreon"
       ],
       "fidelity": "full",
       "weapon": {
