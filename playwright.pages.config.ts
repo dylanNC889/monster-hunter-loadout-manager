@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /** Feature 005 smoke test: the static GitHub Pages build in out/ (run `npm run build:pages`
  *  first), served under the Pages base path by scripts/serve-pages.mjs. */
-const base = '/Monster-Hunter-Loadout-Manager';
+const base = '/monster-hunter-loadout-manager';
 
 export default defineConfig({
   testDir: './tests/pages',

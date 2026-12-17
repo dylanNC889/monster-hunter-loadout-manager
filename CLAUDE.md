@@ -36,7 +36,7 @@ optional, code-split `/guess` page. A secret large monster; yes/no questions fou
 Feature 004 is built (every task in its `tasks.md` is ticked).
 
 **Feature 005 (GitHub Pages)** — `specs/005-github-pages/`: the live site is a static export on
-GitHub Pages (https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/), deployed by
+GitHub Pages (https://dylannc889.github.io/monster-hunter-loadout-manager/), deployed by
 `.github/workflows/pages.yml` on every push to `main`. Built; every task ticked. No spec-kit step
 pending.
 <!-- SPECKIT END -->
@@ -49,7 +49,7 @@ pending.
   unchanged. `npm run build:pages` (`scripts/build-pages.mjs`) copies the repo to a temp folder,
   deletes the server-only paths listed in its `SERVER_ONLY` (`app/api`, `app/auth/callback`,
   `app/auth/sign-out`, `app/share`, `middleware.ts`) and builds with `PAGES_BUILD=1`
-  (`next.config.mjs`: `output: 'export'`, `basePath: '/Monster-Hunter-Loadout-Manager'`,
+  (`next.config.mjs`: `output: 'export'`, `basePath: '/monster-hunter-loadout-manager'`,
   `trailingSlash: true`) into `out/`. The working copy is never modified. Adding a new server-only
   route? Add it to `SERVER_ONLY`, or the Pages build fails.
 - **Static-site rules** for any new page or link:

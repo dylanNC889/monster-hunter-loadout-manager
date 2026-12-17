@@ -3,9 +3,9 @@ import { pickGear } from '../e2e/gear';
 
 /** Feature 005 (SC-001): the static GitHub Pages build (out/), served under the base path the
  *  way Pages serves it. Relative paths here resolve against the base URL in
- *  playwright.pages.config.ts, so 'guess/' means /Monster-Hunter-Loadout-Manager/guess/. */
+ *  playwright.pages.config.ts, so 'guess/' means /monster-hunter-loadout-manager/guess/. */
 
-const BASE = '/Monster-Hunter-Loadout-Manager';
+const BASE = '/monster-hunter-loadout-manager';
 
 /** Fail on any request that 404s or errors, and on console errors. */
 function watch(page: Page) {
