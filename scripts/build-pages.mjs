@@ -4,7 +4,7 @@
 // share links, middleware) are left out. To never touch the working copy, the build runs in a
 // temporary copy of the repo with those paths deleted, then out/ is copied back.
 //
-// Usage: npm run build:pages   (PAGES_BASE_PATH overrides '/Monster-Hunter-Loadout-Manager')
+// Usage: npm run build:pages   (PAGES_BASE_PATH overrides '/monster-hunter-loadout-manager')
 import { cpSync, existsSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';

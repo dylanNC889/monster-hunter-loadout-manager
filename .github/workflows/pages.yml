@@ -1,4 +1,4 @@
-# Feature 005: publish main to GitHub Pages (https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/).
+# Feature 005: publish main to GitHub Pages (https://dylannc889.github.io/monster-hunter-loadout-manager/).
 # Checks must pass before the static site is built and deployed.
 name: Deploy to GitHub Pages
 
@@ -29,8 +29,12 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run test:unit
       - run: npm run lint
+      # The Pages path comes from GitHub (the repo's name, as Pages serves it), not a hard-coded guess.
+      - id: pages
+        uses: actions/configure-pages@v6
       - run: npm run build:pages
-      - uses: actions/configure-pages@v6
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

@@ -6,7 +6,7 @@ import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 
 const root = join(process.cwd(), 'out');
-const base = (process.env.PAGES_BASE_PATH ?? '/Monster-Hunter-Loadout-Manager').replace(/\/+$/, '');
+const base = (process.env.PAGES_BASE_PATH ?? '/monster-hunter-loadout-manager').replace(/\/+$/, '');
 const port = Number(process.env.PORT ?? 3200);
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

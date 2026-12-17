@@ -2,7 +2,7 @@
 // static site for GitHub Pages, served under the repo name. A normal `next build` is unchanged.
 const pages = process.env.PAGES_BUILD === '1';
 const basePath = pages
-  ? (process.env.PAGES_BASE_PATH ?? '/Monster-Hunter-Loadout-Manager').replace(/\/+$/, '')
+  ? (process.env.PAGES_BASE_PATH ?? '/monster-hunter-loadout-manager').replace(/\/+$/, '')
   : '';
 
 /** @type {import('next').NextConfig} */

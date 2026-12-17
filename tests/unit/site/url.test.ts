@@ -5,13 +5,13 @@ import { appUrl } from '../../../lib/site/url';
 describe('appUrl', () => {
   const pages = {
     origin: 'https://dylannc889.github.io',
-    basePath: '/Monster-Hunter-Loadout-Manager',
+    basePath: '/monster-hunter-loadout-manager',
     trailingSlash: true,
   };
 
   it('adds the Pages base path and the trailing slash the static site uses', () => {
     expect(appUrl('/build', '?b=abc', pages)).toBe(
-      'https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/build/?b=abc',
+      'https://dylannc889.github.io/monster-hunter-loadout-manager/build/?b=abc',
     );
   });
 
@@ -27,19 +27,19 @@ describe('appUrl', () => {
 
   it('accepts a search string with or without its "?" and an empty one', () => {
     expect(appUrl('/build', 'b=abc', pages)).toBe(
-      'https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/build/?b=abc',
+      'https://dylannc889.github.io/monster-hunter-loadout-manager/build/?b=abc',
     );
     expect(appUrl('/guess', '', pages)).toBe(
-      'https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/guess/',
+      'https://dylannc889.github.io/monster-hunter-loadout-manager/guess/',
     );
   });
 
   it('does not double slashes from a base path or path that already has one', () => {
-    expect(appUrl('/build/', '', { ...pages, basePath: '/Monster-Hunter-Loadout-Manager/' })).toBe(
-      'https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/build/',
+    expect(appUrl('/build/', '', { ...pages, basePath: '/monster-hunter-loadout-manager/' })).toBe(
+      'https://dylannc889.github.io/monster-hunter-loadout-manager/build/',
     );
     expect(appUrl('/', '', pages)).toBe(
-      'https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/',
+      'https://dylannc889.github.io/monster-hunter-loadout-manager/',
     );
   });
 

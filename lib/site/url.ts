@@ -3,7 +3,7 @@
 
 export interface SiteOptions {
   origin: string;
-  /** '' for a normal server build; '/Monster-Hunter-Loadout-Manager' on GitHub Pages. */
+  /** '' for a normal server build; '/monster-hunter-loadout-manager' on GitHub Pages. */
   basePath: string;
   /** The static Pages build serves every page as `<path>/index.html`, so links end in '/'. */
   trailingSlash: boolean;

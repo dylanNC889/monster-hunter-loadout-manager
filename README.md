@@ -1,6 +1,6 @@
 # Monster Hunter Loadout Manager
 
-**Live:** https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/
+**Live:** https://dylannc889.github.io/monster-hunter-loadout-manager/
 
 Build, validate, save, and share Monster Hunter loadouts. Pick a weapon, armor,
 decorations, and a charm; the app aggregates skills, activates set bonuses, and
@@ -49,7 +49,7 @@ Guess the Monster. Accounts, cloud saves and server share links need the full ap
 with Supabase (below).
 
 ```bash
-npm run build:pages    # static site in out/ (base path /Monster-Hunter-Loadout-Manager)
+npm run build:pages    # static site in out/ (base path /monster-hunter-loadout-manager)
 npm run test:pages     # Playwright smoke test of out/, served the way Pages serves it
 ```
 

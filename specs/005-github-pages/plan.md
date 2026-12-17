@@ -5,8 +5,8 @@
 ## Approach
 
 - **Config** (`next.config.mjs`): when `PAGES_BUILD=1`, add `output: 'export'`, `basePath`
-  (`PAGES_BASE_PATH`, default `/Monster-Hunter-Loadout-Manager`), `trailingSlash: true`. Always
-  expose the base path to the browser as `NEXT_PUBLIC_BASE_PATH` (empty in normal builds).
+  (`PAGES_BASE_PATH`, default `/monster-hunter-loadout-manager`), `trailingSlash: true`. Always
+  expose the base path to the browser as `SITE_BASE_PATH` via `env` (empty in normal builds).
 - **Build script** (`scripts/build-pages.mjs`, `npm run build:pages`): copy the repo to a temporary
   folder (skipping `node_modules`, `.next`, `out`, test output), link `node_modules`, delete the
   server-only paths (FR-002) there, run `next build` with `PAGES_BUILD=1`, move its `out/` back to
@@ -26,7 +26,10 @@
   path, used by the builder and My Loadouts.
 - **Deploy** (FR-006): `.github/workflows/pages.yml` on push to `main` (and manual runs):
   checkout@v7, setup-node@v7 (Node 22, npm cache), `npm ci`, tsc, unit tests, lint,
-  `npm run build:pages`, configure-pages@v6, upload-pages-artifact@v5 (`out/`), deploy-pages@v5.
+  configure-pages@v6 (its `base_path` output feeds `PAGES_BASE_PATH`, so the path always matches
+  how Pages serves the repo), `npm run build:pages`, upload-pages-artifact@v5 (`out/`),
+  deploy-pages@v5. The repo's real name is lowercase (`monster-hunter-loadout-manager`); the
+  default base path matches it.
   Pages source: GitHub Actions.
 - **Tests**: unit tests for `appUrl` and the static params (every guide link target is listed);
   `playwright.pages.config.ts` + `tests/pages/smoke.spec.ts` against `out/`, served by
