@@ -1,0 +1,14 @@
+id,name_en,ecology_en,size,pitfall_trap,shock_trap,vine_trap
+1,Aptonoth,,small,,,
+2,Jagras,,small,,,
+17,Great Jagras,Fanged Wyvern,large,TRUE,TRUE,TRUE
+20,Barroth,Brute Wyvern,large,TRUE,TRUE,TRUE
+24,Rathian,Flying Wyvern,large,TRUE,TRUE,TRUE
+31,Rathalos,Flying Wyvern,large,TRUE,TRUE,TRUE
+36,Pink Rathian,Flying Wyvern,large,TRUE,TRUE,TRUE
+43,Nergigante,Elder Dragon,large,,,
+119,Tigrex,Flying Wyvern,large,TRUE,TRUE,TRUE
+136,Gold Rathian,Flying Wyvern,large,TRUE,TRUE,TRUE
+140,Safi'jiiva,Elder Dragon,large,,,
+51,Leshen,Relict,large,,,
+52,Ancient Leshen,Relict,large,,,

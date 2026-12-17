@@ -1,0 +1,54 @@
+{
+  "note": "Hand-curated input to the Feature 004 monster import (scripts/import-data/monsters.ts). MHWorldData at be73622 (also its latest commit) has no monster_ailments.csv row for three large monsters, so their inflicts/roar/wind/tremor need another source. An entry in `monsters` is merged into monsters.json only with at least one cited source URL; a name in `excluded` is left out of the roster and the bundle's provenance notes record why. A large monster with no ailment row that is in neither list fails the import. Kept separate from the generated bundle so the MHWorldData import stays reproducible.",
+  "provenance": {
+    "sourceVersion": "manual-supplement-2026-12-17",
+    "checked": "2026-12-17",
+    "policy": "Only sources whose robots.txt permits automated access: any Disallow for ClaudeBot, Claude-User, anthropic-ai or * covering the page counts as not permitted, and an unreadable robots.txt counts as not permitted.",
+    "license": "Game data © Capcom, not covered by MHWorldData's MIT build-code license; bundled for a non-commercial personal tool. See NOTICE."
+  },
+  "sourcesChecked": [
+    {
+      "source": "https://github.com/gatheringhallstudios/MHWorldData",
+      "result": "be7362213d7d1e30b794e3b58d3f87712035658d is the latest commit (2021-03-04); master's monster_ailments.csv has no rows for these three."
+    },
+    {
+      "source": "https://monsterhunterworld.wiki.fextralife.com",
+      "result": "Not permitted: robots.txt disallows /wiki/* for *, and / for ClaudeBot and anthropic-ai."
+    },
+    {
+      "source": "https://monsterhunter.fandom.com",
+      "result": "Not permitted: robots.txt could not be read (Cloudflare bot challenge, HTTP 403)."
+    },
+    {
+      "source": "https://game8.co",
+      "result": "Not permitted: robots.txt disallows / for ClaudeBot and Claude-User."
+    },
+    {
+      "source": "https://monsterhunterwiki.org",
+      "result": "Not permitted: robots.txt disallows / for ClaudeBot and anthropic-ai."
+    },
+    {
+      "source": "https://mhworld.kiranico.com",
+      "result": "Permitted (User-agent: *, empty Disallow), but its monster pages give hitzones, parts and the monster's own status thresholds, not the ailments it inflicts or its roar/wind/tremor."
+    },
+    {
+      "source": "https://mhw-db.com/monsters",
+      "result": "Permitted (robots.txt has no rules). Lists inflicted ailments (agrees with MHWorldData for base Rajang: Thunderblight) and has Safi'jiiva (Dragonblight, Fireblight), but has no roar/wind pressure/tremor field and no Furious Rajang, Brachydios or Raging Brachydios."
+    }
+  ],
+  "monsters": [],
+  "excluded": [
+    {
+      "name": "Furious Rajang",
+      "reason": "No monster_ailments.csv row upstream, and no source that permits automated access gives its inflicted ailments, roar, wind pressure or tremor (see monsters-supplement.json)."
+    },
+    {
+      "name": "Raging Brachydios",
+      "reason": "No monster_ailments.csv row upstream, and no source that permits automated access gives its inflicted ailments, roar, wind pressure or tremor (see monsters-supplement.json)."
+    },
+    {
+      "name": "Safi'jiiva",
+      "reason": "No monster_ailments.csv row upstream. mhw-db.com lists its inflicted ailments, but no source that permits automated access gives its roar, wind pressure or tremor, which every roster monster needs (see monsters-supplement.json)."
+    }
+  ]
+}

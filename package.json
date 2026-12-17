@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "import:mh-world": "tsx scripts/import-data/mh-world.ts",
     "import:guides": "tsx scripts/import-data/guides.ts",
+    "import:monsters": "tsx scripts/import-data/monsters.ts",
     "validate:guides": "vitest run tests/unit/guides/import.test.ts"
   },
   "dependencies": {

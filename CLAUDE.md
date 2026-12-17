@@ -1,7 +1,8 @@
 <!-- SPECKIT START -->
 # Monster Hunter Loadout Manager — Agent Context
 
-**Active plan**: [specs/003-build-progression-guides/plan.md](specs/003-build-progression-guides/plan.md)
+**Active plan**: [specs/004-guess-the-monster/plan.md](specs/004-guess-the-monster/plan.md)
+(Feature 004, see below). Previous: [specs/003-build-progression-guides/plan.md](specs/003-build-progression-guides/plan.md)
 (spec, research, data-model, contracts, and quickstart live alongside it in
 `specs/003-build-progression-guides/`). Features 001 (loadout manager) and 002 (build planner) are
 built; their plans are at `specs/001-loadout-manager/plan.md` and `specs/002-build-planner/plan.md`.
@@ -25,8 +26,50 @@ hand-offs reuse existing paths ("open in builder" = builder draft seed; "set as 
 - Keep it simple (personal/friends scale); isolate game-title variance behind data + a loader.
 - WCAG 2.1 AA on primary flows; secrets stay in git-ignored `.env*`.
 
-Next spec-kit step: `/speckit-tasks`.
+**Feature 004 (Guess the Monster)** — `specs/004-guess-the-monster/` (spec, plan, tasks): an
+optional, code-split `/guess` page. A secret large monster; yes/no questions found by typing
+(combobox over a fixed catalogue); guess by name or give up. Answers are pure functions in
+`lib/domain/guess/` over a read-only `monsters.json` bundle (`npm run import:monsters`, schema
+`data/schema/monsters.schema.json`). Browser-local game state only (`mhlm.guess.v1`); no new tables.
+
+Feature 004 is built (every task in its `tasks.md` is ticked). No spec-kit step pending.
 <!-- SPECKIT END -->
+
+---
+
+# Feature 004 — Guess the Monster (added 2026-12-17)
+
+- **Data**: `scripts/import-data/monsters.ts` → `data/mh-world/mhwd-be73622/monsters.json` +
+  `data/mh-world/monsters-current.ts` (GENERATED; rerun `npm run import:monsters`). Roster = 68 of
+  the 71 large monsters in MHWorldData `monster_base.csv`: Furious Rajang, Raging Brachydios and
+  Safi'jiiva have no ailment row upstream and no permitted source had it, so
+  `monsters-supplement.json` lists them under `excluded` (with the sources checked). To add one
+  back, add a cited entry under `monsters` and remove it from `excluded`. Weaknesses use the
+  `normal` form row; `variantOf` is derived (another roster name ends this one on a word boundary).
+  The full upstream CSVs are committed as a test fixture (sha256-checked).
+- **Sizes** (`sizeCm`, added 2026-12-18): the game's base size from the SmartHunter overlay,
+  `dragonyue0417/SmartHunter@e8f5003` `MonsterDataConfig.cs` (MIT; the only fork with Alatreon,
+  Frostfang Barioth and Fatalis). Fixture + licence in `tests/fixtures/mh-world/monsters/smarthunter/`.
+  Ancient Leshen is 633.81 there (549.70 in the original repo, a copy of Leshen's); no size cut-off
+  falls between 5.4 and 6.5 m, so either value answers the same. The nine size questions ("wacky"
+  comparisons: cars end to end, Sue the T. rex, cricket pitch, NBA court, Boeing 737-800, Olympic
+  pool) are in plan.md with their sources; a test keeps every cut-off ≥ 0.2 m from every monster's
+  size, so re-check any new comparison against that.
+- **Never guess data**: no habitat questions (Iceborne habitats are missing upstream) and no
+  tail/wing/horn questions (`monster_breaks.csv` has no rows for 35 of 71 monsters), and no
+  wind/tremor questions (empty for 26-27 of 32 Iceborne monsters upstream, though kept in the
+  data). Add such questions only with a complete, cited supplement.
+- **Logic**: `lib/domain/guess/` — `questions.ts` (catalogue; ids are stable because saved games
+  store them), `search.ts` (every query token must prefix-match; exact matches rank first),
+  `game.ts` (new/ask/guess/give up/remaining/restore). The catalogue table in
+  `specs/004-guess-the-monster/plan.md` is the source of truth for ids and texts.
+- **UI**: `app/guess/page.tsx`, `components/guess/` (`Combobox` is a generic WAI-ARIA combobox used
+  for both questions and guesses). `lib/data/monsters.ts` must only be imported from `/guess`.
+- **Tests**: `tests/unit/guess/*.test.ts`, `tests/e2e/guess.spec.ts` (seeds a saved game with a
+  known secret). `tests/unit/guess/bundle.test.ts` also checks every monster has a unique set of
+  answers, so a data or catalogue change can't make two monsters indistinguishable.
+- **Verify**: `npm run import:monsters` → `npx tsc --noEmit` → `npm run test:unit` → `npm run lint`
+  → `npx playwright test tests/e2e/guess.spec.ts`.
 
 ---
 

@@ -10,6 +10,16 @@ takes to make it — the materials (summed across weapon upgrade trees), where e
 comes from, the rank/quest gating, and an acquisition checklist. It's independent:
 the loadout manager never loads the planner's data unless you open a goal.
 
+**Guess the Monster** (`/guess`) is a small game: a large monster is picked in secret
+and you ask yes/no questions to work out which one it is. Type a word ("fire", "elder",
+"trap") to find questions — about its type, weaknesses, the ailments it inflicts, roars and
+traps, variants and its name — then guess by name or give up. For something sillier, type
+"car" or "wacky": "Is it longer than 4 Tesla Model 3s end to end?", "…than Sue the T. rex?",
+"…than an Olympic swimming pool?" (only Zorah Magdaros is). It covers 68 large monsters from
+World and Iceborne. Every answer is computed from
+the bundled data, so it's always right and works offline; the game in progress is saved in
+the browser.
+
 Monster Hunter: World data (including Iceborne) is imported from the open
 [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) dataset. The
 game data is Capcom's — see [`NOTICE`](./NOTICE).
@@ -71,6 +81,23 @@ pass (no dangling skill/bonus references, no duplicate ids), and writes:
 - `data/mh-world/<version>/provenance.json` — source, commit, license note.
 - `data/mh-world/current.ts` / `planner-current.ts` — generated pointers keeping the
   import paths stable while the data stays versioned on disk.
+
+The Guess the Monster bundle comes from the same pinned commit, in a separate step:
+
+```bash
+npm run import:monsters
+```
+
+It writes `data/mh-world/<version>/monsters.json` (one entry per large monster: type,
+expansion, element and status weakness stars, ailments it inflicts, roar/wind/tremor, traps,
+and which monster it's a variant of) plus `data/mh-world/monsters-current.ts`, validated
+against `data/schema/monsters.schema.json`. The game only asks about what the source covers for
+every monster: there are no questions on habitats, breakable parts, wind pressure or tremors.
+Furious Rajang, Raging Brachydios and Safi'jiiva are left out (68 of 71 large monsters) because
+the source has no ailment data for them; see `monsters-supplement.json`. Sizes (the game's base
+size, which crowns are measured from) come from the MIT-licensed SmartHunter overlay's game data at
+a pinned commit, also fetched by `import:monsters`; a copy is kept under
+`tests/fixtures/mh-world/monsters/smarthunter/` for the tests.
 
 The data version is derived from the upstream commit, so re-importing is reproducible.
 `lib/data/registry.ts` serves the bundle; MH Rise is a small hand-authored sample used
