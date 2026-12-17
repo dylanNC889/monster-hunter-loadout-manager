@@ -1,8 +1,9 @@
 <!-- SPECKIT START -->
 # Monster Hunter Loadout Manager — Agent Context
 
-**Active plan**: [specs/004-guess-the-monster/plan.md](specs/004-guess-the-monster/plan.md)
-(Feature 004, see below). Previous: [specs/003-build-progression-guides/plan.md](specs/003-build-progression-guides/plan.md)
+**Active plan**: [specs/005-github-pages/plan.md](specs/005-github-pages/plan.md) (Feature 005,
+see below). Earlier: [specs/004-guess-the-monster/plan.md](specs/004-guess-the-monster/plan.md),
+[specs/003-build-progression-guides/plan.md](specs/003-build-progression-guides/plan.md)
 (spec, research, data-model, contracts, and quickstart live alongside it in
 `specs/003-build-progression-guides/`). Features 001 (loadout manager) and 002 (build planner) are
 built; their plans are at `specs/001-loadout-manager/plan.md` and `specs/002-build-planner/plan.md`.
@@ -32,8 +33,38 @@ optional, code-split `/guess` page. A secret large monster; yes/no questions fou
 `lib/domain/guess/` over a read-only `monsters.json` bundle (`npm run import:monsters`, schema
 `data/schema/monsters.schema.json`). Browser-local game state only (`mhlm.guess.v1`); no new tables.
 
-Feature 004 is built (every task in its `tasks.md` is ticked). No spec-kit step pending.
+Feature 004 is built (every task in its `tasks.md` is ticked).
+
+**Feature 005 (GitHub Pages)** — `specs/005-github-pages/`: the live site is a static export on
+GitHub Pages (https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/), deployed by
+`.github/workflows/pages.yml` on every push to `main`. Built; every task ticked. No spec-kit step
+pending.
 <!-- SPECKIT END -->
+
+---
+
+# Feature 005 — GitHub Pages (added 2026-12-18)
+
+- **Two builds.** `npm run build` is the full server app (API routes, Supabase auth, middleware),
+  unchanged. `npm run build:pages` (`scripts/build-pages.mjs`) copies the repo to a temp folder,
+  deletes the server-only paths listed in its `SERVER_ONLY` (`app/api`, `app/auth/callback`,
+  `app/auth/sign-out`, `app/share`, `middleware.ts`) and builds with `PAGES_BUILD=1`
+  (`next.config.mjs`: `output: 'export'`, `basePath: '/Monster-Hunter-Loadout-Manager'`,
+  `trailingSlash: true`) into `out/`. The working copy is never modified. Adding a new server-only
+  route? Add it to `SERVER_ONLY`, or the Pages build fails.
+- **Static-site rules** for any new page or link:
+  - a dynamic route needs `generateStaticParams` listing every value a link can produce (see
+    `lib/data/static-params.ts` and its test); user-created ids go in the query string instead
+    (planner goals are `/plan/goal/?id=…`);
+  - guide build addresses use `guideBuildSlug()` (385 ids contain a `.` from source image names;
+    a trailing `.png` would make Pages treat the page as a file); `BuildDetail` accepts slug or id;
+  - links built from `window.location` must use `appUrl()` (`lib/site/url.ts`) so they keep the
+    base path; Next's `<Link>`/router add it themselves.
+- **Tests**: `tests/unit/site/*.test.ts`; `npm run test:pages` (`playwright.pages.config.ts`,
+  `tests/pages/smoke.spec.ts`) serves `out/` under the base path with `scripts/serve-pages.mjs` and
+  fails on any 4xx/5xx request or console error.
+- **Verify**: `npx tsc --noEmit` → `npm run test:unit` → `npm run lint` → `npx playwright test` →
+  `npm run build` → `npm run build:pages` → `npm run test:pages`.
 
 ---
 

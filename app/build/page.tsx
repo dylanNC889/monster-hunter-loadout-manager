@@ -14,13 +14,19 @@ import { useGameData } from '../../lib/data/useGameData';
 import { useActiveTitle } from '../../lib/data/title-context';
 import { getGameIndex } from '../../lib/data/registry';
 import { ARMOR_RANK_ORDER, armorRankLabel, weaponTypeLabel } from '../../lib/data/labels';
-import { describeMissing, findMissingEntities, isStaleVersion, pruneMissing } from '../../lib/data/stale';
+import {
+  describeMissing,
+  findMissingEntities,
+  isStaleVersion,
+  pruneMissing,
+} from '../../lib/data/stale';
 import { GearListbox } from '../../components/build/GearListbox';
 import { DecorationSlots } from '../../components/build/DecorationSlots';
 import { SkillsPanel } from '../../components/build/SkillsPanel';
 import { getOne, saveNew, updateOne } from '../../lib/local/store';
 import { createGoal } from '../../lib/local/goal-store';
 import { decodeBuild, encodeBuild } from '../../lib/share/encode';
+import { appUrl } from '../../lib/site/url';
 
 const EMPTY: Selection = { weapon: null, armor: {}, charm: null };
 
@@ -49,7 +55,17 @@ const ARMOR_SORTS = [
 ];
 
 // Elements first, status effects second (matches the in-game ordering).
-const ELEMENT_ORDER = ['Fire', 'Water', 'Thunder', 'Ice', 'Dragon', 'Poison', 'Paralysis', 'Sleep', 'Blast'];
+const ELEMENT_ORDER = [
+  'Fire',
+  'Water',
+  'Thunder',
+  'Ice',
+  'Dragon',
+  'Poison',
+  'Paralysis',
+  'Sleep',
+  'Blast',
+];
 
 export default function BuildPage() {
   const idx = useGameData();
@@ -124,7 +140,9 @@ export default function BuildPage() {
           `${one ? 'was' : 'were'} cleared: ${describeMissing(missing)}.`,
       );
     } else if (isStaleVersion(savedVersion, current)) {
-      setWarning(`This build was made with older game data (${savedVersion}), but all its gear still exists.`);
+      setWarning(
+        `This build was made with older game data (${savedVersion}), but all its gear still exists.`,
+      );
     }
   }
 
@@ -221,7 +239,7 @@ export default function BuildPage() {
   }
 
   async function copyLink() {
-    const url = `${window.location.origin}/build?b=${encodeBuild(idx.data.title.id, selection)}`;
+    const url = appUrl('/build', `?b=${encodeBuild(idx.data.title.id, selection)}`);
     try {
       await navigator.clipboard.writeText(url);
       setMsg('Build link copied to clipboard.');
@@ -306,7 +324,12 @@ export default function BuildPage() {
             label="Weapon"
             groupNoun="type"
             sorts={WEAPON_SORTS}
-            filters={{ skills: skillFilters.weapon, rarity: true, slots: true, elements: weaponElements }}
+            filters={{
+              skills: skillFilters.weapon,
+              rarity: true,
+              slots: true,
+              elements: weaponElements,
+            }}
             value={weaponSel?.id ?? null}
             onChange={selectWeapon}
             options={idx.data.weapons.map((w) => ({
@@ -319,7 +342,12 @@ export default function BuildPage() {
               skillIds: w.skills.map((g) => g.skillId),
               metrics: { attack: w.attack ?? 0, affinity: w.affinity ?? 0 },
               detail:
-                [w.element, w.attack ? `Atk ${w.attack}` : '', w.affinity ? `Aff ${w.affinity}%` : '', skillNames(w.skills)]
+                [
+                  w.element,
+                  w.attack ? `Atk ${w.attack}` : '',
+                  w.affinity ? `Aff ${w.affinity}%` : '',
+                  skillNames(w.skills),
+                ]
                   .filter(Boolean)
                   .join(' · ') || undefined,
               // The type moves into the category dropdown, but stays searchable.
@@ -328,7 +356,9 @@ export default function BuildPage() {
           />
           {weapon && weaponSel && (
             <>
-              {weapon.skills.length > 0 && <p className="piece-skills">{skillNames(weapon.skills)}</p>}
+              {weapon.skills.length > 0 && (
+                <p className="piece-skills">{skillNames(weapon.skills)}</p>
+              )}
               <DecorationSlots
                 owner="Weapon"
                 slots={weapon.slots}
@@ -377,7 +407,9 @@ export default function BuildPage() {
                 />
                 {piece && sel && (
                   <>
-                    {piece.skills.length > 0 && <p className="piece-skills">{skillNames(piece.skills)}</p>}
+                    {piece.skills.length > 0 && (
+                      <p className="piece-skills">{skillNames(piece.skills)}</p>
+                    )}
                     <DecorationSlots
                       owner={SLOT_LABEL[slot]}
                       slots={piece.decorationSlots}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { guideBuildSlug } from '../../lib/site/guide-slug';
 import Link from 'next/link';
 import { DEFAULT_TITLE_ID } from '../../lib/data/registry';
 import { getGuides } from '../../lib/data/guides';
@@ -22,7 +23,10 @@ const AXES: { id: CheckpointAxis; label: string }[] = [
 /** US1: browse a weapon's curated builds along a chosen checkpoint axis, gaps shown. */
 export function GuideBrowser() {
   const bundle = getGuides(DEFAULT_TITLE_ID);
-  const withBuilds = useMemo(() => (bundle ? weaponsWithBuilds(bundle) : new Set<string>()), [bundle]);
+  const withBuilds = useMemo(
+    () => (bundle ? weaponsWithBuilds(bundle) : new Set<string>()),
+    [bundle],
+  );
   const weapons = useMemo(
     () => (bundle ? bundle.weapons.filter((w) => withBuilds.has(w.id)) : []),
     [bundle, withBuilds],
@@ -40,7 +44,11 @@ export function GuideBrowser() {
       <div className="guide-controls">
         <label>
           Weapon{' '}
-          <select value={weaponId} onChange={(e) => setWeaponId(e.target.value)} aria-label="Weapon">
+          <select
+            value={weaponId}
+            onChange={(e) => setWeaponId(e.target.value)}
+            aria-label="Weapon"
+          >
             {weapons.map((w) => (
               <option key={w.id} value={w.id}>
                 {w.name}
@@ -70,7 +78,9 @@ export function GuideBrowser() {
         // weapon-specific anti-builds. Most monsters carry guidance only (FR-009).
         <ul className="guide-checkpoints">
           {counterMonsters.map((cp) => {
-            const guidance = bundle.counterGuidance.find((g) => g.targetMonster === cp.targetMonster);
+            const guidance = bundle.counterGuidance.find(
+              (g) => g.targetMonster === cp.targetMonster,
+            );
             const builds = buildsForMonster(bundle, cp.targetMonster ?? '').filter(
               (b) => b.weaponId === weaponId,
             );
@@ -92,7 +102,9 @@ export function GuideBrowser() {
         // US6: an ordered progression path — numbered steps, earliest → endgame, each
         // pointing at what comes next.
         <ol className="guide-checkpoints progression-path">
-          {groups.length === 0 && <li className="muted small">No curated builds on this axis yet.</li>}
+          {groups.length === 0 && (
+            <li className="muted small">No curated builds on this axis yet.</li>
+          )}
           {groups.map((g, i) => (
             <li key={g.checkpoint.id} className="guide-group">
               <h3>
@@ -121,7 +133,7 @@ function BuildCards({ builds }: { builds: { id: string; name: string; fidelity: 
     <ul className="build-cards">
       {builds.map((b) => (
         <li key={b.id} className="build-card">
-          <Link href={`/guides/build/${b.id}`}>{b.name}</Link>{' '}
+          <Link href={`/guides/build/${guideBuildSlug(b.id)}`}>{b.name}</Link>{' '}
           {b.fidelity === 'partial' ? <span className="badge small">set + skills</span> : null}
         </li>
       ))}

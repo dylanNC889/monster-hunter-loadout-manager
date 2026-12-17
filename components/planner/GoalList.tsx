@@ -61,7 +61,11 @@ export function GoalList() {
         {loadouts.length > 0 && (
           <label className="filter-field">
             <span className="small">New goal from a saved loadout</span>
-            <select aria-label="Create a goal from a saved loadout" onChange={fromLoadout} defaultValue="">
+            <select
+              aria-label="Create a goal from a saved loadout"
+              onChange={fromLoadout}
+              defaultValue=""
+            >
               <option value="">Choose a loadout…</option>
               {loadouts.map((l) => (
                 <option key={l.id} value={l.id}>
@@ -87,11 +91,11 @@ export function GoalList() {
           {goals.map((g) => (
             <li key={g.id}>
               <span className="skill-name">
-                <Link href={`/plan/${g.id}`}>{g.name}</Link>{' '}
+                <Link href={`/plan/goal?id=${encodeURIComponent(g.id)}`}>{g.name}</Link>{' '}
                 <span className="muted small">{new Date(g.updatedAt).toLocaleDateString()}</span>
               </span>
               <span className="loadout-actions">
-                <Link className="btn" href={`/plan/${g.id}`}>
+                <Link className="btn" href={`/plan/goal?id=${encodeURIComponent(g.id)}`}>
                   Open
                 </Link>
                 <button type="button" onClick={() => rename(g)}>

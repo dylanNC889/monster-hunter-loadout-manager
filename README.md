@@ -1,5 +1,7 @@
 # Monster Hunter Loadout Manager
 
+**Live:** https://dylannc889.github.io/Monster-Hunter-Loadout-Manager/
+
 Build, validate, save, and share Monster Hunter loadouts. Pick a weapon, armor,
 decorations, and a charm; the app aggregates skills, activates set bonuses, and
 flags invalid builds instantly. Works fully offline in the browser; add a Supabase
@@ -33,6 +35,23 @@ game data is Capcom's — see [`NOTICE`](./NOTICE).
 - **Game data** — read-only, versioned static JSON under `data/<title>/<version>/`,
   produced offline by `scripts/import-data/` and validated against `data/schema/`.
 - **Testing** — Vitest (unit + integration) and Playwright + axe-core (e2e + a11y).
+
+## Live site (GitHub Pages)
+
+Every push to `main` runs `.github/workflows/pages.yml`: type-check, unit tests and lint, then
+`npm run build:pages` builds a static copy of the app and deploys it to GitHub Pages. A failing
+check stops the deploy.
+
+Pages serves files only, so the static build leaves out the server parts (`app/api`, the auth
+callback/sign-out routes, `/share/<token>` and `middleware.ts`). Everything else works there and
+saves in the browser: the builder, My Loadouts, build links (`/build/?b=…`), the planner, guides and
+Guess the Monster. Accounts, cloud saves and server share links need the full app on a server host
+with Supabase (below).
+
+```bash
+npm run build:pages    # static site in out/ (base path /Monster-Hunter-Loadout-Manager)
+npm run test:pages     # Playwright smoke test of out/, served the way Pages serves it
+```
 
 ## Quick start
 
@@ -114,6 +133,7 @@ npm test               # all Vitest (unit + integration)
 npm run test:unit      # domain logic, data helpers, import transform, perf
 npm run test:integration   # RLS / auth / shares against a real Postgres (PGlite)
 npm run test:e2e       # Playwright + axe (needs the dev server; it starts one)
+npm run test:pages     # smoke test of the static Pages build (run npm run build:pages first)
 ```
 
 The integration tests run the **real** `supabase/migrations/` against
