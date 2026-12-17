@@ -2,8 +2,15 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { readAll, removeOne, updateOne, importLoadouts, type StoredLoadout } from '../../lib/local/store';
+import {
+  readAll,
+  removeOne,
+  updateOne,
+  importLoadouts,
+  type StoredLoadout,
+} from '../../lib/local/store';
 import { encodeBuild } from '../../lib/share/encode';
+import { appUrl } from '../../lib/site/url';
 import { getGameIndex } from '../../lib/data/registry';
 import { findMissingEntities, isStaleVersion } from '../../lib/data/stale';
 
@@ -49,7 +56,7 @@ export default function LoadoutsPage() {
   }
 
   async function copyLink(l: StoredLoadout) {
-    const url = `${window.location.origin}/build?b=${encodeBuild(l.titleId, l.selection)}`;
+    const url = appUrl('/build', `?b=${encodeBuild(l.titleId, l.selection)}`);
     try {
       await navigator.clipboard.writeText(url);
       setMsg('Build link copied to clipboard.');

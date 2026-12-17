@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { isGuideBuildParam } from '../../lib/site/guide-slug';
 import Link from 'next/link';
 import { DEFAULT_TITLE_ID, getGameIndex } from '../../lib/data/registry';
 import { getGuides } from '../../lib/data/guides';
@@ -20,7 +21,7 @@ export function BuildDetail({ buildId }: { buildId: string }) {
   const [msg, setMsg] = useState<string | null>(null);
   const bundle = getGuides(DEFAULT_TITLE_ID);
   const idx = getGameIndex(DEFAULT_TITLE_ID);
-  const build = bundle?.builds.find((b) => b.id === buildId);
+  const build = bundle?.builds.find((b) => isGuideBuildParam(b.id, buildId));
 
   if (!bundle || !build || !idx) {
     return (
@@ -46,7 +47,8 @@ export function BuildDetail({ buildId }: { buildId: string }) {
     .map((id) => bundle.checkpoints.find((c) => c.id === id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const uncertain = new Set(build.attribution.uncertainFields ?? []);
-  const flag = (field: string) => (uncertain.has(field) ? <span className="muted small"> (uncertain)</span> : null);
+  const flag = (field: string) =>
+    uncertain.has(field) ? <span className="muted small"> (uncertain)</span> : null;
 
   const w = build.weapon.refId ? idx.weapon.get(build.weapon.refId) : undefined;
   const weaponName = (ref: GearRef) => (ref.refId && idx.weapon.get(ref.refId)?.name) || ref.label;
@@ -75,7 +77,9 @@ export function BuildDetail({ buildId }: { buildId: string }) {
           </span>
         ))}{' '}
         <span className={`badge small ${build.fidelity === 'full' ? 'ok' : ''}`}>
-          {build.fidelity === 'full' ? 'full build (gear + decorations)' : 'set + skills (no per-slot decorations)'}
+          {build.fidelity === 'full'
+            ? 'full build (gear + decorations)'
+            : 'set + skills (no per-slot decorations)'}
         </span>
       </p>
 
@@ -87,7 +91,10 @@ export function BuildDetail({ buildId }: { buildId: string }) {
           Set as goal
         </button>
         {incomplete ? (
-          <span className="muted small"> · some referenced gear isn’t in the data and was left out</span>
+          <span className="muted small">
+            {' '}
+            · some referenced gear isn’t in the data and was left out
+          </span>
         ) : null}
       </div>
       {msg && (
@@ -111,12 +118,17 @@ export function BuildDetail({ buildId }: { buildId: string }) {
             </span>
           ) : null}
           {build.weapon.swappableElement ? (
-            <span className="muted small"> · element swappable ({build.weapon.swappableElement})</span>
+            <span className="muted small">
+              {' '}
+              · element swappable ({build.weapon.swappableElement})
+            </span>
           ) : null}
           {decoList(build.weapon.decorations) ? (
             <span className="muted small"> — {decoList(build.weapon.decorations)}</span>
           ) : null}
-          {build.weapon.augments ? <div className="muted small">{build.weapon.augments}</div> : null}
+          {build.weapon.augments ? (
+            <div className="muted small">{build.weapon.augments}</div>
+          ) : null}
         </li>
         {ARMOR_SLOTS.map((slot) => {
           const a = build.armor.find((x) => x.slot === slot);
@@ -129,7 +141,9 @@ export function BuildDetail({ buildId }: { buildId: string }) {
               {piece?.name ?? a.label}
               {a.unresolved ? <span className="badge small warn"> not in data</span> : null}
               {innate ? <span className="muted small"> ({innate})</span> : null}
-              {decoList(a.decorations) ? <span className="muted small"> — {decoList(a.decorations)}</span> : null}
+              {decoList(a.decorations) ? (
+                <span className="muted small"> — {decoList(a.decorations)}</span>
+              ) : null}
             </li>
           );
         })}

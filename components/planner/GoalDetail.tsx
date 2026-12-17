@@ -1,27 +1,26 @@
 'use client';
 
-import { use, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { getGoal, updateGoal } from '../../../lib/local/goal-store';
-import { saveNew } from '../../../lib/local/store';
-import { getPlannerIndex } from '../../../lib/data/planner';
-import { getGameIndex } from '../../../lib/data/registry';
-import { describeMissing, findMissingEntities } from '../../../lib/data/stale';
-import { computeRequirements } from '../../../lib/domain/planner/requirements';
-import { resolveSources } from '../../../lib/domain/planner/sources';
-import { computeGating, computeProgression } from '../../../lib/domain/planner/gating';
-import { computeProgress, setCollected } from '../../../lib/domain/planner/progress';
-import { MaterialsTable } from '../../../components/planner/MaterialsTable';
-import { GatingControls } from '../../../components/planner/GatingControls';
-import { ProgressionPath } from '../../../components/planner/ProgressionPath';
-import { Checklist } from '../../../components/planner/Checklist';
-import type { Goal, GoalProgress } from '../../../lib/domain/planner/types';
+import { getGoal, updateGoal } from '../../lib/local/goal-store';
+import { saveNew } from '../../lib/local/store';
+import { getPlannerIndex } from '../../lib/data/planner';
+import { getGameIndex } from '../../lib/data/registry';
+import { describeMissing, findMissingEntities } from '../../lib/data/stale';
+import { computeRequirements } from '../../lib/domain/planner/requirements';
+import { resolveSources } from '../../lib/domain/planner/sources';
+import { computeGating, computeProgression } from '../../lib/domain/planner/gating';
+import { computeProgress, setCollected } from '../../lib/domain/planner/progress';
+import { MaterialsTable } from './MaterialsTable';
+import { GatingControls } from './GatingControls';
+import { ProgressionPath } from './ProgressionPath';
+import { Checklist } from './Checklist';
+import type { Goal, GoalProgress } from '../../lib/domain/planner/types';
 
 /** Goal detail (US2): the materials, per piece and aggregated, needed to make the
- *  target build. Importing the planner loader here code-splits the (large) planner
- *  bundle into this route only (FR-016, SC-007). */
-export default function GoalDetailPage({ params }: { params: Promise<{ goalId: string }> }) {
-  const { goalId } = use(params);
+ *  target build. Only app/plan/goal/page.tsx imports this, so the (large) planner bundle
+ *  stays code-split into that route (FR-016, SC-007). */
+export function GoalDetail({ goalId }: { goalId: string }) {
   const [goal, setGoal] = useState<Goal | null | undefined>(undefined);
   const [msg, setMsg] = useState<string | null>(null);
 
