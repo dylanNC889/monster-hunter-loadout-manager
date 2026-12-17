@@ -98,6 +98,27 @@ test('three letters and Enter ask the top suggestion (SC-003)', async ({ page })
   await expect(asked(page).first()).toContainText(/fire/i);
 });
 
+test('wacky size questions: "car" finds car comparisons; answers use the real size', async ({
+  page,
+}) => {
+  await seed(page, RATHALOS.id); // Rathalos: 1704.22 cm, so 17.0 m
+  await page.goto('/guess');
+  await askBox(page).fill('car');
+  const options = page.getByRole('listbox', { name: 'Ask a yes/no question' }).getByRole('option');
+  await expect(options).toHaveCount(4);
+  await expect(options.first()).toHaveText('Is it longer than 3 smart cars end to end? (8.1 m)');
+  await askBox(page).press('Enter');
+  await expect(asked(page).first().locator('.badge')).toHaveText('Yes');
+
+  await askBox(page).fill('tesla');
+  await askBox(page).press('Enter');
+  await expect(asked(page).first()).toContainText('4 Tesla Model 3s');
+  await expect(asked(page).first().locator('.badge')).toHaveText('No'); // 17.0 m < 18.9 m
+
+  await page.getByRole('button', { name: 'Give up' }).click();
+  await expect(page.locator('.guess-facts')).toContainText('17.0 m (average)');
+});
+
 test('a wrong guess is a no; the right guess wins; new game resets (US2)', async ({ page }) => {
   await seed(page, RATHALOS.id);
   await page.goto('/guess');

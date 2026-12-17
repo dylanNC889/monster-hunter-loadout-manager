@@ -21,6 +21,7 @@ function monster(id: string, name: string): MonsterFacts {
     tremor: 'none',
     traps: { pitfall: true, shock: true },
     variantOf: null,
+    sizeCm: 1000,
   };
 }
 
@@ -33,6 +34,17 @@ const ids = (query: string, limit?: number) =>
   searchQuestions(questions, query, limit).map((q) => q.id);
 
 const FIRE = ['weak:fire', 'best:fire', 'resist:fire', 'inflicts:fireblight'];
+const SIZE = [
+  'size:smart-cars',
+  'size:corollas',
+  'size:t-rex',
+  'size:minis',
+  'size:teslas',
+  'size:cricket-pitch',
+  'size:nba-court',
+  'size:boeing-737',
+  'size:olympic-pool',
+];
 
 describe('STARTER_IDS', () => {
   it('is the plan.md starter set, in order', () => {
@@ -48,6 +60,7 @@ describe('STARTER_IDS', () => {
       'weak:dragon',
       'roar:any',
       'variant:is',
+      'size:t-rex',
     ]);
   });
 });
@@ -187,6 +200,93 @@ describe('searchQuestions — ranking', () => {
   });
 });
 
+describe('searchQuestions — the wacky questions (sizes, name trivia)', () => {
+  it('"car" finds the four car comparisons in catalogue order, so "car" + Enter asks smart cars', () => {
+    // Only size questions have "car", so moving size to the end of the category order changes
+    // nothing here.
+    expect(ids('car')).toEqual(['size:smart-cars', 'size:corollas', 'size:minis', 'size:teslas']);
+    expect(ids('cars')).toEqual(ids('car'));
+  });
+
+  it('"dino", "trex", "sue", "rex" and "tyrannosaurus" find the T. rex question', () => {
+    for (const query of [
+      'dino',
+      'dinosaur',
+      'trex',
+      'sue',
+      'rex',
+      't rex',
+      'T. rex',
+      'tyrannosaurus',
+    ])
+      expect(ids(query), query).toEqual(['size:t-rex']);
+  });
+
+  it('"fun" and "wacky" find both name-trivia questions, then all nine size questions', () => {
+    // All 11 match exactly (keyword); name ranks before size, the last category.
+    const wacky = ['name:punctuation', 'name:double-letter', ...SIZE];
+    expect(ids('fun')).toEqual(wacky);
+    expect(ids('wacky')).toEqual(wacky);
+    // All 11 fit in the 12 the question picker shows.
+    expect(ids('fun', 12)).toEqual(wacky);
+  });
+
+  it('"size", "long" and "compare" find exactly the nine size questions', () => {
+    for (const query of ['size', 'long', 'longer', 'length', 'compare', 'metres', 'meters'])
+      expect(ids(query), query).toEqual(SIZE);
+  });
+
+  it('finds each comparison by its own words', () => {
+    expect(ids('toyota')).toEqual(['size:corollas']);
+    expect(ids('mini')).toEqual(['size:minis']);
+    expect(ids('tesla')).toEqual(['size:teslas']);
+    expect(ids('sport')).toEqual(['size:cricket-pitch', 'size:nba-court']);
+    expect(ids('basketball')).toEqual(['size:nba-court']);
+    expect(ids('plane')).toEqual(['size:boeing-737']);
+    expect(ids('737')).toEqual(['size:boeing-737']);
+    expect(ids('pool')).toEqual(['size:olympic-pool']);
+    expect(ids('hyphen')).toEqual(['name:punctuation']);
+    expect(ids('apostrophe')).toEqual(['name:punctuation']);
+    expect(ids('double')).toEqual(['name:double-letter']);
+  });
+
+  it('"big": the big-roar question, the nine sizes, then the "biggest" weakness questions', () => {
+    // roar:large says "a big roar" and the sizes have the keyword "big": both exact, and roar
+    // ranks before size. best:* only prefix-match "big" (their text says "biggest"), and any
+    // exact match outranks a prefix match whatever the category, so they come last.
+    expect(ids('big')).toEqual([
+      'roar:large',
+      ...SIZE,
+      'best:fire',
+      'best:water',
+      'best:thunder',
+      'best:ice',
+      'best:dragon',
+    ]);
+    expect(ids('bigger')).toEqual(SIZE);
+    expect(ids('big car')).toEqual(ids('car'));
+  });
+
+  it('"t" + Enter asks "Does its name start with T?", not the T. rex question', () => {
+    // Both match "t" exactly ("Sue the T. rex" → sue, the, t, rex). Size is the last category,
+    // so the letter question wins the tie.
+    expect(ids('t')[0]).toBe('letter:t');
+    expect(ids('t').slice(0, 2)).toEqual(['letter:t', 'size:t-rex']);
+    expect(ids('r')[0]).toBe('letter:r');
+  });
+
+  it('the new words do not leak into the old searches', () => {
+    expect(ids('fir')).toEqual(FIRE); // no "first" anywhere
+    expect(ids('pit')[0]).toBe('trap:pitfall'); // "pitch" is a prefix match too, but later
+    expect(ids('pit')).toEqual(['trap:pitfall', 'size:cricket-pitch']);
+    expect(ids('name').slice(0, 3)).toEqual([
+      'name:words',
+      'name:punctuation',
+      'name:double-letter',
+    ]);
+  });
+});
+
 describe('SC-003: common categories in three keystrokes + Enter', () => {
   it.each([
     ['fir', 'weak:fire'],
@@ -205,6 +305,12 @@ describe('SC-003: common categories in three keystrokes + Enter', () => {
     ['pit', 'trap:pitfall'],
     ['sho', 'trap:shock'],
     ['var', 'variant:is'],
+    ['car', 'size:smart-cars'],
+    ['din', 'size:t-rex'],
+    ['siz', 'size:smart-cars'],
+    ['dou', 'name:double-letter'],
+    ['hyp', 'name:punctuation'],
+    ['apo', 'name:punctuation'],
   ])('"%s" → %s first', (query, expected) => {
     expect(ids(query)[0]).toBe(expected);
   });

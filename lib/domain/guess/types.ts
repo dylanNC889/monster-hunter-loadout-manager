@@ -73,8 +73,9 @@ export type Strength = 'none' | 'small' | 'large' | 'extreme';
 export type Stars = 0 | 1 | 2 | 3;
 
 /** Everything the game can answer about one large monster. All of it is sourced
- *  from MHWorldData (pinned commit) except `variantOf`, which is derived from names, and
- *  any fields filled from the provenance-stamped monsters supplement. Attributes the source
+ *  from MHWorldData (pinned commit) except `variantOf`, which is derived from names,
+ *  `sizeCm`, which comes from the SmartHunter overlay's game data (see `provenance.sizeSource`),
+ *  and any fields filled from the provenance-stamped monsters supplement. Attributes the source
  *  covers only partly (habitats, breakable/severable parts) are deliberately absent. */
 export interface MonsterFacts {
   /** Same id scheme as planner.json monsters: `mhw-monster-<MHWorldData id>`. */
@@ -95,6 +96,9 @@ export interface MonsterFacts {
   /** Id of the monster it is a subspecies/variant of, when another monster's full name
    *  ends this one's name on a word boundary (e.g. Pink Rathian → Rathian). */
   variantOf: string | null;
+  /** The game's base size in cm: the size of an average one (scale 1.0), the figure crown
+   *  sizes are measured from. E.g. Rathalos 1704.22, Zorah Magdaros 25764.59. */
+  sizeCm: number;
 }
 
 export interface MonstersBundle {
@@ -106,6 +110,14 @@ export interface MonstersBundle {
     license: string;
     /** E.g. which monsters were left out of the roster, and why. */
     notes?: string[];
+    /** Where `sizeCm` comes from (a second source, pinned like the first). */
+    sizeSource: {
+      source: string;
+      sourceVersion: string;
+      license: string;
+      /** The licence's copyright line, kept because MIT asks for it. */
+      copyright: string;
+    };
   };
   monsters: MonsterFacts[];
 }
@@ -113,7 +125,16 @@ export interface MonstersBundle {
 // --- Questions -----------------------------------------------------------------
 
 export type QuestionCategory =
-  'type' | 'expansion' | 'weakness' | 'status' | 'inflicts' | 'roar' | 'traps' | 'variant' | 'name';
+  | 'type'
+  | 'expansion'
+  | 'weakness'
+  | 'status'
+  | 'inflicts'
+  | 'roar'
+  | 'traps'
+  | 'size'
+  | 'variant'
+  | 'name';
 
 /** A yes/no question the player can ask. `answer` must be pure and total. */
 export interface Question {

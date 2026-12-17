@@ -67,6 +67,7 @@ Derived from MHWorldData `source_data/monsters/` at commit `be7362213d7d1e30b794
 | `roar` / `wind` / `tremor` | same row; empty → `none`, otherwise the cell (`small`, `large`, `extreme`). |
 | `traps` | `pitfall_trap` / `shock_trap` == `TRUE`. |
 | `variantOf` | the id of the longest OTHER roster name `N` such that `name` ends with `" " + N` (21 variants in the 68, e.g. Pink Rathian → Rathian, Ancient Leshen → Leshen); else `null`. |
+| `sizeCm` | base size from SmartHunter (see below), matched by name. |
 
 Furious Rajang, Raging Brachydios and Safi'jiiva have no `monster_ailments.csv` row. Their
 `inflicts`/`roar`/`wind`/`tremor` would come from `monsters-supplement.json` (each entry with
@@ -76,6 +77,23 @@ fields), so all three are excluded; `monsters-supplement.json` lists them under 
 sources checked, and `provenance.notes` says so. To add one back: a cited entry under `monsters`,
 removed from `excluded`. Integrity check: unique ids, every `variantOf` resolves, every roster
 monster has a weakness row and ailment data (source or supplement).
+
+### Sizes (added 2026-12-18)
+
+MHWorldData has no measurements. `sizeCm` is each monster's **base size** (the game's size for an
+average one, scale 1.0, which crowns are measured from) from the SmartHunter overlay, MIT-licensed:
+`dragonyue0417/SmartHunter` at commit `e8f5003cb9a310b2dec3bc90f1b9073be50fa223`, file
+`SmartHunter/Game/Config/MonsterDataConfig.cs` (each entry: game id `emNNN_NN`, `LOC_MONSTER_<NAME>`,
+then a `<float>f` base size; the overlay computes size = base × the live scale). That fork is the
+only one with Alatreon, Frostfang Barioth and Fatalis (added with their 2020 patches). Copied as a
+fixture to `tests/fixtures/mh-world/monsters/smarthunter/` (with its `LICENSE.txt`, "Copyright (c)
+2020 r00telement"). Name matching: strip `LOC_MONSTER_`, compare letters only, case-insensitive,
+plus three explicit aliases: `ANJANATH_FULGUR` → Fulgur Anjanath, `PUKEI_PUKEI_CORAL` → Coral
+Pukei-Pukei, `PAOLUMU_NIGHTSHADE` → Nightshade Paolumu. Every roster monster must get exactly one
+size. Checked against two other copies: `gabrielefilipp/SmartHunter` (65 of the 68, identical)
+and the original `r00telement/SmartHunter` (36 base-game monsters, identical except Ancient Leshen,
+549.70 there, a copy of Leshen's; 633.81 in both later copies, used here). No size question's
+cut-off falls between 5.4 and 6.5 m, so Ancient Leshen answers the same either way.
 
 ## Question catalogue (`buildQuestions`)
 
@@ -97,12 +115,41 @@ Order below is the category order used for ranking. Ids are stable (used in save
 | traps | `trap:pitfall` / `trap:shock` | "Can it be caught in a pitfall trap?" / "Does a shock trap work on it?" | flag |
 | variant | `variant:is` / `variant:has` | "Is it a variant or subspecies of another monster?" / "Does it have a variant or subspecies?" | `variantOf != null` / some monster's `variantOf == id` |
 | name | `name:words` / `letter:<a-z>` | "Is its name more than one word?" / "Does its name start with R?" (only letters some roster name starts with) | name contains a space / first letter |
+| name | `name:punctuation` | "Does its name have a hyphen or an apostrophe?" | name contains `-` or `'` (also `’`) |
+| name | `name:double-letter` | "Does its name have a double letter, like the rr in Barroth?" | the same letter twice in a row, case-insensitive (spaces break a pair) |
+| size | `size:<ref>` (9, below) | "Is it longer than 2 Toyota Corollas end to end? (9.3 m)" … | `sizeCm / 100 > metres` |
+
+Size is the **last** category: "Sue the T. rex" contains the word "t", so with size ranked before
+name, typing "t" would ask about the T. rex instead of "Does its name start with T?".
+
+**Size questions** ("wacky" comparisons, in this order). Text ends with the cut-off to one decimal;
+the answer uses the exact metres. Every cut-off is at least 0.2 m from every monster's size (tested),
+so rounding in the data can't flip an answer. Yes-counts are out of the 68.
+
+| Id | Text | Metres | Reference | Yes |
+|---|---|---|---|---|
+| `size:smart-cars` | "Is it longer than 3 smart cars end to end? (8.1 m)" | 8.085 | smart fortwo (2014 on) 2.695 m | 65 |
+| `size:corollas` | "Is it longer than 2 Toyota Corollas end to end? (9.3 m)" | 9.26 | Corolla sedan 4.63 m | 62 |
+| `size:t-rex` | "Is it longer than Sue the T. rex? (12.3 m)" | 12.3 | Field Museum: 40.5 ft | 55 |
+| `size:minis` | "Is it longer than 4 MINI Coopers end to end? (15.5 m)" | 15.504 | MINI Cooper 3-door 3.876 m | 47 |
+| `size:teslas` | "Is it longer than 4 Tesla Model 3s end to end? (18.9 m)" | 18.88 | Model 3 4.72 m (Tesla) | 27 |
+| `size:cricket-pitch` | "Is it longer than a cricket pitch? (20.1 m)" | 20.12 | 22 yards | 21 |
+| `size:nba-court` | "Is it longer than an NBA basketball court? (28.7 m)" | 28.65 | 94 ft | 6 |
+| `size:boeing-737` | "Is it longer than a Boeing 737-800 jet? (39.5 m)" | 39.5 | Boeing: 39.5 m | 4 |
+| `size:olympic-pool` | "Is it longer than an Olympic swimming pool? (50 m)" | 50 | 50 m | 1 |
 
 Keywords widen the search, e.g. weakness: `element, elemental, weakness, weak, stars` plus
 synonyms (fire: flame, burn; water: aqua; thunder: lightning, electric; ice: cold, frost); inflicts:
 `ailment, blight, status, inflict, cause`; roar: `earplugs, scream`; traps: `trap, capture, pitfall, shock`; type: `type, class, species,
 ecology`; expansion: `expansion, dlc, base, master rank, mr`; variant: `subspecies, variant,
-deviant, species`; name: `name, letter, starts, begins, first`.
+deviant, species`; name: `name, letter, starts, begins` (not `first`: "fir" must find only fire
+questions). Size (all nine): `size, big, bigger, long, longer, length, compare, metres, meters, fun,
+wacky`, plus: smart cars `car, cars, smart, fortwo`; Corollas `car, cars, toyota, corolla`; T. rex
+`dinosaur, dino, trex, rex, tyrannosaurus, sue`; MINIs `car, cars, mini, cooper`; Teslas `car,
+cars, tesla, model`; cricket `cricket, pitch, sport`; NBA `basketball, court, nba, sport`; Boeing
+`plane, jet, aeroplane, airplane, aircraft, boeing, 737`; pool `swimming, pool, olympic`.
+`name:punctuation`: `hyphen, dash, apostrophe, punctuation, fun, wacky`; `name:double-letter`:
+`double, letters, spelling, fun, wacky`.
 
 ## Search (`searchQuestions`)
 
@@ -110,7 +157,8 @@ Lower-case and split query and question text + keywords on anything that isn't a
 A question matches when **every** query token is a prefix of some question token. Rank: more query
 tokens matching a token **exactly** first, then category order, then catalogue order. Empty query →
 `STARTER_IDS`: `type:elder-dragon`, `type:flying-wyvern`, `type:brute-wyvern`, `expansion:iceborne`,
-`weak:fire`, `weak:water`, `weak:thunder`, `weak:ice`, `weak:dragon`, `roar:any`, `variant:is`.
+`weak:fire`, `weak:water`, `weak:thunder`, `weak:ice`, `weak:dragon`, `roar:any`, `variant:is`,
+`size:t-rex` (so players discover the size questions).
 
 ## Game (`game.ts`)
 

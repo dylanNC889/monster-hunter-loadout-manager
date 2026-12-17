@@ -21,6 +21,7 @@ function monster(id: string, name: string, over: Partial<MonsterFacts> = {}): Mo
     tremor: 'none',
     traps: { pitfall: true, shock: true },
     variantOf: null,
+    sizeCm: 1000,
     ...over,
   };
 }

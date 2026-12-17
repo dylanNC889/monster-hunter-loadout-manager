@@ -19,7 +19,7 @@
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source", "sourceVersion", "importedAt", "license"],
+      "required": ["source", "sourceVersion", "importedAt", "license", "sizeSource"],
       "properties": {
         "source": { "type": "string", "minLength": 1 },
         "sourceVersion": { "type": "string", "minLength": 1 },
@@ -29,6 +29,18 @@
           "description": "How the data was derived: ignored columns/forms, supplement entries with their sources, and monsters left out of the roster with the reason.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
+        },
+        "sizeSource": {
+          "description": "Where monsters[].sizeCm comes from: a second pinned source (file URL, commit, licence and the licence's copyright line).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "sourceVersion", "license", "copyright"],
+          "properties": {
+            "source": { "type": "string", "minLength": 1 },
+            "sourceVersion": { "type": "string", "minLength": 1 },
+            "license": { "type": "string", "minLength": 1 },
+            "copyright": { "type": "string", "minLength": 1 }
+          }
         }
       }
     },
@@ -57,7 +69,8 @@
         "wind",
         "tremor",
         "traps",
-        "variantOf"
+        "variantOf",
+        "sizeCm"
       ],
       "properties": {
         "id": { "$ref": "#/definitions/monsterId" },
@@ -135,6 +148,11 @@
         },
         "variantOf": {
           "oneOf": [{ "$ref": "#/definitions/monsterId" }, { "type": "null" }]
+        },
+        "sizeCm": {
+          "description": "The game's base size in cm (scale 1.0, what crowns are measured from), from provenance.sizeSource.",
+          "type": "number",
+          "exclusiveMinimum": 0
         }
       }
     }

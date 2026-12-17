@@ -1,7 +1,7 @@
 // The question catalogue for Guess the Monster (Feature 004, FR-003/FR-004), exactly as
-// specs/004-guess-the-monster/plan.md "Question catalogue". Pure: each answer is a
-// function of one monster's facts, plus — for `variant:has` and the letter questions —
-// the roster the catalogue was built from. Ids are stable: saved games store them.
+// specs/004-guess-the-monster/plan.md "Question catalogue" and "Size questions". Pure: each
+// answer is a function of one monster's facts, plus — for `variant:has` and the letter
+// questions — the roster the catalogue was built from. Ids are stable: saved games store them.
 
 import {
   AILMENTS,
@@ -29,6 +29,9 @@ export const QUESTION_CATEGORIES: readonly QuestionCategory[] = [
   'traps',
   'variant',
   'name',
+  // Last, so a tie goes to the others: "t" matches "Sue the T. rex" exactly, but "t" + Enter
+  // should ask "Does its name start with T?".
+  'size',
 ];
 
 /** Search words shared by every question in a category ('roar' is per question). */
@@ -40,6 +43,19 @@ const CATEGORY_KEYWORDS: Record<QuestionCategory, readonly string[]> = {
   inflicts: ['ailment', 'blight', 'status', 'inflict', 'cause'],
   roar: [],
   traps: ['trap', 'capture'],
+  size: [
+    'size',
+    'big',
+    'bigger',
+    'long',
+    'longer',
+    'length',
+    'compare',
+    'metres',
+    'meters',
+    'fun',
+    'wacky',
+  ],
   variant: ['subspecies', 'variant', 'deviant', 'species'],
   // Not "first": "fir" would then match every name question.
   name: ['name', 'letter', 'starts', 'begins'],
@@ -99,6 +115,85 @@ const INFLICTS_EXTRA: Partial<Record<Ailment, readonly string[]>> = {
 };
 
 const ROAR_WORDS = ['earplugs', 'scream'];
+
+/** A "wacky" size comparison: question `size:<id>` asks whether the monster's base size is
+ *  strictly longer than `metres`. */
+export interface SizeReference {
+  id: string;
+  /** As shown; ends with the cut-off to one decimal. */
+  text: string;
+  /** The exact cut-off the answer uses. */
+  metres: number;
+  /** Search words for this comparison, on top of the size category's. */
+  keywords: readonly string[];
+}
+
+/** plan.md "Size questions", in order (shortest first). Every cut-off is at least 0.2 m from
+ *  every monster's size (bundle.test.ts), so rounding in the data can't flip an answer. */
+export const SIZE_REFERENCES: readonly SizeReference[] = [
+  {
+    // smart fortwo (2014 on): 2.695 m.
+    id: 'smart-cars',
+    text: 'Is it longer than 3 smart cars end to end? (8.1 m)',
+    metres: 8.085,
+    keywords: ['car', 'cars', 'smart', 'fortwo'],
+  },
+  {
+    // Corolla sedan: 4.63 m.
+    id: 'corollas',
+    text: 'Is it longer than 2 Toyota Corollas end to end? (9.3 m)',
+    metres: 9.26,
+    keywords: ['car', 'cars', 'toyota', 'corolla'],
+  },
+  {
+    // Field Museum: 40.5 ft.
+    id: 't-rex',
+    text: 'Is it longer than Sue the T. rex? (12.3 m)',
+    metres: 12.3,
+    keywords: ['dinosaur', 'dino', 'trex', 'rex', 'tyrannosaurus', 'sue'],
+  },
+  {
+    // MINI Cooper 3-door: 3.876 m.
+    id: 'minis',
+    text: 'Is it longer than 4 MINI Coopers end to end? (15.5 m)',
+    metres: 15.504,
+    keywords: ['car', 'cars', 'mini', 'cooper'],
+  },
+  {
+    // Tesla Model 3: 4.72 m.
+    id: 'teslas',
+    text: 'Is it longer than 4 Tesla Model 3s end to end? (18.9 m)',
+    metres: 18.88,
+    keywords: ['car', 'cars', 'tesla', 'model'],
+  },
+  {
+    // 22 yards.
+    id: 'cricket-pitch',
+    text: 'Is it longer than a cricket pitch? (20.1 m)',
+    metres: 20.12,
+    keywords: ['cricket', 'pitch', 'sport'],
+  },
+  {
+    // 94 ft.
+    id: 'nba-court',
+    text: 'Is it longer than an NBA basketball court? (28.7 m)',
+    metres: 28.65,
+    keywords: ['basketball', 'court', 'nba', 'sport'],
+  },
+  {
+    // Boeing: 39.5 m.
+    id: 'boeing-737',
+    text: 'Is it longer than a Boeing 737-800 jet? (39.5 m)',
+    metres: 39.5,
+    keywords: ['plane', 'jet', 'aeroplane', 'airplane', 'aircraft', 'boeing', '737'],
+  },
+  {
+    id: 'olympic-pool',
+    text: 'Is it longer than an Olympic swimming pool? (50 m)',
+    metres: 50,
+    keywords: ['swimming', 'pool', 'olympic'],
+  },
+];
 
 function question(
   id: string,
@@ -246,6 +341,21 @@ export function buildQuestions(monsters: readonly MonsterFacts[]): Question[] {
     question('name:words', 'name', 'Is its name more than one word?', (m) =>
       m.name.trim().includes(' '),
     ),
+    question(
+      'name:punctuation',
+      'name',
+      'Does its name have a hyphen or an apostrophe?',
+      (m) => /[-'\u2019]/.test(m.name),
+      ['hyphen', 'dash', 'apostrophe', 'punctuation', 'fun', 'wacky'],
+    ),
+    // The same letter twice in a row; anything between them (a space, a hyphen) breaks the pair.
+    question(
+      'name:double-letter',
+      'name',
+      'Does its name have a double letter, like the rr in Barroth?',
+      (m) => /(\p{L})\1/u.test(m.name.toLowerCase()),
+      ['double', 'letters', 'spelling', 'fun', 'wacky'],
+    ),
   );
   const letters = [...new Set(monsters.map((m) => firstLetter(m.name)))]
     .filter((l) => /^[a-z]$/.test(l))
@@ -257,6 +367,18 @@ export function buildQuestions(monsters: readonly MonsterFacts[]): Question[] {
         'name',
         `Does its name start with ${l.toUpperCase()}?`,
         (m) => firstLetter(m.name) === l,
+      ),
+    );
+  }
+
+  for (const ref of SIZE_REFERENCES) {
+    out.push(
+      question(
+        `size:${ref.id}`,
+        'size',
+        ref.text,
+        (m) => m.sizeCm / 100 > ref.metres,
+        ref.keywords,
       ),
     );
   }

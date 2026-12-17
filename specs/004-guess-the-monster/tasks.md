@@ -43,3 +43,12 @@ e2e test.
 ## Phase 5: Polish
 
 - [x] T020 README section, CLAUDE.md agent context (active plan → 004), verify chain: `npm run import:monsters` → `npx tsc --noEmit` → `npm run test:unit` → `npm run lint` → `npx playwright test tests/e2e/guess.spec.ts` → `npm run build` (SC-004 chunk check)
+
+## Phase 6: Wacky questions (added 2026-12-18)
+
+- [x] T021 [P] Size source: pinned SmartHunter `MonsterDataConfig.cs` + `LICENSE.txt` as fixtures `tests/fixtures/mh-world/monsters/smarthunter/`; types `sizeCm` + `provenance.sizeSource`; plan.md "Sizes" section
+- [x] T022 Import tests then import: parse base sizes (strict, name aliases), schema, integrity, regenerate `monsters.json` [FR-004, SC-001]
+- [x] T023 [P] Question tests then questions: nine `size:*` comparisons, `name:punctuation`, `name:double-letter`, keywords, `size:t-rex` starter [FR-003, FR-005]
+- [x] T024 Bundle tests: known sizes, every cut-off ≥ 0.2 m from every size, Yes-counts per plan, Ancient Leshen either value, SC-002 [SC-001, SC-002]
+- [x] T025 UI: size in the reveal panel, size credit in the note, intro mentions "car"/"wacky"; e2e size test
+- [x] T026 Docs (spec, README, CLAUDE.md) and the full verify chain

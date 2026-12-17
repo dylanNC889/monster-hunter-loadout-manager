@@ -21,6 +21,14 @@ monster, and the game will answer with a yes or no."
 - Q: Where does it run? → A: Deployed from GitHub (Vercel); delivered on a feature branch for a
   preview, merged by the owner.
 
+### Session 2026-12-18
+
+- Q: Can there be fun questions too? → A: **Yes: "wacky" size comparisons** with everyday things
+  (cars end to end, Sue the T. rex, a cricket pitch, an NBA court, a Boeing 737, an Olympic pool),
+  plus name trivia (hyphen or apostrophe, double letter). Sizes are the game's own base sizes
+  (SmartHunter overlay data, MIT, pinned), so the answers are as exact as the rest; each comparison
+  states its length in metres, and no cut-off sits within 0.2 m of any monster's size.
+
 ## Dependencies
 
 - **Feature 001 (Loadout Manager)**: the app shell, header navigation and active-title selector.
@@ -121,8 +129,10 @@ A game in progress survives a page reload or coming back later in the same brows
   roster.
 - **FR-003**: The system MUST provide yes/no questions covering: monster type; base game vs
   Iceborne; elemental weakness (2★ or more), resistance (0★) and biggest weakness per element;
-  status weakness (2★ or more); each ailment it can inflict; roaring; pitfall and shock traps; being a variant of another monster, or having one; and its name (first letter,
-  more than one word).
+  status weakness (2★ or more); each ailment it can inflict; roaring; pitfall and shock traps;
+  size compared with everyday things (nine comparisons, see plan.md); being a variant of another
+  monster, or having one; and its name (first letter, more than one word, a hyphen or apostrophe, a
+  double letter).
 - **FR-004**: Every answer MUST be computed from the bundled data for the secret monster; the system
   MUST NOT ask about attributes the data does not cover.
 - **FR-005**: Typing in the question box MUST suggest matching questions (all typed words must match
@@ -146,7 +156,8 @@ A game in progress survives a page reload or coming back later in the same brows
 ### Key Entities
 
 - **Monster Facts**: per large monster: id, name, type, expansion, element and status weakness
-  stars, ailments inflicted, roar/wind/tremor strength, trap susceptibility, variant-of. Read-only, per title, versioned.
+  stars, ailments inflicted, roar/wind/tremor strength, trap susceptibility, variant-of, base size
+  (cm). Read-only, per title, versioned.
 - **Question**: id, category, display text, search keywords, and a pure answer function over
   Monster Facts.
 - **Game State**: title, secret monster, asked questions with answers, guesses, status

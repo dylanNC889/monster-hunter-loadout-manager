@@ -47,6 +47,14 @@ Feature 004 is built (every task in its `tasks.md` is ticked). No spec-kit step 
   back, add a cited entry under `monsters` and remove it from `excluded`. Weaknesses use the
   `normal` form row; `variantOf` is derived (another roster name ends this one on a word boundary).
   The full upstream CSVs are committed as a test fixture (sha256-checked).
+- **Sizes** (`sizeCm`, added 2026-12-18): the game's base size from the SmartHunter overlay,
+  `dragonyue0417/SmartHunter@e8f5003` `MonsterDataConfig.cs` (MIT; the only fork with Alatreon,
+  Frostfang Barioth and Fatalis). Fixture + licence in `tests/fixtures/mh-world/monsters/smarthunter/`.
+  Ancient Leshen is 633.81 there (549.70 in the original repo, a copy of Leshen's); no size cut-off
+  falls between 5.4 and 6.5 m, so either value answers the same. The nine size questions ("wacky"
+  comparisons: cars end to end, Sue the T. rex, cricket pitch, NBA court, Boeing 737-800, Olympic
+  pool) are in plan.md with their sources; a test keeps every cut-off ≥ 0.2 m from every monster's
+  size, so re-check any new comparison against that.
 - **Never guess data**: no habitat questions (Iceborne habitats are missing upstream) and no
   tail/wing/horn questions (`monster_breaks.csv` has no rows for 35 of 71 monsters), and no
   wind/tremor questions (empty for 26-27 of 32 Iceborne monsters upstream, though kept in the

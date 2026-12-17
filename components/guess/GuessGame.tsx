@@ -75,10 +75,25 @@ export function GuessGame() {
       </p>
     );
   }
-  return <Game key={titleId} titleId={titleId} monsters={bundle.monsters} />;
+  return (
+    <Game
+      key={titleId}
+      titleId={titleId}
+      monsters={bundle.monsters}
+      copyrightLine={bundle.provenance.sizeSource.copyright}
+    />
+  );
 }
 
-function Game({ titleId, monsters }: { titleId: string; monsters: MonsterFacts[] }) {
+function Game({
+  titleId,
+  monsters,
+  copyrightLine,
+}: {
+  titleId: string;
+  monsters: MonsterFacts[];
+  copyrightLine: string;
+}) {
   const questions = useMemo(() => buildQuestions(monsters), [monsters]);
   const byId = useMemo(() => questionsById(questions), [questions]);
   const monsterById = useMemo(() => new Map(monsters.map((m) => [m.id, m])), [monsters]);
@@ -284,10 +299,17 @@ function Game({ titleId, monsters }: { titleId: string; monsters: MonsterFacts[]
         Iceborne large monsters; Furious Rajang, Raging Brachydios and Safi&apos;jiiva are left out
         because the data has no ailments for them). Weaknesses are for each monster&apos;s normal
         form. There are no questions about habitats, breakable parts, wind pressure or tremors
-        because the data doesn&apos;t cover every monster.
+        because the data doesn&apos;t cover every monster. Sizes are the game&apos;s size for an
+        average one (the figure crowns are measured from), taken from the SmartHunter overlay&apos;s
+        game data (MIT licence, {copyrightLine}).
       </p>
     </div>
   );
+}
+
+/** 1704.22 cm → "17.0 m"; Zorah Magdaros's 25764.59 → "257.6 m". */
+function formatSize(cm: number): string {
+  return `${(cm / 100).toFixed(1)} m`;
 }
 
 function MonsterSummary({ monster, variantName }: { monster: MonsterFacts; variantName?: string }) {
@@ -309,6 +331,8 @@ function MonsterSummary({ monster, variantName }: { monster: MonsterFacts; varia
           ? monster.inflicts.map((a) => AILMENT_LABEL[a]).join(', ')
           : 'nothing'}
       </dd>
+      <dt>Size</dt>
+      <dd>{formatSize(monster.sizeCm)} (average)</dd>
     </dl>
   );
 }

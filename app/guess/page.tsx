@@ -14,7 +14,8 @@ export default function GuessPage() {
       <p className="muted small">
         A large monster has been picked in secret. Ask yes/no questions to narrow it down, then
         guess its name. Type a word to find questions, for example &ldquo;fire&rdquo;,
-        &ldquo;elder&rdquo; or &ldquo;trap&rdquo;.
+        &ldquo;elder&rdquo; or &ldquo;trap&rdquo;, or try &ldquo;car&rdquo; or &ldquo;wacky&rdquo;
+        to compare its size with everyday things.
       </p>
       <GuessGame />
     </section>

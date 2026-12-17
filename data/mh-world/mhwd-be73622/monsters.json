@@ -7,16 +7,23 @@
   "provenance": {
     "source": "https://github.com/gatheringhallstudios/MHWorldData",
     "sourceVersion": "be7362213d7d1e30b794e3b58d3f87712035658d",
-    "importedAt": "2026-12-17T12:56:30.972Z",
+    "importedAt": "2026-12-17T13:24:54.494Z",
     "license": "MHWorldData build code: MIT. Game data: © Capcom, not covered by that license; bundled for a non-commercial personal tool. See NOTICE.",
     "notes": [
       "Element and status weaknesses use each monster's form=normal row of monster_weaknesses.csv; alternate-form rows are ignored.",
       "monster_ailments.csv's `regional` column is not imported (its meaning is undocumented upstream).",
       "variantOf is derived from names, not from the source: the longest other roster name that ends this monster's name after a space.",
+      "sizeCm is the game's base size (scale 1.0) from SmartHunter's MonsterDataConfig.cs (see sizeSource), matched on the LOC_MONSTER_ name by letters only, case-insensitive, with the aliases ANJANATH_FULGUR → Fulgur Anjanath, PUKEI_PUKEI_CORAL → Coral Pukei-Pukei, PAOLUMU_NIGHTSHADE → Nightshade Paolumu.",
       "Excluded from the roster: Safi'jiiva (mhw-monster-140). No monster_ailments.csv row upstream. mhw-db.com lists its inflicted ailments, but no source that permits automated access gives its roar, wind pressure or tremor, which every roster monster needs (see monsters-supplement.json).",
       "Excluded from the roster: Furious Rajang (mhw-monster-142). No monster_ailments.csv row upstream, and no source that permits automated access gives its inflicted ailments, roar, wind pressure or tremor (see monsters-supplement.json).",
       "Excluded from the roster: Raging Brachydios (mhw-monster-143). No monster_ailments.csv row upstream, and no source that permits automated access gives its inflicted ailments, roar, wind pressure or tremor (see monsters-supplement.json)."
-    ]
+    ],
+    "sizeSource": {
+      "source": "https://github.com/dragonyue0417/SmartHunter/blob/e8f5003cb9a310b2dec3bc90f1b9073be50fa223/SmartHunter/Game/Config/MonsterDataConfig.cs",
+      "sourceVersion": "e8f5003cb9a310b2dec3bc90f1b9073be50fa223",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2020 r00telement"
+    }
   },
   "monsters": [
     {
@@ -46,7 +53,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1109.66
     },
     {
       "id": "mhw-monster-18",
@@ -75,7 +83,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 901.24
     },
     {
       "id": "mhw-monster-19",
@@ -106,7 +115,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1102.45
     },
     {
       "id": "mhw-monster-20",
@@ -138,7 +148,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1383.07
     },
     {
       "id": "mhw-monster-21",
@@ -170,7 +181,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1508.71
     },
     {
       "id": "mhw-monster-22",
@@ -201,7 +213,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1300.52
     },
     {
       "id": "mhw-monster-23",
@@ -232,7 +245,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1646.46
     },
     {
       "id": "mhw-monster-24",
@@ -264,7 +278,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1754.37
     },
     {
       "id": "mhw-monster-25",
@@ -295,7 +310,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 894.04
     },
     {
       "id": "mhw-monster-26",
@@ -324,7 +340,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1143.36
     },
     {
       "id": "mhw-monster-27",
@@ -355,7 +372,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1053.15
     },
     {
       "id": "mhw-monster-28",
@@ -386,7 +404,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1803.47
     },
     {
       "id": "mhw-monster-29",
@@ -417,7 +436,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1699.75
     },
     {
       "id": "mhw-monster-30",
@@ -448,7 +468,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1388.75
     },
     {
       "id": "mhw-monster-31",
@@ -480,7 +501,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1704.22
     },
     {
       "id": "mhw-monster-32",
@@ -509,7 +531,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2096.25
     },
     {
       "id": "mhw-monster-33",
@@ -541,7 +564,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 536.26
     },
     {
       "id": "mhw-monster-34",
@@ -572,7 +596,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 25764.59
     },
     {
       "id": "mhw-monster-35",
@@ -604,7 +629,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1111.11
     },
     {
       "id": "mhw-monster-36",
@@ -636,7 +662,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-24"
+      "variantOf": "mhw-monster-24",
+      "sizeCm": 1754.37
     },
     {
       "id": "mhw-monster-37",
@@ -668,7 +695,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1928.38
     },
     {
       "id": "mhw-monster-38",
@@ -700,7 +728,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2063.82
     },
     {
       "id": "mhw-monster-39",
@@ -731,7 +760,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1797.24
     },
     {
       "id": "mhw-monster-40",
@@ -763,7 +793,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2058.63
     },
     {
       "id": "mhw-monster-41",
@@ -795,7 +826,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-31"
+      "variantOf": "mhw-monster-31",
+      "sizeCm": 1704.22
     },
     {
       "id": "mhw-monster-42",
@@ -824,7 +856,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-32"
+      "variantOf": "mhw-monster-32",
+      "sizeCm": 2096.25
     },
     {
       "id": "mhw-monster-43",
@@ -853,7 +886,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1848.12
     },
     {
       "id": "mhw-monster-44",
@@ -885,7 +919,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1790.15
     },
     {
       "id": "mhw-monster-45",
@@ -914,7 +949,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1913.13
     },
     {
       "id": "mhw-monster-46",
@@ -945,7 +981,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2095.4
     },
     {
       "id": "mhw-monster-47",
@@ -977,7 +1014,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 4509.1
     },
     {
       "id": "mhw-monster-48",
@@ -1008,7 +1046,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 4573.25
     },
     {
       "id": "mhw-monster-49",
@@ -1039,7 +1078,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1828.69
     },
     {
       "id": "mhw-monster-50",
@@ -1072,7 +1112,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 3423.65
     },
     {
       "id": "mhw-monster-51",
@@ -1103,7 +1144,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 549.7
     },
     {
       "id": "mhw-monster-52",
@@ -1134,7 +1176,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": "mhw-monster-51"
+      "variantOf": "mhw-monster-51",
+      "sizeCm": 633.81
     },
     {
       "id": "mhw-monster-111",
@@ -1165,7 +1208,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1661.99
     },
     {
       "id": "mhw-monster-112",
@@ -1194,7 +1238,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2404.84
     },
     {
       "id": "mhw-monster-113",
@@ -1226,7 +1271,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-22"
+      "variantOf": "mhw-monster-22",
+      "sizeCm": 1300.52
     },
     {
       "id": "mhw-monster-114",
@@ -1257,7 +1303,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-26"
+      "variantOf": "mhw-monster-26",
+      "sizeCm": 1143.36
     },
     {
       "id": "mhw-monster-115",
@@ -1288,7 +1335,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-19"
+      "variantOf": "mhw-monster-19",
+      "sizeCm": 1102.45
     },
     {
       "id": "mhw-monster-116",
@@ -1319,7 +1367,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2098.3
     },
     {
       "id": "mhw-monster-117",
@@ -1350,7 +1399,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1914.74
     },
     {
       "id": "mhw-monster-118",
@@ -1381,7 +1431,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2461.5
     },
     {
       "id": "mhw-monster-119",
@@ -1410,7 +1461,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1943.2
     },
     {
       "id": "mhw-monster-120",
@@ -1441,7 +1493,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1630.55
     },
     {
       "id": "mhw-monster-121",
@@ -1472,7 +1525,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-29"
+      "variantOf": "mhw-monster-29",
+      "sizeCm": 1831.69
     },
     {
       "id": "mhw-monster-122",
@@ -1503,7 +1557,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-23"
+      "variantOf": "mhw-monster-23",
+      "sizeCm": 1646.46
     },
     {
       "id": "mhw-monster-123",
@@ -1534,7 +1589,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-118"
+      "variantOf": "mhw-monster-118",
+      "sizeCm": 2372.44
     },
     {
       "id": "mhw-monster-124",
@@ -1566,7 +1622,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-30"
+      "variantOf": "mhw-monster-30",
+      "sizeCm": 1388.75
     },
     {
       "id": "mhw-monster-125",
@@ -1597,7 +1654,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2596.05
     },
     {
       "id": "mhw-monster-126",
@@ -1629,7 +1687,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-37"
+      "variantOf": "mhw-monster-37",
+      "sizeCm": 1928.38
     },
     {
       "id": "mhw-monster-127",
@@ -1660,7 +1719,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": "mhw-monster-46"
+      "variantOf": "mhw-monster-46",
+      "sizeCm": 2095.4
     },
     {
       "id": "mhw-monster-128",
@@ -1692,7 +1752,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2048.25
     },
     {
       "id": "mhw-monster-129",
@@ -1724,7 +1785,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-38"
+      "variantOf": "mhw-monster-38",
+      "sizeCm": 2063.82
     },
     {
       "id": "mhw-monster-130",
@@ -1755,7 +1817,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": "mhw-monster-43"
+      "variantOf": "mhw-monster-43",
+      "sizeCm": 1848.12
     },
     {
       "id": "mhw-monster-131",
@@ -1784,7 +1847,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2910.91
     },
     {
       "id": "mhw-monster-132",
@@ -1815,7 +1879,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1743.49
     },
     {
       "id": "mhw-monster-133",
@@ -1847,7 +1912,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 1389.01
     },
     {
       "id": "mhw-monster-134",
@@ -1879,7 +1945,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-133"
+      "variantOf": "mhw-monster-133",
+      "sizeCm": 1389.01
     },
     {
       "id": "mhw-monster-135",
@@ -1908,7 +1975,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-119"
+      "variantOf": "mhw-monster-119",
+      "sizeCm": 1943.2
     },
     {
       "id": "mhw-monster-136",
@@ -1940,7 +2008,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-24"
+      "variantOf": "mhw-monster-24",
+      "sizeCm": 1754.37
     },
     {
       "id": "mhw-monster-137",
@@ -1972,7 +2041,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-31"
+      "variantOf": "mhw-monster-31",
+      "sizeCm": 1704.22
     },
     {
       "id": "mhw-monster-138",
@@ -2003,7 +2073,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 829.11
     },
     {
       "id": "mhw-monster-139",
@@ -2034,7 +2105,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-132"
+      "variantOf": "mhw-monster-132",
+      "sizeCm": 1743.49
     },
     {
       "id": "mhw-monster-144",
@@ -2069,7 +2141,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 2474.69
     },
     {
       "id": "mhw-monster-145",
@@ -2100,7 +2173,8 @@
         "pitfall": true,
         "shock": true
       },
-      "variantOf": "mhw-monster-116"
+      "variantOf": "mhw-monster-116",
+      "sizeCm": 2098.3
     },
     {
       "id": "mhw-monster-146",
@@ -2131,7 +2205,8 @@
         "pitfall": false,
         "shock": false
       },
-      "variantOf": null
+      "variantOf": null,
+      "sizeCm": 4137.17
     }
   ]
 }

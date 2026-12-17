@@ -28,12 +28,26 @@ import schema from '../../data/schema/monsters.schema.json';
  * only from `monsters-supplement.json` (each entry cited); otherwise the supplement must list them
  * as excluded, and the bundle's provenance notes say so.
  *
- * `buildMonstersBundle` is pure (raw CSV rows + supplement → bundle), so tests run it against
- * fixtures without the network; `fetchMonstersSource` holds the only network calls.
+ * MHWorldData has no measurements, so `sizeCm` comes from a second pinned source: the base sizes
+ * in SmartHunter's `MonsterDataConfig.cs` (plan.md "Sizes"), stamped in `provenance.sizeSource`.
+ *
+ * `buildMonstersBundle` is pure (raw CSV rows + SmartHunter text + supplement → bundle), so tests
+ * run it against fixtures without the network; `fetchMonstersSource` holds the only network calls.
  */
 
 const UPSTREAM_COMMIT = 'be7362213d7d1e30b794e3b58d3f87712035658d';
 const RAW_BASE = `https://raw.githubusercontent.com/gatheringhallstudios/MHWorldData/${UPSTREAM_COMMIT}/source_data`;
+
+const SIZE_COMMIT = 'e8f5003cb9a310b2dec3bc90f1b9073be50fa223';
+const SIZE_FILE = 'SmartHunter/Game/Config/MonsterDataConfig.cs';
+const SIZE_RAW_URL = `https://raw.githubusercontent.com/dragonyue0417/SmartHunter/${SIZE_COMMIT}/${SIZE_FILE}`;
+const SIZE_SOURCE: MonstersBundle['provenance']['sizeSource'] = {
+  source: `https://github.com/dragonyue0417/SmartHunter/blob/${SIZE_COMMIT}/${SIZE_FILE}`,
+  sourceVersion: SIZE_COMMIT,
+  license: 'MIT',
+  // The copyright line of the repo's LICENSE.txt at the same commit (MIT asks to keep it).
+  copyright: 'Copyright (c) 2020 r00telement',
+};
 
 // --- Source shapes --------------------------------------------------------------
 
@@ -41,9 +55,13 @@ export interface RawMonstersSource {
   base: CsvRow[];
   weaknesses: CsvRow[];
   ailments: CsvRow[];
+  /** SmartHunter's MonsterDataConfig.cs at SIZE_COMMIT, as text: the monsters' base sizes. */
+  smartHunter: string;
 }
 
-const FILES: Record<keyof RawMonstersSource, string> = {
+type CsvKey = Exclude<keyof RawMonstersSource, 'smartHunter'>;
+
+const FILES: Record<CsvKey, string> = {
   base: 'monsters/monster_base.csv',
   weaknesses: 'monsters/monster_weaknesses.csv',
   ailments: 'monsters/monster_ailments.csv',
@@ -77,18 +95,31 @@ export interface ImportedMonstersBundle extends MonstersBundle {
   provenance: MonstersBundle['provenance'] & { notes: string[] };
 }
 
-async function getCsv(base: string, path: string): Promise<CsvRow[]> {
-  const res = await fetch(`${base}/${path}`);
-  if (!res.ok) throw new Error(`GET ${base}/${path} → ${res.status} ${res.statusText}`);
-  return parseCsv(await res.text(), path);
+async function getText(url: string): Promise<string> {
+  // A generic User-Agent: no personal or project details.
+  const res = await fetch(url, { headers: { 'User-Agent': 'data-import' } });
+  if (!res.ok) throw new Error(`GET ${url} → ${res.status} ${res.statusText}`);
+  return res.text();
 }
 
-export async function fetchMonstersSource(base: string = RAW_BASE): Promise<RawMonstersSource> {
-  const entries = Object.entries(FILES) as [keyof RawMonstersSource, string][];
-  const loaded = await Promise.all(entries.map(([, p]) => getCsv(base, p)));
-  return Object.fromEntries(
-    entries.map(([k], i) => [k, loaded[i]]),
-  ) as unknown as RawMonstersSource;
+async function getCsv(base: string, path: string): Promise<CsvRow[]> {
+  return parseCsv(await getText(`${base}/${path}`), path);
+}
+
+export async function fetchMonstersSource(
+  base: string = RAW_BASE,
+  sizeUrl: string = SIZE_RAW_URL,
+): Promise<RawMonstersSource> {
+  const entries = Object.entries(FILES) as [CsvKey, string][];
+  const [loaded, smartHunter] = await Promise.all([
+    Promise.all(entries.map(([, p]) => getCsv(base, p))),
+    getText(sizeUrl),
+  ]);
+  const csvs = Object.fromEntries(entries.map(([k], i) => [k, loaded[i]])) as Record<
+    CsvKey,
+    CsvRow[]
+  >;
+  return { ...csvs, smartHunter };
 }
 
 // --- Strict cell parsing --------------------------------------------------------
@@ -203,6 +234,181 @@ function variantOf(name: string, roster: { id: string; name: string }[]): string
   return best?.id ?? null;
 }
 
+// --- Sizes: SmartHunter's MonsterDataConfig.cs -----------------------------------
+
+/** One entry of SmartHunter's `Monsters` dictionary. */
+export interface SmartHunterSize {
+  /** The game's id, e.g. `em002_00`. */
+  gameId: string;
+  /** The `LOC_MONSTER_` name without that prefix, e.g. `RATHALOS`. */
+  name: string;
+  /** Base size in cm (the `<number>f` argument). */
+  sizeCm: number;
+}
+
+const SIZE_FILE_NAME = 'MonsterDataConfig.cs';
+const STRING_LITERAL = /"(?:[^"\\\n]|\\.)*"/y;
+const CLOSER: Record<string, string> = { '(': ')', '[': ']', '{': '}' };
+const MONSTERS_DICT =
+  /\bMonsters\s*=\s*new\s+Dictionary\s*<\s*string\s*,\s*MonsterConfig\s*>\s*\(\s*\)\s*\{/g;
+/** A C# float literal standing on its own (not part of a name or a longer number). */
+const FLOAT_LITERAL = /(?<![\w.])-?\d+(?:\.\d+)?f(?![\w.])/g;
+const SIZE_ARGUMENT = /^-?\d+(?:\.\d+)?f$/;
+
+/** Comments → a space; string literals are kept whole, so `//` inside one is not a comment. */
+const stripComments = (src: string) =>
+  src.replace(/"(?:[^"\\\n]|\\.)*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m) =>
+    m.startsWith('"') ? m : ' ',
+  );
+
+/** Index of the last character of the string literal starting at `at`. */
+function stringEnd(src: string, at: number, where: string): number {
+  STRING_LITERAL.lastIndex = at;
+  if (!STRING_LITERAL.test(src)) throw new Error(`${where}: unterminated string`);
+  return STRING_LITERAL.lastIndex - 1;
+}
+
+/** Index of the bracket closing the one at `open` (strings skipped; bracket kinds must pair). */
+function closing(src: string, open: number, where: string): number {
+  const stack: string[] = [];
+  for (let i = open; i < src.length; i++) {
+    const c = src[i]!;
+    const close = CLOSER[c];
+    if (c === '"') i = stringEnd(src, i, where);
+    else if (close) stack.push(close);
+    else if (c === ')' || c === ']' || c === '}') {
+      if (stack.pop() !== c) throw new Error(`${where}: unbalanced "${c}"`);
+      if (stack.length === 0) return i;
+    }
+  }
+  throw new Error(`${where}: "${src[open]}" is never closed`);
+}
+
+/** Split at the commas that are outside every bracket and string. */
+function splitTopLevel(src: string, where: string): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i]!;
+    if (c === '"') i = stringEnd(src, i, where);
+    else if (CLOSER[c]) i = closing(src, i, where);
+    else if (c === ')' || c === ']' || c === '}') throw new Error(`${where}: unbalanced "${c}"`);
+    else if (c === ',') {
+      parts.push(src.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  parts.push(src.slice(start).trim());
+  return parts;
+}
+
+/**
+ * The base size of every entry in SmartHunter's `Monsters` dictionary. Comments are removed, the
+ * dictionary is split into its `{ "emNNN_NN", new MonsterConfig("LOC_MONSTER_…", …) }` entries
+ * first (so one entry cannot run into the next), and each entry must hold exactly one float
+ * literal, standing as a MonsterConfig argument of its own: its base size, e.g. `1704.22f` (after
+ * the parts arrays, before the crown config; Zorah Magdaros: `null, 25764.59f, null, true`).
+ * Anything else fails the import.
+ */
+export function parseSmartHunterSizes(text: string): SmartHunterSize[] {
+  const file = SIZE_FILE_NAME;
+  const src = stripComments(text);
+  const heads = [...src.matchAll(MONSTERS_DICT)];
+  const head = heads[0];
+  if (heads.length !== 1 || !head) {
+    throw new Error(
+      `${file}: expected one "Monsters = new Dictionary<string, MonsterConfig>() {", ` +
+        `found ${heads.length}`,
+    );
+  }
+  const open = head.index + head[0].length - 1;
+  const items = splitTopLevel(src.slice(open + 1, closing(src, open, file)), file);
+  if (items.at(-1) === '') items.pop(); // C# allows a trailing comma
+
+  const seen = new Set<string>();
+  return items.map((item, n): SmartHunterSize => {
+    const at = `${file} entry ${n + 1}`;
+    if (!item.startsWith('{') || closing(item, 0, at) !== item.length - 1) {
+      throw new Error(`${at}: not a { key, value } pair: "${item.slice(0, 60)}"`);
+    }
+    const [key = '', value = '', ...rest] = splitTopLevel(item.slice(1, -1), at);
+    const gameId = /^"(em\d{3}_\d{2})"$/.exec(key)?.[1];
+    if (!gameId) throw new Error(`${at}: key ${key} is not an "emNNN_NN" game id`);
+    const where = `${file} ${gameId}`;
+    if (seen.has(gameId)) throw new Error(`${where}: listed twice`);
+    seen.add(gameId);
+
+    const ctor = /^new\s+MonsterConfig\s*\(/.exec(value);
+    if (rest.length || !ctor || closing(value, ctor[0].length - 1, where) !== value.length - 1) {
+      throw new Error(`${where}: the value is not one "new MonsterConfig(…)"`);
+    }
+    const args = splitTopLevel(value.slice(ctor[0].length, -1), where);
+    const name = /^"LOC_MONSTER_(\w+)"$/.exec(args[0] ?? '')?.[1];
+    if (!name) {
+      throw new Error(`${where}: first argument ${args[0]} is not a "LOC_MONSTER_…" name`);
+    }
+
+    const label = `${where} (LOC_MONSTER_${name})`;
+    const floats = value.replace(/"(?:[^"\\\n]|\\.)*"/g, '""').match(FLOAT_LITERAL) ?? [];
+    const sizes = args.filter((a) => SIZE_ARGUMENT.test(a));
+    if (floats.length !== 1 || sizes.length !== 1) {
+      throw new Error(
+        `${label}: expected exactly one standalone <number>f base size, found ` +
+          (floats.length ? floats.join(', ') : 'none') +
+          (floats.length === 1 ? ' (not a MonsterConfig argument of its own)' : ''),
+      );
+    }
+    const sizeCm = Number(sizes[0]!.slice(0, -1));
+    if (!Number.isFinite(sizeCm) || sizeCm <= 0) {
+      throw new Error(`${label}: base size ${sizes[0]} is not a positive number`);
+    }
+    return { gameId, name, sizeCm };
+  });
+}
+
+/** LOC_MONSTER_ names whose letters differ from the MHWorldData name (plan.md "Sizes"). */
+const SIZE_ALIASES: Record<string, string> = {
+  ANJANATH_FULGUR: 'Fulgur Anjanath',
+  PUKEI_PUKEI_CORAL: 'Coral Pukei-Pukei',
+  PAOLUMU_NIGHTSHADE: 'Nightshade Paolumu',
+};
+
+const letters = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '');
+
+/**
+ * Base size by roster name. An entry matches a monster when their letters are equal
+ * (case-insensitive; an alias stands in for the LOC name). Every entry must match exactly one
+ * roster or excluded monster (so a renamed monster can't silently lose its size), and no roster
+ * monster may match two entries. Roster monsters with no entry are refused by the caller.
+ */
+function sizesByName(text: string, roster: string[], excluded: string[]): Map<string, number> {
+  const sizes = new Map<string, SmartHunterSize>();
+  for (const e of parseSmartHunterSizes(text)) {
+    const key = letters(SIZE_ALIASES[e.name] ?? e.name);
+    const inRoster = roster.filter((n) => letters(n) === key);
+    const matches = [...inRoster, ...excluded.filter((n) => letters(n) === key)];
+    const entry = `${SIZE_FILE_NAME} ${e.gameId} LOC_MONSTER_${e.name}`;
+    if (matches.length !== 1) {
+      throw new Error(
+        matches.length === 0
+          ? `${entry} matches no roster or excluded monster (renamed? add it to SIZE_ALIASES)`
+          : `${entry} matches more than one monster: ${matches.join(', ')}`,
+      );
+    }
+    const name = inRoster[0];
+    if (name === undefined) continue; // an excluded monster: its size is not needed
+    const prev = sizes.get(name);
+    if (prev) {
+      throw new Error(
+        `"${name}" matches two ${SIZE_FILE_NAME} entries: ${prev.gameId} LOC_MONSTER_${prev.name} ` +
+          `and ${e.gameId} LOC_MONSTER_${e.name}`,
+      );
+    }
+    sizes.set(name, e);
+  }
+  return new Map([...sizes].map(([name, e]) => [name, e.sizeCm]));
+}
+
 // --- Transform ------------------------------------------------------------------
 
 function transform(
@@ -259,11 +465,20 @@ function transform(
   const sorted = [...large].sort((a, b) => Number(a.id) - Number(b.id));
   const kept = sorted.filter((r) => !excluded.has(r.name_en ?? ''));
   const roster = kept.map((r) => ({ id: monsterId(r.id ?? ''), name: r.name_en ?? '' }));
+  const sizes = sizesByName(
+    raw.smartHunter,
+    roster.map((r) => r.name),
+    [...excluded.keys()],
+  );
 
   const monsters = kept.map((row): MonsterFacts => {
     const name = row.name_en ?? '';
     const where = `monster_base.csv "${name}"`;
     if (!name) throw new Error(`monster_base.csv: large monster id ${row.id} has no name`);
+    const sizeCm = sizes.get(name);
+    if (sizeCm === undefined) {
+      throw new Error(`"${name}" has no ${SIZE_FILE_NAME} entry, so no base size`);
+    }
     if (!/^[0-9]+$/.test(row.id ?? '')) throw new Error(`${where}: id "${row.id}" is not numeric`);
     const type = slug(row.ecology_en ?? '') as MonsterType;
     if (!MONSTER_TYPES.includes(type)) {
@@ -308,6 +523,7 @@ function transform(
         shock: flagCell(row.shock_trap, `${where} shock_trap`),
       },
       variantOf: variantOf(name, roster),
+      sizeCm,
     };
   });
 
@@ -317,6 +533,13 @@ function transform(
     "monster_ailments.csv's `regional` column is not imported (its meaning is undocumented upstream).",
     'variantOf is derived from names, not from the source: the longest other roster name that ' +
       "ends this monster's name after a space.",
+    `sizeCm is the game's base size (scale 1.0) from SmartHunter's ${SIZE_FILE_NAME} ` +
+      '(see sizeSource), matched on the LOC_MONSTER_ name by letters only, case-insensitive, ' +
+      'with the aliases ' +
+      Object.entries(SIZE_ALIASES)
+        .map(([loc, name]) => `${loc} → ${name}`)
+        .join(', ') +
+      '.',
     ...sorted.flatMap((r) => {
       const e = supplied.get(r.name_en ?? '');
       return e
@@ -357,6 +580,7 @@ export function buildMonstersBundle(
         'MHWorldData build code: MIT. Game data: © Capcom, not covered by that ' +
         'license; bundled for a non-commercial personal tool. See NOTICE.',
       notes,
+      sizeSource: { ...SIZE_SOURCE },
     },
     monsters,
   };
@@ -375,9 +599,10 @@ export function validateMonstersBundle(bundle: unknown): { valid: boolean; error
 }
 
 /**
- * Ids and names are unique, every variantOf resolves to another monster, and — given the raw rows
- * and supplement — every roster monster has a normal weakness row and ailment data (a CSV row or
- * a cited supplement entry), and no large monster is missing unless the supplement excludes it.
+ * Ids and names are unique, every variantOf resolves to another monster, every monster has a
+ * finite positive size, and — given the raw rows and supplement — every roster monster has a
+ * normal weakness row and ailment data (a CSV row or a cited supplement entry), and no large
+ * monster is missing unless the supplement excludes it.
  */
 export function checkMonstersIntegrity(
   bundle: MonstersBundle,
@@ -392,6 +617,10 @@ export function checkMonstersIntegrity(
     if (names.has(m.name)) errors.push(`duplicate name ${m.name}`);
     ids.add(m.id);
     names.add(m.name);
+    const size: unknown = m.sizeCm;
+    if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) {
+      errors.push(`${m.name} has no finite positive size (sizeCm ${String(size)})`);
+    }
   }
   for (const m of bundle.monsters) {
     if (m.variantOf === null) continue;
@@ -466,7 +695,10 @@ export async function readMonstersSupplement(
 }
 
 async function main(): Promise<void> {
-  console.log(`Fetching MHWorldData monsters @ ${UPSTREAM_COMMIT.slice(0, 7)} …`);
+  console.log(
+    `Fetching MHWorldData monsters @ ${UPSTREAM_COMMIT.slice(0, 7)} and SmartHunter sizes @ ` +
+      `${SIZE_COMMIT.slice(0, 7)} …`,
+  );
   const raw = await fetchMonstersSource();
   const supplement = await readMonstersSupplement('data');
   const bundle = buildMonstersBundle(raw, new Date().toISOString(), supplement);

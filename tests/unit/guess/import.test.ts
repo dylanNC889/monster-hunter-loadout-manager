@@ -6,6 +6,7 @@ import { parseCsv, type CsvRow } from '../../../scripts/import-data/csv';
 import {
   buildMonstersBundle,
   checkMonstersIntegrity,
+  parseSmartHunterSizes,
   validateMonstersBundle,
   type MonstersSupplement,
   type RawMonstersSource,
@@ -29,28 +30,109 @@ import supplementJson from '../../../data/mh-world/mhwd-be73622/monsters-supplem
 //  2. the SHIPPED bundle against the full upstream CSVs at the pinned commit (committed under
 //     tests/fixtures/mh-world/monsters/mhwd-be73622/ so this runs offline): every field of every
 //     monster is re-derived here, independently of the importer.
+// Sizes (plan.md "Sizes") come from SmartHunter's MonsterDataConfig.cs, committed under
+// tests/fixtures/mh-world/monsters/smarthunter/ with its LICENSE.txt (both sha256-checked).
 
 const COMMIT = 'be7362213d7d1e30b794e3b58d3f87712035658d';
+const SH_COMMIT = 'e8f5003cb9a310b2dec3bc90f1b9073be50fa223';
 const FIXTURES = join('tests', 'fixtures', 'mh-world', 'monsters');
 const UPSTREAM = join(FIXTURES, 'mhwd-be73622');
+const SMARTHUNTER = join(FIXTURES, 'smarthunter');
 const IMPORTED_AT = '2026-12-17T00:00:00.000Z';
+
+// --- SmartHunter text helpers ----------------------------------------------------------------
+
+const realSmartHunter = readFileSync(join(SMARTHUNTER, 'MonsterDataConfig.cs'), 'utf8');
+
+interface RealEntry {
+  gameId: string;
+  /** LOC_MONSTER_ name without the prefix. */
+  loc: string;
+  sizeCm: number;
+  /** The entry's text, `{` to `}`. */
+  block: string;
+}
+
+/**
+ * The real file's entries, read line by line and independently of the importer's bracket
+ * parser: each runs from a 12-space-indented `{` to the next 12-space-indented `}`, has its game
+ * id on the next line, and has exactly one line that is just `<number>f,` (its base size).
+ */
+function realEntries(text: string): RealEntry[] {
+  return [...text.matchAll(/^ {12}\{.*\n {16}"(em\d{3}_\d{2})",.*\n[\s\S]*?^ {12}\}/gm)].map(
+    ([block, gameId]) => {
+      const loc = /new MonsterConfig\("LOC_MONSTER_([A-Z_]+)"/.exec(block)?.[1];
+      const sizes = [...block.matchAll(/^ +(\d+(?:\.\d+)?)f,$/gm)].map((m) => Number(m[1]));
+      if (!gameId || !loc || sizes.length !== 1) {
+        throw new Error(`unexpected SmartHunter entry: ${block.slice(0, 120)}`);
+      }
+      return { gameId, loc, sizeCm: sizes[0]!, block };
+    },
+  );
+}
+
+const REAL_ENTRIES = realEntries(realSmartHunter);
+
+/** A SmartHunter-style file holding the given entries. */
+const shFile = (entries: string[]) =>
+  'public Dictionary<string, MonsterConfig> Monsters = new Dictionary<string, MonsterConfig>()\n' +
+  `{\n${entries.join(',\n')}\n};\n`;
+
+const PARTS = 'new MonsterPartConfig[] { new MonsterPartConfig("Part", "LOC_PART_HEAD") }';
+const SOFTEN =
+  'new MonsterSoftenPartsConfig[] { new MonsterSoftenPartsConfig("LOC_PART_HEAD", new uint[]{0, 5}) }';
+const CROWN = 'new MonsterCrownConfig(CrownPreset.Standard)';
+
+/** A hand-made SmartHunter-style entry: a parts array, then `args` (sizes, crowns, …). */
+const shEntry = (gameId: string, loc: string, ...args: string[]) =>
+  `{\n  "${gameId}", // true\n  new MonsterConfig("LOC_MONSTER_${loc}",\n    ` +
+  `${[PARTS, ...args].join(',\n    ')}\n  )\n}`;
+
+/** The LOC_MONSTER_ spelling of a roster name: upper case, each run of non-letters → '_'. */
+const locName = (name: string) => name.toUpperCase().replace(/[^A-Z]+/g, '_');
+
+// The CSV fixture's 11 large monsters (its 10-monster roster + Safi'jiiva, which the tests
+// exclude), as their REAL entries cut verbatim from the SmartHunter fixture. The whole file can't
+// be used with this small roster: its other 60 entries match no fixture monster, which the import
+// refuses (tested below).
+const FIXTURE_GAME_IDS = [
+  'em001_00', // Rathian
+  'em001_01', // Pink Rathian
+  'em001_02', // Gold Rathian
+  'em002_00', // Rathalos
+  'em032_00', // Tigrex
+  'em044_00', // Barroth
+  'em101_00', // Great Jagras
+  'em103_00', // Nergigante
+  'em104_00', // Safi'jiiva
+  'em127_00', // Leshen
+  'em127_01', // Ancient Leshen
+];
+const fixtureBlocks = (except: string[] = []) =>
+  REAL_ENTRIES.filter((e) => FIXTURE_GAME_IDS.includes(e.gameId) && !except.includes(e.gameId)).map(
+    (e) => e.block,
+  );
+
+// --- CSV helpers -------------------------------------------------------------------------------
 
 const readCsv = (dir: string, file: string): CsvRow[] =>
   parseCsv(readFileSync(join(dir, `${file}.csv`), 'utf8'), file);
 
-const loadRaw = (dir: string): RawMonstersSource => ({
+const loadRaw = (dir: string, smartHunter: string): RawMonstersSource => ({
   base: readCsv(dir, 'monster_base'),
   weaknesses: readCsv(dir, 'monster_weaknesses'),
   ailments: readCsv(dir, 'monster_ailments'),
+  smartHunter,
 });
 
-const fixture = loadRaw(FIXTURES);
+const fixture = loadRaw(FIXTURES, shFile(fixtureBlocks()));
 
 // Safi'jiiva is in the fixture with base + weakness rows but, as upstream, no ailment row.
 const EXCLUDE_SAFI: MonstersSupplement = {
   monsters: [],
   excluded: [{ name: "Safi'jiiva", reason: 'No ailment row (test).' }],
 };
+const NO_SUPPLEMENT: MonstersSupplement = { monsters: [], excluded: [] };
 
 const build = (raw: RawMonstersSource = fixture, supplement: MonstersSupplement = EXCLUDE_SAFI) =>
   buildMonstersBundle(raw, IMPORTED_AT, supplement);
@@ -67,6 +149,37 @@ const notesOf = (bundle: MonstersBundle): string[] =>
 /** Replace the cells of every row whose `key` column equals `value`. */
 const patchRows = (rows: CsvRow[], key: string, value: string, patch: CsvRow): CsvRow[] =>
   rows.map((r) => (r[key] === value ? { ...r, ...patch } : r));
+
+const ailmentColumns = Object.keys(fixture.ailments[0] ?? {}).filter((k) => k !== 'base_name_en');
+
+/** Synthetic rows (only names matter), with a hand-made SmartHunter entry per name by default. */
+const synthetic = (
+  names: string[],
+  smartHunter = shFile(
+    names.map((n, i) => shEntry(`em${200 + i}_00`, locName(n), `${1000 + i}f`, CROWN)),
+  ),
+): RawMonstersSource => ({
+  base: names.map((name, i) => ({
+    id: String(200 + i),
+    name_en: name,
+    ecology_en: 'Flying Wyvern',
+    size: 'large',
+    pitfall_trap: '',
+    shock_trap: '',
+    vine_trap: '',
+  })),
+  weaknesses: names.map((name) => ({
+    name_en: name,
+    form: 'normal',
+    alt_description: '',
+    ...Object.fromEntries([...ELEMENTS, ...STATUSES].map((k) => [k, '1'])),
+  })),
+  ailments: names.map((name) => ({
+    base_name_en: name,
+    ...Object.fromEntries(ailmentColumns.map((k) => [k, ''])),
+  })),
+  smartHunter,
+});
 
 // --- 1. Transform on the fixture -----------------------------------------------------------
 
@@ -102,6 +215,7 @@ describe('buildMonstersBundle on the CSV fixture', () => {
       tremor: 'none',
       traps: { pitfall: true, shock: true },
       variantOf: null,
+      sizeCm: 1383.07,
     } satisfies MonsterFacts);
   });
 
@@ -120,8 +234,10 @@ describe('buildMonstersBundle on the CSV fixture', () => {
       tremor: 'none',
       traps: { pitfall: true, shock: true },
       variantOf: null,
+      sizeCm: 1754.37,
     };
     expect(named(b, 'Rathian')).toEqual(rathian);
+    // Pink Rathian's entry (em001_01) has the same base size as Rathian's.
     expect(named(b, 'Pink Rathian')).toEqual({
       ...rathian,
       id: 'mhw-monster-36',
@@ -135,6 +251,7 @@ describe('buildMonstersBundle on the CSV fixture', () => {
       statusWeakness: { poison: 1, sleep: 2, paralysis: 2, blast: 1, stun: 2 },
       roar: 'large',
       wind: 'large',
+      sizeCm: 1704.22,
     });
   });
 
@@ -152,6 +269,7 @@ describe('buildMonstersBundle on the CSV fixture', () => {
       tremor: 'none',
       traps: { pitfall: false, shock: false },
       variantOf: null,
+      sizeCm: 1848.12,
     } satisfies MonsterFacts);
   });
 
@@ -170,6 +288,8 @@ describe('buildMonstersBundle on the CSV fixture', () => {
       tremor: 'none',
       traps: { pitfall: false, shock: false },
       variantOf: null,
+      // "549.70f" in the file; its entry ends `549.70f, null, true` (no crown config).
+      sizeCm: 549.7,
     };
     expect(named(b, 'Leshen')).toEqual(leshen);
     expect(named(b, 'Ancient Leshen')).toEqual({
@@ -177,6 +297,7 @@ describe('buildMonstersBundle on the CSV fixture', () => {
       id: 'mhw-monster-52',
       name: 'Ancient Leshen',
       variantOf: 'mhw-monster-51',
+      sizeCm: 633.81,
     });
   });
 
@@ -195,8 +316,10 @@ describe('buildMonstersBundle on the CSV fixture', () => {
       tremor: 'none',
       traps: { pitfall: true, shock: true },
       variantOf: 'mhw-monster-24',
+      sizeCm: 1754.37,
     } satisfies MonsterFacts);
     expect(named(b, 'Tigrex').expansion).toBe('iceborne');
+    expect(named(b, 'Tigrex').sizeCm).toBe(1943.2);
     expect(b.monsters.filter((m) => m.expansion === 'iceborne').map((m) => m.name)).toEqual([
       'Tigrex',
       'Gold Rathian',
@@ -209,6 +332,7 @@ describe('buildMonstersBundle on the CSV fixture', () => {
     expect([jagras.roar, jagras.wind, jagras.tremor]).toEqual(['none', 'none', 'none']);
     // "Jagras" is a SMALL monster, so it is not a roster name and Great Jagras is no variant.
     expect(jagras.variantOf).toBeNull();
+    expect(jagras.sizeCm).toBe(1109.66);
   });
 
   it("ignores the ailments 'regional' column (Tigrex has only regional = TRUE)", () => {
@@ -216,7 +340,7 @@ describe('buildMonstersBundle on the CSV fixture', () => {
     expect(named(build(), 'Tigrex').inflicts).toEqual([]);
   });
 
-  it('stamps title and provenance (pinned commit, license) and notes the exclusion', () => {
+  it('stamps title and provenance (pinned commits, licenses) and notes the exclusion', () => {
     const b = build();
     expect(b.title).toEqual({
       id: 'mh-world',
@@ -229,10 +353,21 @@ describe('buildMonstersBundle on the CSV fixture', () => {
       importedAt: IMPORTED_AT,
     });
     expect(b.provenance.license).toMatch(/Capcom/);
+    expect(b.provenance.sizeSource).toEqual({
+      source:
+        `https://github.com/dragonyue0417/SmartHunter/blob/${SH_COMMIT}/` +
+        'SmartHunter/Game/Config/MonsterDataConfig.cs',
+      sourceVersion: SH_COMMIT,
+      license: 'MIT',
+      copyright: 'Copyright (c) 2020 r00telement',
+    });
     const excluded = notesOf(b).filter((n) => n.includes("Safi'jiiva"));
     expect(excluded).toHaveLength(1);
     expect(excluded[0]).toMatch(/mhw-monster-140/);
     expect(excluded[0]).toMatch(/No ailment row \(test\)\./);
+    expect(notesOf(b).some((n) => n.includes('sizeCm') && n.includes('ANJANATH_FULGUR'))).toBe(
+      true,
+    );
   });
 
   it('a supplement entry fills inflicts/roar/wind/tremor and is cited in the notes', () => {
@@ -262,6 +397,8 @@ describe('buildMonstersBundle on the CSV fixture', () => {
       wind: 'none',
       tremor: 'small',
       traps: { pitfall: false, shock: false },
+      // Back in the roster, it takes its SmartHunter size (LOC_MONSTER_SAFI_JIIVA).
+      sizeCm: 4799.78,
     });
     expect(notesOf(b).some((n) => n.includes("Safi'jiiva") && n.includes('example.invalid'))).toBe(
       true,
@@ -270,32 +407,9 @@ describe('buildMonstersBundle on the CSV fixture', () => {
 });
 
 describe('variantOf: the longest OTHER roster name that ends this one after a space', () => {
-  const ailmentColumns = Object.keys(fixture.ailments[0] ?? {}).filter((k) => k !== 'base_name_en');
-  // Synthetic rows (only names matter here).
-  const synthetic = (names: string[]): RawMonstersSource => ({
-    base: names.map((name, i) => ({
-      id: String(200 + i),
-      name_en: name,
-      ecology_en: 'Flying Wyvern',
-      size: 'large',
-      pitfall_trap: '',
-      shock_trap: '',
-      vine_trap: '',
-    })),
-    weaknesses: names.map((name) => ({
-      name_en: name,
-      form: 'normal',
-      alt_description: '',
-      ...Object.fromEntries([...ELEMENTS, ...STATUSES].map((k) => [k, '1'])),
-    })),
-    ailments: names.map((name) => ({
-      base_name_en: name,
-      ...Object.fromEntries(ailmentColumns.map((k) => [k, ''])),
-    })),
-  });
   const variantsOf = (names: string[]) =>
     Object.fromEntries(
-      build(synthetic(names), { monsters: [], excluded: [] }).monsters.map((m, _, all) => [
+      build(synthetic(names), NO_SUPPLEMENT).monsters.map((m, _, all) => [
         m.name,
         all.find((x) => x.id === m.variantOf)?.name ?? null,
       ]),
@@ -319,6 +433,149 @@ describe('variantOf: the longest OTHER roster name that ends this one after a sp
   });
 });
 
+describe('sizes: parseSmartHunterSizes (one base size per entry)', () => {
+  it("reads either layout: …, size, crown config) or Zorah's …, null, size, null, true)", () => {
+    const text = shFile([
+      shEntry('em002_00', 'RATHALOS', SOFTEN, '1704.22f', CROWN),
+      shEntry('em106_00', 'ZORAH_MAGDAROS', 'null', '25764.59f', 'null', 'true'),
+      shEntry('em127_00', 'LESHEN', SOFTEN, '549.70f', 'null', 'true'),
+    ]);
+    expect(parseSmartHunterSizes(text)).toEqual([
+      { gameId: 'em002_00', name: 'RATHALOS', sizeCm: 1704.22 },
+      { gameId: 'em106_00', name: 'ZORAH_MAGDAROS', sizeCm: 25764.59 },
+      { gameId: 'em127_00', name: 'LESHEN', sizeCm: 549.7 },
+    ]);
+  });
+
+  it('ignores comments: a commented-out entry, and numbers inside comments', () => {
+    const fake = shEntry('em999_00', 'FAKE', '1f', CROWN);
+    const text = shFile([
+      `/* ${fake}, */ ` +
+        shEntry('em002_00', 'RATHALOS', '/* was 1700f */ 1704.22f // not 9f\n', CROWN),
+      `// ${fake.replace(/\n/g, ' ')}\n` + shEntry('em001_00', 'RATHIAN', '1754.37f', CROWN),
+    ]);
+    expect(parseSmartHunterSizes(text)).toEqual([
+      { gameId: 'em002_00', name: 'RATHALOS', sizeCm: 1704.22 },
+      { gameId: 'em001_00', name: 'RATHIAN', sizeCm: 1754.37 },
+    ]);
+  });
+
+  it("refuses an entry with no size, even when the next entry has one (it can't borrow it)", () => {
+    const text = shFile([
+      shEntry('em001_00', 'RATHIAN', CROWN),
+      shEntry('em002_00', 'RATHALOS', '1704.22f', CROWN),
+    ]);
+    expect(() => parseSmartHunterSizes(text)).toThrow(/em001_00.*RATHIAN/);
+    // A double literal (no f) is not a size either.
+    const double = shFile([shEntry('em002_00', 'RATHALOS', '1704.22', CROWN)]);
+    expect(() => parseSmartHunterSizes(double)).toThrow(/RATHALOS/);
+  });
+
+  it('refuses two sizes in one entry, as two arguments or one nested in another argument', () => {
+    const two = shFile([shEntry('em002_00', 'RATHALOS', '1704.22f', '1704.22f', CROWN)]);
+    expect(() => parseSmartHunterSizes(two)).toThrow(/RATHALOS/);
+    const nested = shFile([
+      shEntry('em002_00', 'RATHALOS', '1704.22f', 'new MonsterCrownConfig(1.5f)'),
+    ]);
+    expect(() => parseSmartHunterSizes(nested)).toThrow(/RATHALOS/);
+  });
+
+  it('refuses a size that is not a MonsterConfig argument of its own, or is not positive', () => {
+    for (const args of [
+      ['new MonsterCrownConfig(1704.22f)'],
+      ['0f', CROWN],
+      ['-1704.22f', CROWN],
+    ]) {
+      const text = shFile([shEntry('em002_00', 'RATHALOS', ...args)]);
+      expect(() => parseSmartHunterSizes(text), args.join(', ')).toThrow(/RATHALOS/);
+    }
+  });
+
+  it('refuses text it cannot read as the Monsters dictionary', () => {
+    expect(() => parseSmartHunterSizes('class Nothing {}')).toThrow(/Monsters/);
+    const unclosed = shFile([shEntry('em002_00', 'RATHALOS', '1704.22f', CROWN)]).replace('};', '');
+    expect(() => parseSmartHunterSizes(unclosed)).toThrow(/closed|unbalanced/);
+    const badKey = shFile([shEntry('rathalos', 'RATHALOS', '1704.22f', CROWN)]);
+    expect(() => parseSmartHunterSizes(badKey)).toThrow(/rathalos/);
+    const badName = shFile(['{ "em002_00", new MonsterConfig("RATHALOS", 1704.22f, null, true) }']);
+    expect(() => parseSmartHunterSizes(badName)).toThrow(/LOC_MONSTER_/);
+    const twice = shFile([
+      shEntry('em002_00', 'RATHALOS', '1704.22f', CROWN),
+      shEntry('em002_00', 'RATHIAN', '1754.37f', CROWN),
+    ]);
+    expect(() => parseSmartHunterSizes(twice)).toThrow(/em002_00/);
+  });
+});
+
+describe('sizes: matching SmartHunter entries to the roster', () => {
+  it('matches by letters only, case-insensitively, plus the three explicit aliases', () => {
+    const names = [
+      "Safi'jiiva",
+      'Kulu-Ya-Ku',
+      'Anjanath',
+      'Fulgur Anjanath',
+      'Pukei-Pukei',
+      'Coral Pukei-Pukei',
+      'Paolumu',
+      'Nightshade Paolumu',
+    ];
+    const text = shFile([
+      shEntry('em104_00', 'SAFI_JIIVA', '4799.78f', CROWN),
+      shEntry('em107_00', 'KULU_YA_KU', '901.24f', CROWN),
+      shEntry('em100_00', 'ANJANATH', '1646.46f', CROWN),
+      shEntry('em100_01', 'ANJANATH_FULGUR', '1600f', CROWN),
+      shEntry('em102_00', 'PUKEI_PUKEI', '1102.45f', CROWN),
+      shEntry('em102_01', 'PUKEI_PUKEI_CORAL', '1100f', CROWN),
+      shEntry('em110_00', 'PAOLUMU', '1143.36f', CROWN),
+      shEntry('em110_01', 'PAOLUMU_NIGHTSHADE', '1140f', CROWN),
+    ]);
+    const sizes = build(synthetic(names, text), NO_SUPPLEMENT).monsters.map((m) => [
+      m.name,
+      m.sizeCm,
+    ]);
+    expect(Object.fromEntries(sizes)).toEqual({
+      "Safi'jiiva": 4799.78,
+      'Kulu-Ya-Ku': 901.24,
+      Anjanath: 1646.46,
+      'Fulgur Anjanath': 1600,
+      'Pukei-Pukei': 1102.45,
+      'Coral Pukei-Pukei': 1100,
+      Paolumu: 1143.36,
+      'Nightshade Paolumu': 1140,
+    });
+  });
+
+  it('refuses an entry that matches no roster or excluded monster (a rename cannot drop data)', () => {
+    const extra = shFile([...fixtureBlocks(), shEntry('em999_00', 'RATHALOS_PRIME', '1f', CROWN)]);
+    expect(() => build({ ...fixture, smartHunter: extra })).toThrow(/RATHALOS_PRIME/);
+    // The whole real file against this small roster: Azure Rathalos (em002_01) etc. are in no
+    // fixture CSV, so they match nothing.
+    expect(() => build({ ...fixture, smartHunter: realSmartHunter })).toThrow(/AZURE_RATHALOS/);
+  });
+
+  it('refuses a roster monster with no entry, or with two', () => {
+    const noRathalos = shFile(fixtureBlocks(['em002_00']));
+    expect(() => build({ ...fixture, smartHunter: noRathalos })).toThrow(/Rathalos/);
+    const twice = shFile([...fixtureBlocks(), shEntry('em002_09', 'RATHALOS', '1f', CROWN)]);
+    expect(() => build({ ...fixture, smartHunter: twice })).toThrow(/Rathalos/);
+    // An alias and a letters match for the same monster are two entries too.
+    const both = shFile([
+      shEntry('em100_01', 'ANJANATH_FULGUR', '1646.46f', CROWN),
+      shEntry('em100_09', 'FULGUR_ANJANATH', '1f', CROWN),
+    ]);
+    expect(() => build(synthetic(['Fulgur Anjanath'], both), NO_SUPPLEMENT)).toThrow(
+      /Fulgur Anjanath/,
+    );
+  });
+
+  it("an excluded monster's entry is allowed but not needed", () => {
+    expect(fixtureBlocks()).toHaveLength(11);
+    expect(build().monsters.some((m) => m.name === "Safi'jiiva")).toBe(false);
+    const withoutSafi = shFile(fixtureBlocks(['em104_00']));
+    expect(build({ ...fixture, smartHunter: withoutSafi })).toEqual(build());
+  });
+});
+
 describe('buildMonstersBundle refuses input it cannot represent faithfully', () => {
   const tryBuild =
     (raw: Partial<RawMonstersSource>, supplement = EXCLUDE_SAFI) =>
@@ -326,7 +583,7 @@ describe('buildMonstersBundle refuses input it cannot represent faithfully', () 
       build({ ...fixture, ...raw }, supplement);
 
   it('a large monster with no ailment data that is neither supplied nor excluded', () => {
-    expect(tryBuild({}, { monsters: [], excluded: [] })).toThrow(/Safi'jiiva/);
+    expect(tryBuild({}, NO_SUPPLEMENT)).toThrow(/Safi'jiiva/);
   });
 
   it('a large monster with no normal weakness row', () => {
@@ -455,6 +712,11 @@ describe('validateMonstersBundle (data/schema/monsters.schema.json)', () => {
     ['an empty name', (m) => (m.name = '')],
     ['a missing traps object', (m) => delete m.traps],
     ['an extra field', (m) => (m.habitat = 'Ancient Forest')],
+    ['a missing size', (m) => delete m.sizeCm],
+    ['a zero size', (m) => (m.sizeCm = 0)],
+    ['a negative size', (m) => (m.sizeCm = -1704.22)],
+    ['a size as a string', (m) => (m.sizeCm = '1704.22')],
+    ['a null size', (m) => (m.sizeCm = null)],
   ])('rejects %s', (_, patch) => {
     expect(withMonster(patch)).toBe(false);
   });
@@ -468,12 +730,40 @@ describe('validateMonstersBundle (data/schema/monsters.schema.json)', () => {
     expect(monstersSchema.definitions.strength.enum).toEqual(['none', 'small', 'large', 'extreme']);
   });
 
+  it('requires exactly the fields the import writes (monster facts and size provenance)', () => {
+    const b = build();
+    const monster = monstersSchema.definitions.monster;
+    expect(monster.additionalProperties).toBe(false);
+    expect([...monster.required].sort()).toEqual(Object.keys(b.monsters[0]!).sort());
+    expect(Object.keys(monster.properties).sort()).toEqual(Object.keys(b.monsters[0]!).sort());
+    const sizeSource = monstersSchema.properties.provenance.properties.sizeSource;
+    expect(sizeSource.additionalProperties).toBe(false);
+    expect([...sizeSource.required].sort()).toEqual(Object.keys(b.provenance.sizeSource).sort());
+    expect(monstersSchema.properties.provenance.required).toContain('sizeSource');
+  });
+
   it('rejects a bundle without provenance license, with an extra top-level key, or no monsters', () => {
     const noLicense = structuredClone(build()) as unknown as { provenance: { license?: string } };
     delete noLicense.provenance.license;
     expect(validateMonstersBundle(noLicense).valid).toBe(false);
     expect(validateMonstersBundle({ ...build(), extra: 1 }).valid).toBe(false);
     expect(validateMonstersBundle({ ...build(), monsters: [] }).valid).toBe(false);
+  });
+
+  it('rejects size provenance that is missing, incomplete, empty or has extra fields', () => {
+    const withSizeSource = (patch: (s: Record<string, unknown> | undefined) => unknown) => {
+      const b = structuredClone(build()) as unknown as {
+        provenance: { sizeSource?: Record<string, unknown> };
+      };
+      const out = patch(b.provenance.sizeSource);
+      if (out === 'delete') delete b.provenance.sizeSource;
+      return validateMonstersBundle(b).valid;
+    };
+    expect(withSizeSource(() => 'delete')).toBe(false);
+    expect(withSizeSource((s) => delete s!.copyright)).toBe(false);
+    expect(withSizeSource((s) => (s!.license = ''))).toBe(false);
+    expect(withSizeSource((s) => (s!.url = 'https://example.invalid'))).toBe(false);
+    expect(withSizeSource(() => undefined)).toBe(true);
   });
 });
 
@@ -501,11 +791,21 @@ describe('checkMonstersIntegrity', () => {
     expect(checkMonstersIntegrity(self).join('\n')).toMatch(/itself/);
   });
 
+  it('flags a size that is missing, zero, negative or not finite', () => {
+    for (const bad of [undefined, null, 0, -1, Number.NaN, Number.POSITIVE_INFINITY, '1704.22']) {
+      const b = mutated((ms) =>
+        ms.map((m) => (m.name === 'Rathalos' ? { ...m, sizeCm: bad as number } : m)),
+      );
+      expect(checkMonstersIntegrity(b).join('\n'), String(bad)).toMatch(/Rathalos.*size/);
+    }
+  });
+
   it('with the raw rows: flags a large monster silently dropped, or an excluded one present', () => {
     const dropped = mutated((ms) => ms.filter((m) => m.name !== 'Rathalos'));
     expect(checkMonstersIntegrity(dropped, fixture, EXCLUDE_SAFI).join('\n')).toMatch(/Rathalos/);
-    const noExclusion: MonstersSupplement = { monsters: [], excluded: [] };
-    expect(checkMonstersIntegrity(build(), fixture, noExclusion).join('\n')).toMatch(/Safi'jiiva/);
+    expect(checkMonstersIntegrity(build(), fixture, NO_SUPPLEMENT).join('\n')).toMatch(
+      /Safi'jiiva/,
+    );
   });
 
   it('with the raw rows: flags a monster with no weakness row or no ailment data', () => {
@@ -526,7 +826,7 @@ describe('checkMonstersIntegrity', () => {
 
 describe('shipped monsters.json (npm run import:monsters)', () => {
   const shipped = mhWorldMonsters;
-  const upstream = loadRaw(UPSTREAM);
+  const upstream = loadRaw(UPSTREAM, realSmartHunter);
   const supplement = supplementJson as unknown as MonstersSupplement;
   const large = upstream.base.filter((r) => r.size === 'large');
 
@@ -536,10 +836,33 @@ describe('shipped monsters.json (npm run import:monsters)', () => {
     monster_weaknesses: '72601f1d02e153f916b368853caa67719a42e3ee7633446fb71b78868f9e381a',
     monster_ailments: 'a433cfd550f56c59987f37a54055964cbe2cf7a91114b716dafa799a6a549f41',
   };
+  // dragonyue0417/SmartHunter@e8f5003: SmartHunter/Game/Config/MonsterDataConfig.cs and LICENSE.txt.
+  const SMARTHUNTER_SHA256: Record<string, string> = {
+    'MonsterDataConfig.cs': '67b6aed1386d48e350691aaa9e5228a656daaba103faf97b211f6cedcd762c7f',
+    'LICENSE.txt': '88eb0face74a10c85310421bb5a5ff8ed36eec9d622111159325d488430b92b7',
+  };
+
+  // Sizes re-derived here: each roster name in LOC_MONSTER_ spelling (or its alias), looked up
+  // in the entries read line by line above.
+  const LOC_ALIAS: Record<string, string> = {
+    'Fulgur Anjanath': 'ANJANATH_FULGUR',
+    'Coral Pukei-Pukei': 'PUKEI_PUKEI_CORAL',
+    'Nightshade Paolumu': 'PAOLUMU_NIGHTSHADE',
+  };
+  const locOf = (name: string) => LOC_ALIAS[name] ?? locName(name);
+  const entryByLoc = new Map(REAL_ENTRIES.map((e) => [e.loc, e]));
+  const sizeOf = (name: string) => entryByLoc.get(locOf(name))?.sizeCm;
 
   it('the committed upstream CSVs are the pinned-commit files, byte for byte', () => {
     for (const [file, sha] of Object.entries(UPSTREAM_SHA256)) {
       const bytes = readFileSync(join(UPSTREAM, `${file}.csv`));
+      expect(createHash('sha256').update(bytes).digest('hex'), file).toBe(sha);
+    }
+  });
+
+  it('the committed SmartHunter files are the pinned-commit files, byte for byte', () => {
+    for (const [file, sha] of Object.entries(SMARTHUNTER_SHA256)) {
+      const bytes = readFileSync(join(SMARTHUNTER, file));
       expect(createHash('sha256').update(bytes).digest('hex'), file).toBe(sha);
     }
   });
@@ -554,6 +877,20 @@ describe('shipped monsters.json (npm run import:monsters)', () => {
     expect(shipped.provenance.source).toBe('https://github.com/gatheringhallstudios/MHWorldData');
     expect(shipped.provenance.sourceVersion).toBe(COMMIT);
     expect(Number.isNaN(Date.parse(shipped.provenance.importedAt))).toBe(false);
+  });
+
+  it("stamps the size source: SmartHunter's pinned commit, MIT, and its LICENSE's copyright", () => {
+    const { sizeSource } = shipped.provenance;
+    expect(sizeSource.sourceVersion).toBe(SH_COMMIT);
+    expect(sizeSource.source).toBe(
+      `https://github.com/dragonyue0417/SmartHunter/blob/${SH_COMMIT}/` +
+        'SmartHunter/Game/Config/MonsterDataConfig.cs',
+    );
+    expect(sizeSource.license).toBe('MIT');
+    const license = readFileSync(join(SMARTHUNTER, 'LICENSE.txt'), 'utf8').split(/\r?\n/);
+    expect(license[0]).toBe('MIT License');
+    expect(license).toContain(sizeSource.copyright);
+    expect(sizeSource.copyright).toBe('Copyright (c) 2020 r00telement');
   });
 
   it('is schema-valid', () => {
@@ -612,6 +949,39 @@ describe('shipped monsters.json (npm run import:monsters)', () => {
     );
   });
 
+  it('known base sizes in cm (checked by hand against MonsterDataConfig.cs)', () => {
+    const KNOWN: Record<string, number> = {
+      Rathalos: 1704.22, // em002_00
+      Kirin: 536.26, // em011_00
+      'Zorah Magdaros': 25764.59, // em106_00, the "…, null, size, null, true)" layout
+      'Ancient Leshen': 633.81, // em127_01 (549.70 in the original r00telement repo)
+      Fatalis: 4137.17, // em013_00
+      Alatreon: 2474.69, // em050_00
+      'Frostfang Barioth': 2098.3, // em042_05
+      'Coral Pukei-Pukei': 1102.45, // em102_01, LOC_MONSTER_PUKEI_PUKEI_CORAL
+      'Nightshade Paolumu': 1143.36, // em110_01, LOC_MONSTER_PAOLUMU_NIGHTSHADE
+      'Fulgur Anjanath': 1646.46, // em100_01, LOC_MONSTER_ANJANATH_FULGUR
+    };
+    for (const [name, size] of Object.entries(KNOWN)) {
+      expect(named(shipped, name).sizeCm, name).toBe(size);
+    }
+  });
+
+  it('every size equals its SmartHunter entry, re-read line by line (71 = 68 + the 3 excluded)', () => {
+    expect(REAL_ENTRIES).toHaveLength(71);
+    expect(entryByLoc.size).toBe(71);
+    expect(new Set(REAL_ENTRIES.map((e) => e.gameId)).size).toBe(71);
+    for (const m of shipped.monsters) {
+      expect(sizeOf(m.name), m.name).toBeDefined();
+      expect(m.sizeCm, m.name).toBe(sizeOf(m.name));
+    }
+    const used = new Set(shipped.monsters.map((m) => locOf(m.name)));
+    expect(used.size).toBe(68);
+    const leftOver = REAL_ENTRIES.filter((e) => !used.has(e.loc)).map((e) => e.loc);
+    expect(leftOver.sort()).toEqual(supplement.excluded.map((x) => locOf(x.name)).sort());
+    expect(leftOver).toEqual(['FURIOUS_RAJANG', 'RAGING_BRACHYDIOS', 'SAFI_JIIVA']);
+  });
+
   it('every field of every monster equals the raw upstream CSVs (SC-001)', () => {
     const baseById = new Map(upstream.base.map((r) => [`mhw-monster-${r.id}`, r]));
     const names = shipped.monsters.map((m) => m.name);
@@ -656,12 +1026,13 @@ describe('shipped monsters.json (npm run import:monsters)', () => {
         tremor: strength('tremor'),
         traps: { pitfall: base.pitfall_trap === 'TRUE', shock: base.shock_trap === 'TRUE' },
         variantOf: longest ? (idOf.get(longest) ?? 'missing') : null,
+        sizeCm: sizeOf(m.name) ?? Number.NaN,
       };
       expect(m, m.name).toEqual(expected);
     }
   });
 
-  it('rebuilding from the committed upstream CSVs reproduces the shipped bundle exactly', () => {
+  it('rebuilding from the committed upstream CSVs and SmartHunter file reproduces the shipped bundle exactly', () => {
     const rebuilt = buildMonstersBundle(upstream, shipped.provenance.importedAt, supplement);
     expect(rebuilt).toEqual(shipped);
   });

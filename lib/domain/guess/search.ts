@@ -17,6 +17,7 @@ export const STARTER_IDS: readonly string[] = [
   'weak:dragon',
   'roar:any',
   'variant:is',
+  'size:t-rex', // so players discover the size questions
 ];
 
 /** Lower-cased words: split on anything that isn't a letter or digit (so ★, ?, - drop out). */
