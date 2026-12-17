@@ -1,0 +1,2137 @@
+{
+  "title": {
+    "id": "mh-world",
+    "name": "Monster Hunter: World",
+    "dataVersion": "mhwd-be73622"
+  },
+  "provenance": {
+    "source": "https://github.com/gatheringhallstudios/MHWorldData",
+    "sourceVersion": "be7362213d7d1e30b794e3b58d3f87712035658d",
+    "importedAt": "2026-12-17T12:56:30.972Z",
+    "license": "MHWorldData build code: MIT. Game data: © Capcom, not covered by that license; bundled for a non-commercial personal tool. See NOTICE.",
+    "notes": [
+      "Element and status weaknesses use each monster's form=normal row of monster_weaknesses.csv; alternate-form rows are ignored.",
+      "monster_ailments.csv's `regional` column is not imported (its meaning is undocumented upstream).",
+      "variantOf is derived from names, not from the source: the longest other roster name that ends this monster's name after a space.",
+      "Excluded from the roster: Safi'jiiva (mhw-monster-140). No monster_ailments.csv row upstream. mhw-db.com lists its inflicted ailments, but no source that permits automated access gives its roar, wind pressure or tremor, which every roster monster needs (see monsters-supplement.json).",
+      "Excluded from the roster: Furious Rajang (mhw-monster-142). No monster_ailments.csv row upstream, and no source that permits automated access gives its inflicted ailments, roar, wind pressure or tremor (see monsters-supplement.json).",
+      "Excluded from the roster: Raging Brachydios (mhw-monster-143). No monster_ailments.csv row upstream, and no source that permits automated access gives its inflicted ailments, roar, wind pressure or tremor (see monsters-supplement.json)."
+    ]
+  },
+  "monsters": [
+    {
+      "id": "mhw-monster-17",
+      "name": "Great Jagras",
+      "type": "fanged-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 3,
+        "water": 0,
+        "thunder": 2,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 3,
+        "paralysis": 3,
+        "blast": 3,
+        "stun": 3
+      },
+      "inflicts": [],
+      "roar": "none",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-18",
+      "name": "Kulu-Ya-Ku",
+      "type": "bird-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 2,
+        "water": 3,
+        "thunder": 2,
+        "ice": 2,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [],
+      "roar": "none",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-19",
+      "name": "Pukei-Pukei",
+      "type": "bird-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 2,
+        "water": 0,
+        "thunder": 3,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 3,
+        "paralysis": 3,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "poison"
+      ],
+      "roar": "small",
+      "wind": "small",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-20",
+      "name": "Barroth",
+      "type": "brute-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 3,
+        "water": 0,
+        "thunder": 0,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 2,
+        "paralysis": 3,
+        "blast": 3,
+        "stun": 1
+      },
+      "inflicts": [
+        "waterblight",
+        "mud"
+      ],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-21",
+      "name": "Jyuratodus",
+      "type": "piscine-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 1,
+        "water": 0,
+        "thunder": 3,
+        "ice": 1,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 1,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 3
+      },
+      "inflicts": [
+        "waterblight",
+        "mud"
+      ],
+      "roar": "none",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-22",
+      "name": "Tobi-Kadachi",
+      "type": "fanged-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 2,
+        "water": 3,
+        "thunder": 0,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "thunderblight"
+      ],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-23",
+      "name": "Anjanath",
+      "type": "brute-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 2,
+        "ice": 2,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight"
+      ],
+      "roar": "small",
+      "wind": "small",
+      "tremor": "small",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-24",
+      "name": "Rathian",
+      "type": "flying-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 1,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 3
+      },
+      "inflicts": [
+        "fireblight",
+        "poison"
+      ],
+      "roar": "small",
+      "wind": "small",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-25",
+      "name": "Tzitzi-Ya-Ku",
+      "type": "bird-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 2,
+        "water": 2,
+        "thunder": 3,
+        "ice": 3,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "stun"
+      ],
+      "roar": "none",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-26",
+      "name": "Paolumu",
+      "type": "flying-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 3,
+        "water": 0,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 3,
+        "stun": 3
+      },
+      "inflicts": [],
+      "roar": "small",
+      "wind": "large",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-27",
+      "name": "Great Girros",
+      "type": "fanged-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 2,
+        "water": 3,
+        "thunder": 0,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 3,
+        "paralysis": 1,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "paralysis"
+      ],
+      "roar": "none",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-28",
+      "name": "Radobaan",
+      "type": "brute-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 1,
+        "water": 1,
+        "thunder": 1,
+        "ice": 2,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 1,
+        "paralysis": 2,
+        "blast": 3,
+        "stun": 2
+      },
+      "inflicts": [
+        "sleep"
+      ],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "small",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-29",
+      "name": "Legiana",
+      "type": "flying-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 2,
+        "water": 1,
+        "thunder": 3,
+        "ice": 0,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "iceblight"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-30",
+      "name": "Odogaron",
+      "type": "fanged-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 1,
+        "water": 1,
+        "thunder": 2,
+        "ice": 3,
+        "dragon": 0
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 3,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "bleed"
+      ],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-31",
+      "name": "Rathalos",
+      "type": "flying-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 1,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "poison"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-32",
+      "name": "Diablos",
+      "type": "flying-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 2,
+        "thunder": 1,
+        "ice": 3,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 3,
+        "blast": 2,
+        "stun": 1
+      },
+      "inflicts": [],
+      "roar": "large",
+      "wind": "small",
+      "tremor": "small",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-33",
+      "name": "Kirin",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 3,
+        "water": 2,
+        "thunder": 0,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 0,
+        "blast": 2,
+        "stun": 1
+      },
+      "inflicts": [
+        "thunderblight",
+        "paralysis"
+      ],
+      "roar": "none",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-34",
+      "name": "Zorah Magdaros",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 1,
+        "ice": 2,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 0,
+        "sleep": 0,
+        "paralysis": 0,
+        "blast": 0,
+        "stun": 0
+      },
+      "inflicts": [
+        "fireblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "large",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-35",
+      "name": "Dodogama",
+      "type": "fanged-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 2,
+        "thunder": 3,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "blastblight"
+      ],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-36",
+      "name": "Pink Rathian",
+      "type": "flying-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 1,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 3
+      },
+      "inflicts": [
+        "fireblight",
+        "poison"
+      ],
+      "roar": "small",
+      "wind": "small",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-24"
+    },
+    {
+      "id": "mhw-monster-37",
+      "name": "Bazelgeuse",
+      "type": "flying-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 1,
+        "thunder": 3,
+        "ice": 2,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 1
+      },
+      "inflicts": [
+        "fireblight",
+        "blastblight"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "small",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-38",
+      "name": "Deviljho",
+      "type": "brute-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 2,
+        "water": 2,
+        "thunder": 3,
+        "ice": 1,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "dragonblight",
+        "defense-down"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "large",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-39",
+      "name": "Lavasioth",
+      "type": "piscine-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 2,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 1,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight"
+      ],
+      "roar": "none",
+      "wind": "none",
+      "tremor": "small",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-40",
+      "name": "Uragaan",
+      "type": "brute-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 1,
+        "ice": 2,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 1,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 3
+      },
+      "inflicts": [
+        "fireblight",
+        "sleep"
+      ],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "large",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-41",
+      "name": "Azure Rathalos",
+      "type": "flying-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 1,
+        "thunder": 1,
+        "ice": 2,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "poison"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-31"
+    },
+    {
+      "id": "mhw-monster-42",
+      "name": "Black Diablos",
+      "type": "flying-wyvern",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 2,
+        "thunder": 1,
+        "ice": 3,
+        "dragon": 0
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 3,
+        "blast": 2,
+        "stun": 1
+      },
+      "inflicts": [],
+      "roar": "large",
+      "wind": "small",
+      "tremor": "small",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-32"
+    },
+    {
+      "id": "mhw-monster-43",
+      "name": "Nergigante",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 1,
+        "water": 1,
+        "thunder": 3,
+        "ice": 1,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [],
+      "roar": "large",
+      "wind": "small",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-44",
+      "name": "Teostra",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 1,
+        "ice": 3,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "blastblight"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-45",
+      "name": "Kushala Daora",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 1,
+        "water": 0,
+        "thunder": 3,
+        "ice": 0,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 3,
+        "stun": 2
+      },
+      "inflicts": [],
+      "roar": "large",
+      "wind": "extreme",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-46",
+      "name": "Vaal Hazak",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 3,
+        "water": 0,
+        "thunder": 1,
+        "ice": 2,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "effluvia"
+      ],
+      "roar": "large",
+      "wind": "small",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-47",
+      "name": "Xeno'jiiva",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 2,
+        "water": 2,
+        "thunder": 2,
+        "ice": 2,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 0,
+        "paralysis": 1,
+        "blast": 2,
+        "stun": 1
+      },
+      "inflicts": [
+        "fireblight",
+        "dragonblight"
+      ],
+      "roar": "large",
+      "wind": "extreme",
+      "tremor": "large",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-48",
+      "name": "Kulve Taroth",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 2,
+        "thunder": 0,
+        "ice": 3,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 1,
+        "stun": 1
+      },
+      "inflicts": [
+        "fireblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-49",
+      "name": "Lunastra",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 0,
+        "water": 1,
+        "thunder": 1,
+        "ice": 3,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-50",
+      "name": "Behemoth",
+      "type": "elder-dragon",
+      "expansion": "base",
+      "weakness": {
+        "fire": 1,
+        "water": 2,
+        "thunder": 1,
+        "ice": 2,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "thunderblight",
+        "bleed"
+      ],
+      "roar": "large",
+      "wind": "small",
+      "tremor": "large",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-51",
+      "name": "Leshen",
+      "type": "relict",
+      "expansion": "base",
+      "weakness": {
+        "fire": 3,
+        "water": 0,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 0,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 1
+      },
+      "inflicts": [
+        "bleed"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-52",
+      "name": "Ancient Leshen",
+      "type": "relict",
+      "expansion": "base",
+      "weakness": {
+        "fire": 3,
+        "water": 0,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 0,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 1
+      },
+      "inflicts": [
+        "bleed"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": "mhw-monster-51"
+    },
+    {
+      "id": "mhw-monster-111",
+      "name": "Beotodus",
+      "type": "piscine-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 3,
+        "water": 1,
+        "thunder": 2,
+        "ice": 0,
+        "dragon": 0
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 3,
+        "stun": 2
+      },
+      "inflicts": [
+        "iceblight"
+      ],
+      "roar": "none",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-112",
+      "name": "Banbaro",
+      "type": "brute-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 2,
+        "water": 0,
+        "thunder": 1,
+        "ice": 0,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 3,
+        "stun": 3
+      },
+      "inflicts": [],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "small",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-113",
+      "name": "Viper Tobi-Kadachi",
+      "type": "fanged-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 1,
+        "water": 0,
+        "thunder": 3,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 1,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "poison",
+        "paralysis"
+      ],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-22"
+    },
+    {
+      "id": "mhw-monster-114",
+      "name": "Nightshade Paolumu",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 2,
+        "water": 3,
+        "thunder": 1,
+        "ice": 1,
+        "dragon": 0
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 1,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "sleep"
+      ],
+      "roar": "small",
+      "wind": "large",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-26"
+    },
+    {
+      "id": "mhw-monster-115",
+      "name": "Coral Pukei-Pukei",
+      "type": "bird-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 1,
+        "water": 0,
+        "thunder": 2,
+        "ice": 3,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "waterblight"
+      ],
+      "roar": "small",
+      "wind": "small",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-19"
+    },
+    {
+      "id": "mhw-monster-116",
+      "name": "Barioth",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 3,
+        "water": 0,
+        "thunder": 2,
+        "ice": 0,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "iceblight"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "small",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-117",
+      "name": "Nargacuga",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 2,
+        "water": 0,
+        "thunder": 3,
+        "ice": 1,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "bleed"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-118",
+      "name": "Glavenus",
+      "type": "brute-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 1,
+        "ice": 2,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-119",
+      "name": "Tigrex",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 1,
+        "water": 0,
+        "thunder": 3,
+        "ice": 1,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-120",
+      "name": "Brachydios",
+      "type": "brute-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 2,
+        "thunder": 1,
+        "ice": 3,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "blastblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-121",
+      "name": "Shrieking Legiana",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 3,
+        "water": 1,
+        "thunder": 2,
+        "ice": 0,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "iceblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-29"
+    },
+    {
+      "id": "mhw-monster-122",
+      "name": "Fulgur Anjanath",
+      "type": "brute-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 2,
+        "water": 2,
+        "thunder": 0,
+        "ice": 3,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "thunderblight"
+      ],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-23"
+    },
+    {
+      "id": "mhw-monster-123",
+      "name": "Acidic Glavenus",
+      "type": "brute-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 3,
+        "water": 1,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "defense-down"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-118"
+    },
+    {
+      "id": "mhw-monster-124",
+      "name": "Ebony Odogaron",
+      "type": "fanged-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 2,
+        "water": 3,
+        "thunder": 2,
+        "ice": 2,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 2,
+        "paralysis": 3,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "dragonblight",
+        "bleed"
+      ],
+      "roar": "small",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-30"
+    },
+    {
+      "id": "mhw-monster-125",
+      "name": "Velkhana",
+      "type": "elder-dragon",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 3,
+        "water": 1,
+        "thunder": 2,
+        "ice": 0,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 3,
+        "stun": 1
+      },
+      "inflicts": [
+        "iceblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-126",
+      "name": "Seething Bazelgeuse",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 1,
+        "thunder": 2,
+        "ice": 3,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 3,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "blastblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-37"
+    },
+    {
+      "id": "mhw-monster-127",
+      "name": "Blackveil Vaal Hazak",
+      "type": "elder-dragon",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 2,
+        "water": 0,
+        "thunder": 1,
+        "ice": 1,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 2,
+        "stun": 1
+      },
+      "inflicts": [
+        "effluvia"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": "mhw-monster-46"
+    },
+    {
+      "id": "mhw-monster-128",
+      "name": "Namielle",
+      "type": "elder-dragon",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 3,
+        "water": 0,
+        "thunder": 0,
+        "ice": 1,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 3,
+        "stun": 2
+      },
+      "inflicts": [
+        "waterblight",
+        "thunderblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-129",
+      "name": "Savage Deviljho",
+      "type": "brute-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 2,
+        "water": 2,
+        "thunder": 3,
+        "ice": 1,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 3,
+        "sleep": 3,
+        "paralysis": 3,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "dragonblight",
+        "defense-down"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-38"
+    },
+    {
+      "id": "mhw-monster-130",
+      "name": "Ruiner Nergigante",
+      "type": "elder-dragon",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 1,
+        "water": 1,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 3,
+        "stun": 1
+      },
+      "inflicts": [
+        "bleed"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": "mhw-monster-43"
+    },
+    {
+      "id": "mhw-monster-131",
+      "name": "Shara Ishvalda",
+      "type": "elder-dragon",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 1,
+        "water": 2,
+        "thunder": 0,
+        "ice": 3,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 0,
+        "paralysis": 1,
+        "blast": 3,
+        "stun": 1
+      },
+      "inflicts": [],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-132",
+      "name": "Zinogre",
+      "type": "fanged-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 1,
+        "water": 2,
+        "thunder": 0,
+        "ice": 3,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 1,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "thunderblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-133",
+      "name": "Yian Garuga",
+      "type": "bird-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 0,
+        "ice": 1,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 1,
+        "paralysis": 2,
+        "blast": 3,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "poison"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-134",
+      "name": "Scarred Yian Garuga",
+      "type": "bird-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 0,
+        "ice": 1,
+        "dragon": 2
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 1,
+        "paralysis": 2,
+        "blast": 3,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "poison"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-133"
+    },
+    {
+      "id": "mhw-monster-135",
+      "name": "Brute Tigrex",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-119"
+    },
+    {
+      "id": "mhw-monster-136",
+      "name": "Gold Rathian",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 2,
+        "thunder": 3,
+        "ice": 1,
+        "dragon": 0
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "poison"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-24"
+    },
+    {
+      "id": "mhw-monster-137",
+      "name": "Silver Rathalos",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 3,
+        "thunder": 2,
+        "ice": 1,
+        "dragon": 0
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 1,
+        "stun": 2
+      },
+      "inflicts": [
+        "fireblight",
+        "poison"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-31"
+    },
+    {
+      "id": "mhw-monster-138",
+      "name": "Rajang",
+      "type": "fanged-beast",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 1,
+        "thunder": 0,
+        "ice": 3,
+        "dragon": 0
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 2,
+        "stun": 1
+      },
+      "inflicts": [
+        "thunderblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-139",
+      "name": "Stygian Zinogre",
+      "type": "fanged-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 0,
+        "thunder": 1,
+        "ice": 0,
+        "dragon": 0
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 3,
+        "stun": 2
+      },
+      "inflicts": [
+        "dragonblight"
+      ],
+      "roar": "large",
+      "wind": "none",
+      "tremor": "none",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-132"
+    },
+    {
+      "id": "mhw-monster-144",
+      "name": "Alatreon",
+      "type": "elder-dragon",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 0,
+        "water": 2,
+        "thunder": 1,
+        "ice": 3,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 1,
+        "stun": 1
+      },
+      "inflicts": [
+        "fireblight",
+        "waterblight",
+        "thunderblight",
+        "iceblight",
+        "dragonblight"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "large",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    },
+    {
+      "id": "mhw-monster-145",
+      "name": "Frostfang Barioth",
+      "type": "flying-wyvern",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 3,
+        "water": 0,
+        "thunder": 2,
+        "ice": 0,
+        "dragon": 1
+      },
+      "statusWeakness": {
+        "poison": 2,
+        "sleep": 2,
+        "paralysis": 2,
+        "blast": 2,
+        "stun": 2
+      },
+      "inflicts": [
+        "iceblight"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "small",
+      "traps": {
+        "pitfall": true,
+        "shock": true
+      },
+      "variantOf": "mhw-monster-116"
+    },
+    {
+      "id": "mhw-monster-146",
+      "name": "Fatalis",
+      "type": "elder-dragon",
+      "expansion": "iceborne",
+      "weakness": {
+        "fire": 2,
+        "water": 1,
+        "thunder": 1,
+        "ice": 1,
+        "dragon": 3
+      },
+      "statusWeakness": {
+        "poison": 1,
+        "sleep": 1,
+        "paralysis": 1,
+        "blast": 1,
+        "stun": 0
+      },
+      "inflicts": [
+        "fireblight"
+      ],
+      "roar": "large",
+      "wind": "large",
+      "tremor": "large",
+      "traps": {
+        "pitfall": false,
+        "shock": false
+      },
+      "variantOf": null
+    }
+  ]
+}
